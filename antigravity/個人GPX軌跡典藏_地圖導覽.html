@@ -225,12 +225,14 @@
   }
   .card-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 6px;
     border-top: 1px dashed #e2e8f0;
     padding-top: 10px;
   }
   .btn-act {
-    flex: 1;
+    flex: 1 1 calc(33.333% - 6px);
+    min-width: 80px;
     padding: 6px 8px;
     border-radius: 6px;
     font-size: 11.5px;
@@ -261,6 +263,13 @@
   }
   .btn-act-gmap:hover {
     background: #c2410c;
+  }
+  .btn-act-line {
+    background: #06c755;
+    color: #ffffff;
+  }
+  .btn-act-line:hover {
+    background: #05b34c;
   }
   .btn-act-dl {
     background: #047857;
@@ -583,6 +592,7 @@
         <div class="card-actions">
           <button class="btn-act btn-act-focus" onclick="selectRoute('${r.id}')">📍 定位路線</button>
           <a class="btn-act btn-act-gmap" href="${r.gmap_url}" target="_blank" title="在 Google Maps 開啟起點導航">🚗 起點導航</a>
+          <button class="btn-act btn-act-line" onclick="copyLineShare('${r.id}', event)" title="複製此路線 LINE 活動通告到剪貼簿">💬 複製 LINE 訊息</button>
           <a class="btn-act btn-act-studio" href="${r.gpx_studio_url}" target="_blank" title="在 gpx.studio 開啟線上檢視編輯">🗺️ gpx.studio</a>
           <a class="btn-act btn-act-dl" href="${r.download_url}" download="${r.filename}" title="下載原始 GPX 檔案">📥 下載 GPX</a>
         </div>
@@ -620,10 +630,11 @@
             <span class="popup-tag" style="background:${r.color};">路線 #${r.num} 起點</span>
             <div class="popup-title">${r.name}</div>
             <div class="popup-desc">${r.desc}</div>
-            <div class="popup-btn-row">
-              <a class="popup-btn" style="background:#ea580c;" href="${r.gmap_url}" target="_blank">🚗 Google Map 導航</a>
-              <a class="popup-btn" style="background:#047857;" href="${r.gpx_studio_url}" target="_blank">🗺️ gpx.studio</a>
-              <a class="popup-btn" style="background:#0284c7;" href="${r.download_url}" download="${r.filename}">📥 下載 GPX</a>
+            <div class="popup-btn-row" style="flex-wrap: wrap;">
+              <a class="popup-btn" style="background:#ea580c;" href="${r.gmap_url}" target="_blank">🚗 導航</a>
+              <button class="popup-btn" style="background:#06c755;" onclick="copyLineShare('${r.id}', event)" title="複製此路線 LINE 訊息">💬 LINE</button>
+              <a class="popup-btn" style="background:#047857;" href="${r.gpx_studio_url}" target="_blank">🗺️ studio</a>
+              <a class="popup-btn" style="background:#0284c7;" href="${r.download_url}" download="${r.filename}">📥 GPX</a>
             </div>
           </div>
         `);
@@ -762,6 +773,63 @@
       },
       { enableHighAccuracy: true, timeout: 8000 }
     );
+  }
+
+  function getLineShareText(r) {
+    return `🌲【健行路線通告】${r.name}
+` +
+      `📏 里程：${r.dist} (實測 ${r.actual_dist} km)
+` +
+      `🚌 交通接駁：${r.transit}
+` +
+      `⏰ 集合資訊：${r.gather}
+` +
+      `👣 途經節點：${r.steps}
+` +
+      `✨ 路線亮點：${r.highlight}
+` +
+      `🍲 中餐/補給：${r.lunch}
+
+` +
+      `📍 起點導航：${r.gmap_url}
+` +
+      `🗺️ 互動地圖：https://fun.jktai123.com/antigravity/個人GPX軌跡典藏_地圖導覽.html
+` +
+      `📥 GPX下載：${r.download_url}`;
+  }
+
+  function copyLineShare(id, event) {
+    if (event) event.stopPropagation();
+    const r = routesData.find(item => item.id === id);
+    if (!r) return;
+    const text = getLineShareText(r);
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`✅ 已複製【${r.name}】LINE 訊息至剪貼簿！`);
+      }).catch(() => {
+        fallbackCopyText(text, r.name);
+      });
+    } else {
+      fallbackCopyText(text, r.name);
+    }
+  }
+
+  function fallbackCopyText(text, name) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(`✅ 已複製【${name}】LINE 訊息至剪貼簿！`);
+    } catch (err) {
+      showToast('⚠️ 複製失敗，請手動複製');
+    }
+    document.body.removeChild(ta);
   }
 
   function showToast(msg) {
