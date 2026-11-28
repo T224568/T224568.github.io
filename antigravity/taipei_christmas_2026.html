@@ -321,6 +321,21 @@
       background: #111927;
     }
 
+    /* 將標準 OpenStreetMap 圖磚轉為優雅的暗夜風格，免除第三方 API Key 限制 */
+    .dark-osm-tiles {
+      filter: invert(92%) hue-rotate(185deg) brightness(95%) contrast(92%);
+    }
+
+    .map-layer-toggle {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-main);
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
     .map-footer {
       padding: 12px 16px;
       display: flex;
@@ -643,7 +658,10 @@
         <div id="map" aria-label="雙北聖誕景點互動地圖"></div>
         <div class="map-footer">
           <span id="visited-counter">已打卡收藏：0 / 11</span>
-          <button type="button" class="reset-map-btn" id="reset-map-btn">顯示全部座標</button>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="map-layer-toggle" id="toggle-map-theme">☀️ 切換明亮地圖</button>
+            <button type="button" class="reset-map-btn" id="reset-map-btn">顯示全部座標</button>
+          </div>
         </div>
       </aside>
 
@@ -935,12 +953,23 @@
     const STORAGE_KEY = "taipei_xmas_2026_visited";
     let visitedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
 
-    // Initialize Leaflet Map
+    // Initialize Leaflet Map (使用官方免費免 API Key 的 OpenStreetMap 圖資 + 暗夜/明亮雙模式切換)
     const map = L.map("map", { zoomControl: true }).setView([25.038, 121.525], 12);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-      maxZoom: 19
+    const osmTileLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19,
+      className: "dark-osm-tiles"
     }).addTo(map);
+
+    let isDarkMap = true;
+    document.getElementById("toggle-map-theme").addEventListener("click", (e) => {
+      isDarkMap = !isDarkMap;
+      const container = osmTileLayer.getContainer();
+      if (container) {
+        container.classList.toggle("dark-osm-tiles", isDarkMap);
+      }
+      e.currentTarget.textContent = isDarkMap ? "☀️ 切換明亮地圖" : "🌙 切換暗夜地圖";
+    });
 
     const markersById = {};
 
