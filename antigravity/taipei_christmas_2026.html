@@ -317,23 +317,16 @@
 
     #map {
       width: 100%;
-      height: 460px;
-      background: #111927;
+      height: 480px;
+      background: #e2e8f0;
     }
 
-    /* 將標準 OpenStreetMap 圖磚轉為優雅的暗夜風格，免除第三方 API Key 限制 */
-    .dark-osm-tiles {
-      filter: invert(92%) hue-rotate(185deg) brightness(95%) contrast(92%);
-    }
-
-    .map-layer-toggle {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: var(--text-main);
-      padding: 5px 11px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.8rem;
+    /* 讓 Leaflet 右上角圖層切換選單在深色主題頁面上保持清晰高對比 */
+    .leaflet-control-layers {
+      color: #0f172a;
+      font-weight: 600;
+      border-radius: 10px !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28) !important;
     }
 
     .map-footer {
@@ -658,10 +651,7 @@
         <div id="map" aria-label="雙北聖誕景點互動地圖"></div>
         <div class="map-footer">
           <span id="visited-counter">已打卡收藏：0 / 11</span>
-          <div style="display:flex;gap:8px;">
-            <button type="button" class="map-layer-toggle" id="toggle-map-theme">☀️ 切換明亮地圖</button>
-            <button type="button" class="reset-map-btn" id="reset-map-btn">顯示全部座標</button>
-          </div>
+          <button type="button" class="reset-map-btn" id="reset-map-btn">顯示全部座標</button>
         </div>
       </aside>
 
@@ -953,23 +943,41 @@
     const STORAGE_KEY = "taipei_xmas_2026_visited";
     let visitedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
 
-    // Initialize Leaflet Map (使用官方免費免 API Key 的 OpenStreetMap 圖資 + 暗夜/明亮雙模式切換)
-    const map = L.map("map", { zoomControl: true }).setView([25.038, 121.525], 12);
-    const osmTileLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    // 底圖圖層設定（與個人GPX軌跡典藏_地圖導覽.html 完全相同）
+    const osmLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
-      className: "dark-osm-tiles"
-    }).addTo(map);
-
-    let isDarkMap = true;
-    document.getElementById("toggle-map-theme").addEventListener("click", (e) => {
-      isDarkMap = !isDarkMap;
-      const container = osmTileLayer.getContainer();
-      if (container) {
-        container.classList.toggle("dark-osm-tiles", isDarkMap);
-      }
-      e.currentTarget.textContent = isDarkMap ? "☀️ 切換明亮地圖" : "🌙 切換暗夜地圖";
+      attribution: "© OpenStreetMap contributors"
     });
+
+    const satelliteLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 19,
+      attribution: "Tiles &copy; Esri"
+    });
+
+    const nlscLayer = L.tileLayer("https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}", {
+      maxZoom: 19,
+      attribution: "© 國土測繪圖資服務雲 (NLSC)"
+    });
+
+    const topoLayer = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
+      maxZoom: 17,
+      attribution: "Map data: &copy; OpenTopoMap"
+    });
+
+    const map = L.map("map", {
+      center: [25.038, 121.525],
+      zoom: 12,
+      layers: [nlscLayer]
+    });
+
+    const baseMaps = {
+      "🇹🇼 台灣通用電子地圖": nlscLayer,
+      "🗺️ OpenStreetMap": osmLayer,
+      "🛰️ 高解析衛星空拍圖": satelliteLayer,
+      "⛰️ 健行等高線地形圖": topoLayer
+    };
+
+    L.control.layers(baseMaps, null, { position: "topright" }).addTo(map);
 
     const markersById = {};
 
