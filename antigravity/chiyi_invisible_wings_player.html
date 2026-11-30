@@ -141,7 +141,12 @@
         </button>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center gap-1.5 text-slate-400">
+          <i id="vol-icon" class="fa-solid fa-volume-low text-xs text-amber-300"></i>
+          <input id="vol-bar" type="range" min="0" max="1" step="0.01" value="0.15" class="w-16 h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-amber-400" title="音量 (預設 15%)" />
+          <span id="vol-label" class="text-[10px] font-mono text-slate-400 w-7">15%</span>
+        </div>
         <button id="btn-loop" class="px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 text-xs border border-slate-700/80 transition-all" title="單曲循環">
           <i class="fa-solid fa-repeat mr-1"></i>循環
         </button>
@@ -197,6 +202,7 @@
     ];
 
     const audio = document.getElementById('audio-player');
+    audio.volume = 0.15;
     const lyricsContainer = document.getElementById('lyrics-container');
     const btnPlay = document.getElementById('btn-play');
     const playIcon = document.getElementById('play-icon');
@@ -204,12 +210,22 @@
     const btnNext = document.getElementById('btn-next');
     const btnLoop = document.getElementById('btn-loop');
     const seekBar = document.getElementById('seek-bar');
+    const volBar = document.getElementById('vol-bar');
+    const volLabel = document.getElementById('vol-label');
     const timeCurrent = document.getElementById('time-current');
     const timeTotal = document.getElementById('time-total');
     const currentBadge = document.getElementById('current-lyric-badge');
     const vinylIcon = document.getElementById('vinyl-icon');
 
     let activeIndex = -1;
+
+    if (volBar) {
+      volBar.addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        audio.volume = v;
+        if (volLabel) volLabel.textContent = `${Math.round(v * 100)}%`;
+      });
+    }
 
     function formatTime(sec) {
       if (isNaN(sec)) return "00:00";
