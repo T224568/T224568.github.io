@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>85號（品陽大苑）瓦斯相關收費單據彙整</title>
+    <title>85號（品陽大苑）瓦斯收費單據彙整</title>
     <style>
         :root {
             --primary: #1e3a8a;
+            --primary-light: #3b82f6;
             --accent: #0284c7;
             --bg: #f8fafc;
             --card-bg: #ffffff;
@@ -15,7 +16,10 @@
             --border: #e2e8f0;
             --tag-bg: #dbeafe;
             --tag-text: #1d4ed8;
+            --danger: #b91c1c;
+            --success: #16a34a;
         }
+        * { box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             background: var(--bg);
@@ -25,13 +29,13 @@
             line-height: 1.6;
         }
         .container {
-            max-width: 900px;
+            max-width: 960px;
             margin: 0 auto;
         }
         .header {
             background: linear-gradient(135deg, #1e3a8a, #0369a1);
             color: white;
-            padding: 30px;
+            padding: 28px;
             border-radius: 16px;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
             margin-bottom: 24px;
@@ -41,62 +45,103 @@
             font-size: 24px;
             font-weight: 700;
         }
-        .header p {
-            margin: 4px 0;
-            opacity: 0.9;
+        .header-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 8px;
             font-size: 14px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255,255,255,0.2);
         }
         .badge {
             display: inline-block;
             background: rgba(255, 255, 255, 0.2);
-            padding: 4px 10px;
+            padding: 4px 12px;
             border-radius: 20px;
             font-size: 12px;
-            margin-top: 10px;
+            font-weight: 500;
+            margin-top: 8px;
         }
         .card {
             background: var(--card-bg);
-            border-radius: 12px;
+            border-radius: 14px;
             border: 1px solid var(--border);
-            padding: 20px;
-            margin-bottom: 16px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
         .card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+            box-shadow: 0 10px 20px -3px rgba(0,0,0,0.08);
         }
         .card-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             border-bottom: 1px solid var(--border);
-            padding-bottom: 12px;
-            margin-bottom: 12px;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
         }
         .card-title {
-            font-size: 18px;
+            font-size: 19px;
             font-weight: 700;
             color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .amount-tag {
+            text-align: right;
         }
         .amount {
-            font-size: 20px;
+            font-size: 22px;
             font-weight: 800;
-            color: #b91c1c;
+            color: var(--danger);
+        }
+        .amount-sub {
+            font-size: 11px;
+            color: var(--muted);
         }
         .details-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
             gap: 12px;
             font-size: 14px;
+            background: #f1f5f9;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+        .detail-item {
+            display: flex;
+            flex-direction: column;
         }
         .detail-item span:first-child {
             color: var(--muted);
-            margin-right: 6px;
+            font-size: 12px;
+            margin-bottom: 2px;
+        }
+        .detail-item span:last-child {
+            font-weight: 600;
+            color: var(--text);
+        }
+        .invoice-box {
+            background: #eff6ff;
+            border-left: 4px solid var(--primary-light);
+            padding: 10px 14px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+        .invoice-box strong {
+            color: var(--primary);
         }
         .file-links {
-            margin-top: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
             padding-top: 12px;
             border-top: 1px dashed var(--border);
         }
@@ -106,15 +151,39 @@
             background: var(--tag-bg);
             color: var(--tag-text);
             text-decoration: none;
-            padding: 6px 14px;
-            border-radius: 6px;
+            padding: 8px 16px;
+            border-radius: 8px;
             font-size: 13px;
             font-weight: 600;
-            margin-right: 8px;
-            margin-top: 4px;
+            transition: all 0.2s ease;
         }
         .file-btn:hover {
             background: #bfdbfe;
+            transform: translateY(-1px);
+        }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #dcfce7;
+            color: var(--success);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .memo-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin-top: 24px;
+            font-size: 14px;
+        }
+        .memo-box h3 {
+            margin: 0 0 8px 0;
+            font-size: 15px;
+            color: #b45309;
         }
         .footer {
             text-align: center;
@@ -127,46 +196,123 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>🏠 85號（品陽大苑）瓦斯收費單據彙整</h1>
-            <p><strong>地址</strong>：台北市中正區三元街 85 號 6 樓之 6</p>
-            <p><strong>用戶號碼</strong>：304-13394-3 ｜ <strong>戶名</strong>：戴任寬</p>
-            <div class="badge">每週一 09:00 自動巡檢 Gmail 瓦斯電子帳單</div>
+            <h1>🏠 85號（品陽大苑）瓦斯收費單據彙整總表</h1>
+            <div class="header-meta">
+                <div><strong>地址</strong>：台北市中正區三元街 85 號 6 樓之 6</div>
+                <div><strong>用戶號碼</strong>：<code>304-13394-3</code> ｜ <strong>戶名</strong>：戴任寬</div>
+                <div><strong>瓦斯公司</strong>：大台北區瓦斯股份有限公司</div>
+                <div><strong>瓦斯表號</strong>：<code>10048</code>（表型：NS5，燈別：6）</div>
+            </div>
+            <div class="badge">每週一 09:00 自動從 Gmail 巡檢與歸檔</div>
         </div>
 
+        <!-- 115年11月 -->
         <div class="card">
             <div class="card-header">
-                <span class="card-title">📅 115年11月 瓦斯費通知</span>
-                <span class="amount">$311 元</span>
+                <div class="card-title">
+                    <span>📅 115年11月份 電子繳費通知單</span>
+                    <span class="status-pill">● 最新已歸檔</span>
+                </div>
+                <div class="amount-tag">
+                    <div class="amount">$311 元</div>
+                    <div class="amount-sub">基本費 $300 + 從量費 $11</div>
+                </div>
             </div>
             <div class="details-grid">
-                <div class="detail-item"><span>應繳期限：</span><strong>115年12月09日</strong></div>
-                <div class="detail-item"><span>郵件主旨：</span>大台北區瓦斯(股)公司115年11月份天然氣費繳費通知</div>
-                <div class="detail-item"><span>收件日期：</span>Fri, 27 Nov 2026 14:54:37 +0800</div>
-                <div class="detail-item"><span>處理狀態：</span><strong style="color:#16a34a;">已歸檔</strong></div>
+                <div class="detail-item">
+                    <span>計費區間</span>
+                    <span>115/09/14 ～ 115/11/17</span>
+                </div>
+                <div class="detail-item">
+                    <span>累計度數 / 計費度數</span>
+                    <span>3B ➔ 4B（本次計費：1 度）</span>
+                </div>
+                <div class="detail-item">
+                    <span>應繳期限</span>
+                    <span style="color:var(--danger);">115 年 12 月 09 日</span>
+                </div>
+                <div class="detail-item">
+                    <span>代收寬限截止日</span>
+                    <span>116 年 01 月 06 日</span>
+                </div>
+                <div class="detail-item">
+                    <span>本期計費日 / 繳費日</span>
+                    <span>115/11/17 / 115/11/26</span>
+                </div>
+                <div class="detail-item">
+                    <span>瓦斯單價</span>
+                    <span>每度 10.63 元</span>
+                </div>
+            </div>
+            <div class="invoice-box">
+                <div><strong>發票載具號碼</strong>：<code>11511 BB0G332266 WD115Q</code>（載具類別：ED0018）</div>
+                <div style="margin-top:4px;color:var(--muted);font-size:12px;">前期 115年09月費用已入帳，開立發票號碼：<code>FD78643722</code></div>
             </div>
             <div class="file-links">
-                <a class="file-btn" href="85號_瓦斯單據/304133943_11511.pdf" target="_blank">📄 開啟單據 (304133943_11511.pdf)</a>
+                <a class="file-btn" href="85號_瓦斯單據/304133943_11511.pdf" target="_blank">📄 開啟電子帳單 PDF (304133943_11511.pdf)</a>
+                <a class="file-btn" href="85號_瓦斯單據/304133943_11511_電子繳費通知單.jpg" target="_blank">🖼️ 檢視高清單據截圖 (JPG)</a>
             </div>
         </div>
-        
+
+        <!-- 115年09月 -->
         <div class="card">
             <div class="card-header">
-                <span class="card-title">📅 115年09月 瓦斯費通知</span>
-                <span class="amount">$311 元</span>
+                <div class="card-title">
+                    <span>📅 115年09月份 實體繳費通知單</span>
+                    <span class="status-pill">● 已入帳開票</span>
+                </div>
+                <div class="amount-tag">
+                    <div class="amount">$311 元</div>
+                    <div class="amount-sub">基本費 $300 + 從量費 $11</div>
+                </div>
             </div>
             <div class="details-grid">
-                <div class="detail-item"><span>應繳期限：</span><strong>115年10月06日</strong></div>
-                <div class="detail-item"><span>郵件主旨：</span>實體紙本繳費通知單（拍照存檔）</div>
-                <div class="detail-item"><span>收件日期：</span>2026-10-06</div>
-                <div class="detail-item"><span>處理狀態：</span><strong style="color:#16a34a;">已歸檔</strong></div>
+                <div class="detail-item">
+                    <span>計費區間</span>
+                    <span>115/07/17 ～ 115/09/14</span>
+                </div>
+                <div class="detail-item">
+                    <span>累計度數 / 計費度數</span>
+                    <span>28 ➔ 38（本次計費：1 度）</span>
+                </div>
+                <div class="detail-item">
+                    <span>應繳期限</span>
+                    <span>115 年 10 月 06 日</span>
+                </div>
+                <div class="detail-item">
+                    <span>代收寬限截止日</span>
+                    <span>115 年 11 月 03 日</span>
+                </div>
+                <div class="detail-item">
+                    <span>本期計費日 / 繳費日</span>
+                    <span>115/09/14 / 115/09/23</span>
+                </div>
+                <div class="detail-item">
+                    <span>瓦斯單價</span>
+                    <span>每度 10.63 元</span>
+                </div>
+            </div>
+            <div class="invoice-box">
+                <div><strong>發票載具號碼</strong>：<code>11509 BB0G918810 C2JJT9</code>（載具類別：ED0018）</div>
+                <div style="margin-top:4px;color:var(--muted);font-size:12px;">前期 115年07月費用已入帳，開立發票號碼：<code>DB78657943</code></div>
             </div>
             <div class="file-links">
-                <a class="file-btn" href="85號_瓦斯單據/304133943_11509_實體通知單照片.jpg" target="_blank">📄 開啟單據 (304133943_11509_實體通知單照片.jpg)</a>
+                <a class="file-btn" href="85號_瓦斯單據/304133943_11509_實體通知單照片.jpg" target="_blank">📸 檢視實體紙本通知單相片 (JPG)</a>
             </div>
         </div>
-        
+
+        <!-- 備忘提醒 -->
+        <div class="memo-box">
+            <h3>💡 繳費與抄表自報重要提醒</h3>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                <li><strong>下期預計時程</strong>：下期計費日為 <strong>116 年 01 月 15 日</strong>（預計繳費日 116 年 01 月 26 日）。</li>
+                <li><strong>窩福 APP 自報度數</strong>：每逢雙月月初（如 1 月初），請登入「窩福 APP」填報瓦斯表滾輪由左至右之「黑底白字」整數度數即可。</li>
+                <li><strong>防詐騙須知</strong>：大台北瓦斯定檢更換零件（軟管、龍頭等）一律不現場收現金，費用全數併入次期帳單計收。</li>
+            </ul>
+        </div>
+
         <div class="footer">
-            自動更新於 2026-11-30 09:04:20 ｜ 檔案保存於 /Volumes/512G/Antigravity/85號_瓦斯單據/
+            檔案歸檔位置：/Volumes/512G/Antigravity/85號_瓦斯單據/ ｜ 自動更新於 2026-11-30
         </div>
     </div>
 </body>
