@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎵 基督是主詩歌 040 — 我知誰掌管明天 (I Know Who Holds Tomorrow) | 動態同步歌詞 MP3 播放器</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+    body {
+      background: radial-gradient(circle at 20% 20%, #1e1b4b 0%, #090d16 55%, #020617 100%);
+      color: #f8fafc;
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+    .serif-title {
+      font-family: 'Noto Serif TC', serif;
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .lyric-line {
+      transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0.35;
+      transform: scale(0.96);
+      filter: blur(0.4px);
+    }
+    .lyric-line:hover {
+      opacity: 0.75;
+      filter: blur(0px);
+    }
+    .lyric-line.active {
+      opacity: 1;
+      transform: scale(1.04);
+      filter: blur(0px);
+      color: #fde047;
+      text-shadow: 0 0 24px rgba(250, 204, 21, 0.45);
+      font-weight: 700;
+    }
+    .lyric-line.active .sub-trans {
+      color: #fef08a;
+      opacity: 0.95;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(250, 204, 21, 0.45);
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: spin-slow 22s linear infinite;
+      animation-play-state: paused;
+    }
+    .vinyl-spin.playing {
+      animation-play-state: running;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-4 md:p-8 select-none">
+
+  <!-- Top Bar -->
+  <header class="max-w-5xl w-full mx-auto flex items-center justify-between glass rounded-2xl px-5 py-3.5 shadow-xl">
+    <div class="flex items-center gap-3">
+      <div id="vinyl-icon" class="w-11 h-11 rounded-full bg-gradient-to-tr from-amber-500 via-pink-500 to-indigo-500 p-0.5 shadow-lg shadow-amber-500/20 vinyl-spin">
+        <div class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center">
+          <i class="fa-solid fa-compact-disc text-amber-300 text-lg"></i>
+        </div>
+      </div>
+      <div>
+        <h1 class="serif-title text-base md:text-lg font-bold text-white tracking-wide">
+          基督是主詩歌 040 — 我知誰掌管明天 (I Know Who Holds Tomorrow)
+        </h1>
+        <p class="text-xs text-slate-400">高音質 320kbps MP3 中英雙語動態同步歌詞播放器（點擊任意歌詞即可跳轉）</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <a href="https://media.jktai123.com/ig_videos/040_%E6%88%91%E7%9F%A5%E8%AA%B0%E6%8E%8C%E7%AE%A1%E6%98%8E%E5%A4%A9_%E5%9F%BA%E7%9D%A3%E6%98%AF%E4%B8%BB%E8%A9%A9%E6%AD%8C.mp3" download class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/30 text-xs font-medium flex items-center gap-1.5 transition-all">
+        <i class="fa-solid fa-download"></i>
+        <span class="hidden sm:inline">下載 MP3</span>
+      </a>
+      <button id="download-lrc-btn" class="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer">
+        <i class="fa-solid fa-closed-captioning"></i>
+        <span class="hidden sm:inline">下載 LRC</span>
+      </button>
+      <a href="https://fun.jktai123.com/antigravity/mp3_list.html" class="px-3 py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-400/30 text-xs font-medium flex items-center gap-1.5 transition-all">
+        <i class="fa-solid fa-headphones"></i>
+        <span class="hidden sm:inline">MP3 音樂館</span>
+      </a>
+      <a href="https://fun.jktai123.com/antigravity/ig_list.html" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs flex items-center gap-1.5 transition-all">
+        <i class="fa-solid fa-grip"></i>
+        <span class="hidden sm:inline">素材庫</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Synchronized Lyrics Area -->
+  <main class="max-w-5xl w-full mx-auto my-4 flex-1 flex flex-col overflow-hidden">
+    <div id="lyrics-container" class="glass rounded-3xl flex-1 h-[62vh] md:h-[66vh] overflow-y-auto custom-scroll px-6 md:px-14 py-24 text-center space-y-6 relative scroll-smooth">
+      <!-- Lyrics rendered by JS -->
+    </div>
+  </main>
+
+  <!-- Bottom Audio Player Bar -->
+  <footer class="max-w-5xl w-full mx-auto glass rounded-2xl px-6 py-4 shadow-2xl">
+    <!-- Progress Bar -->
+    <div class="flex items-center gap-3 mb-3">
+      <span id="time-current" class="text-xs font-mono text-amber-300 w-11 text-right">00:00</span>
+      <input id="seek-bar" type="range" min="0" max="173.7" step="0.1" value="0" class="flex-1 h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-amber-400" />
+      <span id="time-total" class="text-xs font-mono text-slate-400 w-11">02:53</span>
+    </div>
+
+    <!-- Controls -->
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-xs text-slate-400 flex-1 min-w-0">
+        <span id="current-lyric-badge" class="truncate text-slate-200 font-medium">
+          點擊播放開始同步歌詞...
+        </span>
+      </div>
+
+      <div class="flex items-center gap-4 shrink-0">
+        <button id="btn-prev" class="w-9 h-9 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-all" title="上一句 (↑ / ←)">
+          <i class="fa-solid fa-backward-step text-sm"></i>
+        </button>
+        <button id="btn-play" class="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-500 to-pink-500 hover:from-amber-400 hover:to-pink-400 text-slate-950 font-bold flex items-center justify-center shadow-lg shadow-amber-500/25 hover:scale-105 transition-all" title="播放 / 暫停 (空白鍵)">
+          <i id="play-icon" class="fa-solid fa-play text-lg ml-0.5"></i>
+        </button>
+        <button id="btn-next" class="w-9 h-9 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-all" title="下一句 (↓ / →)">
+          <i class="fa-solid fa-forward-step text-sm"></i>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 flex-1">
+        <!-- Volume Control (Default 15%) -->
+        <div class="hidden sm:flex items-center gap-1.5 text-slate-400">
+          <i id="vol-icon" class="fa-solid fa-volume-low text-xs text-amber-300"></i>
+          <input id="vol-bar" type="range" min="0" max="1" step="0.01" value="0.15" class="w-16 h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-amber-400" title="音量 (預設 15%)" />
+          <span id="vol-label" class="text-[10px] font-mono text-slate-400 w-7">15%</span>
+        </div>
+        <button id="btn-loop" class="px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 text-xs border border-slate-700/80 transition-all shrink-0" title="單曲循環">
+          <i class="fa-solid fa-repeat mr-1"></i>循環
+        </button>
+      </div>
+    </div>
+
+    <audio id="audio-player" preload="auto">
+      <source src="https://media.jktai123.com/ig_videos/040_%E6%88%91%E7%9F%A5%E8%AA%B0%E6%8E%8C%E7%AE%A1%E6%98%8E%E5%A4%A9_%E5%9F%BA%E7%9D%A3%E6%98%AF%E4%B8%BB%E8%A9%A9%E6%AD%8C.mp3" type="audio/mpeg" />
+      <source src="040_我知誰掌管明天_基督是主詩歌.mp3" type="audio/mpeg" />
+    </audio>
+  </footer>
+
+  <script>
+    const LYRICS = [
+      {
+            "start": 0.0,
+            "end": 9.6,
+            "text": "♪ 前奏 ♪"
+      },
+      {
+            "start": 9.6,
+            "end": 15.6,
+            "text": "我不究明日將如何",
+            "sub": "I don't know about tomorrow"
+      },
+      {
+            "start": 15.6,
+            "end": 22.7,
+            "text": "每時刻安穩度過",
+            "sub": "I just live from day to day"
+      },
+      {
+            "start": 22.7,
+            "end": 29.7,
+            "text": "我不究明日的陽光",
+            "sub": "I don't borrow from its sunshine"
+      },
+      {
+            "start": 29.7,
+            "end": 35.8,
+            "text": "或陰天我轉陰暗",
+            "sub": "For its skies may turn to gray"
+      },
+      {
+            "start": 35.8,
+            "end": 42.9,
+            "text": "我不會將來而憂慮",
+            "sub": "I don't worry o'er the future"
+      },
+      {
+            "start": 42.9,
+            "end": 49.4,
+            "text": "因我知主所應許",
+            "sub": "For I know what Jesus said"
+      },
+      {
+            "start": 49.4,
+            "end": 55.7,
+            "text": "今天我與主同行",
+            "sub": "And today I walk beside Him"
+      },
+      {
+            "start": 55.7,
+            "end": 62.5,
+            "text": "祂深知前途光景",
+            "sub": "For He knows what is ahead"
+      },
+      {
+            "start": 62.5,
+            "end": 68.8,
+            "text": "世多事明天將臨到",
+            "sub": "Many things about tomorrow"
+      },
+      {
+            "start": 68.8,
+            "end": 74.9,
+            "text": "世多事難以明瞭",
+            "sub": "I don't seem to understand"
+      },
+      {
+            "start": 74.9,
+            "end": 81.5,
+            "text": "但我知主掌管明天",
+            "sub": "But I know who holds tomorrow"
+      },
+      {
+            "start": 81.5,
+            "end": 88.8,
+            "text": "祂沒有令我心驚",
+            "sub": "And I know who holds my hand"
+      },
+      {
+            "start": 90.4,
+            "end": 95.8,
+            "text": "I don't know about tomorrow",
+            "sub": "我不究明日將如何"
+      },
+      {
+            "start": 95.8,
+            "end": 102.5,
+            "text": "I just live from day to day",
+            "sub": "我只活在當下，日復一日"
+      },
+      {
+            "start": 102.5,
+            "end": 108.9,
+            "text": "I don't borrow from its sunshine",
+            "sub": "我不借用明日的陽光"
+      },
+      {
+            "start": 108.9,
+            "end": 115.5,
+            "text": "For its skies may turn to gray",
+            "sub": "因其天空或轉陰暗"
+      },
+      {
+            "start": 115.5,
+            "end": 121.8,
+            "text": "I don't worry o'er the future",
+            "sub": "我不為將來憂慮"
+      },
+      {
+            "start": 121.8,
+            "end": 128.3,
+            "text": "For I know what Jesus said",
+            "sub": "因我知耶穌所說"
+      },
+      {
+            "start": 128.3,
+            "end": 134.8,
+            "text": "And today I walk beside Him",
+            "sub": "今天我與祂同行"
+      },
+      {
+            "start": 134.8,
+            "end": 141.4,
+            "text": "For He knows what is ahead",
+            "sub": "因祂知前途如何"
+      },
+      {
+            "start": 141.4,
+            "end": 147.3,
+            "text": "Many things about tomorrow",
+            "sub": "許多關於明天的事"
+      },
+      {
+            "start": 147.3,
+            "end": 153.8,
+            "text": "I don't seem to understand",
+            "sub": "我似乎不明白"
+      },
+      {
+            "start": 153.8,
+            "end": 159.9,
+            "text": "But I know who holds tomorrow",
+            "sub": "但我知誰掌管明天"
+      },
+      {
+            "start": 159.9,
+            "end": 166.5,
+            "text": "And I know who holds my hand",
+            "sub": "我知誰牽我的手"
+      }
+];
+
+    const audio = document.getElementById('audio-player');
+    // 全域預設音量 15% 規範
+    audio.volume = 0.15;
+
+    const lyricsContainer = document.getElementById('lyrics-container');
+    const btnPlay = document.getElementById('btn-play');
+    const playIcon = document.getElementById('play-icon');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnLoop = document.getElementById('btn-loop');
+    const seekBar = document.getElementById('seek-bar');
+    const volBar = document.getElementById('vol-bar');
+    const volLabel = document.getElementById('vol-label');
+    const timeCurrent = document.getElementById('time-current');
+    const timeTotal = document.getElementById('time-total');
+    const currentBadge = document.getElementById('current-lyric-badge');
+    const vinylIcon = document.getElementById('vinyl-icon');
+
+    let activeIndex = -1;
+
+    if (volBar) {
+      volBar.addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        audio.volume = v;
+        if (volLabel) volLabel.textContent = `${Math.round(v * 100)}%`;
+      });
+    }
+
+    function formatTime(sec) {
+      if (isNaN(sec)) return "00:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    // Render lyrics
+    lyricsContainer.innerHTML = LYRICS.map((item, idx) => `
+      <div id="lyric-${idx}" data-idx="${idx}" class="lyric-line cursor-pointer py-2.5 px-4 rounded-2xl hover:bg-white/5">
+        <div class="text-lg sm:text-2xl md:text-3xl tracking-wide leading-relaxed">${item.text}</div>
+        ${item.sub ? `<div class="sub-trans text-xs sm:text-sm text-slate-400 mt-1">${item.sub}</div>` : ''}
+        <div class="text-[11px] font-mono text-slate-500 mt-0.5">${formatTime(item.start)}</div>
+      </div>
+    `).join('');
+
+    // Click lyric to seek
+    document.querySelectorAll('.lyric-line').forEach(el => {
+      el.addEventListener('click', () => {
+        const idx = parseInt(el.dataset.idx, 10);
+        audio.currentTime = LYRICS[idx].start;
+        audio.play();
+      });
+    });
+
+    function syncLyrics() {
+      const t = audio.currentTime;
+      seekBar.value = t;
+      timeCurrent.textContent = formatTime(t);
+
+      let found = -1;
+      for (let i = 0; i < LYRICS.length; i++) {
+        if (t >= LYRICS[i].start && t < LYRICS[i].end) {
+          found = i;
+          break;
+        }
+      }
+
+      if (found !== -1 && found !== activeIndex) {
+        if (activeIndex !== -1) {
+          const prevEl = document.getElementById(`lyric-${activeIndex}`);
+          if (prevEl) prevEl.classList.remove('active');
+        }
+        activeIndex = found;
+        const currEl = document.getElementById(`lyric-${activeIndex}`);
+        if (currEl) {
+          currEl.classList.add('active');
+          currEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        const item = LYRICS[activeIndex];
+        currentBadge.textContent = item.sub ? `${item.text}（${item.sub}）` : item.text;
+      }
+    }
+
+    audio.addEventListener('timeupdate', syncLyrics);
+    audio.addEventListener('loadedmetadata', () => {
+      seekBar.max = audio.duration || 173.7;
+      timeTotal.textContent = formatTime(audio.duration || 173.7);
+    });
+
+    audio.addEventListener('play', () => {
+      playIcon.classList.replace('fa-play', 'fa-pause');
+      playIcon.classList.remove('ml-0.5');
+      vinylIcon.classList.add('playing');
+    });
+
+    audio.addEventListener('pause', () => {
+      playIcon.classList.replace('fa-pause', 'fa-play');
+      playIcon.classList.add('ml-0.5');
+      vinylIcon.classList.remove('playing');
+    });
+
+    btnPlay.addEventListener('click', () => {
+      if (audio.paused) audio.play();
+      else audio.pause();
+    });
+
+    btnPrev.addEventListener('click', () => {
+      const target = Math.max(0, activeIndex - 1);
+      if (LYRICS[target]) {
+        audio.currentTime = LYRICS[target].start;
+        audio.play();
+      }
+    });
+
+    btnNext.addEventListener('click', () => {
+      const target = Math.min(LYRICS.length - 1, activeIndex + 1);
+      if (LYRICS[target]) {
+        audio.currentTime = LYRICS[target].start;
+        audio.play();
+      }
+    });
+
+    btnLoop.addEventListener('click', () => {
+      audio.loop = !audio.loop;
+      btnLoop.classList.toggle('bg-amber-500/20', audio.loop);
+      btnLoop.classList.toggle('text-amber-300', audio.loop);
+      btnLoop.classList.toggle('border-amber-400/40', audio.loop);
+    });
+
+    seekBar.addEventListener('input', (e) => {
+      audio.currentTime = parseFloat(e.target.value);
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        btnPlay.click();
+      } else if (e.code === 'ArrowUp' || e.code === 'ArrowLeft') {
+        e.preventDefault();
+        btnPrev.click();
+      } else if (e.code === 'ArrowDown' || e.code === 'ArrowRight') {
+        e.preventDefault();
+        btnNext.click();
+      }
+    });
+
+    // Download LRC
+    document.getElementById('download-lrc-btn').addEventListener('click', () => {
+      const lines = [
+        "[ti:基督是主詩歌 040 — 我知誰掌管明天 (I Know Who Holds Tomorrow)]",
+        "[ar:基督是主詩歌]",
+        "[al:基督是主詩歌集]"
+      ];
+      LYRICS.forEach(it => {
+        const m = String(Math.floor(it.start / 60)).padStart(2, '0');
+        const s = (it.start % 60).toFixed(2).padStart(5, '0');
+        const txt = it.sub ? `${it.text}（${it.sub}）` : it.text;
+        lines.push(`[${m}:${s}]${txt}`);
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '040_我知誰掌管明天_基督是主詩歌.lrc';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
