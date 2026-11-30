@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎵 小麻糬 × 沈伯洋 — 《小麻糬の台北大洋流》國際英語版 (Young Dew in Ocean Blue) | 動態同步歌詞 MP3 播放器</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+    body {
+      background: radial-gradient(circle at 20% 20%, #1e1b4b 0%, #090d16 55%, #020617 100%);
+      color: #f8fafc;
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+    .serif-title {
+      font-family: 'Noto Serif TC', serif;
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .lyric-line {
+      transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0.35;
+      transform: scale(0.96);
+      filter: blur(0.4px);
+    }
+    .lyric-line:hover {
+      opacity: 0.75;
+      filter: blur(0px);
+    }
+    .lyric-line.active {
+      opacity: 1;
+      transform: scale(1.04);
+      filter: blur(0px);
+      color: #fde047;
+      text-shadow: 0 0 24px rgba(250, 204, 21, 0.45);
+      font-weight: 700;
+    }
+    .lyric-line.active .sub-trans {
+      color: #fef08a;
+      opacity: 0.95;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(250, 204, 21, 0.45);
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: spin-slow 22s linear infinite;
+      animation-play-state: paused;
+    }
+    .vinyl-spin.playing {
+      animation-play-state: running;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-4 md:p-8 select-none">
+
+  <!-- Top Bar -->
+  <header class="max-w-5xl w-full mx-auto flex items-center justify-between glass rounded-2xl px-5 py-3.5 shadow-xl">
+    <div class="flex items-center gap-3">
+      <div id="vinyl-icon" class="w-11 h-11 rounded-full bg-gradient-to-tr from-amber-500 via-pink-500 to-indigo-500 p-0.5 shadow-lg shadow-amber-500/20 vinyl-spin">
+        <div class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center">
+          <i class="fa-solid fa-compact-disc text-amber-300 text-lg"></i>
+        </div>
+      </div>
+      <div>
+        <h1 class="serif-title text-base md:text-lg font-bold text-white tracking-wide">
+          小麻糬 × 沈伯洋 — 《小麻糬の台北大洋流》國際英語版 (Young Dew in Ocean Blue)
+        </h1>
+        <p class="text-xs text-slate-400">🇹🇼 From Taiwan, with Love｜高音質 320kbps MP3 英中雙語動態同步歌詞播放器（點擊任意歌詞即可跳轉）</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <a href="https://media.jktai123.com/ig_videos/F5tnyrdxXbM_%E5%B0%8F%E9%BA%BB%E7%B3%AC_%E5%8F%B0%E5%8C%97%E5%A4%A7%E6%B4%8B%E6%B5%81_%E5%9C%8B%E9%9A%9B%E8%8B%B1%E8%AA%9E%E7%89%88_Young_Dew_in_Ocean_Blue.mp4" target="_blank" class="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-400/30 text-xs font-medium flex items-center gap-1.5 transition-all">
+        <i class="fa-solid fa-film"></i>
+        <span class="hidden sm:inline">原影片</span>
+      </a>
+      <a href="https://media.jktai123.com/ig_videos/F5tnyrdxXbM_%E5%B0%8F%E9%BA%BB%E7%B3%AC_%E5%8F%B0%E5%8C%97%E5%A4%A7%E6%B4%8B%E6%B5%81_%E5%9C%8B%E9%9A%9B%E8%8B%B1%E8%AA%9E%E7%89%88_Young_Dew_in_Ocean_Blue.mp3" download class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/30 text-xs font-medium flex items-center gap-1.5 transition-all">
+        <i class="fa-solid fa-download"></i>
+        <span class="hidden sm:inline">下載 MP3</span>
+      </a>
+      <button id="download-lrc-btn" class="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer">
+        <i class="fa-solid fa-closed-captioning"></i>
+        <span class="hidden sm:inline">下載 LRC</span>
+      </button>
+      <a href="https://fun.jktai123.com/antigravity/ig_list.html" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs flex items-center gap-1.5 transition-all">
+        <i class="fa-solid fa-grip"></i>
+        <span class="hidden sm:inline">素材庫</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Synchronized Lyrics Area -->
+  <main class="max-w-5xl w-full mx-auto my-4 flex-1 flex flex-col overflow-hidden">
+    <div id="lyrics-container" class="glass rounded-3xl flex-1 h-[62vh] md:h-[66vh] overflow-y-auto custom-scroll px-6 md:px-14 py-24 text-center space-y-6 relative scroll-smooth">
+      <!-- Lyrics rendered by JS -->
+    </div>
+  </main>
+
+  <!-- Bottom Audio Player Bar -->
+  <footer class="max-w-5xl w-full mx-auto glass rounded-2xl px-6 py-4 shadow-2xl">
+    <!-- Progress Bar -->
+    <div class="flex items-center gap-3 mb-3">
+      <span id="time-current" class="text-xs font-mono text-amber-300 w-11 text-right">00:00</span>
+      <input id="seek-bar" type="range" min="0" max="324.6" step="0.1" value="0" class="flex-1 h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-amber-400" />
+      <span id="time-total" class="text-xs font-mono text-slate-400 w-11">05:24</span>
+    </div>
+
+    <!-- Controls -->
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-xs text-slate-400 flex-1 min-w-0">
+        <span id="current-lyric-badge" class="truncate text-slate-200 font-medium">
+          點擊播放開始同步歌詞...
+        </span>
+      </div>
+
+      <div class="flex items-center gap-4 shrink-0">
+        <button id="btn-prev" class="w-9 h-9 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-all" title="上一句 (↑ / ←)">
+          <i class="fa-solid fa-backward-step text-sm"></i>
+        </button>
+        <button id="btn-play" class="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-500 to-pink-500 hover:from-amber-400 hover:to-pink-400 text-slate-950 font-bold flex items-center justify-center shadow-lg shadow-amber-500/25 hover:scale-105 transition-all" title="播放 / 暫停 (空白鍵)">
+          <i id="play-icon" class="fa-solid fa-play text-lg ml-0.5"></i>
+        </button>
+        <button id="btn-next" class="w-9 h-9 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-all" title="下一句 (↓ / →)">
+          <i class="fa-solid fa-forward-step text-sm"></i>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 flex-1">
+        <!-- Volume Control (Default 15%) -->
+        <div class="hidden sm:flex items-center gap-1.5 text-slate-400">
+          <i id="vol-icon" class="fa-solid fa-volume-low text-xs text-amber-300"></i>
+          <input id="vol-bar" type="range" min="0" max="1" step="0.01" value="0.15" class="w-16 h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-amber-400" title="音量 (預設 15%)" />
+          <span id="vol-label" class="text-[10px] font-mono text-slate-400 w-7">15%</span>
+        </div>
+        <button id="btn-loop" class="px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 text-xs border border-slate-700/80 transition-all shrink-0" title="單曲循環">
+          <i class="fa-solid fa-repeat mr-1"></i>循環
+        </button>
+      </div>
+    </div>
+
+    <audio id="audio-player" preload="auto">
+      <source src="https://media.jktai123.com/ig_videos/F5tnyrdxXbM_%E5%B0%8F%E9%BA%BB%E7%B3%AC_%E5%8F%B0%E5%8C%97%E5%A4%A7%E6%B4%8B%E6%B5%81_%E5%9C%8B%E9%9A%9B%E8%8B%B1%E8%AA%9E%E7%89%88_Young_Dew_in_Ocean_Blue.mp3" type="audio/mpeg" />
+      <source src="F5tnyrdxXbM_小麻糬_台北大洋流_國際英語版_Young_Dew_in_Ocean_Blue.mp3" type="audio/mpeg" />
+    </audio>
+  </footer>
+
+  <script>
+    const LYRICS = [
+      {
+            "start": 0.0,
+            "end": 12.8,
+            "text": "♪ 前奏 ♪"
+      },
+      {
+            "start": 12.8,
+            "end": 16.5,
+            "text": "Daddy, Daddy, take my hand",
+            "sub": "爸爸，爸爸，牽我的手"
+      },
+      {
+            "start": 16.5,
+            "end": 20.9,
+            "text": "Show me all this lovely land",
+            "sub": "帶我看看這片可愛的土地"
+      },
+      {
+            "start": 20.9,
+            "end": 25.4,
+            "text": "Morning sunlight, sky so blue",
+            "sub": "晨光熹微，天空湛藍"
+      },
+      {
+            "start": 25.4,
+            "end": 28.7,
+            "text": "Every street feels bright with you",
+            "sub": "每條街道都因你而明亮"
+      },
+      {
+            "start": 30.5,
+            "end": 34.5,
+            "text": "Little flowers, smiling faces",
+            "sub": "小小的花朵，微笑的臉龐"
+      },
+      {
+            "start": 34.5,
+            "end": 38.2,
+            "text": "Happy hearts in little places",
+            "sub": "小地方裡充滿快樂的心"
+      },
+      {
+            "start": 38.2,
+            "end": 41.8,
+            "text": "From the mountains to the sea",
+            "sub": "從山脈到海洋"
+      },
+      {
+            "start": 41.8,
+            "end": 45.8,
+            "text": "Taiwan is a home to me",
+            "sub": "臺灣是我的家"
+      },
+      {
+            "start": 47.8,
+            "end": 51.2,
+            "text": "Little, little dew, come see",
+            "sub": "小小的露珠，快來看"
+      },
+      {
+            "start": 51.2,
+            "end": 54.7,
+            "text": "There's a world for you and me",
+            "sub": "有一個屬於你我的世界"
+      },
+      {
+            "start": 54.7,
+            "end": 59.1,
+            "text": "Every dream and every smile",
+            "sub": "每個夢想和每個微笑"
+      },
+      {
+            "start": 59.1,
+            "end": 63.7,
+            "text": "Makes this journey more worthwhile",
+            "sub": "讓這趟旅程更值得"
+      },
+      {
+            "start": 63.7,
+            "end": 67.5,
+            "text": "Through the sunshine, through the rain",
+            "sub": "穿過陽光，穿過雨水"
+      },
+      {
+            "start": 67.5,
+            "end": 71.7,
+            "text": "Love can ease another's pain",
+            "sub": "愛能減輕他人的痛苦"
+      },
+      {
+            "start": 71.7,
+            "end": 76.2,
+            "text": "Though we're different, we can be",
+            "sub": "雖然我們不同，但我們能成為"
+      },
+      {
+            "start": 76.2,
+            "end": 80.7,
+            "text": "Little rivers to one sea",
+            "sub": "匯入同一片海洋的小河流"
+      },
+      {
+            "start": 80.7,
+            "end": 84.8,
+            "text": "Young Dew, Young Dew, Ocean Blue",
+            "sub": "年輕的露珠，年輕的露珠，湛藍海洋"
+      },
+      {
+            "start": 84.8,
+            "end": 88.8,
+            "text": "Little dreams are coming true",
+            "sub": "小小的夢想正在實現"
+      },
+      {
+            "start": 88.8,
+            "end": 93.3,
+            "text": "Young Dew, Young Dew, Ocean Blue",
+            "sub": "年輕的露珠，年輕的露珠，湛藍海洋"
+      },
+      {
+            "start": 93.3,
+            "end": 97.7,
+            "text": "Every drop begins with you",
+            "sub": "每一滴都從你開始"
+      },
+      {
+            "start": 97.7,
+            "end": 101.8,
+            "text": "Young Dew, Young Dew, Ocean Blue",
+            "sub": "年輕的露珠，年輕的露珠，湛藍海洋"
+      },
+      {
+            "start": 101.8,
+            "end": 105.6,
+            "text": "Hand in hand, we'll see it through",
+            "sub": "手牽手，我們將會度過難關"
+      },
+      {
+            "start": 105.6,
+            "end": 109.9,
+            "text": "Young Dew, Young Dew, Ocean Blue",
+            "sub": "年輕的露珠，年輕的露珠，湛藍海洋"
+      },
+      {
+            "start": 109.9,
+            "end": 114.1,
+            "text": "Love will make the world anew",
+            "sub": "愛將使世界煥然一新"
+      },
+      {
+            "start": 114.1,
+            "end": 132.7,
+            "text": "♪ 間奏 ♪"
+      },
+      {
+            "start": 132.7,
+            "end": 136.6,
+            "text": "Taipei lights begin to glow",
+            "sub": "臺北的燈光開始閃耀"
+      },
+      {
+            "start": 136.6,
+            "end": 140.7,
+            "text": "By the rivers gently flow",
+            "sub": "河水輕輕流淌"
+      },
+      {
+            "start": 140.7,
+            "end": 144.7,
+            "text": "Grandpa smiles and children play",
+            "sub": "爺爺微笑，孩子們玩耍"
+      },
+      {
+            "start": 144.7,
+            "end": 148.8,
+            "text": "Kindness finds a little way",
+            "sub": "善良總能找到一條小路"
+      },
+      {
+            "start": 150.3,
+            "end": 153.8,
+            "text": "Daddy, when I grow someday",
+            "sub": "爸爸，當我有一天長大"
+      },
+      {
+            "start": 153.8,
+            "end": 157.7,
+            "text": "Will the world be bright this way?",
+            "sub": "世界會像這樣明亮嗎？"
+      },
+      {
+            "start": 157.7,
+            "end": 161.8,
+            "text": "Will the children laugh and sing",
+            "sub": "孩子們會歡笑歌唱嗎"
+      },
+      {
+            "start": 161.8,
+            "end": 165.2,
+            "text": "Like the little birds of spring?",
+            "sub": "就像春天的小鳥一樣？"
+      },
+      {
+            "start": 166.5,
+            "end": 169.8,
+            "text": "Every child deserves to dream",
+            "sub": "每個孩子都值得擁有夢想"
+      },
+      {
+            "start": 169.8,
+            "end": 173.6,
+            "text": "Like a softly flowing stream",
+            "sub": "就像一條輕柔流淌的小溪"
+      },
+      {
+            "start": 173.6,
+            "end": 177.4,
+            "text": "Every heart deserves to be",
+            "sub": "每顆心都值得"
+      },
+      {
+            "start": 177.4,
+            "end": 182.2,
+            "text": "Filled with love and living free",
+            "sub": "充滿愛並自由生活"
+      },
+      {
+            "start": 182.2,
+            "end": 186.2,
+            "text": "We may walk a different road",
+            "sub": "我們或許走著不同的道路"
+      },
+      {
+            "start": 186.2,
+            "end": 190.4,
+            "text": "We can share each other's load",
+            "sub": "我們可以分擔彼此的負擔"
+      },
+      {
+            "start": 190.4,
+            "end": 194.7,
+            "text": "When a million kindnesses grow",
+            "sub": "當百萬善意滋長"
+      },
+      {
+            "start": 194.7,
+            "end": 198.9,
+            "text": "See how far our love can flow",
+            "sub": "看看我們的愛能流淌多遠"
+      },
+      {
+            "start": 201.0,
+            "end": 203.9,
+            "text": "I am just a drop of dew",
+            "sub": "我只是一滴露珠"
+      },
+      {
+            "start": 203.9,
+            "end": 207.0,
+            "text": "There's an ocean inside you",
+            "sub": "你心中藏著一片海洋"
+      },
+      {
+            "start": 208.8,
+            "end": 211.7,
+            "text": "Can my little dream come true?",
+            "sub": "我的小夢想能實現嗎？"
+      },
+      {
+            "start": 211.7,
+            "end": 215.7,
+            "text": "Let your heart be brave and true",
+            "sub": "讓你的心勇敢而真誠"
+      },
+      {
+            "start": 215.7,
+            "end": 219.7,
+            "text": "Can the world all sing along?",
+            "sub": "全世界都能一起歌唱嗎？"
+      },
+      {
+            "start": 219.7,
+            "end": 223.8,
+            "text": "Love can be our common song",
+            "sub": "愛能成為我們共同的歌"
+      },
+      {
+            "start": 223.8,
+            "end": 227.8,
+            "text": "From Taiwan across the sea",
+            "sub": "從臺灣跨越海洋"
+      },
+      {
+            "start": 227.8,
+            "end": 232.3,
+            "text": "Let our hearts live wild and free",
+            "sub": "讓我們的心自由奔放"
+      },
+      {
+            "start": 232.3,
+            "end": 236.5,
+            "text": "Young Dew, Young Dew, Ocean Blue",
+            "sub": "年輕的露珠，年輕的露珠，湛藍海洋"
+      },
+      {
+            "start": 236.5,
+            "end": 240.8,
+            "text": "Little hearts and dreams come true",
+            "sub": "小小心靈和夢想成真"
+      },
+      {
+            "start": 240.8,
+            "end": 245.2,
+            "text": "Young Dew, Young Dew, Ocean Blue",
+            "sub": "年輕的露珠，年輕的露珠，湛藍海洋"
+      },
+      {
+            "start": 245.2,
+            "end": 249.5,
+            "text": "Every drop begins with you",
+            "sub": "每一滴都從你開始"
+      },
+      {
+            "start": 249.5,
+            "end": 253.4,
+            "text": "Young Dew, Young Dew, Ocean Blue",
+            "sub": "年輕的露珠，年輕的露珠，湛藍海洋"
+      },
+      {
+            "start": 253.4,
+            "end": 257.0,
+            "text": "Hope will shine in all we do",
+            "sub": "希望將在我們所做的一切中閃耀"
+      },
+      {
+            "start": 257.0,
+            "end": 261.4,
+            "text": "Young Dew, Young Dew, Ocean Blue",
+            "sub": "年輕的露珠，年輕的露珠，湛藍海洋"
+      },
+      {
+            "start": 261.4,
+            "end": 265.6,
+            "text": "Peace and love will guide us through",
+            "sub": "和平與愛將引導我們前行"
+      },
+      {
+            "start": 265.6,
+            "end": 269.8,
+            "text": "Young Dew, Young Dew, Ocean Blue",
+            "sub": "年輕的露珠，年輕的露珠，湛藍海洋"
+      },
+      {
+            "start": 269.8,
+            "end": 274.0,
+            "text": "One small drop can dream anew",
+            "sub": "一滴小小的露珠也能夢想新生"
+      },
+      {
+            "start": 274.0,
+            "end": 278.2,
+            "text": "Young Dew, Young Dew, Ocean Blue",
+            "sub": "年輕的露珠，年輕的露珠，湛藍海洋"
+      },
+      {
+            "start": 278.2,
+            "end": 282.5,
+            "text": "From Taiwan with love to you",
+            "sub": "從臺灣，帶著愛給你"
+      },
+      {
+            "start": 282.5,
+            "end": 286.7,
+            "text": "Young Dew, Young Dew, Ocean Blue",
+            "sub": "年輕的露珠，年輕的露珠，湛藍海洋"
+      },
+      {
+            "start": 286.7,
+            "end": 293.9,
+            "text": "One great ocean, me and you",
+            "sub": "一片浩瀚海洋，你和我"
+      },
+      {
+            "start": 293.9,
+            "end": 298.5,
+            "text": "Young Dew",
+            "sub": "年輕的露珠"
+      },
+      {
+            "start": 298.5,
+            "end": 303.2,
+            "text": "Ocean Blue",
+            "sub": "湛藍海洋"
+      },
+      {
+            "start": 306.5,
+            "end": 312.8,
+            "text": "From Taiwan with love to you",
+            "sub": "從臺灣，帶著愛給你"
+      },
+      {
+            "start": 312.8,
+            "end": 324.6,
+            "text": "♪ 尾奏 ♪"
+      }
+];
+
+    const audio = document.getElementById('audio-player');
+    // 全域預設音量 15% 規範
+    audio.volume = 0.15;
+
+    const lyricsContainer = document.getElementById('lyrics-container');
+    const btnPlay = document.getElementById('btn-play');
+    const playIcon = document.getElementById('play-icon');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnLoop = document.getElementById('btn-loop');
+    const seekBar = document.getElementById('seek-bar');
+    const volBar = document.getElementById('vol-bar');
+    const volLabel = document.getElementById('vol-label');
+    const timeCurrent = document.getElementById('time-current');
+    const timeTotal = document.getElementById('time-total');
+    const currentBadge = document.getElementById('current-lyric-badge');
+    const vinylIcon = document.getElementById('vinyl-icon');
+
+    let activeIndex = -1;
+
+    if (volBar) {
+      volBar.addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        audio.volume = v;
+        if (volLabel) volLabel.textContent = `${Math.round(v * 100)}%`;
+      });
+    }
+
+    function formatTime(sec) {
+      if (isNaN(sec)) return "00:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    // Render lyrics
+    lyricsContainer.innerHTML = LYRICS.map((item, idx) => `
+      <div id="lyric-${idx}" data-idx="${idx}" class="lyric-line cursor-pointer py-2.5 px-4 rounded-2xl hover:bg-white/5">
+        <div class="text-lg sm:text-2xl md:text-3xl tracking-wide leading-relaxed">${item.text}</div>
+        ${item.sub ? `<div class="sub-trans text-xs sm:text-sm text-slate-400 mt-1">${item.sub}</div>` : ''}
+        <div class="text-[11px] font-mono text-slate-500 mt-0.5">${formatTime(item.start)}</div>
+      </div>
+    `).join('');
+
+    // Click lyric to seek
+    document.querySelectorAll('.lyric-line').forEach(el => {
+      el.addEventListener('click', () => {
+        const idx = parseInt(el.dataset.idx, 10);
+        audio.currentTime = LYRICS[idx].start;
+        audio.play();
+      });
+    });
+
+    function syncLyrics() {
+      const t = audio.currentTime;
+      seekBar.value = t;
+      timeCurrent.textContent = formatTime(t);
+
+      let found = -1;
+      for (let i = 0; i < LYRICS.length; i++) {
+        if (t >= LYRICS[i].start && t < LYRICS[i].end) {
+          found = i;
+          break;
+        }
+      }
+
+      if (found !== -1 && found !== activeIndex) {
+        if (activeIndex !== -1) {
+          const prevEl = document.getElementById(`lyric-${activeIndex}`);
+          if (prevEl) prevEl.classList.remove('active');
+        }
+        activeIndex = found;
+        const currEl = document.getElementById(`lyric-${activeIndex}`);
+        if (currEl) {
+          currEl.classList.add('active');
+          currEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        const item = LYRICS[activeIndex];
+        currentBadge.textContent = item.sub ? `${item.text}（${item.sub}）` : item.text;
+      }
+    }
+
+    audio.addEventListener('timeupdate', syncLyrics);
+    audio.addEventListener('loadedmetadata', () => {
+      seekBar.max = audio.duration || 324.6;
+      timeTotal.textContent = formatTime(audio.duration || 324.6);
+    });
+
+    audio.addEventListener('play', () => {
+      playIcon.classList.replace('fa-play', 'fa-pause');
+      playIcon.classList.remove('ml-0.5');
+      vinylIcon.classList.add('playing');
+    });
+
+    audio.addEventListener('pause', () => {
+      playIcon.classList.replace('fa-pause', 'fa-play');
+      playIcon.classList.add('ml-0.5');
+      vinylIcon.classList.remove('playing');
+    });
+
+    btnPlay.addEventListener('click', () => {
+      if (audio.paused) audio.play();
+      else audio.pause();
+    });
+
+    btnPrev.addEventListener('click', () => {
+      const target = Math.max(0, activeIndex - 1);
+      if (LYRICS[target]) {
+        audio.currentTime = LYRICS[target].start;
+        audio.play();
+      }
+    });
+
+    btnNext.addEventListener('click', () => {
+      const target = Math.min(LYRICS.length - 1, activeIndex + 1);
+      if (LYRICS[target]) {
+        audio.currentTime = LYRICS[target].start;
+        audio.play();
+      }
+    });
+
+    btnLoop.addEventListener('click', () => {
+      audio.loop = !audio.loop;
+      btnLoop.classList.toggle('bg-amber-500/20', audio.loop);
+      btnLoop.classList.toggle('text-amber-300', audio.loop);
+      btnLoop.classList.toggle('border-amber-400/40', audio.loop);
+    });
+
+    seekBar.addEventListener('input', (e) => {
+      audio.currentTime = parseFloat(e.target.value);
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        btnPlay.click();
+      } else if (e.code === 'ArrowUp' || e.code === 'ArrowLeft') {
+        e.preventDefault();
+        btnPrev.click();
+      } else if (e.code === 'ArrowDown' || e.code === 'ArrowRight') {
+        e.preventDefault();
+        btnNext.click();
+      }
+    });
+
+    // Download LRC
+    document.getElementById('download-lrc-btn').addEventListener('click', () => {
+      const lines = [
+        "[ti:小麻糬 × 沈伯洋 — 《小麻糬の台北大洋流》國際英語版 (Young Dew in Ocean Blue)]",
+        "[ar:小麻糬 × 沈伯洋 (小貝殼2026)]",
+        "[al:Young Dew in Ocean Blue]"
+      ];
+      LYRICS.forEach(it => {
+        const m = String(Math.floor(it.start / 60)).padStart(2, '0');
+        const s = (it.start % 60).toFixed(2).padStart(5, '0');
+        const txt = it.sub ? `${it.text}（${it.sub}）` : it.text;
+        lines.push(`[${m}:${s}]${txt}`);
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'F5tnyrdxXbM_小麻糬_台北大洋流_國際英語版_Young_Dew_in_Ocean_Blue.lrc';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
