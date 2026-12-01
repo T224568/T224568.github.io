@@ -230,8 +230,8 @@
             <button class="tab-btn px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-900/60 text-slate-300 font-medium transition-all" data-tab="characters">
               <i class="fa-solid fa-users-viewfinder mr-1.5"></i>角色定妝照 & 海報
             </button>
-            <button class="tab-btn px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-900/60 text-slate-300 font-medium transition-all" data-tab="clips">
-              <i class="fa-solid fa-scissors mr-1.5"></i>五段原片素材 (v01~v05)
+            <button id="tab-btn-clips" class="tab-btn px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-900/60 text-slate-300 font-medium transition-all" data-tab="clips">
+              <i class="fa-solid fa-scissors mr-1.5"></i><span id="clips-tab-label">原片素材</span>
             </button>
           </div>
 
@@ -460,6 +460,79 @@
     const R2_BASE = "https://media.jktai123.com/ai_movies/";
 
     const MOVIES = [
+      {
+        id: "benjamin",
+        aspect: "16:9",
+        title: "《便雅憫：耶和華所親愛的》",
+        subtitle: "聖經人物靈修卡 #055｜創世記 35:18; 申命記 33:12｜16:9 八幕史詩微電影",
+        category: "epic",
+        categoryLabel: "聖經史詩",
+        badgeClass: "bg-teal-500/20 text-teal-300 border-teal-500/35",
+        date: "2026-12-01",
+        duration: "01:34",
+        durationSec: 93.7,
+        size: "109 MB",
+        specs: "1920×1080・16:9 寬銀幕・30fps・繁中字幕・15% 配樂",
+        standaloneUrl: "https://fun.jktai123.com/antigravity/%E4%BE%BF%E9%9B%85%E6%86%AB_%E8%80%B6%E5%92%8C%E8%8F%AF%E6%89%80%E8%A6%AA%E6%84%9B%E7%9A%84_%E5%BE%AE%E9%9B%BB%E5%BD%B1%E5%B1%95%E7%A4%BA.html",
+        summary: "改編自【聖經人物靈修卡 #055】🐺 便雅憫（雅各最小的兒子）：從伯利恆路上被改名為「右手之子」、大饑荒遠赴埃及、銀杯試煉中兄長誓死作保、約瑟伏在他頸項上痛哭和好，到申命記 33:12「耶和華所親愛的必同耶和華安然居住」，以八幕 16:9 史詩鏡頭見證上帝守約施慈愛的信實。",
+        characters: [
+          { file: "char_1.jpg", label: "定妝照：便雅憫" },
+          { file: "char_2.jpg", label: "定妝照：年邁雅各" },
+          { file: "char_3.jpg", label: "定妝照：埃及宰相約瑟" },
+          { file: "cover.jpg", label: "片頭封面 (00:00-00:03)" },
+          { file: "outro.jpg", label: "片尾封底 (01:30-01:34)" }
+        ],
+        scenes: [
+          {
+            code: "v01", start: 3.0, end: 15.12, rawClip: false,
+            title: "從悲傷之子到右手之子",
+            frames: ["p01-1.jpg", "p01-2.jpg"],
+            script: "旁白：「在前往伯利恆的路上，母親臨終前給他取名『悲傷之子』；但父親雅各抱起他，流淚改名為『便雅憫』，意為尊榮蒙愛的右手之子。」"
+          },
+          {
+            code: "v02", start: 15.12, end: 25.15,
+            title: "老父掌中明珠・軟弱中的揀選",
+            frames: ["p02-1.jpg", "p02-2.jpg"],
+            script: "旁白：「他是雅各十二個兒子中最年幼、最軟弱的小弟，也是老父親心中最珍貴的明珠。上帝揀選的，從來不是世人眼中最強壯的人。」"
+          },
+          {
+            code: "v03", start: 25.15, end: 35.17,
+            title: "大饑荒考驗・遠赴埃及",
+            frames: ["p03-1.jpg", "p03-2.jpg"],
+            script: "旁白：「一場席捲大地的饑荒，迫使年幼的便雅憫必須離開父親的懷抱，隨著兄長踏上未知的埃及之路，面對生命中最嚴峻的試煉。」"
+          },
+          {
+            code: "v04", start: 35.17, end: 50.11, rawClip: false,
+            title: "銀杯試煉・兄長捨命作保",
+            frames: ["p04-1.jpg", "p04-2.jpg"],
+            script: "旁白：「宰相的銀杯，竟意外從最小弟弟的糧袋中被搜出！然而這一次，兄長們不再像從前那樣離棄，反倒願以性命作保，誓死守護便雅憫。」"
+          },
+          {
+            code: "v05", start: 50.11, end: 60.14,
+            title: "相認擁泣・恩典成就和好",
+            frames: ["p05-1.jpg", "p05-2.jpg"],
+            script: "旁白：「高坐大位的埃及宰相放聲痛哭，揭開身分：『我就是你們的哥哥約瑟！』他伏在親弟弟便雅憫的頸項上哭泣，上帝的恩典讓破碎的家族終於和好。」"
+          },
+          {
+            code: "v06", start: 60.14, end: 70.17,
+            title: "曠野勇敢的狼・靠神信實剛強",
+            frames: ["p06-1.jpg", "p06-2.jpg"],
+            script: "旁白：「曾經最渺小的支派，卻在神的恩典裡顯出剛強。雅各祝福他如同曠野勇敢的狼；因為救恩與力量，從來不是靠人的完美，而是靠上帝的信實。」"
+          },
+          {
+            code: "v07", start: 70.17, end: 80.19,
+            title: "申命記 33:12・終日遮蔽安然居住",
+            frames: ["p07-1.jpg", "p07-2.jpg"],
+            script: "旁白：「申命記三十三章十二節，論便雅憫說：『耶和華所親愛的，必同耶和華安然居住；耶和華終日遮蔽他，也住在他兩肩之中。』」"
+          },
+          {
+            code: "v08", start: 80.19, end: 90.22,
+            title: "仰望十架恩典・低頭祈禱",
+            frames: ["p08-1.jpg", "p08-2.jpg"],
+            script: "旁白：「主啊，祢從未離棄屬祢的百姓。求聖靈幫助我們，在每天的挑戰中，仰望耶穌基督的十架恩典，行出合祢心意的腳步。奉主耶穌聖名禱告，阿們。」"
+          }
+        ]
+      },
       {
         id: "pass_it_on",
         aspect: "16:9",
@@ -792,30 +865,59 @@
         btn.addEventListener("click", () => openLightbox(allStills, parseInt(btn.dataset.lbIdx, 10)));
       });
 
-      // Render Raw Clips Tab (v01~v05)
+      // Render Raw Clips Tab
+      const clipsLabel = document.getElementById("clips-tab-label");
+      if (clipsLabel) {
+        const lastCode = m.scenes[m.scenes.length - 1]?.code || "v05";
+        clipsLabel.textContent = `${m.scenes.length} 段素材 (${m.scenes[0]?.code || "v01"}~${lastCode})`;
+      }
       const clipsEl = document.getElementById("tab-clips");
-      clipsEl.innerHTML = m.scenes.map(s => `
+      const clipThumbCls = isWide ? "w-20 aspect-[16/9]" : "w-12 aspect-[9/16]";
+      clipsEl.innerHTML = m.scenes.map(s => {
+        const hasRaw = s.rawClip !== false;
+        const durSec = Math.round(s.end - s.start);
+        return `
         <div class="rounded-2xl p-3 bg-slate-900/70 border border-slate-800 flex items-center gap-3">
-          <img src="${assetUrl(m.id, s.frames[0])}" loading="lazy" alt="${s.code}" class="w-12 aspect-[9/16] object-cover rounded-lg flex-shrink-0 border border-white/10" />
+          <img src="${assetUrl(m.id, s.frames[0])}" loading="lazy" alt="${s.code}" class="${clipThumbCls} object-cover rounded-lg flex-shrink-0 border border-white/10" />
           <div class="flex-1 min-w-0">
             <div class="text-xs font-bold text-white truncate">${s.code}｜${s.title}</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">8 秒原始首尾幀生成片段 (360p)</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${hasRaw ? `${durSec} 秒原始首尾幀生成片段 (360p)` : `高畫質首尾幀 Ken Burns ＋ Gemini 台灣中文配音 (${durSec} 秒)`}</div>
             <div class="flex items-center gap-2 mt-2">
-              <button type="button" class="play-raw-btn px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 text-[11px] border border-amber-500/30" data-clip-url="${assetUrl(m.id, s.code + '.mp4')}" data-poster="${assetUrl(m.id, s.frames[0])}">
-                <i class="fa-solid fa-play mr-1"></i>在影院預覽
-              </button>
-              <a href="${assetUrl(m.id, s.code + '.mp4')}" download="${m.id}_${s.code}.mp4" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] border border-slate-700">
-                <i class="fa-solid fa-download mr-1"></i>下載
-              </a>
+              ${hasRaw ? `
+                <button type="button" class="play-raw-btn px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 text-[11px] border border-amber-500/30" data-clip-url="${assetUrl(m.id, s.code + '.mp4')}" data-poster="${assetUrl(m.id, s.frames[0])}">
+                  <i class="fa-solid fa-play mr-1"></i>在影院預覽
+                </button>
+                <a href="${assetUrl(m.id, s.code + '.mp4')}" download="${m.id}_${s.code}.mp4" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] border border-slate-700">
+                  <i class="fa-solid fa-download mr-1"></i>下載
+                </a>
+              ` : `
+                <button type="button" class="seek-main-btn px-2.5 py-1 rounded-lg bg-teal-500/20 hover:bg-teal-500/30 text-teal-200 text-[11px] border border-teal-500/30" data-seek="${s.start}">
+                  <i class="fa-solid fa-forward mr-1"></i>在成片中跳轉播放
+                </button>
+              `}
             </div>
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
       clipsEl.querySelectorAll(".play-raw-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           videoEl.poster = btn.dataset.poster;
           videoEl.src = btn.dataset.clipUrl;
           videoEl.load();
+          videoEl.volume = userVolume;
+          videoEl.play().catch(() => {});
+        });
+      });
+      clipsEl.querySelectorAll(".seek-main-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const mainUrl = assetUrl(m.id, "movie.mp4");
+          if (videoEl.src !== mainUrl) {
+            videoEl.poster = assetUrl(m.id, "cover.jpg");
+            videoEl.src = mainUrl;
+            videoEl.load();
+          }
+          videoEl.currentTime = parseFloat(btn.dataset.seek || "0");
           videoEl.volume = userVolume;
           videoEl.play().catch(() => {});
         });

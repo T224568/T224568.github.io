@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>《便雅憫：耶和華所親愛的》16:9 聖經史詩微電影展示室</title>
+  <style>
+    :root {
+      --bg: #0f1116;
+      --card: #181b24;
+      --accent: #eab367;
+      --teal: #5eead4;
+      --text: #f7f3eb;
+      --muted: #b2aba0;
+      --border: rgba(234, 179, 103, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #272017 0%, var(--bg) 68%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Serif TC", "PingFang TC", sans-serif;
+      min-height: 100vh;
+      padding: calc(1.5rem + env(safe-area-inset-top)) 1.25rem calc(3.5rem + env(safe-area-inset-bottom));
+      line-height: 1.7;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      text-decoration: none;
+      color: var(--accent);
+      background: rgba(234, 179, 103, 0.14);
+      border: 1px solid var(--border);
+    }
+    .nav-link:hover { background: rgba(234, 179, 103, 0.26); }
+    header {
+      text-align: center;
+      margin-bottom: 1.8rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.35rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(94, 234, 212, 0.12);
+      color: var(--teal);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 0.65rem;
+    }
+    h1 {
+      font-size: clamp(1.7rem, 3.6vw, 2.55rem);
+      color: #fff8eb;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.35rem;
+    }
+    .subtitle { color: var(--muted); font-size: 0.95rem; }
+    .player-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1rem;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6);
+      margin-bottom: 2rem;
+    }
+    video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      background: #000;
+      display: block;
+    }
+    .player-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+      font-size: 0.84rem;
+    }
+    .vol-note { color: var(--accent); }
+    .dl-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .dl-btn {
+      text-decoration: none;
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: #fff6e8;
+      background: rgba(234, 179, 103, 0.18);
+      border: 1px solid var(--border);
+    }
+    .dl-btn:hover { background: rgba(234, 179, 103, 0.3); }
+    .panel-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .panel-box h2 {
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin-bottom: 0.95rem;
+    }
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.85rem;
+    }
+    @media (max-width: 900px) { .char-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) { .char-grid { grid-template-columns: repeat(2, 1fr); } }
+    .char-item {
+      background: rgba(0, 0, 0, 0.32);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      cursor: pointer;
+    }
+    .char-item:hover { border-color: var(--border); }
+    .char-item img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+    .char-item span {
+      display: block;
+      padding: 0.5rem 0.4rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .timeline-list { display: grid; gap: 0.85rem; }
+    .scene-row {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 1rem;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 0.85rem;
+      align-items: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    @media (max-width: 680px) { .scene-row { grid-template-columns: 1fr; } }
+    .scene-row:hover { border-color: var(--border); background: rgba(234, 179, 103, 0.06); }
+    .pair-thumbs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .pair-thumbs img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .tag {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+      background: rgba(234, 179, 103, 0.18);
+      color: var(--accent);
+      margin-left: 0.35rem;
+    }
+    .tag-tts {
+      background: rgba(94, 234, 212, 0.15);
+      color: var(--teal);
+    }
+    .scene-meta h3 { font-size: 0.98rem; color: #fff; margin-bottom: 0.25rem; }
+    .scene-meta p { font-size: 0.87rem; color: var(--muted); }
+    .devotion-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 720px) { .devotion-grid { grid-template-columns: 1fr; } }
+    .devotion-card {
+      background: rgba(0, 0, 0, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+    }
+    .devotion-card h3 {
+      font-size: 0.95rem;
+      color: var(--teal);
+      margin-bottom: 0.45rem;
+    }
+    .devotion-card p, .devotion-card li {
+      font-size: 0.88rem;
+      color: #e6dfd5;
+    }
+    .devotion-card ol { padding-left: 1.2rem; display: grid; gap: 0.45rem; }
+    .full-span { grid-column: 1 / -1; }
+    dialog#preview {
+      margin: auto;
+      border: none;
+      background: transparent;
+      max-width: 94vw;
+      max-height: 90vh;
+    }
+    dialog#preview::backdrop { background: rgba(0, 0, 0, 0.88); }
+    dialog#preview img { max-width: 90vw; max-height: 84vh; border-radius: 12px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="nav-link" href="https://fun.jktai123.com/antigravity/ai_movies.html?id=benjamin">🎬 返回 AI 微電影整合影院</a>
+      <a class="nav-link" href="https://fun.jktai123.com/all_html.html">🏠 總目錄</a>
+    </nav>
+
+    <header>
+      <span class="badge">聖經人物靈修卡 #055｜創世記 35:18; 42–45; 49:27; 申命記 33:12｜16:9 寬銀幕</span>
+      <h1>《便雅憫：耶和華所親愛的》</h1>
+      <p class="subtitle">雅各最小的兒子 (Benjamin)｜1920×1080 繁中字幕聖經史詩微電影（片長 01:34｜Cloudflare R2 串流）</p>
+    </header>
+
+    <div class="player-card">
+      <video id="mainVideo" controls playsinline webkit-playsinline preload="metadata" poster="https://media.jktai123.com/ai_movies/benjamin/cover.jpg">
+        <source src="https://media.jktai123.com/ai_movies/benjamin/movie.mp4" type="video/mp4">
+      </video>
+      <div class="player-bar">
+        <div class="vol-note">🔊 播放器預設音量已自動鎖定為 15%（含 15% 配樂混音、台灣中文旁白與 19 句繁中字幕）</div>
+        <div class="dl-row">
+          <a class="dl-btn" href="https://media.jktai123.com/ai_movies/benjamin/movie.mp4" download="便雅憫_耶和華所親愛的_16x9_1080p.mp4">⬇️ 下載 1080p MP4 (109 MB)</a>
+          <a class="dl-btn" href="https://media.jktai123.com/ai_movies/benjamin/subtitles.srt" download="便雅憫_耶和華所親愛的_16x9.srt">💬 下載繁中 SRT</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <h2>🎭 三大角色三視圖定妝照與 16:9 片頭／片尾海報（點擊放大）</h2>
+      <div class="char-grid">
+        <div class="char-item" data-zoom="https://media.jktai123.com/ai_movies/benjamin/char_1.jpg">
+          <img src="https://media.jktai123.com/ai_movies/benjamin/char_1.jpg" loading="lazy" alt="定妝照：便雅憫">
+          <span>定妝照：便雅憫</span>
+        </div>
+        <div class="char-item" data-zoom="https://media.jktai123.com/ai_movies/benjamin/char_2.jpg">
+          <img src="https://media.jktai123.com/ai_movies/benjamin/char_2.jpg" loading="lazy" alt="定妝照：年邁雅各">
+          <span>定妝照：年邁雅各</span>
+        </div>
+        <div class="char-item" data-zoom="https://media.jktai123.com/ai_movies/benjamin/char_3.jpg">
+          <img src="https://media.jktai123.com/ai_movies/benjamin/char_3.jpg" loading="lazy" alt="定妝照：埃及宰相約瑟">
+          <span>定妝照：埃及宰相約瑟</span>
+        </div>
+        <div class="char-item" data-zoom="https://media.jktai123.com/ai_movies/benjamin/cover.jpg">
+          <img src="https://media.jktai123.com/ai_movies/benjamin/cover.jpg" loading="lazy" alt="片頭封面">
+          <span>片頭封面 (00:00–00:03)</span>
+        </div>
+        <div class="char-item" data-zoom="https://media.jktai123.com/ai_movies/benjamin/outro.jpg">
+          <img src="https://media.jktai123.com/ai_movies/benjamin/outro.jpg" loading="lazy" alt="片尾封底">
+          <span>片尾封底 (01:30–01:34)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <h2>🎞️ 八幕救贖史首尾幀分鏡與旁白跳轉（點擊段落立即跳轉，點擊劇照放大）</h2>
+      <div class="timeline-list">
+        <div class="scene-row" data-seek="3.0">
+          <div class="pair-thumbs">
+            <img src="https://media.jktai123.com/ai_movies/benjamin/p01-1.jpg" loading="lazy" alt="p01-1" data-zoom="https://media.jktai123.com/ai_movies/benjamin/p01-1.jpg">
+            <img src="https://media.jktai123.com/ai_movies/benjamin/p01-2.jpg" loading="lazy" alt="p01-2" data-zoom="https://media.jktai123.com/ai_movies/benjamin/p01-2.jpg">
+          </div>
+          <div class="scene-meta">
+            <h3>v01 (00:03 – 00:15)｜從悲傷之子到右手之子 <span class="tag">p01-1 → p01-2</span><span class="tag tag-tts">Ken Burns＋Gemini 配音</span></h3>
+            <p>旁白：「在前往伯利恆的路上，母親臨終前給他取名『悲傷之子』；但父親雅各抱起他，流淚改名為『便雅憫』，意為尊榮蒙愛的右手之子。」</p>
+          </div>
+        </div>
+
+        <div class="scene-row" data-seek="15.12">
+          <div class="pair-thumbs">
+            <img src="https://media.jktai123.com/ai_movies/benjamin/p02-1.jpg" loading="lazy" alt="p02-1" data-zoom="https://media.jktai123.com/ai_movies/benjamin/p02-1.jpg">
+            <img src="https://media.jktai123.com/ai_movies/benjamin/p02-2.jpg" loading="lazy" alt="p02-2" data-zoom="https://media.jktai123.com/ai_movies/benjamin/p02-2.jpg">
+          </div>
+          <div class="scene-meta">
+            <h3>v02 (00:15 – 00:25)｜老父掌中明珠・軟弱中的揀選 <span class="tag">p02-1 → p02-2</span></h3>
+            <p>旁白：「他是雅各十二個兒子中最年幼、最軟弱的小弟，也是老父親心中最珍貴的明珠。上帝揀選的，從來不是世人眼中最強壯的人。」</p>
+          </div>
+        </div>
+
+        <div class="scene-row" data-seek="25.15">
+          <div class="pair-thumbs">
+            <img src="https://media.jktai123.com/ai_movies/benjamin/p03-1.jpg" loading="lazy" alt="p03-1" data-zoom="https://media.jktai123.com/ai_movies/benjamin/p03-1.jpg">
+            <img src="https://media.jktai123.com/ai_movies/benjamin/p03-2.jpg" loading="lazy" alt="p03-2" data-zoom="https://media.jktai123.com/ai_movies/benjamin/p03-2.jpg">
+          </div>
+          <div class="scene-meta">
+            <h3>v03 (00:25 – 00:35)｜大饑荒考驗・遠赴埃及 <span class="tag">p03-1 → p03-2</span></h3>
+            <p>旁白：「一場席捲大地的饑荒，迫使年幼的便雅憫必須離開父親的懷抱，隨著兄長踏上未知的埃及之路，面對生命中最嚴峻的試煉。」</p>
+          </div>
+        </div>
+
+        <div class="scene-row" data-seek="35.17">
+          <div class="pair-thumbs">
+            <img src="https://media.jktai123.com/ai_movies/benjamin/p04-1.jpg" loading="lazy" alt="p04-1" data-zoom="https://media.jktai123.com/ai_movies/benjamin/p04-1.jpg">
+            <img src="https://media.jktai123.com/ai_movies/benjamin/p04-2.jpg" loading="lazy" alt="p04-2" data-zoom="https://media.jktai123.com/ai_movies/benjamin/p04-2.jpg">
+          </div>
+          <div class="scene-meta">
+            <h3>v04 (00:35 – 00:50)｜銀杯試煉・兄長捨命作保 <span class="tag">p04-1 → p04-2</span><span class="tag tag-tts">Ken Burns＋Gemini 配音</span></h3>
+            <p>旁白：「宰相的銀杯，竟意外從最小弟弟的糧袋中被搜出！然而這一次，兄長們不再像從前那樣離棄，反倒願以性命作保，誓死守護便雅憫。」</p>
+          </div>
+        </div>
+
+        <div class="scene-row" data-seek="50.11">
+          <div class="pair-thumbs">
+            <img src="https://media.jktai123.com/ai_movies/benjamin/p05-1.jpg" loading="lazy" alt="p05-1" data-zoom="https://media.jktai123.com/ai_movies/benjamin/p05-1.jpg">
+            <img src="https://media.jktai123.com/ai_movies/benjamin/p05-2.jpg" loading="lazy" alt="p05-2" data-zoom="https://media.jktai123.com/ai_movies/benjamin/p05-2.jpg">
+          </div>
+          <div class="scene-meta">
+            <h3>v05 (00:50 – 01:00)｜相認擁泣・恩典成就和好 <span class="tag">p05-1 → p05-2</span></h3>
+            <p>旁白：「高坐大位的埃及宰相放聲痛哭，揭開身分：『我就是你們的哥哥約瑟！』他伏在親弟弟便雅憫的頸項上哭泣，上帝的恩典讓破碎的家族終於和好。」</p>
+          </div>
+        </div>
+
+        <div class="scene-row" data-seek="60.14">
+          <div class="pair-thumbs">
+            <img src="https://media.jktai123.com/ai_movies/benjamin/p06-1.jpg" loading="lazy" alt="p06-1" data-zoom="https://media.jktai123.com/ai_movies/benjamin/p06-1.jpg">
+            <img src="https://media.jktai123.com/ai_movies/benjamin/p06-2.jpg" loading="lazy" alt="p06-2" data-zoom="https://media.jktai123.com/ai_movies/benjamin/p06-2.jpg">
+          </div>
+          <div class="scene-meta">
+            <h3>v06 (01:00 – 01:10)｜曠野勇敢的狼・靠神信實剛強 <span class="tag">p06-1 → p06-2</span></h3>
+            <p>旁白：「曾經最渺小的支派，卻在神的恩典裡顯出剛強。雅各祝福他如同曠野勇敢的狼；因為救恩與力量，從來不是靠人的完美，而是靠上帝的信實。」</p>
+          </div>
+        </div>
+
+        <div class="scene-row" data-seek="70.17">
+          <div class="pair-thumbs">
+            <img src="https://media.jktai123.com/ai_movies/benjamin/p07-1.jpg" loading="lazy" alt="p07-1" data-zoom="https://media.jktai123.com/ai_movies/benjamin/p07-1.jpg">
+            <img src="https://media.jktai123.com/ai_movies/benjamin/p07-2.jpg" loading="lazy" alt="p07-2" data-zoom="https://media.jktai123.com/ai_movies/benjamin/p07-2.jpg">
+          </div>
+          <div class="scene-meta">
+            <h3>v07 (01:10 – 01:20)｜申命記 33:12・終日遮蔽安然居住 <span class="tag">p07-1 → p07-2</span></h3>
+            <p>旁白：「申命記三十三章十二節，論便雅憫說：『耶和華所親愛的，必同耶和華安然居住；耶和華終日遮蔽他，也住在他兩肩之中。』」</p>
+          </div>
+        </div>
+
+        <div class="scene-row" data-seek="80.19">
+          <div class="pair-thumbs">
+            <img src="https://media.jktai123.com/ai_movies/benjamin/p08-1.jpg" loading="lazy" alt="p08-1" data-zoom="https://media.jktai123.com/ai_movies/benjamin/p08-1.jpg">
+            <img src="https://media.jktai123.com/ai_movies/benjamin/p08-2.jpg" loading="lazy" alt="p08-2" data-zoom="https://media.jktai123.com/ai_movies/benjamin/p08-2.jpg">
+          </div>
+          <div class="scene-meta">
+            <h3>v08 (01:20 – 01:30)｜仰望十架恩典・低頭祈禱 <span class="tag">p08-1 → p08-2</span></h3>
+            <p>旁白：「主啊，祢從未離棄屬祢的百姓。求聖靈幫助我們，在每天的挑戰中，仰望耶穌基督的十架恩典，行出合祢心意的腳步。奉主耶穌聖名禱告，阿們。」</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <h2>📖 聖經人物靈修卡 #055｜🐺 便雅憫 (Benjamin)</h2>
+      <div class="devotion-grid">
+        <div class="devotion-card">
+          <h3>和合本 2010 修訂版（申命記 33:12）</h3>
+          <p>論便雅憫說：「耶和華所親愛的必同耶和華安然居住；耶和華終日遮蔽他。」</p>
+        </div>
+        <div class="devotion-card">
+          <h3>巴克禮台漢本（台語漢字）</h3>
+          <p>論便雅憫講：「耶和華所親愛的必同耶和華安然居住；耶和華終日遮蔽伊。」</p>
+        </div>
+        <div class="devotion-card full-span">
+          <h3>🧭 救贖史座標儀｜恩典之約的應許</h3>
+          <p>在族長時代，上帝揀選軟弱的人（便雅憫：雅各最小的兒子），顯明救恩不是靠人的完美，而是靠上帝守約施慈愛的信實，步步指向萬國因基督得福的應許。</p>
+        </div>
+        <div class="devotion-card">
+          <h3>💬 主日學／小組討論提問</h3>
+          <ol>
+            <li><strong>破冰觀察</strong>：看到「便雅憫」的代表事蹟「雅各最小的兒子」，你第一時間聯想到他生命中的哪一個畫面或抉擇？</li>
+            <li><strong>經文反思</strong>：讀完代表經文（創世記 35:18; 申命記 33:12），在這段經歷中，上帝顯明了祂自己怎樣的屬性（如：守約、憐憫、公義、主權）？</li>
+            <li><strong>生命實踐</strong>：本週在你的家庭、職場或教會服事中，你可以如何回應便雅憫帶給我們的榜樣或警惕，跨出一個信心的具體行動？</li>
+          </ol>
+        </div>
+        <div class="devotion-card">
+          <h3>🙏 低頭祈禱</h3>
+          <p>親愛的天父上帝，感謝祢透過聖經中「便雅憫」的生命故事（雅各最小的兒子）對阮說話。主啊，祢是昔在、今在、以後永在的上帝，佇救贖歷史中祢從無放捒屬祢的百姓。求主聖神幫助阮，佇每天的生活與挑戰內面，常常用信心仰望耶穌基督的十架恩典，行出合祢心意的腳步。奉主耶穌基督的聖名祈禱，阿們。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="preview"><img id="previewImg" alt="劇照放大預覽"></dialog>
+
+  <script>
+    const v = document.getElementById("mainVideo");
+    const enforceVol = () => { v.volume = 0.15; };
+    enforceVol();
+    v.addEventListener("loadedmetadata", enforceVol, { once: true });
+
+    document.querySelectorAll(".scene-row").forEach((row) => {
+      row.addEventListener("click", (e) => {
+        if (e.target.matches("img[data-zoom]")) return;
+        const t = parseFloat(row.dataset.seek || "0");
+        v.currentTime = t;
+        v.play().catch(() => {});
+        v.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+
+    const dlg = document.getElementById("preview");
+    const dlgImg = document.getElementById("previewImg");
+    document.querySelectorAll("[data-zoom]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        dlgImg.src = el.dataset.zoom;
+        if (typeof dlg.showModal === "function") dlg.showModal();
+      });
+    });
+    dlg.addEventListener("click", () => dlg.close());
+  </script>
+</body>
+</html>
