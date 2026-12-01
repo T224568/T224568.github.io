@@ -293,6 +293,169 @@
       margin: 0 0 16px;
     }
 
+    .upload-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .paste-fallback {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px dashed var(--primary);
+      background: var(--primary-soft);
+      text-align: center;
+    }
+
+    .paste-fallback-box {
+      margin-top: 8px;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      outline: none;
+      cursor: text;
+    }
+
+    .paste-fallback-box:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    /* 即時相機 Dialog */
+    dialog.camera-dialog {
+      border: none;
+      border-radius: 16px;
+      padding: 0;
+      max-width: 520px;
+      width: calc(100% - 24px);
+      background: #0f172a;
+      color: #f8fafc;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.45);
+      overflow: hidden;
+    }
+
+    dialog.camera-dialog::backdrop {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(3px);
+    }
+
+    .camera-head {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .camera-head h3 {
+      margin: 0;
+      font-size: 0.96rem;
+    }
+
+    .camera-head .dialog-close {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .camera-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 62vh;
+      background: #020617;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    #cameraVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #cameraVideo.mirror {
+      transform: scaleX(-1);
+    }
+
+    .camera-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    .camera-countdown {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 5rem;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+      background: rgba(15, 23, 42, 0.28);
+      pointer-events: none;
+    }
+
+    .camera-tip {
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .camera-controls {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #0f172a;
+    }
+
+    .camera-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .camera-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .shutter-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      background: #ef4444;
+      cursor: pointer;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.35);
+      transition: transform 0.1s;
+    }
+
+    .shutter-btn:active {
+      transform: scale(0.92);
+    }
+
     .btn {
       appearance: none;
       border: none;
@@ -857,7 +1020,7 @@
 
   <div class="steps-bar">
     <div class="steps-track" aria-label="操作步驟">
-      <div class="step-pill active" id="step1Pill"><span class="step-num">1</span>選取照片庫照片</div>
+      <div class="step-pill active" id="step1Pill"><span class="step-num">1</span>選圖／拍照／貼上</div>
       <div class="step-pill" id="step2Pill"><span class="step-num">2</span>對齊證件比例裁剪</div>
       <div class="step-pill" id="step3Pill"><span class="step-num">3</span>下載 4×6 圖檔至超商印</div>
     </div>
@@ -872,13 +1035,24 @@
       </div>
 
       <input type="file" id="photoInput" accept="image/*" class="hidden" />
+      <input type="file" id="cameraInput" accept="image/*" capture="user" class="hidden" />
 
       <!-- 未選圖時的上傳區 -->
-      <div class="upload-zone" id="uploadZone" role="button" tabindex="0" aria-label="從照片庫選擇照片或拖放至此">
+      <div class="upload-zone" id="uploadZone" role="button" tabindex="0" aria-label="從照片庫選擇照片、拍照或拖放至此">
         <div class="upload-icon">🖼️</div>
-        <p class="upload-title">點擊從「照片庫／相簿」選取照片</p>
-        <p class="upload-desc">支援手機直拍自動擺正、拖放圖片或 Ctrl+V 直接貼上；建議使用正面、光線均勻、背景單純的半身照</p>
-        <button type="button" class="btn btn-primary" id="btnPickPhoto">📷 開啟照片庫選照片</button>
+        <p class="upload-title">選擇照片、手機現拍，或直接貼上</p>
+        <p class="upload-desc">支援手機直拍自動擺正、iPhone／Android 相簿長按人物去背複製直接貼上、拖放圖片或 Ctrl/Cmd+V</p>
+        <div class="upload-actions">
+          <button type="button" class="btn btn-primary" id="btnPickPhoto">🖼️ 照片庫選圖</button>
+          <button type="button" class="btn btn-outline" id="btnTakePhoto">📸 手機拍照</button>
+          <button type="button" class="btn btn-outline" id="btnPastePhoto">📋 貼上剪貼簿</button>
+        </div>
+      </div>
+
+      <!-- 剪貼簿權限受限時的相容貼上區 -->
+      <div class="paste-fallback hidden" id="pasteFallbackBox">
+        <div style="font-size: 0.82rem; font-weight: 700; color: var(--primary);">📋 請在下方框內長按選「貼上」（或按 Ctrl/Cmd + V）</div>
+        <div class="paste-fallback-box" id="pasteTarget" contenteditable="true" role="textbox" aria-label="剪貼簿貼上區">點此後長按「貼上」或按 Ctrl/Cmd+V 貼入圖片…</div>
       </div>
 
       <!-- 已選圖後的裁剪畫布區 -->
@@ -889,8 +1063,10 @@
         <div class="stage-toolbar">
           <span class="stage-hint">💡 拖曳移動・雙指／滾輪縮放・方向鍵微調</span>
           <div class="quick-actions">
-            <button type="button" class="btn btn-outline btn-sm" id="btnChangePhoto">🖼️ 更換照片</button>
-            <button type="button" class="btn btn-outline btn-sm" id="btnAutoFit">⌖ 自動置中</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnChangePhoto">🖼️ 換圖</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnTakePhotoBar">📸 拍照</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnPastePhotoBar">📋 貼上</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnAutoFit">⌖ 置中</button>
           </div>
         </div>
       </div>
@@ -1139,6 +1315,32 @@
     </div>
   </dialog>
 
+  <!-- 內建頭型參考線即時拍照 Dialog -->
+  <dialog class="camera-dialog" id="cameraDialog" aria-labelledby="cameraTitle">
+    <div class="camera-head">
+      <h3 id="cameraTitle">📸 證件照參考線拍照</h3>
+      <button type="button" class="dialog-close" id="btnCloseCamera" aria-label="關閉相機">✕</button>
+    </div>
+    <div class="camera-stage">
+      <video id="cameraVideo" autoplay playsinline muted class="mirror"></video>
+      <svg class="camera-overlay" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <line x1="150" y1="16" x2="150" y2="384" stroke="rgba(56,189,248,0.65)" stroke-width="1.5" stroke-dasharray="5 5" />
+        <ellipse cx="150" cy="172" rx="74" ry="98" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2" stroke-dasharray="7 5" />
+        <path d="M 48 395 Q 72 308 112 282 M 252 395 Q 228 308 188 282" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2" stroke-dasharray="7 5" />
+        <line x1="60" y1="74" x2="240" y2="74" stroke="rgba(134,239,172,0.8)" stroke-width="1.5" stroke-dasharray="4 4" />
+        <line x1="60" y1="270" x2="240" y2="270" stroke="rgba(134,239,172,0.8)" stroke-width="1.5" stroke-dasharray="4 4" />
+      </svg>
+      <div class="camera-countdown hidden" id="cameraCountdown">3</div>
+    </div>
+    <div class="camera-tip">💡 請面向均勻光源與純色白牆，將頭臉對齊虛線橢圓（拍攝後會自動存入裁剪框）</div>
+    <div class="camera-controls">
+      <button type="button" class="camera-btn" id="btnSwitchCam">🔄 切換鏡頭</button>
+      <button type="button" class="camera-btn" id="btnTimerCam">⏱️ 3秒自拍</button>
+      <button type="button" class="shutter-btn" id="btnShutter" aria-label="拍攝照片"></button>
+      <button type="button" class="camera-btn" id="btnNativeCam">📱 系統相機</button>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1259,13 +1461,28 @@
       // === DOM 參照 ===
       const el = {
         photoInput: document.getElementById('photoInput'),
+        cameraInput: document.getElementById('cameraInput'),
         uploadZone: document.getElementById('uploadZone'),
         btnPickPhoto: document.getElementById('btnPickPhoto'),
+        btnTakePhoto: document.getElementById('btnTakePhoto'),
+        btnPastePhoto: document.getElementById('btnPastePhoto'),
         btnChangePhoto: document.getElementById('btnChangePhoto'),
+        btnTakePhotoBar: document.getElementById('btnTakePhotoBar'),
+        btnPastePhotoBar: document.getElementById('btnPastePhotoBar'),
         btnAutoFit: document.getElementById('btnAutoFit'),
+        pasteFallbackBox: document.getElementById('pasteFallbackBox'),
+        pasteTarget: document.getElementById('pasteTarget'),
         editorArea: document.getElementById('editorArea'),
         cropCanvas: document.getElementById('cropCanvas'),
         sheetCanvas: document.getElementById('sheetCanvas'),
+        cameraDialog: document.getElementById('cameraDialog'),
+        cameraVideo: document.getElementById('cameraVideo'),
+        cameraCountdown: document.getElementById('cameraCountdown'),
+        btnCloseCamera: document.getElementById('btnCloseCamera'),
+        btnSwitchCam: document.getElementById('btnSwitchCam'),
+        btnTimerCam: document.getElementById('btnTimerCam'),
+        btnShutter: document.getElementById('btnShutter'),
+        btnNativeCam: document.getElementById('btnNativeCam'),
         currentSpecChip: document.getElementById('currentSpecChip'),
         specOutputPxInfo: document.getElementById('specOutputPxInfo'),
         specGrid: document.getElementById('specGrid'),
@@ -1354,9 +1571,9 @@
         }
       }
 
-      // === 載入圖片（自動套用 EXIF Orientation） ===
+      // === 載入圖片（自動套用 EXIF Orientation，支援 File 或剪貼簿 Blob） ===
       async function loadImageFile(file) {
-        if (!file || !file.type.startsWith('image/')) {
+        if (!file || (file.type && !file.type.startsWith('image/'))) {
           showToast('請選擇圖片檔案（JPG、PNG、HEIC 等）');
           return;
         }
@@ -1400,6 +1617,8 @@
           resetTransform();
 
           el.uploadZone.classList.add('hidden');
+          el.pasteFallbackBox.classList.add('hidden');
+          el.pasteTarget.textContent = '點此後長按「貼上」或按 Ctrl/Cmd+V 貼入圖片…';
           el.editorArea.classList.remove('hidden');
           el.btnDownloadSheet.disabled = false;
           el.btnDownloadSingle.disabled = false;
@@ -2085,8 +2304,9 @@
       // 鍵盤方向鍵微調
       document.addEventListener('keydown', (e) => {
         if (!state.image) return;
-        const tag = document.activeElement?.tagName;
-        if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+        const active = document.activeElement;
+        const tag = active?.tagName;
+        if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || active?.isContentEditable) return;
         const step = e.shiftKey ? 0.025 : 0.004;
         let handled = true;
         if (e.key === 'ArrowLeft') state.panX -= step;
@@ -2100,13 +2320,219 @@
         }
       });
 
-      // === 檔案選取、拖放與貼上 ===
+      // === 內建即時相機拍照（附頭型參考線＋系統相機備援） ===
+      let camStream = null;
+      let camFacing = 'user';
+      let camTimerId = null;
+
+      function stopCameraStream() {
+        if (camTimerId) {
+          clearInterval(camTimerId);
+          camTimerId = null;
+        }
+        el.cameraCountdown.classList.add('hidden');
+        if (camStream) {
+          camStream.getTracks().forEach(t => t.stop());
+          camStream = null;
+        }
+        el.cameraVideo.srcObject = null;
+      }
+
+      async function startCameraStream() {
+        stopCameraStream();
+        if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+          if (el.cameraDialog.open) el.cameraDialog.close();
+          showToast('此瀏覽器不支援網頁即時相機，改為開啟系統相機');
+          el.cameraInput.click();
+          return;
+        }
+        try {
+          camStream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: { ideal: camFacing },
+              width: { ideal: 1920 },
+              height: { ideal: 1440 }
+            },
+            audio: false
+          });
+          el.cameraVideo.srcObject = camStream;
+          el.cameraVideo.classList.toggle('mirror', camFacing === 'user');
+          await el.cameraVideo.play().catch(() => {});
+        } catch (err) {
+          console.warn('Camera start failed:', err);
+          if (el.cameraDialog.open) el.cameraDialog.close();
+          showToast('無法開啟即時相機（可能未授權），改用系統相機拍照');
+          el.cameraInput.click();
+        }
+      }
+
+      function openCameraDialog() {
+        if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function' || typeof el.cameraDialog.showModal !== 'function') {
+          el.cameraInput.click();
+          return;
+        }
+        el.cameraDialog.showModal();
+        startCameraStream();
+      }
+
+      async function captureCameraFrame() {
+        const vw = el.cameraVideo.videoWidth;
+        const vh = el.cameraVideo.videoHeight;
+        if (!vw || !vh) {
+          showToast('相機尚未就緒，請稍候再拍');
+          return;
+        }
+        const snap = document.createElement('canvas');
+        snap.width = vw;
+        snap.height = vh;
+        const sctx = snap.getContext('2d');
+        // 證件照不可左右鏡像反轉，直接擷取真實正向影像
+        sctx.drawImage(el.cameraVideo, 0, 0, vw, vh);
+        const blob = await new Promise(resolve => snap.toBlob(resolve, 'image/jpeg', 0.95));
+        if (el.cameraDialog.open) el.cameraDialog.close();
+        stopCameraStream();
+        if (blob) {
+          await loadImageFile(blob);
+          showToast('📸 已拍攝！請拖曳或縮放對齊頭型參考線');
+        }
+      }
+
+      function startCountdownCapture() {
+        if (camTimerId) return;
+        let sec = 3;
+        el.cameraCountdown.textContent = String(sec);
+        el.cameraCountdown.classList.remove('hidden');
+        camTimerId = setInterval(() => {
+          sec--;
+          if (sec > 0) {
+            el.cameraCountdown.textContent = String(sec);
+          } else {
+            clearInterval(camTimerId);
+            camTimerId = null;
+            el.cameraCountdown.classList.add('hidden');
+            captureCameraFrame();
+          }
+        }, 1000);
+      }
+
+      el.btnTakePhoto.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openCameraDialog();
+      });
+
+      el.btnTakePhotoBar.addEventListener('click', () => openCameraDialog());
+
+      el.btnCloseCamera.addEventListener('click', () => {
+        el.cameraDialog.close();
+      });
+
+      el.cameraDialog.addEventListener('click', (e) => {
+        if (e.target === el.cameraDialog) el.cameraDialog.close();
+      });
+
+      el.cameraDialog.addEventListener('close', () => {
+        stopCameraStream();
+      });
+
+      el.btnSwitchCam.addEventListener('click', () => {
+        camFacing = camFacing === 'user' ? 'environment' : 'user';
+        startCameraStream();
+      });
+
+      el.btnTimerCam.addEventListener('click', () => startCountdownCapture());
+      el.btnShutter.addEventListener('click', () => captureCameraFrame());
+
+      el.btnNativeCam.addEventListener('click', () => {
+        if (el.cameraDialog.open) el.cameraDialog.close();
+        el.cameraInput.setAttribute('capture', camFacing);
+        el.cameraInput.click();
+      });
+
+      el.cameraInput.addEventListener('change', () => {
+        if (el.cameraInput.files && el.cameraInput.files[0]) {
+          loadImageFile(el.cameraInput.files[0]);
+          el.cameraInput.value = '';
+        }
+      });
+
+      // === 剪貼簿圖片貼上（支援手機長按人物複製＋Ctrl/Cmd+V） ===
+      function extractImageFromClipboardData(dt) {
+        if (!dt) return null;
+        if (dt.items) {
+          for (const item of dt.items) {
+            if (item.type && item.type.startsWith('image/')) {
+              const file = item.getAsFile();
+              if (file) return file;
+            }
+          }
+        }
+        if (dt.files) {
+          for (const file of dt.files) {
+            if (file.type && file.type.startsWith('image/')) {
+              return file;
+            }
+          }
+        }
+        return null;
+      }
+
+      async function pasteFromClipboard() {
+        if (navigator.clipboard && typeof navigator.clipboard.read === 'function') {
+          try {
+            const clipItems = await navigator.clipboard.read();
+            for (const item of clipItems) {
+              const imgType = item.types.find(t => t.startsWith('image/'));
+              if (imgType) {
+                const blob = await item.getType(imgType);
+                await loadImageFile(blob);
+                showToast('📋 已從剪貼簿貼上圖片！');
+                return;
+              }
+            }
+            showToast('剪貼簿中目前沒有圖片，請先複製照片或長按人物去背複製');
+            return;
+          } catch (err) {
+            console.warn('Clipboard.read fallback:', err);
+          }
+        }
+        // 不支援 Clipboard.read() 或權限受限（如 file://）：顯示長按/快捷鍵貼上區
+        el.pasteFallbackBox.classList.remove('hidden');
+        el.pasteTarget.focus();
+        showToast('請在下方藍色貼上框內長按選「貼上」或按 Ctrl/Cmd+V');
+      }
+
+      el.btnPastePhoto.addEventListener('click', (e) => {
+        e.stopPropagation();
+        pasteFromClipboard();
+      });
+
+      el.btnPastePhotoBar.addEventListener('click', () => pasteFromClipboard());
+
+      el.pasteTarget.addEventListener('paste', (e) => {
+        const file = extractImageFromClipboardData(e.clipboardData);
+        if (file) {
+          e.preventDefault();
+          e.stopPropagation();
+          loadImageFile(file);
+        } else {
+          setTimeout(() => {
+            el.pasteTarget.textContent = '點此後長按「貼上」或按 Ctrl/Cmd+V 貼入圖片…';
+          }, 50);
+          showToast('剪貼簿中沒有偵測到圖片');
+        }
+      });
+
+      // === 檔案選取、拖放與全域貼上 ===
       el.btnPickPhoto.addEventListener('click', (e) => {
         e.stopPropagation();
         el.photoInput.click();
       });
 
-      el.uploadZone.addEventListener('click', () => el.photoInput.click());
+      el.uploadZone.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        el.photoInput.click();
+      });
+
       el.uploadZone.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
@@ -2143,14 +2569,10 @@
       });
 
       window.addEventListener('paste', (e) => {
-        const items = e.clipboardData?.items;
-        if (!items) return;
-        for (const item of items) {
-          if (item.type.startsWith('image/')) {
-            const file = item.getAsFile();
-            if (file) loadImageFile(file);
-            break;
-          }
+        const file = extractImageFromClipboardData(e.clipboardData);
+        if (file) {
+          e.preventDefault();
+          loadImageFile(file);
         }
       });
 
