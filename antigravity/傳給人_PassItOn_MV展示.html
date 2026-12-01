@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>《傳給人 Pass It On》16:9 橫式詩歌微電影 MV 展示室</title>
+  <style>
+    :root {
+      --bg: #12100d;
+      --card: #1d1814;
+      --accent: #f2b05e;
+      --sky: #8ecae6;
+      --text: #faf3e8;
+      --muted: #b8aa98;
+      --border: rgba(242, 176, 94, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #2d2015 0%, var(--bg) 70%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Serif TC", "PingFang TC", sans-serif;
+      min-height: 100vh;
+      padding: calc(1.5rem + env(safe-area-inset-top)) 1.25rem calc(3.5rem + env(safe-area-inset-bottom));
+      line-height: 1.65;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      text-decoration: none;
+      color: var(--accent);
+      background: rgba(242, 176, 94, 0.14);
+      border: 1px solid var(--border);
+    }
+    .nav-link:hover { background: rgba(242, 176, 94, 0.26); }
+    header {
+      text-align: center;
+      margin-bottom: 1.8rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.3rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(242, 176, 94, 0.15);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 0.65rem;
+    }
+    h1 {
+      font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+      color: #fff6e8;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.35rem;
+    }
+    .subtitle { color: var(--muted); font-size: 0.95rem; }
+    .player-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1rem;
+      box-shadow: 0 22px 48px rgba(0,0,0,0.6);
+      margin-bottom: 2rem;
+    }
+    video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      background: #000;
+      display: block;
+    }
+    .player-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+      font-size: 0.84rem;
+    }
+    .vol-note { color: var(--accent); }
+    .dl-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .dl-btn {
+      text-decoration: none;
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: #fff6e8;
+      background: rgba(242, 176, 94, 0.18);
+      border: 1px solid var(--border);
+    }
+    .panel-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .panel-box h2 {
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin-bottom: 0.95rem;
+    }
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.9rem;
+    }
+    @media (max-width: 720px) { .char-grid { grid-template-columns: repeat(2, 1fr); } }
+    .char-item {
+      background: rgba(0,0,0,0.3);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      cursor: pointer;
+    }
+    .char-item img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+    .char-item span {
+      display: block;
+      padding: 0.5rem 0.4rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .timeline-list { display: grid; gap: 0.85rem; }
+    .scene-row {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 1rem;
+      background: rgba(0,0,0,0.24);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 0.85rem;
+      align-items: center;
+      cursor: pointer;
+    }
+    @media (max-width: 680px) { .scene-row { grid-template-columns: 1fr; } }
+    .scene-row:hover { border-color: var(--border); }
+    .pair-thumbs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .pair-thumbs img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .tag {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+      background: rgba(242, 176, 94, 0.18);
+      color: var(--accent);
+      margin-left: 0.35rem;
+    }
+    .scene-meta h3 { font-size: 0.98rem; color: #fff; margin-bottom: 0.25rem; }
+    .scene-meta p { font-size: 0.87rem; color: var(--muted); }
+    dialog#preview {
+      margin: auto;
+      border: none;
+      background: transparent;
+      max-width: 94vw;
+      max-height: 90vh;
+    }
+    dialog#preview::backdrop { background: rgba(0,0,0,0.86); }
+    dialog#preview img { max-width: 90vw; max-height: 84vh; border-radius: 12px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="nav-link" href="https://fun.jktai123.com/antigravity/ai_movies.html">🎬 返回 AI 微電影整合影院</a>
+      <a class="nav-link" href="https://fun.jktai123.com/antigravity/pass_it_on_012_player.html">🎵 聽 320kbps 歌詞播放器</a>
+      <a class="nav-link" href="https://fun.jktai123.com/all_html.html">🏠 總目錄</a>
+    </nav>
+
+    <header>
+      <span class="badge">AI Short Movie Flow × Google Flow Omni 1.2 Flash × Concat MCP｜16:9 寬銀幕</span>
+      <h1>《傳給人 Pass It On》</h1>
+      <p class="subtitle">基督是主詩歌 012｜1920×1080 完整中英雙語字幕詩歌 MV（片長 02:14｜Cloudflare R2 串流）</p>
+    </header>
+
+    <div class="player-card">
+      <video id="mainVideo" controls playsinline webkit-playsinline preload="metadata" poster="https://media.jktai123.com/ai_movies/pass_it_on/cover.jpg">
+        <source src="https://media.jktai123.com/ai_movies/pass_it_on/movie.mp4" type="video/mp4">
+      </video>
+      <div class="player-bar">
+        <div class="vol-note">🔊 播放器預設音量已自動鎖定為 15%（含 320kbps 原唱音軌與 28 句中英雙語字幕）</div>
+        <div class="dl-row">
+          <a class="dl-btn" href="https://media.jktai123.com/ai_movies/pass_it_on/movie.mp4" download="傳給人_PassItOn_16x9_1080p_MV.mp4">⬇️ 下載 1080p MP4</a>
+          <a class="dl-btn" href="https://media.jktai123.com/ai_movies/pass_it_on/subtitles.srt" download="傳給人_PassItOn_16x9_MV.srt">💬 下載雙語 SRT</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <h2>🎭 角色三視圖定妝照與 16:9 片頭／片尾海報（點擊放大）</h2>
+      <div class="char-grid">
+        <div class="char-item" data-zoom="https://media.jktai123.com/ai_movies/pass_it_on/char_1.jpg">
+          <img src="https://media.jktai123.com/ai_movies/pass_it_on/char_1.jpg" loading="lazy" alt="定妝照_主角阿軒">
+          <span>定妝照：主角阿軒</span>
+        </div>
+        <div class="char-item" data-zoom="https://media.jktai123.com/ai_movies/pass_it_on/char_2.jpg">
+          <img src="https://media.jktai123.com/ai_movies/pass_it_on/char_2.jpg" loading="lazy" alt="定妝照_摯友小晴">
+          <span>定妝照：摯友小晴</span>
+        </div>
+        <div class="char-item" data-zoom="https://media.jktai123.com/ai_movies/pass_it_on/cover.jpg">
+          <img src="https://media.jktai123.com/ai_movies/pass_it_on/cover.jpg" loading="lazy" alt="片頭封面">
+          <span>片頭封面 (00:00-00:03.9)</span>
+        </div>
+        <div class="char-item" data-zoom="https://media.jktai123.com/ai_movies/pass_it_on/outro.jpg">
+          <img src="https://media.jktai123.com/ai_movies/pass_it_on/outro.jpg" loading="lazy" alt="片尾封底">
+          <span>片尾封底 (02:09.9-02:14.9)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <h2>🎞️ 五大詩歌意境首尾幀分鏡與歌詞跳轉（點擊段落立即跳轉）</h2>
+      <div class="timeline-list">
+        <div class="scene-row" data-seek="3.9">
+          <div class="pair-thumbs">
+            <img src="https://media.jktai123.com/ai_movies/pass_it_on/p01-1.jpg" loading="lazy" alt="p01-1" data-zoom="https://media.jktai123.com/ai_movies/pass_it_on/p01-1.jpg">
+            <img src="https://media.jktai123.com/ai_movies/pass_it_on/p01-2.jpg" loading="lazy" alt="p01-2" data-zoom="https://media.jktai123.com/ai_movies/pass_it_on/p01-2.jpg">
+          </div>
+          <div class="scene-meta">
+            <h3>v01 (00:03.9 - 00:20.9)｜一點星火・溫暖周圍 <span class="tag">p01-1 → p01-2</span></h3>
+            <p>星星只一閃，就可以使火著起來；在那周圍的人，可以得到亮光。</p>
+          </div>
+        </div>
+        <div class="scene-row" data-seek="20.9">
+          <div class="pair-thumbs">
+            <img src="https://media.jktai123.com/ai_movies/pass_it_on/p02-1.jpg" loading="lazy" alt="p02-1" data-zoom="https://media.jktai123.com/ai_movies/pass_it_on/p02-1.jpg">
+            <img src="https://media.jktai123.com/ai_movies/pass_it_on/p02-2.jpg" loading="lazy" alt="p02-2" data-zoom="https://media.jktai123.com/ai_movies/pass_it_on/p02-2.jpg">
+          </div>
+          <div class="scene-meta">
+            <h3>v02 (00:20.9 - 00:41.4)｜真神的愛・點亮彼此 <span class="tag">p02-1 → p02-2</span></h3>
+            <p>真神的愛也是這樣，當你有這經驗，你要傳給每一個人，你要去傳給人。</p>
+          </div>
+        </div>
+        <div class="scene-row" data-seek="41.4">
+          <div class="pair-thumbs">
+            <img src="https://media.jktai123.com/ai_movies/pass_it_on/p03-1.jpg" loading="lazy" alt="p03-1" data-zoom="https://media.jktai123.com/ai_movies/pass_it_on/p03-1.jpg">
+            <img src="https://media.jktai123.com/ai_movies/pass_it_on/p03-2.jpg" loading="lazy" alt="p03-2" data-zoom="https://media.jktai123.com/ai_movies/pass_it_on/p03-2.jpg">
+          </div>
+          <div class="scene-meta">
+            <h3>v03 (00:41.4 - 01:17.4)｜春天真美麗・花開鳥鳴 <span class="tag">p03-1 → p03-2</span></h3>
+            <p>春天真美麗，樹上滿都是綠葉；小鳥開始歌唱，花朵爭先開放。你要歌唱像春天已來到，你要去傳給人。</p>
+          </div>
+        </div>
+        <div class="scene-row" data-seek="77.4">
+          <div class="pair-thumbs">
+            <img src="https://media.jktai123.com/ai_movies/pass_it_on/p04-1.jpg" loading="lazy" alt="p04-1" data-zoom="https://media.jktai123.com/ai_movies/pass_it_on/p04-1.jpg">
+            <img src="https://media.jktai123.com/ai_movies/pass_it_on/p04-2.jpg" loading="lazy" alt="p04-2" data-zoom="https://media.jktai123.com/ai_movies/pass_it_on/p04-2.jpg">
+          </div>
+          <div class="scene-meta">
+            <h3>v04 (01:17.4 - 01:34.4)｜摯友同行・無論何處 <span class="tag">p04-1 → p04-2</span></h3>
+            <p>朋友我願你，已經得到這喜樂；你也能信靠祂，無論你是在何處。</p>
+          </div>
+        </div>
+        <div class="scene-row" data-seek="94.4">
+          <div class="pair-thumbs">
+            <img src="https://media.jktai123.com/ai_movies/pass_it_on/p05-1.jpg" loading="lazy" alt="p05-1" data-zoom="https://media.jktai123.com/ai_movies/pass_it_on/p05-1.jpg">
+            <img src="https://media.jktai123.com/ai_movies/pass_it_on/p05-2.jpg" loading="lazy" alt="p05-2" data-zoom="https://media.jktai123.com/ai_movies/pass_it_on/p05-2.jpg">
+          </div>
+          <div class="scene-meta">
+            <h3>v05 (01:34.4 - 02:09.9)｜山頂高喊・向世界宣告 <span class="tag">p05-1 → p05-2</span></h3>
+            <p>我要在山頂高喊，我要向世界宣告；救主的愛已臨到我，我要去傳給人。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="preview"><img id="preview-img" src="" alt="劇照放大預覽"></dialog>
+
+  <script>
+    const vid = document.getElementById('mainVideo');
+    if (vid) {
+      vid.volume = 0.15;
+      vid.addEventListener('loadedmetadata', () => { vid.volume = 0.15; });
+    }
+    const dlg = document.getElementById('preview');
+    const dlgImg = document.getElementById('preview-img');
+    document.querySelectorAll('[data-zoom]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dlgImg.src = el.dataset.zoom;
+        dlg.showModal();
+      });
+    });
+    dlg.addEventListener('click', () => dlg.close());
+    document.querySelectorAll('[data-seek]').forEach(row => {
+      row.addEventListener('click', () => {
+        vid.currentTime = parseFloat(row.dataset.seek);
+        vid.volume = 0.15;
+        vid.play().catch(() => {});
+      });
+    });
+  </script>
+</body>
+</html>

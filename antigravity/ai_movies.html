@@ -143,6 +143,9 @@
         <button class="cat-btn active px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-200 font-medium flex items-center gap-1.5 flex-shrink-0 transition-all" data-cat="all">
           <i class="fa-solid fa-clapperboard"></i><span>全部作品</span>
         </button>
+        <button class="cat-btn px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:text-white font-medium flex items-center gap-1.5 flex-shrink-0 transition-all" data-cat="worship">
+          <i class="fa-solid fa-music text-amber-400"></i><span>詩歌 MV</span>
+        </button>
         <button class="cat-btn px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:text-white font-medium flex items-center gap-1.5 flex-shrink-0 transition-all" data-cat="family">
           <i class="fa-solid fa-heart text-rose-400"></i><span>溫馨親情</span>
         </button>
@@ -161,10 +164,10 @@
     <section id="cinema-section" class="glass rounded-3xl p-4 sm:p-6 shadow-2xl">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-        <!-- Left Column: 9:16 Video Player -->
-        <div class="lg:col-span-4 flex flex-col items-center">
-          <div class="w-full max-w-[360px] bg-slate-950/90 rounded-2xl p-2.5 border border-slate-800 shadow-2xl">
-            <div class="relative rounded-xl overflow-hidden bg-black aspect-[9/16]">
+        <!-- Left Column: Adaptive 16:9 / 9:16 Video Player -->
+        <div id="theater-left-col" class="lg:col-span-4 flex flex-col items-center">
+          <div id="theater-card" class="w-full max-w-[360px] bg-slate-950/90 rounded-2xl p-2.5 border border-slate-800 shadow-2xl">
+            <div id="theater-aspect" class="relative rounded-xl overflow-hidden bg-black aspect-[9/16]">
               <video id="theater-video" class="w-full h-full object-contain" controls playsinline webkit-playsinline preload="metadata"></video>
             </div>
 
@@ -198,7 +201,7 @@
         </div>
 
         <!-- Right Column: Metadata, Tabs (Storyboard / Characters / Specs) -->
-        <div class="lg:col-span-8 flex flex-col gap-4">
+        <div id="theater-right-col" class="lg:col-span-8 flex flex-col gap-4">
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-slate-800/90 pb-4">
             <div>
               <div class="flex items-center gap-2 flex-wrap mb-1.5">
@@ -401,6 +404,60 @@
 
     const MOVIES = [
       {
+        id: "pass_it_on",
+        aspect: "16:9",
+        title: "《傳給人 Pass It On》",
+        subtitle: "基督是主詩歌 012｜16:9 寬銀幕中英雙語完整詩歌 MV",
+        category: "worship",
+        categoryLabel: "詩歌 MV",
+        badgeClass: "bg-amber-500/20 text-amber-300 border-amber-500/35",
+        date: "2026-12-01",
+        duration: "02:14",
+        durationSec: 134.9,
+        size: "148 MB",
+        specs: "1920×1080・16:9 寬銀幕・中英雙語 28 句字幕・320kbps 原唱",
+        standaloneUrl: "https://fun.jktai123.com/antigravity/%E5%82%B3%E7%B5%A6%E4%BA%BA_PassItOn_MV%E5%B1%95%E7%A4%BA.html",
+        summary: "經典詩歌《基督是主詩歌 012 — 傳給人 (Pass It On)》16:9 電影級 MV。從暮色營地一點星火點燃溫暖營火、夜色中一盞盞傳遞燭光、春日清晨花開鳥鳴、午後海岸摯友陪伴，到日出雲海之巔張開雙臂向世界宣告，完整對拍 02:14 原唱並嵌入中英雙語歌詞。",
+        characters: [
+          { file: "char_1.jpg", label: "定妝照：主角阿軒" },
+          { file: "char_2.jpg", label: "定妝照：摯友小晴" },
+          { file: "cover.jpg", label: "片頭封面 (00:00-00:03.9)" },
+          { file: "outro.jpg", label: "片尾封底 (02:09.9-02:14.9)" }
+        ],
+        scenes: [
+          {
+            code: "v01", start: 3.9, end: 20.9,
+            title: "一點星火・溫暖周圍",
+            frames: ["p01-1.jpg", "p01-2.jpg"],
+            script: "歌詞：「星星只一閃，就可以使火著起來；在那周圍的人，可以得到亮光。」"
+          },
+          {
+            code: "v02", start: 20.9, end: 41.4,
+            title: "真神的愛・點亮彼此",
+            frames: ["p02-1.jpg", "p02-2.jpg"],
+            script: "歌詞：「真神的愛也是這樣，當你有這經驗，你要傳給每一個人，你要去傳給人。」"
+          },
+          {
+            code: "v03", start: 41.4, end: 77.4,
+            title: "春天真美麗・花開鳥鳴",
+            frames: ["p03-1.jpg", "p03-2.jpg"],
+            script: "歌詞：「春天真美麗，樹上滿都是綠葉；小鳥開始歌唱，花朵爭先開放。你要歌唱像春天已來到，你要去傳給人。」"
+          },
+          {
+            code: "v04", start: 77.4, end: 94.4,
+            title: "摯友同行・無論何處",
+            frames: ["p04-1.jpg", "p04-2.jpg"],
+            script: "歌詞：「朋友我願你，已經得到這喜樂；你也能信靠祂，無論你是在何處。」"
+          },
+          {
+            code: "v05", start: 94.4, end: 129.9,
+            title: "山頂高喊・向世界宣告",
+            frames: ["p05-1.jpg", "p05-2.jpg"],
+            script: "歌詞：「我要在山頂高喊，我要向世界宣告；救主的愛已臨到我，我要去傳給人。」"
+          }
+        ]
+      },
+      {
         id: "revelation_fourth_seal",
         title: "《啟示錄第四印：灰馬騎士與陰間》",
         subtitle: "啟示錄 6:8｜黑暗史詩聖經微電影",
@@ -560,6 +617,24 @@
     function loadMovie(index, autoplay = false) {
       activeIndex = (index + MOVIES.length) % MOVIES.length;
       const m = MOVIES[activeIndex];
+      const isWide = m.aspect === "16:9";
+
+      // Adapt theater layout for 16:9 widescreen vs 9:16 vertical
+      const leftCol = document.getElementById("theater-left-col");
+      const rightCol = document.getElementById("theater-right-col");
+      const card = document.getElementById("theater-card");
+      const aspectBox = document.getElementById("theater-aspect");
+      if (isWide) {
+        leftCol.className = "lg:col-span-6 flex flex-col items-center";
+        rightCol.className = "lg:col-span-6 flex flex-col gap-4";
+        card.className = "w-full bg-slate-950/90 rounded-2xl p-2.5 border border-slate-800 shadow-2xl";
+        aspectBox.className = "relative rounded-xl overflow-hidden bg-black aspect-[16/9]";
+      } else {
+        leftCol.className = "lg:col-span-4 flex flex-col items-center";
+        rightCol.className = "lg:col-span-8 flex flex-col gap-4";
+        card.className = "w-full max-w-[360px] bg-slate-950/90 rounded-2xl p-2.5 border border-slate-800 shadow-2xl";
+        aspectBox.className = "relative rounded-xl overflow-hidden bg-black aspect-[9/16]";
+      }
 
       // Update video source & enforce 15% default volume
       videoEl.pause();
@@ -597,16 +672,18 @@
 
       // Render Storyboard Tab
       const sbEl = document.getElementById("tab-storyboard");
+      const thumbAspect = isWide ? "aspect-[16/9]" : "aspect-[9/16]";
+      const pairWidth = isWide ? "w-44" : "w-32";
       sbEl.innerHTML = m.scenes.map((s, sIdx) => {
         const stillBaseIdx = m.characters.length + sIdx * 2;
         return `
           <div class="scene-row rounded-2xl p-3 bg-slate-900/65 border border-slate-800/90 flex flex-col sm:flex-row gap-3 items-start sm:items-center cursor-pointer" data-start="${s.start}" data-end="${s.end}">
-            <div class="grid grid-cols-2 gap-1.5 w-32 flex-shrink-0">
-              <button type="button" class="still-thumb group relative rounded-lg overflow-hidden aspect-[9/16] bg-slate-950 border border-white/10" data-lb-idx="${stillBaseIdx}">
+            <div class="grid grid-cols-2 gap-1.5 ${pairWidth} flex-shrink-0">
+              <button type="button" class="still-thumb group relative rounded-lg overflow-hidden ${thumbAspect} bg-slate-950 border border-white/10" data-lb-idx="${stillBaseIdx}">
                 <img src="${assetUrl(m.id, s.frames[0])}" loading="lazy" alt="${s.frames[0]}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
                 <span class="absolute bottom-1 left-1 text-[9px] px-1 rounded bg-black/70 text-amber-200 font-mono">首幀</span>
               </button>
-              <button type="button" class="still-thumb group relative rounded-lg overflow-hidden aspect-[9/16] bg-slate-950 border border-white/10" data-lb-idx="${stillBaseIdx + 1}">
+              <button type="button" class="still-thumb group relative rounded-lg overflow-hidden ${thumbAspect} bg-slate-950 border border-white/10" data-lb-idx="${stillBaseIdx + 1}">
                 <img src="${assetUrl(m.id, s.frames[1])}" loading="lazy" alt="${s.frames[1]}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
                 <span class="absolute bottom-1 left-1 text-[9px] px-1 rounded bg-black/70 text-sky-200 font-mono">尾幀</span>
               </button>
@@ -644,9 +721,11 @@
 
       // Render Characters Tab
       const charEl = document.getElementById("tab-characters");
+      const charHidden = charEl.classList.contains("hidden") ? "hidden " : "";
+      charEl.className = charHidden + (isWide ? "grid grid-cols-1 sm:grid-cols-2 gap-3" : "grid grid-cols-2 sm:grid-cols-4 gap-3");
       charEl.innerHTML = m.characters.map((c, idx) => `
         <button type="button" class="char-thumb group text-left rounded-2xl overflow-hidden bg-slate-900/75 border border-slate-800 hover:border-amber-500/50 transition-all" data-lb-idx="${idx}">
-          <div class="aspect-[9/16] overflow-hidden bg-slate-950">
+          <div class="${thumbAspect} overflow-hidden bg-slate-950">
             <img src="${assetUrl(m.id, c.file)}" loading="lazy" alt="${c.label}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
           </div>
           <div class="p-2.5 text-xs text-slate-200 font-medium text-center">${c.label}</div>
