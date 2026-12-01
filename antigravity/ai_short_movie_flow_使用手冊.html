@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>ai-short-movie-flow 完整使用手冊｜AI 短片與微電影全自動生成器</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --bg-elev: #ffffff;
+      --bg-muted: #f1f5f9;
+      --bg-code: #0f172a;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-code: #e2e8f0;
+      --border: #e2e8f0;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --accent-text: #3730a3;
+      --ok: #059669;
+      --ok-soft: #ecfdf5;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 14px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      &:has(> head > meta[name="color-scheme"][content="dark"]) {
+        color-scheme: dark;
+      }
+      &:has(> head > meta[name="color-scheme"][content="light"]) {
+        color-scheme: light;
+      }
+    }
+
+    @supports (color: light-dark(#fff, #000)) {
+      :root {
+        --bg: light-dark(#f8fafc, #0b1120);
+        --bg-elev: light-dark(#ffffff, #111827);
+        --bg-muted: light-dark(#f1f5f9, #1e293b);
+        --bg-code: light-dark(#0f172a, #020617);
+        --text: light-dark(#0f172a, #f1f5f9);
+        --text-muted: light-dark(#475569, #94a3b8);
+        --text-code: #e2e8f0;
+        --border: light-dark(#e2e8f0, #1f2937);
+        --accent: light-dark(#4f46e5, #818cf8);
+        --accent-soft: light-dark(#eef2ff, #1e1b4b);
+        --accent-text: light-dark(#3730a3, #c7d2fe);
+        --ok: light-dark(#059669, #34d399);
+        --ok-soft: light-dark(#ecfdf5, #064e3b);
+        --warn: light-dark(#d97706, #fbbf24);
+        --warn-soft: light-dark(#fffbeb, #451a03);
+        --danger: light-dark(#dc2626, #f87171);
+        --danger-soft: light-dark(#fef2f2, #450a0a);
+        --shadow: light-dark(
+          0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 14px rgba(15, 23, 42, 0.04),
+          0 1px 3px rgba(0, 0, 0, 0.4), 0 6px 20px rgba(0, 0, 0, 0.35)
+        );
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+        --bg: #0b1120;
+        --bg-elev: #111827;
+        --bg-muted: #1e293b;
+        --bg-code: #020617;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --border: #1f2937;
+        --accent: #818cf8;
+        --accent-soft: #1e1b4b;
+        --accent-text: #c7d2fe;
+        --ok: #34d399;
+        --ok-soft: #064e3b;
+        --warn: #fbbf24;
+        --warn-soft: #451a03;
+        --danger: #f87171;
+        --danger-soft: #450a0a;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 15.5px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--border);
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box input {
+      padding: 7px 12px 7px 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-muted);
+      color: var(--text);
+      font-size: 13.5px;
+      width: 210px;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 10px;
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--bg-muted); border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { opacity: 0.92; background: var(--accent); }
+    .btn-sm { padding: 4px 10px; font-size: 12.5px; border-radius: 6px; }
+
+    /* Theme button state icons */
+    :root .icon-sun { display: none; }
+    :root .icon-moon { display: inline-flex; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .icon-sun { display: inline-flex; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .icon-moon { display: none; }
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .icon-sun { display: inline-flex; }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .icon-moon { display: none; }
+    }
+
+    .layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 18px 60px;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static !important; }
+    }
+
+    .toc {
+      position: sticky;
+      top: 72px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .toc-title {
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+    .toc nav { display: flex; flex-direction: column; gap: 4px; }
+    .toc a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .toc a:hover, .toc a.active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .main { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--accent-soft), var(--bg-elev));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.3; }
+    .hero p { margin: 0 0 14px; color: var(--text-muted); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+
+    .card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 76px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h3 { margin: 18px 0 8px; font-size: 16.5px; }
+    .muted { color: var(--text-muted); font-size: 14px; }
+
+    .callout {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin: 12px 0;
+      font-size: 14.5px;
+    }
+    .callout-info { background: var(--accent-soft); color: var(--accent-text); }
+    .callout-warn { background: var(--warn-soft); border-color: var(--warn); }
+    .callout-ok { background: var(--ok-soft); border-color: var(--ok); }
+    .callout-danger { background: var(--danger-soft); border-color: var(--danger); }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg-muted);
+    }
+    .code-block {
+      position: relative;
+      background: var(--bg-code);
+      color: var(--text-code);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      margin: 10px 0;
+    }
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    /* Responsive tables (Modern Web Guidance) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(560px, 78vh);
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--bg-muted);
+    }
+    thead th { font-weight: 700; border-bottom: 2px solid var(--border); }
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: var(--bg-elev);
+      font-weight: 600;
+      z-index: 1;
+    }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr {
+        margin-block-end: 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        background: var(--bg-muted);
+        z-index: 2;
+      }
+      td::before {
+        content: attr(data-label) "：";
+        font-weight: 700;
+        color: var(--text-muted);
+        display: inline-block;
+        margin-right: 4px;
+      }
+    }
+
+    /* Native Accordion (Modern Web Guidance) */
+    .accordion { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .accordion-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-elev);
+      overflow: hidden;
+    }
+    summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.6ch;
+      padding: 12px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--bg-muted);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before {
+      content: "";
+      inline-size: 1.05em;
+      block-size: 1.05em;
+      flex-shrink: 0;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='currentColor'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E") no-repeat center / contain;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='currentColor'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E") no-repeat center / contain;
+      rotate: -90deg;
+    }
+    details[open] > summary::before { rotate: 0deg; }
+    @media (prefers-reduced-motion: no-preference) {
+      summary::before { transition: rotate 0.2s; }
+    }
+    .details-body { padding: 14px 16px; }
+    [command="--toggle-all"][aria-expanded="true"] .expand-lbl,
+    [command="--toggle-all"][aria-expanded="false"] .collapse-lbl { display: none; }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .subcard {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--bg-muted);
+    }
+    .subcard h4 { margin: 0 0 6px; font-size: 15px; }
+
+    /* 7-stage pipeline */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .stage {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: var(--bg-muted);
+    }
+    .stage-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .stage strong { display: block; margin: 2px 0 4px; }
+
+    /* Interactive Tools */
+    .tool-box {
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px;
+      background: var(--bg-muted);
+      margin-top: 14px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    label.field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+    label.field input, textarea.prompt-input {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    textarea.prompt-input { width: 100%; min-height: 92px; resize: vertical; line-height: 1.5; }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stat-tile {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .stat-tile .lbl { font-size: 12px; color: var(--text-muted); }
+    .stat-tile .val { font-size: 20px; font-weight: 700; font-family: var(--font-mono); color: var(--accent); }
+
+    .lint-list { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 6px; }
+    .lint-list li {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+    }
+    .lint-ok { border-left: 4px solid var(--ok) !important; }
+    .lint-warn { border-left: 4px solid var(--warn) !important; }
+    .lint-bad { border-left: 4px solid var(--danger) !important; }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      cursor: pointer;
+    }
+    .check-row input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--accent); }
+    .check-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+
+    .formula-bar {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--bg-elev);
+      border: 1px dashed var(--accent);
+      overflow-x: auto;
+    }
+
+    .search-hit { outline: 2px solid var(--accent); }
+    .hidden-by-filter { display: none !important; }
+
+    @media print {
+      .topbar, .toc, .no-print { display: none !important; }
+      .layout { grid-template-columns: 1fr; padding: 0; }
+      .card, .hero { box-shadow: none; break-inside: avoid; }
+      details { display: block; }
+      details > summary { background: #eee; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>🎬 ai-short-movie-flow 完整使用手冊</span>
+        <span class="brand-badge">100% 離線版</span>
+      </div>
+      <div class="toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd"/>
+          </svg>
+          <input id="doc-search" type="search" placeholder="搜尋關鍵字（如 首幀、8K、G4）" aria-label="搜尋手冊內容">
+        </div>
+        <button id="theme-toggle" type="button" class="btn" aria-label="切換亮色或暗色主題">
+          <span class="icon-moon" aria-hidden="true">🌙 切換暗色</span>
+          <span class="icon-sun" aria-hidden="true">☀️ 切換亮色</span>
+        </button>
+        <button type="button" class="btn" onclick="window.print()">🖨️ 列印 / 存PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="手冊目錄">
+      <p class="toc-title">章節導覽</p>
+      <nav>
+        <a href="#sec-1">1. 五大使用場景與觸發詞</a>
+        <a href="#sec-2">2. Google Flow 檔位與點數表</a>
+        <a href="#sec-3">3. 三條路線與 GPU 成本計算機</a>
+        <a href="#sec-4">4. 七關流程、三班規與首幀四卡</a>
+        <a href="#sec-5">5. 跨模型 I2V 與 7 要素架構</a>
+        <a href="#sec-6">6. 五大標準輸出模組與指令包</a>
+        <a href="#sec-7">7. 第六關逐秒審片與呼叫範例</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <h1>AI 短片與微電影全自動生成器 (<code>ai-short-movie-flow</code>)</h1>
+        <p>完整彙整三大實戰教學精華：阿玉 <code>ai-video-formula-custom-v8</code> × Google Flow、三師爸《AI 影片新手課 1》防翻車法則、大有牧森《AI 影片生成教學》跨模型優化架構。</p>
+        <div class="pill-row">
+          <span class="pill">⚡ 預設：5 段 × 8 秒（9:16）</span>
+          <span class="pill">🗣️ 強制台灣中文發音</span>
+          <span class="pill">🔊 BGM 預設 15% 音量</span>
+          <span class="pill">🛡️ 首幀去廣告假感四卡</span>
+          <span class="pill">🧮 雲端 GPU 每鏡計算機</span>
+        </div>
+      </section>
+
+      <!-- 1. 五大使用場景 -->
+      <section id="sec-1" class="card searchable">
+        <h2 id="tbl-1-cap">1. 五大使用場景與觸發方式</h2>
+        <p class="muted">輸入 <code>/ai-short-movie-flow</code> 或以下任一自然語言關鍵字即可啟動。</p>
+        <div tabindex="0" role="region" aria-labelledby="tbl-1-cap" class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>使用情境</th>
+                <th>觸發關鍵字範例</th>
+                <th>AI 自動產出內容</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>A. 文字故事轉微電影</th>
+                <td data-label="觸發關鍵字範例"><code>做AI短片</code>、<code>文字轉微電影</code>、<code>Google Flow 腳本</code>、<code>首尾幀短片提示詞</code></td>
+                <td data-label="AI 自動產出內容">一次輸出完整 5 大模組（劇本＋定妝照＋首尾幀/影片提示詞＋封面封底/BGM＋Flow 一鍵指令包＋審片剪輯表）</td>
+              </tr>
+              <tr>
+                <th>B. 首幀／提示詞健檢</th>
+                <td data-label="觸發關鍵字範例"><code>AI影片首幀檢查</code>、<code>AI短片防翻車</code>、<code>優化AI影片提示詞</code></td>
+                <td data-label="AI 自動產出內容">依「首幀四卡」與「無路人無雜字鐵律」以 ✅ / ⚠️ 批改，去掉塑膠廣告臉與亂加標語</td>
+              </tr>
+              <tr>
+                <th>C. 圖片轉影片 &amp; 跨模型</th>
+                <td data-label="觸發關鍵字範例"><code>圖片轉影片</code>、<code>圖生影片提示詞</code>、<code>跨模型影片提示詞</code></td>
+                <td data-label="AI 自動產出內容">套用「7 要素架構」與優化四步驟，轉譯為 Kling / Veo 3 / Runway / Hailuo 專用英文版＋精簡一句話版</td>
+              </tr>
+              <tr>
+                <th>D. 算硬體與雲端成本</th>
+                <td data-label="觸發關鍵字範例"><code>算GPU每鏡成本</code></td>
+                <td data-label="AI 自動產出內容">套用每鏡成本公式比較本機、租雲端顯卡與線上點數方案，並檢核防呆重點</td>
+              </tr>
+              <tr>
+                <th>E. 審片排錯與雲端發佈</th>
+                <td data-label="觸發關鍵字範例"><code>審片</code>、<code>排錯</code>、<code>發佈到 ai_movies</code></td>
+                <td data-label="AI 自動產出內容">依 5 項逐秒審片退件表定位修復關卡，指引 R2 託管與 <code>ai_movies.html</code> 同步</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. Google Flow 檔位表 -->
+      <section id="sec-2" class="card searchable">
+        <h2 id="tbl-2-cap">2. Google Flow (<code>Omni 1.2 Flash</code>) 參數檔位與點數精算</h2>
+        <div class="callout callout-info">
+          <strong>Google AI Pro 點數基準：</strong>每月 <strong>1,000 點</strong>（月重設）＋ 每日額外 <strong>50 點</strong>（月最高 2,500 點）。生圖（<code>Nano Banana Pro / 2.1</code>）<strong>完全免點數</strong>；360p 影片約 <code>1 點/秒</code> 且 Pro 單檔下載可免費升頻 720p；720p 直出 10 秒 30 點、15 秒 60 點。
+        </div>
+        <div class="callout callout-warn">
+          <strong>實測秒數硬限制（避雷鐵律）：</strong><br>
+          • <strong>方式 3 首尾幀插值 (<code>generate_video_with_interpolation</code>)</strong> ➔ 單段上限 <strong>10 秒</strong>（支援 3s～10s）。<br>
+          • <strong>方式 2 單張首幀動畫 (<code>generate_video_with_first_frame</code>)</strong> 或 <strong>方式 1 直出</strong> ➔ 單段最長 <strong>15 秒</strong>。
+        </div>
+        <div tabindex="0" role="region" aria-labelledby="tbl-2-cap" class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>片長檔位</th>
+                <th>分段與單段秒數</th>
+                <th>預估點數 (<code>360p</code>)</th>
+                <th>適用場景與生成策略</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>⚡ 免費日更檔 (40~50秒，預設)</th>
+                <td data-label="分段與單段秒數">5 段 × 8~10 秒（首尾幀）</td>
+                <td data-label="預估點數">~40~50 點</td>
+                <td data-label="適用場景與生成策略">剛好用完「每日額外 50 點」，完全不扣月配 1,000 點。</td>
+              </tr>
+              <tr>
+                <th>🎬 精緻短劇檔 (1.5~2 分)</th>
+                <td data-label="分段與單段秒數">8~12 段 × 10s（首尾幀）或 8 段 × 15s（單首幀）</td>
+                <td data-label="預估點數">~80~120 點</td>
+                <td data-label="適用場景與生成策略">完整起承轉合微電影；要鎖畫面不崩選 10s 首尾幀，要長鏡選 15s 單首幀。</td>
+              </tr>
+              <tr>
+                <th>🎵 完整詩歌 MV 檔 (2~3.5 分)</th>
+                <td data-label="分段與單段秒數">12~18 段 × 10s 或 10~14 段 × 15s</td>
+                <td data-label="預估點數">~120~210 點</td>
+                <td data-label="適用場景與生成策略">全動態鏡頭對齊歌曲 LRC（配既有原唱 MP3 時改純環境音不對嘴）。</td>
+              </tr>
+              <tr>
+                <th>📽️ 史詩長片檔 (4~5 分)</th>
+                <td data-label="分段與單段秒數">24 段 × 10s 或 20 段 × 15s</td>
+                <td data-label="預估點數">~240~300 點</td>
+                <td data-label="適用場景與生成策略">自動啟用長片防呆：分幕批次投餵（每幕 4~5 段）＋ 連續尾幀接首幀。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">預設配置：直式 <code>9:16</code>（YouTube/MV 建議 <code>16:9</code>）、真實電影風格、方式 3 首尾幀、台灣中文發音、所有混音與網頁播放器預設音量皆為 <strong>15% (0.15)</strong>。</p>
+      </section>
+
+      <!-- 3. 三條路線與 GPU 成本計算機 -->
+      <section id="sec-3" class="card searchable">
+        <h2 id="tbl-3-cap">3. 三條製作路線與雲端 GPU 每鏡成本計算機</h2>
+        <p class="muted">七關製片流程中，只有「第四關：讓圖動起來」最吃顯卡算力。租雲端顯卡是按時間算錢，切忌只看每小時單價租慢卡。</p>
+        <div tabindex="0" role="region" aria-labelledby="tbl-3-cap" class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>製作路線</th>
+                <th>適用情境</th>
+                <th>實測速度與計價特徵</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>① 自己的電腦</th>
+                <td data-label="適用情境">高頻大量產出、重視零邊際成本</td>
+                <td data-label="實測速度與計價特徵">例：RTX 5090 每鏡約 40~80 秒；不用額外付費，但顯卡購置成本高。</td>
+              </tr>
+              <tr>
+                <th>② 租雲端顯卡</th>
+                <td data-label="適用情境">無高階顯卡、先試做或控制預算</td>
+                <td data-label="實測速度與計價特徵">Colab 實測：T4 (1.07/時) 記憶體不足出局；L4 (1.54/時, 5分+) ≈ 0.13~0.17/鏡；A100 (5.30/時) > 0.30/鏡最貴；<strong>G4 (8.90/時, 42秒/鏡) ≈ 0.10 單元/鏡，最省且快 7 倍</strong>。</td>
+              </tr>
+              <tr>
+                <th>③ 線上服務</th>
+                <td data-label="適用情境">打開網頁即用（Flow / MiniMax 等）</td>
+                <td data-label="實測速度與計價特徵">依秒數或點數計費（例：約 $0.32 美元/秒；Google Flow Omni 720p 8 秒約 24 點/鏡）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="formula-bar">每鏡成本 = 每小時單價 × 一鏡跑幾秒 ÷ 3600</div>
+
+        <div class="tool-box no-print" aria-label="雲端 GPU 每鏡成本互動計算機">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong>🧮 互動計算機：算每個鏡頭，不要算每小時</strong>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm gpu-preset" data-rate="1.54" data-sec="310">L4 (1.54 / 310s)</button>
+              <button type="button" class="btn btn-sm gpu-preset" data-rate="5.30" data-sec="210">A100 (5.30 / 210s)</button>
+              <button type="button" class="btn btn-sm gpu-preset btn-primary" data-rate="8.90" data-sec="42">G4 (8.90 / 42s · 最省)</button>
+            </div>
+          </div>
+          <div class="form-grid">
+            <label class="field">每小時單價（單元/元）<input id="gpu-rate" type="number" step="0.01" min="0" value="8.90"></label>
+            <label class="field">一鏡跑幾秒（秒）<input id="gpu-sec" type="number" step="1" min="1" value="42"></label>
+            <label class="field">全片鏡頭數（鏡）<input id="gpu-shots" type="number" step="1" min="1" value="30"></label>
+            <label class="field">預計重做輪數（輪）<input id="gpu-rounds" type="number" step="1" min="1" value="2"></label>
+          </div>
+          <div class="stat-row">
+            <div class="stat-tile"><div class="lbl">每鏡成本（單元/元）</div><div id="res-per-shot" class="val">0.10</div></div>
+            <div class="stat-tile"><div class="lbl">跑一輪總成本</div><div id="res-per-round" class="val">3.12</div></div>
+            <div class="stat-tile"><div class="lbl">多輪預估總花費</div><div id="res-total" class="val">6.23</div></div>
+            <div class="stat-tile"><div class="lbl">預估總耗時（分鐘）</div><div id="res-mins" class="val">42.0</div></div>
+          </div>
+        </div>
+
+        <div class="callout callout-danger" style="margin-top:14px;">
+          <strong>⚠️ 雲端與合規防呆兩鐵律：</strong><br>
+          1. <strong>按下開始 ≠ 真的開始</strong>：開跑 <strong>1 分鐘後務必回看一次執行紀錄 (Log)</strong>，確認雲端真的已接手運算，避免工具無報錯卻靜默退回本機電腦慢跑數小時。<br>
+          2. <strong>授權先看一眼</strong>：各模型商用／營利授權條款不同，發佈或接案前先確認當下官方公告。
+        </div>
+      </section>
+
+      <!-- 4. 七關流程與首幀四卡 -->
+      <section id="sec-4" class="card searchable">
+        <h2>4. 七關製片全貌、三班規與首幀去「廣告假感」四卡</h2>
+        <p class="muted">把 AI 當成「極認真、從不喊累，但只照字面做、沒寫清楚就自己腦補」的實習生。一鏡重做 2~3 版（如 40 鏡做 80 版）是正常開發節奏。</p>
+
+        <h3>🎬 一支 AI 短片的七關全貌</h3>
+        <div class="pipeline">
+          <div class="stage"><span class="stage-num">關 1</span><strong>故事</strong><span class="muted">AI 想點子，人決定好不好看</span></div>
+          <div class="stage"><span class="stage-num">關 2</span><strong>角色</strong><span class="muted">先做三視圖定妝照，免換臉</span></div>
+          <div class="stage"><span class="stage-num">關 3</span><strong>首幀</strong><span class="muted">決定光線、構圖、衣服與質感</span></div>
+          <div class="stage"><span class="stage-num">關 4</span><strong>動起來</strong><span class="muted">寫具體微動作驅動首幀</span></div>
+          <div class="stage"><span class="stage-num">關 5</span><strong>聲音</strong><span class="muted">台灣腔對嘴，免全場出戲</span></div>
+          <div class="stage"><span class="stage-num">關 6</span><strong>審片</strong><span class="muted">每 1 秒截圖，有錯即退件</span></div>
+          <div class="stage"><span class="stage-num">關 7</span><strong>剪接</strong><span class="muted">接片、字幕、BGM 設 15%</span></div>
+        </div>
+
+        <h3>📏 全貌防翻車三條班規</h3>
+        <ul>
+          <li><strong>一個鏡頭最多 12 秒</strong>：長戲拆成 <code>3~9 秒</code>（Flow 首尾幀上限 <code>10 秒</code>），超過 12 秒模型常在第 9 秒擅自切角度。</li>
+          <li><strong>你寫的每一個字 AI 都可能畫出來</strong>：聲音或環境嚴禁寫「<code>人群 / 一群人</code>」，近景背後勿留空地，並明確寫死「畫面僅限 N 人入鏡」。</li>
+          <li><strong>先試 2~3 鏡驗風格再量產</strong>：確認非「前後一樣清楚、平光、像運動會手機拍感」，確認對了才跑全片。</li>
+        </ul>
+
+        <h3>🎨 首幀去「AI 廣告假感」四大做法卡</h3>
+        <div class="grid-2">
+          <div class="subcard">
+            <h4>卡一｜刪光形容詞，換 4 件看得到的事</h4>
+            <p class="muted">❌ 禁寫：超寫實、8K、大師傑作、完美構圖、無瑕肌膚（會出假臉、金光與亂加標語）。<br>✅ 改寫：① <strong>單一光源</strong>（如左邊窗戶自然光）、② <strong>手在做什麼</strong>（最好抓著物品）、③ <strong>桌上日常雜物</strong>、④ 結尾加「<code>畫面中不要自己加任何字</code>」。</p>
+          </div>
+          <div class="subcard">
+            <h4>卡二｜「好看」照寫，再加 3~5 個精確特徵</h4>
+            <p class="muted">❌ 禁寫：普通長相、有細紋、有小瑕疵（AI 會加好加滿畫老）。<br>✅ 改寫：寫明「好看」＋精確年齡＋3~5 項特徵（濃眉、左眼下小黑痣、笑時嘴微歪），程度寫清（如「<code>很淡的舊疤</code>」非一道小疤）。</p>
+          </div>
+          <div class="subcard">
+            <h4>卡三｜影片質感不對，先回去改首幀圖</h4>
+            <p class="muted">光線、膚質與誤加標語會從首幀第 1 秒跟到最後一秒；成片假時不要只改動作提示詞，直接退回第三關修首幀圖。</p>
+          </div>
+          <div class="subcard">
+            <h4>卡四｜要的字一個字一個字寫進首幀圖</h4>
+            <p class="muted">勿等影片生成完才後製貼字。需要字（如手機顯示「報名成功」）直接寫進首幀圖，遵守：<strong>字少、字大、螢幕朝鏡頭</strong>，生圖後逐字檢查，錯字重做。</p>
+          </div>
+        </div>
+
+        <div class="tool-box no-print" aria-label="首幀提示詞即時地雷檢查器">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <strong>🧪 首幀提示詞即時地雷檢查器（卡一＋卡二＋無路人鐵律）</strong>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" id="btn-sample-bad" class="btn btn-sm">載入翻車範例</button>
+              <button type="button" id="btn-sample-good" class="btn btn-sm btn-primary">載入過關範例</button>
+            </div>
+          </div>
+          <textarea id="prompt-lint-input" class="prompt-input" placeholder="貼上你的首幀或分鏡提示詞，即時檢查是否含廣告假感地雷詞或缺少 4 件可見要素..."></textarea>
+          <ul id="lint-results" class="lint-list"></ul>
+        </div>
+      </section>
+
+      <!-- 5. 跨模型與 7 要素 -->
+      <section id="sec-5" class="card searchable">
+        <h2 id="tbl-4-cap">5. 跨模型圖片轉影片（I2V）與 7 要素指令架構</h2>
+        <div tabindex="0" role="region" aria-labelledby="tbl-4-cap" class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>生成方式</th>
+                <th>核心機制與操作重點</th>
+                <th>適用場景與實戰工具</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>① 文字生影片 (T2V)</th>
+                <td data-label="核心機制與操作重點">純文字描述角色、動作、環境與風格</td>
+                <td data-label="適用場景與實戰工具">創意發想高但最易走鐘，建議用架構化英文長 Prompt。</td>
+              </tr>
+              <tr>
+                <th>② 圖片生影片 (I2V，推薦)</th>
+                <td data-label="核心機制與操作重點">Nano Banana 先鎖定分鏡圖，上傳後只寫動作與環境變化</td>
+                <td data-label="適用場景與實戰工具">最穩！單段 5~10s 勿塞過多動作；精準起迄用「頭尾雙圖」。</td>
+              </tr>
+              <tr>
+                <th>③ 動作模仿 (Motion Sync)</th>
+                <td data-label="核心機制與操作重點">把參考影片的真人動作與表情套用到角色圖片上</td>
+                <td data-label="適用場景與實戰工具">Runway <code>Act-Two</code>（或 OpenArt），適合精細演出。</td>
+              </tr>
+              <tr>
+                <th>④ 唇形同步 (Lip Sync)</th>
+                <td data-label="核心機制與操作重點">角色圖／影片搭配預錄音檔或 TTS 語音進行對嘴</td>
+                <td data-label="適用場景與實戰工具"><code>Hedra</code>（亂動加「直接對著鏡頭講話」）、<code>Kling</code>（可指定時間段）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>🧱 生影片／分鏡圖「7 要素」標準指令架構</h3>
+        <div class="formula-bar">[① 場景與核心事件] + [② 角色外觀特徵] + [③ 周圍環境物件] + [④ 光線與時間點] + [⑤ 鏡頭遠近與運鏡方式] + [⑥ 視覺風格] + [⑦ 畫面比例]</div>
+        <p class="muted" style="margin-top:8px;"><strong>跨模型優化四步驟：</strong>① 白話寫基本想法 ➔ ② 依 7 要素擴展細節 ➔ ③ 人工刪減對焦（避免 5 秒內塞太多動作）➔ ④ 依目標模型指南（Kling / Veo 3 / Runway / Hailuo）轉譯成「<strong>模型專用英文完整版</strong>」＋「<strong>精簡一句話版</strong>」（檔名自存一律用英文避免系統相容問題）。</p>
+      </section>
+
+      <!-- 6. 五大標準輸出模組 -->
+      <section id="sec-6" class="card searchable accordion">
+        <div class="accordion-header">
+          <h2 id="mod-heading" style="margin:0;">6. 五大標準輸出模組與 Flow Agent 指令包</h2>
+          <button type="button" class="btn btn-sm" commandfor="sec-6" command="--toggle-all" aria-expanded="false">
+            <span class="expand-lbl">全部展開</span>
+            <span class="collapse-lbl">全部收合</span>
+          </button>
+        </div>
+
+        <details open>
+          <summary>模組 1 &amp; 2｜劇本時間軸、三視圖定妝照、首尾幀 (p01-1/p01-2) 與影片 (v01~v0N)</summary>
+          <div class="details-body">
+            <ul>
+              <li><strong>模組 1</strong>：列出每段時間軸（每段 ≤12 秒，Flow 首尾幀 3~10 秒），產出含「正面／側面／背面」之定妝照提示詞。人物寫「好看＋年齡＋3~5 項程度精確特徵」、單一明確光源、結尾加「畫面中不要自己加任何字」，嚴禁 <code>超寫實 / 8K / 大師傑作 / 無瑕肌膚 / 普通長相</code>。</li>
+              <li><strong>模組 2</strong>：每段輸出 <code>p01-1</code>（首幀）、<code>p01-2</code>（尾幀）與 <code>v01</code>（影片）。影片描述拆解極具體微動作（如睜眼幅度、眨眼兩次、物品移動幾公分）；台詞強制標註 <code>請使用自然、充滿情感的台灣中文 (Taiwanese Mandarin) 來發音</code>；長片（≥8 段）自動分幕每幕 4~5 段＋連續尾幀接首幀。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>模組 3 &amp; 4｜封面、封底、BGM 15% 配樂與 Google Flow Agent 一鍵指令包</summary>
+          <div class="details-body">
+            <p>提供 3 個吸睛劇名候選、<code>封面</code>（壓精緻電影標題）、<code>封底</code>（中央偏下壓「謝謝收看」），以及 Gemini / Suno 配樂提示詞（後製 BGM 音量固定設為 <strong>15%</strong>）。</p>
+            <div class="code-header">
+              <strong>Google Flow Agent 自動化執行指令（貼到右側 Agent 對話框）</strong>
+              <button type="button" class="btn btn-sm btn-primary copy-btn" data-target="flow-agent-cmd">📋 複製指令包</button>
+            </div>
+            <pre id="flow-agent-cmd" class="code-block">步驟 1（貼上所有腳本與提示詞後下達，建議先試 2~3 鏡驗風格再全跑）：
+請按照下面步驟執行：
+1. 請先生成各角色的「定妝照」（直式，每組生成 1 張即可）。
+2. 生成完定妝照後，請嚴格參照定妝照的角色外觀與服裝，按順序生成各段影片的首尾幀圖片（p01-1, p01-2 ~ p05-1, p05-2），注意角色與場景的一致性。
+3. 接著請利用 Omni 1.2 Flash 模型，將各段首尾幀搭配影片提示詞，直接生成 360p、8秒（或10秒）的各段影片（v01 ~ v05），台詞與旁白請使用台灣中文發音。
+4. 接著生成「封面」與「封底」圖片。
+
+步驟 2（全部生成完畢後下達批次改名與打包）：
+請將生成的圖片、影片全部按照提示詞標示的指定檔名（封面、封底、p01-1~p05-2、v01~v05）重新命名，並請將全部影片放到媒體庫（收藏），我要一次全部打包下載。</pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>模組 5｜後製剪輯、台灣腔配音補救與 R2 雲端發佈規範</summary>
+          <div class="details-body">
+            <ol>
+              <li><strong>剪輯組裝（Concat / 剪映）</strong>：建立 1080p / 30fps，依序排列 <code>封面 ➔ v01~v0N ➔ 封底</code>；匯入 BGM 調降音量至 <strong>15% (0.15)</strong> 並加淡入淡出。</li>
+              <li><strong>發音補救</strong>：若局部對白口音有瑕疵，開啟 Google AI Studio 選 <code>gemini-flash-tts</code>（或 Concat 本機 TTS）生成台灣中文音軌覆蓋局部。</li>
+              <li><strong>跨裝置 R2 雲端發佈</strong>：執行 <code>ffmpeg -i in.mp4 -c copy -movflags +faststart out.mp4</code> ➔ 上傳至 <code>r2:obs-media/ai_movies/&lt;slug&gt;/</code> ➔ 更新 <code>/Volumes/512G/Antigravity/ai_movies.html</code> ➔ 執行 <code>python3 /Volumes/512G/Antigravity/generate_all_html.py</code>。</li>
+            </ol>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. 逐秒審片退件表與呼叫範例 -->
+      <section id="sec-7" class="card searchable">
+        <h2>7. 互動式「第六關逐秒截圖審片表」與常用呼叫指令</h2>
+        <p class="muted">每 1 秒截一張圖逐格比對，任一項不合格即退件重做：</p>
+        <div id="review-status" class="callout callout-warn no-print">尚未完成逐秒審片勾選（0 / 5 項已確認）</div>
+        <div class="check-list">
+          <label class="check-row"><input type="checkbox" class="review-chk"><span><strong>① 人物純淨度：</strong>背景沒有冒出路人或多餘人物（若冒出：刪掉「人群/聲音」、寫死 N 人入鏡、近景背後設牆面）。</span></label>
+          <label class="check-row"><input type="checkbox" class="review-chk"><span><strong>② 手部與肢體：</strong>手指與抓握動作自然，無糊掉或多指（有誤則縮短秒數或於首尾幀寫明手部抓握物品後重跑）。</span></label>
+          <label class="check-row"><input type="checkbox" class="review-chk"><span><strong>③ 道具一致性：</strong>核心道具全程穩固存在，沒有憑空消失或突變（有誤則補寫明確位移距離）。</span></label>
+          <label class="check-row"><input type="checkbox" class="review-chk"><span><strong>④ 畫面文字控管：</strong>黑板/杯身沒亂長標語，且指定文字逐字檢查零錯字（有錯字直接重做首幀圖）。</span></label>
+          <label class="check-row"><input type="checkbox" class="review-chk"><span><strong>⑤ 質感與換臉：</strong>有單一方向光源與景深（非手機平光錄影感），且主角無換臉（整體質感不對請先退回第三關改首幀圖）。</span></label>
+        </div>
+
+        <h3>📋 一鍵複製呼叫範例</h3>
+        <div class="grid-2">
+          <div class="subcard">
+            <div class="code-header"><strong>做 40 秒免費日更微電影</strong><button type="button" class="btn btn-sm copy-btn" data-target="ex-1">複製</button></div>
+            <pre id="ex-1" class="code-block">/ai-short-movie-flow 把這篇故事做成 5 段×8 秒 9:16 真實電影短片：[貼上故事]</pre>
+          </div>
+          <div class="subcard">
+            <div class="code-header"><strong>做長片 / 詩歌 MV（自動分幕接龍）</strong><button type="button" class="btn btn-sm copy-btn" data-target="ex-2">複製</button></div>
+            <pre id="ex-2" class="code-block">/ai-short-movie-flow 用詩歌 MV 檔（16:9，12 段×10 秒首尾幀接龍，不對嘴純環境音）幫我寫分鏡與 Flow 分幕指令：[貼上歌詞]</pre>
+          </div>
+          <div class="subcard">
+            <div class="code-header"><strong>首幀四卡健檢（去廣告假感）</strong><button type="button" class="btn btn-sm copy-btn" data-target="ex-3">複製</button></div>
+            <pre id="ex-3" class="code-block">/ai-short-movie-flow 幫我用首幀四卡檢查並改寫這段提示詞，去掉廣告假臉和亂加標語的問題：[貼上提示詞]</pre>
+          </div>
+          <div class="subcard">
+            <div class="code-header"><strong>圖片轉跨模型英文提示詞</strong><button type="button" class="btn btn-sm copy-btn" data-target="ex-4">複製</button></div>
+            <pre id="ex-4" class="code-block">/ai-short-movie-flow 我有一張 Nano Banana 生成的圖，想讓主角慢慢轉頭微笑端起咖啡，幫我用 7 要素架構優化成 Kling 與 Veo 3 專用英文提示詞</pre>
+          </div>
+        </div>
+        <div class="subcard">
+          <div class="code-header"><strong>算雲端 GPU 每鏡成本</strong><button type="button" class="btn btn-sm copy-btn" data-target="ex-5">複製</button></div>
+          <pre id="ex-5" class="code-block">/ai-short-movie-flow 我要做 30 個鏡頭，每張卡單價與秒數如下，幫我用每鏡成本公式算哪個方案最划算：[貼上數據]</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // 1. Two-state dark mode toggle (Modern Web Guidance)
+    (function initThemeToggle() {
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      const btn = document.getElementById("theme-toggle");
+      const mql = window.matchMedia("(prefers-color-scheme: dark)");
+
+      function getSystemScheme() { return mql.matches ? "dark" : "light"; }
+      function getCurrentScheme() {
+        try {
+          const saved = localStorage.getItem("color-scheme");
+          if (saved === "light" || saved === "dark") return saved;
+        } catch (_) {}
+        return getSystemScheme();
+      }
+
+      btn.addEventListener("click", () => {
+        const target = getCurrentScheme() === "dark" ? "light" : "dark";
+        const sys = getSystemScheme();
+        if (target === sys) {
+          try { localStorage.removeItem("color-scheme"); } catch (_) {}
+          meta.content = "light dark";
+        } else {
+          try { localStorage.setItem("color-scheme", target); } catch (_) {}
+          meta.content = target;
+        }
+      });
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === "color-scheme") {
+          meta.content = (e.newValue === "light" || e.newValue === "dark") ? e.newValue : "light dark";
+        }
+      });
+    })();
+
+    // 2. Accordion Expand/Collapse All (with fallback for browsers without invoker commands)
+    (function initAccordionControls() {
+      const toggleBtn = document.querySelector('[command="--toggle-all"]');
+      const acc = document.getElementById("sec-6");
+      if (!toggleBtn || !acc) return;
+
+      function syncState() {
+        const items = acc.querySelectorAll(":scope > details");
+        const allOpen = Array.prototype.every.call(items, d => d.open);
+        toggleBtn.setAttribute("aria-expanded", String(allOpen));
+      }
+
+      function toggleAll() {
+        const expand = toggleBtn.getAttribute("aria-expanded") !== "true";
+        acc.querySelectorAll(":scope > details").forEach(d => { d.open = expand; });
+        syncState();
+      }
+
+      if (Object.hasOwn(HTMLButtonElement.prototype, "commandForElement")) {
+        document.addEventListener("command", (e) => {
+          if (e.command === "--toggle-all" && e.target === acc) toggleAll();
+        }, { capture: true });
+      } else {
+        toggleBtn.addEventListener("click", toggleAll);
+      }
+
+      acc.addEventListener("toggle", (e) => {
+        if (e.target.matches("#sec-6 > details")) syncState();
+      }, { capture: true });
+      syncState();
+    })();
+
+    // 3. GPU Per-Shot Cost Calculator
+    (function initGpuCalc() {
+      const rateEl = document.getElementById("gpu-rate");
+      const secEl = document.getElementById("gpu-sec");
+      const shotsEl = document.getElementById("gpu-shots");
+      const roundsEl = document.getElementById("gpu-rounds");
+      const outShot = document.getElementById("res-per-shot");
+      const outRound = document.getElementById("res-per-round");
+      const outTotal = document.getElementById("res-total");
+      const outMins = document.getElementById("res-mins");
+
+      function calc() {
+        const rate = Math.max(0, parseFloat(rateEl.value) || 0);
+        const sec = Math.max(1, parseFloat(secEl.value) || 1);
+        const shots = Math.max(1, parseInt(shotsEl.value, 10) || 1);
+        const rounds = Math.max(1, parseInt(roundsEl.value, 10) || 1);
+
+        const perShot = (rate * sec) / 3600;
+        const perRound = perShot * shots;
+        const total = perRound * rounds;
+        const mins = (sec * shots * rounds) / 60;
+
+        outShot.textContent = perShot.toFixed(2);
+        outRound.textContent = perRound.toFixed(2);
+        outTotal.textContent = total.toFixed(2);
+        outMins.textContent = mins.toFixed(1);
+      }
+
+      [rateEl, secEl, shotsEl, roundsEl].forEach(el => el.addEventListener("input", calc));
+      document.querySelectorAll(".gpu-preset").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".gpu-preset").forEach(b => b.classList.remove("btn-primary"));
+          btn.classList.add("btn-primary");
+          rateEl.value = btn.dataset.rate;
+          secEl.value = btn.dataset.sec;
+          calc();
+        });
+      });
+      calc();
+    })();
+
+    // 4. First-Frame Prompt Linter
+    (function initPromptLinter() {
+      const input = document.getElementById("prompt-lint-input");
+      const list = document.getElementById("lint-results");
+
+      const badSample = "35歲普通長相女老師，有細紋與小瑕疵，8K超寫實大師傑作，完美構圖，無瑕肌膚金色逆光，教室裡有一群人正在上課。";
+      const goodSample = "35歲好看的台灣女老師，濃眉、左眼下一顆小黑痣、眉尾一道很淡的舊疤；左邊窗戶自然日光斜照臉側，右手握著粉筆盒，講桌旁放著保溫杯與翻開的點名單；畫面僅限1人入鏡，背後是貼近的水泥教室牆面，畫面中不要自己加任何字。";
+
+      const banned = [
+        { k: ["超寫實", "8K", "大師傑作", "完美構圖", "無瑕肌膚"], msg: "偵測到廣告假感關鍵字，極易畫出商業假臉、金光或亂加標語，請全數刪除。" },
+        { k: ["普通長相", "細紋", "小瑕疵"], msg: "偵測到老化地雷詞（「普通長相 / 細紋 / 小瑕疵」），建議改寫「好看＋年齡＋3~5 項具體特徵」。" },
+        { k: ["人群", "一群人"], msg: "偵測到「人群 / 一群人」，AI 會直接讓一群路人衝進背景，請改寫並限定入鏡人數。" }
+      ];
+
+      function lint() {
+        const val = (input.value || "").trim();
+        list.innerHTML = "";
+        if (!val) {
+          list.innerHTML = '<li class="lint-warn">⚠️ 尚未輸入提示詞：可點擊右上角範例按鈕測試診斷效果。</li>';
+          return;
+        }
+
+        let hasError = false;
+        banned.forEach(rule => {
+          const hits = rule.k.filter(w => val.toLowerCase().includes(w.toLowerCase()));
+          if (hits.length) {
+            hasError = true;
+            const li = document.createElement("li");
+            li.className = "lint-bad";
+            li.textContent = "❌ 踩雷（" + hits.join("、") + "）：" + rule.msg;
+            list.appendChild(li);
+          }
+        });
+
+        const checks = [
+          { re: /(光|窗|燈|日照)/, ok: "✅ 已指定光源方向/位置。", warn: "⚠️ 建議補上「單一光源位置」（例如：左邊窗戶自然日光）。" },
+          { re: /(手|握|拿|抓|端|捧|扶)/, ok: "✅ 已寫明手部動作/持握物品。", warn: "⚠️ 建議寫出人物「手在做什麼」（最好握著具體物品）。" },
+          { re: /(桌|杯|書|袋|筆|雜物|紙|盒|電腦|手機)/, ok: "✅ 已包含日常環境雜物細節。", warn: "⚠️ 建議放入「桌上或環境日常雜物」，增加生活真人感。" },
+          { re: /(不要.*字|禁止.*字|顯示「|顯示")/, ok: "✅ 已明確控管畫面文字規則。", warn: "⚠️ 建議在結尾加上「畫面中不要自己加任何字」（若要字請逐字寫進描述）。" }
+        ];
+
+        checks.forEach(c => {
+          const pass = c.re.test(val);
+          const li = document.createElement("li");
+          li.className = pass ? "lint-ok" : "lint-warn";
+          li.textContent = pass ? c.ok : c.warn;
+          list.appendChild(li);
+        });
+
+        if (!hasError && checks.every(c => c.re.test(val))) {
+          const li = document.createElement("li");
+          li.className = "lint-ok";
+          li.textContent = "🎉 全部通過首幀四卡核心檢查！建議先試做 2~3 鏡驗風格再量產。";
+          list.prepend(li);
+        }
+      }
+
+      document.getElementById("btn-sample-bad").addEventListener("click", () => { input.value = badSample; lint(); });
+      document.getElementById("btn-sample-good").addEventListener("click", () => { input.value = goodSample; lint(); });
+      input.addEventListener("input", lint);
+      input.value = goodSample;
+      lint();
+    })();
+
+    // 5. Sixth-Stage Review Checklist
+    (function initReviewChecklist() {
+      const chks = Array.from(document.querySelectorAll(".review-chk"));
+      const banner = document.getElementById("review-status");
+      function update() {
+        const done = chks.filter(c => c.checked).length;
+        if (done === chks.length) {
+          banner.className = "callout callout-ok no-print";
+          banner.textContent = "✅ 本鏡已通過全部 5 項逐秒審片標準（" + done + " / " + chks.length + "），可安心進入第七關剪接！";
+        } else {
+          banner.className = "callout callout-warn no-print";
+          banner.textContent = "⏳ 審片進度：" + done + " / " + chks.length + " 項已確認（任一項不合格請退件重做或先回第三關改首幀圖）";
+        }
+      }
+      chks.forEach(c => c.addEventListener("change", update));
+      update();
+    })();
+
+    // 6. Offline-Safe Copy Buttons
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const target = document.getElementById(btn.dataset.target);
+        if (!target) return;
+        const text = target.textContent;
+        const orig = btn.textContent;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          btn.textContent = "✅ 已複製";
+        } catch (_) {
+          btn.textContent = "複製失敗";
+        }
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+
+    // 7. Instant Search & Filter across sections
+    (function initSearch() {
+      const input = document.getElementById("doc-search");
+      const sections = Array.from(document.querySelectorAll(".searchable"));
+      input.addEventListener("input", () => {
+        const q = input.value.trim().toLowerCase();
+        sections.forEach(sec => {
+          sec.classList.remove("search-hit");
+          if (!q) {
+            sec.classList.remove("hidden-by-filter");
+            return;
+          }
+          const matched = sec.textContent.toLowerCase().includes(q);
+          sec.classList.toggle("hidden-by-filter", !matched);
+          if (matched) {
+            sec.classList.add("search-hit");
+            sec.querySelectorAll("details").forEach(d => {
+              if (d.textContent.toLowerCase().includes(q)) d.open = true;
+            });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
