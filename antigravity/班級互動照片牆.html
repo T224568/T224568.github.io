@@ -7084,15 +7084,66 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
         };
     }
 
-    async function fsGetClassroomState(classroom) {
+    function stripAwardImages(awardsInput) {
+        let obj = awardsInput;
+        if (typeof obj === 'string') {
+            try { obj = JSON.parse(obj); } catch (_) { return {}; }
+        }
+        if (!obj || typeof obj !== 'object') return {};
+        const cleaned = Object.assign({}, obj);
+        for (const key of ['popular', 'popular_pet', 'funny', 'ai_fav']) {
+            if (Array.isArray(cleaned[key])) {
+                cleaned[key] = cleaned[key].map(item => ({
+                    id: item.id,
+                    name: item.name,
+                    votes: item.votes || 0
+                }));
+            }
+        }
+        return cleaned;
+    }
+
+    async function hydrateAwardImages(awardsObj) {
+        if (!awardsObj || typeof awardsObj !== 'object') return awardsObj;
+        const hydrated = Object.assign({}, awardsObj);
+        for (const key of ['popular', 'popular_pet', 'funny', 'ai_fav']) {
+            if (!Array.isArray(hydrated[key])) continue;
+            hydrated[key] = await Promise.all(hydrated[key].map(async item => {
+                if (!item || !item.id) return item;
+                if (item.image && typeof item.image === 'string' && item.image.startsWith('data:')) {
+                    window.__PHOTO_DATA_MAP[item.id] = item.image;
+                    return item;
+                }
+                let img = window.__PHOTO_DATA_MAP[item.id] || '';
+                if (!img) {
+                    try {
+                        const docRes = await nativeFetch(`${FIRESTORE_BASE}/class_photo_wall_photos/photo_${item.id}`);
+                        if (docRes.ok) {
+                            const doc = await docRes.json();
+                            const p = parseFsPhotoDoc(doc);
+                            if (p && p.photo_base64) img = p.photo_base64;
+                        }
+                    } catch (_) {}
+                }
+                return Object.assign({}, item, { image: img });
+            }));
+        }
+        return hydrated;
+    }
+
+    async function fsGetClassroomState(classroom, options = {}) {
         try {
-            const r = await nativeFetch(`${FIRESTORE_BASE}/class_photo_wall/state_${classroom}?t=${Date.now()}`);
+            const onlyVoting = Boolean(options && options.onlyVoting);
+            const url = onlyVoting
+                ? `${FIRESTORE_BASE}/class_photo_wall/state_${classroom}?mask.fieldPaths=votingActive`
+                : `${FIRESTORE_BASE}/class_photo_wall/state_${classroom}`;
+            const r = await nativeFetch(url, { cache: 'no-store' });
             if (!r.ok) return { votingActive: false, aiAwardsJson: '' };
             const doc = await r.json();
             const f = doc.fields || {};
             return {
                 votingActive: Boolean(fsVal(f.votingActive)),
-                aiAwardsJson: fsVal(f.aiAwardsJson) || ''
+                aiAwardsJson: onlyVoting ? '' : (fsVal(f.aiAwardsJson) || '')
             };
         } catch (e) {
             return { votingActive: false, aiAwardsJson: '' };
@@ -7102,10 +7153,17 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
     async function fsSetClassroomState(classroom, patchObj) {
         const current = await fsGetClassroomState(classroom);
         const merged = Object.assign({}, current, patchObj);
+        let safeAiAwardsJson = String(merged.aiAwardsJson || '');
+        if (safeAiAwardsJson) {
+            try {
+                const parsed = JSON.parse(safeAiAwardsJson);
+                safeAiAwardsJson = JSON.stringify(stripAwardImages(parsed));
+            } catch (_) {}
+        }
         const body = {
             fields: {
                 votingActive: { booleanValue: Boolean(merged.votingActive) },
-                aiAwardsJson: { stringValue: String(merged.aiAwardsJson || '') },
+                aiAwardsJson: { stringValue: safeAiAwardsJson },
                 updatedAt: { stringValue: new Date().toISOString() }
             }
         };
@@ -7114,6 +7172,7 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(body)
         });
+        merged.aiAwardsJson = safeAiAwardsJson;
         return merged;
     }
 
@@ -7382,7 +7441,7 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
                 const courseIdParam = urlObj.searchParams.get('course_id');
                 const targetCourseId = courseIdParam ? Number(courseIdParam) : 0;
                 const [state, photos] = await Promise.all([
-                    fsGetClassroomState(CLASSROOM),
+                    fsGetClassroomState(CLASSROOM, { onlyVoting: true }),
                     fsQueryPhotosByCourse(CLASSROOM, targetCourseId)
                 ]);
                 return jsonResponse({
@@ -7407,7 +7466,7 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
 
             // 8. 學生投票 (使用 Firestore Server-side Atomic Increment)
             if (pathname === '/api/vote') {
-                const state = await fsGetClassroomState(CLASSROOM);
+                const state = await fsGetClassroomState(CLASSROOM, { onlyVoting: true });
                 if (!state.votingActive) {
                     return jsonResponse({ success: false, message: '目前投票尚未開放或已結束喔！' });
                 }
@@ -7418,7 +7477,7 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
                 }
                 const writes = voteIds.map(id => ({
                     transform: {
-                        document: `projects/jktai1st/databases/wordcloud-db/documents/class_photo_wall_photos/photo_${id}`,
+                        document: `projects/${currentFS.project}/databases/${currentFS.database}/documents/class_photo_wall_photos/photo_${id}`,
                         fieldTransforms: [
                             {
                                 fieldPath: 'votes',
@@ -7457,7 +7516,7 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
                 }
                 const photos = await fsQueryPhotosByCourse(CLASSROOM, 0);
                 const awards = computeAIAwardsForPhotos(photos);
-                await fsSetClassroomState(CLASSROOM, { aiAwardsJson: JSON.stringify(awards) });
+                await fsSetClassroomState(CLASSROOM, { aiAwardsJson: JSON.stringify(stripAwardImages(awards)) });
                 return jsonResponse({ success: true, awards });
             }
 
@@ -7501,7 +7560,9 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
                 if (!awards || (!awards.funny?.length && !awards.ai_fav?.length)) {
                     const photos = await fsQueryPhotosByCourse(CLASSROOM, 0);
                     awards = computeAIAwardsForPhotos(photos);
-                    await fsSetClassroomState(CLASSROOM, { aiAwardsJson: JSON.stringify(awards) });
+                    await fsSetClassroomState(CLASSROOM, { aiAwardsJson: JSON.stringify(stripAwardImages(awards)) });
+                } else {
+                    awards = await hydrateAwardImages(awards);
                 }
                 return jsonResponse({ success: true, ai_failed: false, awards });
             }
@@ -7531,7 +7592,7 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
                         id: { integerValue: String(courseId) },
                         classroom: { stringValue: CLASSROOM },
                         name: { stringValue: courseName },
-                        awards_data: { stringValue: JSON.stringify(bodyObj.awardsData || {}) },
+                        awards_data: { stringValue: JSON.stringify(stripAwardImages(bodyObj.awardsData || {})) },
                         created_at: { stringValue: createdAt }
                     }
                 };
@@ -12587,8 +12648,9 @@ ${heroJourneyPlan}
 
     function setupSSEConnection() {
         async function pollVoteStatus() {
+            if (document.hidden) return;
             try {
-                const state = await fsGetClassroomState(CLASSROOM);
+                const state = await fsGetClassroomState(CLASSROOM, { onlyVoting: true });
                 const newStatus = Boolean(state.votingActive);
                 if (isVotingActive !== newStatus) {
                     isVotingActive = newStatus;
@@ -12609,7 +12671,10 @@ ${heroJourneyPlan}
             } catch (_) {}
         }
         pollVoteStatus();
-        setInterval(pollVoteStatus, 4000);
+        setInterval(pollVoteStatus, 15000);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) pollVoteStatus();
+        });
     }
 
     // 🌟 老虎機防刷新記憶功能
