@@ -6898,14 +6898,14 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
     const CLASSROOM = new URLSearchParams(window.location.search).get('classroom') === 'teacher2' ? 'teacher2' : 'teacher1';
 
     // =========================================================================
-    // 🌟 雲端即時資料庫引擎 (Firebase Firestore: 多老師獨立專案隔離架構)
-    // teacher1: jktai1st (wordcloud-db)
-    // teacher2: jktai-teacher2 或自訂專案 (獨立全新 1 GiB 配額)
+    // 🌟 雲端即時資料庫引擎 (Firebase Firestore: (default) 免費額度＋班級欄位隔離)
+    // teacher1 & teacher2 共用 jktai-teacher2 / (default) (asia-east1 台灣機房)，
+    // 透過 classroom 欄位與 state_${classroom} 文件完全隔離，並享有每日/每月免費額度
     // =========================================================================
     const FIRESTORE_CONFIG = {
         teacher1: {
-            project: "jktai1st",
-            database: "wordcloud-db"
+            project: new URLSearchParams(window.location.search).get('fs_project') || "jktai-teacher2",
+            database: new URLSearchParams(window.location.search).get('fs_db') || "(default)"
         },
         teacher2: {
             project: new URLSearchParams(window.location.search).get('fs_project') || "jktai-teacher2",
@@ -7251,7 +7251,7 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
         for (const item of arr) {
             if (item.document) {
                 const c = parseFsCourseDoc(item.document);
-                if (c) list.push(c);
+                if (c && c.classroom === classroom) list.push(c);
             }
         }
         list.sort((a, b) => b.id - a.id);
