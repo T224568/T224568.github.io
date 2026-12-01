@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>🎬 AI 微電影影院 & 分鏡典藏館 | Cloudflare R2 1080p 雲端串流</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background: radial-gradient(circle at 18% 12%, #1e1b3a 0%, #0a0e17 48%, #04070d 100%);
+      color: #f1f5f9;
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(3rem + env(safe-area-inset-bottom));
+    }
+    .serif-title { font-family: 'Noto Serif TC', serif; }
+    .glass {
+      background: rgba(13, 19, 34, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card {
+      background: rgba(18, 26, 46, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 158, 11, 0.5);
+      box-shadow: 0 18px 36px -12px rgba(245, 158, 11, 0.25);
+    }
+    .glass-card.active-movie {
+      border-color: rgba(251, 191, 36, 0.85);
+      box-shadow: 0 0 30px -6px rgba(251, 191, 36, 0.35);
+    }
+    .scene-row {
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .scene-row:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(251, 191, 36, 0.4);
+    }
+    .scene-row.is-current {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.7);
+    }
+    .tab-btn.active {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+    .cat-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 18px -4px rgba(245, 158, 11, 0.45);
+    }
+    dialog#lightbox {
+      background: transparent;
+      max-width: min(94vw, 960px);
+      max-height: 92vh;
+      padding: 0;
+      border: none;
+      margin: auto;
+      overflow: visible;
+    }
+    dialog#lightbox::backdrop {
+      background: rgba(3, 7, 18, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(245, 158, 11, 0.5); }
+  </style>
+</head>
+<body class="min-h-screen custom-scroll">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 glass border-b border-slate-800/80 px-4 lg:px-8 py-3.5">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3.5">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-500 via-orange-500 to-rose-600 flex items-center justify-center text-white shadow-lg shadow-amber-500/25 flex-shrink-0">
+          <i class="fa-solid fa-film text-xl"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight text-white flex items-center gap-2 flex-wrap">
+            <span>AI 微電影影院 & 分鏡典藏館</span>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono border border-amber-500/30">R2 1080p 跨裝置串流</span>
+          </h1>
+          <p class="text-xs text-slate-400">Google Flow Omni 1.2 Flash × Concat MCP｜首尾幀分鏡對照、三視圖定妝照與繁中字幕成片整合瀏覽</p>
+        </div>
+      </div>
+
+      <!-- Metrics & Cross-Site Links -->
+      <div class="flex items-center gap-2 flex-wrap text-xs">
+        <div class="px-2.5 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/60 flex items-center gap-1.5">
+          <span class="text-slate-400">微電影</span>
+          <span class="font-bold text-amber-400" id="stat-movies">2</span>
+        </div>
+        <div class="px-2.5 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/60 flex items-center gap-1.5">
+          <span class="text-slate-400">總時長</span>
+          <span class="font-bold text-sky-400" id="stat-duration">01:32</span>
+        </div>
+        <div class="px-2.5 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/60 flex items-center gap-1.5">
+          <span class="text-slate-400">劇照定妝</span>
+          <span class="font-bold text-emerald-400" id="stat-stills">28 張</span>
+        </div>
+        <a href="https://fun.jktai123.com/all_html.html" class="px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium flex items-center gap-1.5 transition-all">
+          <i class="fa-solid fa-house"></i>
+          <span>總目錄</span>
+        </a>
+        <a href="https://fun.jktai123.com/antigravity/mp3_list.html" class="px-3 py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/30 font-medium flex items-center gap-1.5 transition-all">
+          <i class="fa-solid fa-compact-disc"></i>
+          <span>MP3 歌詞館</span>
+        </a>
+        <a href="https://fun.jktai123.com/antigravity/ig_list.html" class="px-3 py-1.5 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 border border-pink-500/30 font-medium flex items-center gap-1.5 transition-all">
+          <i class="fa-brands fa-instagram"></i>
+          <span>IG 素材庫</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 lg:px-8 mt-6 space-y-8">
+
+    <!-- Filter & Search Bar -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 custom-scroll text-xs" id="category-tabs">
+        <button class="cat-btn active px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-200 font-medium flex items-center gap-1.5 flex-shrink-0 transition-all" data-cat="all">
+          <i class="fa-solid fa-clapperboard"></i><span>全部作品</span>
+        </button>
+        <button class="cat-btn px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:text-white font-medium flex items-center gap-1.5 flex-shrink-0 transition-all" data-cat="family">
+          <i class="fa-solid fa-heart text-rose-400"></i><span>溫馨親情</span>
+        </button>
+        <button class="cat-btn px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:text-white font-medium flex items-center gap-1.5 flex-shrink-0 transition-all" data-cat="epic">
+          <i class="fa-solid fa-scroll text-teal-400"></i><span>聖經史詩</span>
+        </button>
+      </div>
+
+      <div class="relative w-full sm:w-72">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+        <input id="search-input" type="search" placeholder="搜尋片名、劇情、台詞..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500/70" />
+      </div>
+    </section>
+
+    <!-- Featured Cinema Theater (Active Movie Showcase) -->
+    <section id="cinema-section" class="glass rounded-3xl p-4 sm:p-6 shadow-2xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column: 9:16 Video Player -->
+        <div class="lg:col-span-4 flex flex-col items-center">
+          <div class="w-full max-w-[360px] bg-slate-950/90 rounded-2xl p-2.5 border border-slate-800 shadow-2xl">
+            <div class="relative rounded-xl overflow-hidden bg-black aspect-[9/16]">
+              <video id="theater-video" class="w-full h-full object-contain" controls playsinline webkit-playsinline preload="metadata"></video>
+            </div>
+
+            <!-- Player Controls & Volume 15% Indicator -->
+            <div class="mt-3 px-1.5 space-y-2.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-amber-300 font-medium flex items-center gap-1.5">
+                  <i class="fa-solid fa-volume-low"></i>
+                  <span>預設音量 <strong id="vol-label">15%</strong></span>
+                </span>
+                <label class="flex items-center gap-1.5 text-slate-300 cursor-pointer select-none">
+                  <input id="auto-next" type="checkbox" checked class="accent-amber-500 rounded" />
+                  <span>自動連播下一部</span>
+                </label>
+              </div>
+              <input id="vol-slider" type="range" min="0" max="100" value="15" class="w-full accent-amber-400 h-1.5 bg-slate-800 rounded-lg cursor-pointer" aria-label="音量調整" />
+
+              <div class="grid grid-cols-3 gap-2 pt-1 text-[11px]">
+                <a id="btn-download-mp4" href="#" download class="py-1.5 px-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 text-center font-medium transition-all flex items-center justify-center gap-1">
+                  <i class="fa-solid fa-download"></i><span>MP4</span>
+                </a>
+                <a id="btn-download-srt" href="#" download class="py-1.5 px-2 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-200 text-center font-medium transition-all flex items-center justify-center gap-1">
+                  <i class="fa-solid fa-closed-captioning"></i><span>SRT</span>
+                </a>
+                <a id="btn-open-page" href="#" class="py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-center font-medium transition-all flex items-center justify-center gap-1">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i><span>專頁</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Metadata, Tabs (Storyboard / Characters / Specs) -->
+        <div class="lg:col-span-8 flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-slate-800/90 pb-4">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap mb-1.5">
+                <span id="active-badge" class="text-[11px] px-2.5 py-0.5 rounded-full font-medium border"></span>
+                <span id="active-date" class="text-xs text-slate-400 font-mono"></span>
+                <span id="active-specs" class="text-xs text-slate-400"></span>
+              </div>
+              <h2 id="active-title" class="serif-title text-2xl sm:text-3xl font-bold text-white tracking-wide"></h2>
+              <p id="active-summary" class="text-sm text-slate-300 mt-1.5 leading-relaxed"></p>
+            </div>
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <button id="btn-prev-movie" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 transition-all">
+                <i class="fa-solid fa-backward-step mr-1"></i>上一部
+              </button>
+              <button id="btn-next-movie" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 transition-all">
+                下一部<i class="fa-solid fa-forward-step ml-1"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Detail Tabs -->
+          <div class="flex items-center gap-2 flex-wrap text-xs">
+            <button class="tab-btn active px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-900/60 text-slate-300 font-medium transition-all" data-tab="storyboard">
+              <i class="fa-solid fa-photo-film mr-1.5"></i>首尾幀分鏡 & 台詞跳轉
+            </button>
+            <button class="tab-btn px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-900/60 text-slate-300 font-medium transition-all" data-tab="characters">
+              <i class="fa-solid fa-users-viewfinder mr-1.5"></i>角色定妝照 & 海報
+            </button>
+            <button class="tab-btn px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-900/60 text-slate-300 font-medium transition-all" data-tab="clips">
+              <i class="fa-solid fa-scissors mr-1.5"></i>五段原片素材 (v01~v05)
+            </button>
+          </div>
+
+          <!-- Tab Content Panels -->
+          <div id="tab-storyboard" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1 custom-scroll"></div>
+          <div id="tab-characters" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+          <div id="tab-clips" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All AI Movies Grid -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="serif-title text-xl font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-layer-group text-amber-400"></i>
+          <span>典藏微電影清單</span>
+          <span class="text-xs font-sans font-normal text-slate-400" id="grid-count"></span>
+        </h3>
+        <span class="text-xs text-slate-400">點擊海報切換上方影院播放</span>
+      </div>
+
+      <div id="movies-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    </section>
+
+  </main>
+
+  <!-- Native Dialog Lightbox for High-Res Stills -->
+  <dialog id="lightbox" aria-label="高畫質劇照預覽">
+    <div class="relative bg-slate-950/95 border border-slate-700/80 rounded-2xl p-3 shadow-2xl flex flex-col items-center">
+      <div class="w-full flex items-center justify-between gap-4 pb-2 px-1 text-xs text-slate-300">
+        <span id="lightbox-caption" class="font-medium truncate"></span>
+        <button id="lightbox-close" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center flex-shrink-0" aria-label="關閉預覽">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="relative flex items-center justify-center">
+        <button id="lightbox-prev" class="absolute left-2 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-black/85 text-white border border-white/15 flex items-center justify-center" aria-label="上一張">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="" class="max-h-[78vh] max-w-[86vw] object-contain rounded-xl" />
+        <button id="lightbox-next" class="absolute right-2 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-black/85 text-white border border-white/15 flex items-center justify-center" aria-label="下一張">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const R2_BASE = "https://media.jktai123.com/ai_movies/";
+
+    const MOVIES = [
+      {
+        id: "revelation_fourth_seal",
+        title: "《啟示錄第四印：灰馬騎士與陰間》",
+        subtitle: "啟示錄 6:8｜黑暗史詩聖經微電影",
+        category: "epic",
+        categoryLabel: "聖經史詩",
+        badgeClass: "bg-teal-500/20 text-teal-300 border-teal-500/35",
+        date: "2026-12-01",
+        duration: "00:46",
+        durationSec: 46.2,
+        size: "48 MB",
+        specs: "1080×1920・30fps・繁中字幕・15% 配樂",
+        standaloneUrl: "https://fun.jktai123.com/antigravity/%E5%95%9F%E7%A4%BA%E9%8C%84%E7%AC%AC%E5%9B%9B%E5%8D%B0_%E7%81%B0%E9%A6%AC%E9%A8%8E%E5%A3%AB%E8%88%87%E9%99%B0%E9%96%93_%E5%BE%AE%E9%9B%BB%E5%BD%B1%E5%B1%95%E7%A4%BA.html",
+        summary: "改編自《啟示錄》第六章第八節：當第四印揭開，灰馬騎士「死亡」踏碎焦土現身，陰間緊隨其後，以戰爭、饑荒、瘟疫與地上野獸行過四分之一大地；最終於黑雲之上破出一道聖潔天光，提醒世人警醒回轉。",
+        characters: [
+          { file: "char_1.jpg", label: "定妝照：灰馬騎士「死亡」" },
+          { file: "char_2.jpg", label: "定妝照：灰馬與陰間黑影" },
+          { file: "cover.jpg", label: "片頭封面 (00:00-00:03)" },
+          { file: "outro.jpg", label: "片尾封底 (00:43-00:46)" }
+        ],
+        scenes: [
+          {
+            code: "v01", start: 3.0, end: 11.04,
+            title: "第四印揭開・灰馬現身",
+            frames: ["p01-1.jpg", "p01-2.jpg"],
+            script: "旁白：「我一看，看見一匹灰色的馬；那騎馬的名叫『死亡』。」"
+          },
+          {
+            code: "v02", start: 11.04, end: 19.08,
+            title: "陰間緊跟著他",
+            frames: ["p02-1.jpg", "p02-2.jpg"],
+            script: "旁白：「陰間緊跟著他。他們得了權，管轄四分之一的土地……」"
+          },
+          {
+            code: "v03", start: 19.08, end: 27.12,
+            title: "刀劍戰爭與大地饑荒",
+            frames: ["p03-1.jpg", "p03-2.jpg"],
+            script: "旁白：「要用刀劍、戰爭與飢荒，奪去地上的太平與糧食……」"
+          },
+          {
+            code: "v04", start: 27.12, end: 35.17,
+            title: "瘟疫毒霧與地上野獸",
+            frames: ["p04-1.jpg", "p04-2.jpg"],
+            script: "旁白：「更要用致命的瘟疫，和地上的野獸，施行末後的審判。」"
+          },
+          {
+            code: "v05", start: 35.17, end: 43.21,
+            title: "末世警鐘・生命之光",
+            frames: ["p05-1.jpg", "p05-2.jpg"],
+            script: "旁白：「當第四印揭開，灰馬與陰間行過大地——願世人在警醒中回轉，尋求那勝過死亡的生命之光。」"
+          }
+        ]
+      },
+      {
+        id: "mama_hair_salon",
+        title: "《媽媽的燙髮院—換我為您梳頭》",
+        subtitle: "台灣懷舊親情微電影",
+        category: "family",
+        categoryLabel: "溫馨親情",
+        badgeClass: "bg-rose-500/20 text-rose-300 border-rose-500/35",
+        date: "2026-12-01",
+        duration: "00:46",
+        durationSec: 46.2,
+        size: "43 MB",
+        specs: "1080×1920・30fps・繁中字幕・15% 配樂",
+        standaloneUrl: "https://fun.jktai123.com/antigravity/%E5%AA%BD%E5%AA%BD%E7%9A%84%E7%87%99%E9%AB%AE%E9%99%A2_%E5%BE%AE%E9%9B%BB%E5%BD%B1%E5%B1%95%E7%A4%BA.html",
+        summary: "昏黃溫暖的台灣 90 年代傳統家庭式燙髮院裡，一輩子幫無數人變漂亮的媽媽，手早已因長年碰藥水而粗糙長繭。夜晚打烊後，返鄉的女兒悄悄走進店裡，第一次讓站在洗頭椅旁三十年的媽媽躺下來休息。",
+        characters: [
+          { file: "char_1.jpg", label: "定妝照：媽媽 (美秀)" },
+          { file: "char_2.jpg", label: "定妝照：女兒 (小芸)" },
+          { file: "cover.jpg", label: "片頭封面 (00:00-00:03)" },
+          { file: "outro.jpg", label: "片尾封底 (00:43-00:46)" }
+        ],
+        scenes: [
+          {
+            code: "v01", start: 3.0, end: 11.04,
+            title: "歲月的剪刀",
+            frames: ["p01-1.jpg", "p01-2.jpg"],
+            script: "旁白：「小時候，媽媽的燙髮院總是飄著藥水味；那雙幫無數人變漂亮的手，卻在歲月裡慢慢長滿了繭。」"
+          },
+          {
+            code: "v02", start: 11.04, end: 19.08,
+            title: "打烊後的疲憊",
+            frames: ["p02-1.jpg", "p02-2.jpg"],
+            script: "對白：「小芸？妳怎麼回來了也不先講一聲，媽手粗、還有藥水味啦……」「媽，今天不接客人了，換我幫您服務。」"
+          },
+          {
+            code: "v03", start: 19.08, end: 27.12,
+            title: "換我幫您洗頭",
+            frames: ["p03-1.jpg", "p03-2.jpg"],
+            script: "對白：「媽，水溫還可以嗎？這張椅子您站了三十年，今天終於換您躺下來休息了。」"
+          },
+          {
+            code: "v04", start: 27.12, end: 35.17,
+            title: "鏡中的銀絲與淚光",
+            frames: ["p04-1.jpg", "p04-2.jpg"],
+            script: "對白：「媽幫人燙了一輩子的頭髮，都忘了自己有多久沒好好整理了……謝謝妳，我的寶貝女兒。」"
+          },
+          {
+            code: "v05", start: 35.17, end: 43.21,
+            title: "最美的髮型",
+            frames: ["p05-1.jpg", "p05-2.jpg"],
+            script: "旁白：「原來全世界最美的髮型，不在時尚雜誌裡，而在媽媽為我們付出了一輩子的白髮裡。」"
+          }
+        ]
+      }
+    ];
+
+    let activeIndex = 0;
+    let currentCat = "all";
+    let currentQuery = "";
+    let lightboxItems = [];
+    let lightboxIdx = 0;
+    let userVolume = 0.15;
+
+    const videoEl = document.getElementById("theater-video");
+    const volSlider = document.getElementById("vol-slider");
+    const volLabel = document.getElementById("vol-label");
+    const autoNextEl = document.getElementById("auto-next");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+
+    function assetUrl(movieId, filename) {
+      return `${R2_BASE}${movieId}/${filename}`;
+    }
+
+    function fmtTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function applyVolume(v) {
+      userVolume = v;
+      videoEl.volume = v;
+      volSlider.value = Math.round(v * 100);
+      volLabel.textContent = `${Math.round(v * 100)}%`;
+    }
+
+    function openLightbox(items, idx) {
+      lightboxItems = items;
+      lightboxIdx = idx;
+      renderLightbox();
+      if (typeof lightbox.showModal === "function") {
+        lightbox.showModal();
+      }
+    }
+
+    function renderLightbox() {
+      const item = lightboxItems[lightboxIdx];
+      if (!item) return;
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.caption;
+      lightboxCaption.textContent = `${item.caption} (${lightboxIdx + 1} / ${lightboxItems.length})`;
+    }
+
+    function loadMovie(index, autoplay = false) {
+      activeIndex = (index + MOVIES.length) % MOVIES.length;
+      const m = MOVIES[activeIndex];
+
+      // Update video source & enforce 15% default volume
+      videoEl.pause();
+      videoEl.poster = assetUrl(m.id, "cover.jpg");
+      videoEl.src = assetUrl(m.id, "movie.mp4");
+      videoEl.load();
+      videoEl.volume = userVolume;
+
+      if (autoplay) {
+        videoEl.play().catch(() => {});
+      }
+
+      // Update links & header metadata
+      document.getElementById("btn-download-mp4").href = assetUrl(m.id, "movie.mp4");
+      document.getElementById("btn-download-srt").href = assetUrl(m.id, "subtitles.srt");
+      document.getElementById("btn-open-page").href = m.standaloneUrl;
+
+      const badge = document.getElementById("active-badge");
+      badge.textContent = m.categoryLabel;
+      badge.className = `text-[11px] px-2.5 py-0.5 rounded-full font-medium border ${m.badgeClass}`;
+
+      document.getElementById("active-date").textContent = m.date;
+      document.getElementById("active-specs").textContent = `${m.duration}・${m.size}・${m.specs}`;
+      document.getElementById("active-title").textContent = m.title;
+      document.getElementById("active-summary").textContent = m.summary;
+
+      // Build all stills list for lightbox navigation
+      const allStills = [
+        ...m.characters.map(c => ({ src: assetUrl(m.id, c.file), caption: `${m.title} — ${c.label}` })),
+        ...m.scenes.flatMap(s => [
+          { src: assetUrl(m.id, s.frames[0]), caption: `${s.code} ${s.title}｜首幀 (${s.frames[0].replace(".jpg","")})` },
+          { src: assetUrl(m.id, s.frames[1]), caption: `${s.code} ${s.title}｜尾幀 (${s.frames[1].replace(".jpg","")})` }
+        ])
+      ];
+
+      // Render Storyboard Tab
+      const sbEl = document.getElementById("tab-storyboard");
+      sbEl.innerHTML = m.scenes.map((s, sIdx) => {
+        const stillBaseIdx = m.characters.length + sIdx * 2;
+        return `
+          <div class="scene-row rounded-2xl p-3 bg-slate-900/65 border border-slate-800/90 flex flex-col sm:flex-row gap-3 items-start sm:items-center cursor-pointer" data-start="${s.start}" data-end="${s.end}">
+            <div class="grid grid-cols-2 gap-1.5 w-32 flex-shrink-0">
+              <button type="button" class="still-thumb group relative rounded-lg overflow-hidden aspect-[9/16] bg-slate-950 border border-white/10" data-lb-idx="${stillBaseIdx}">
+                <img src="${assetUrl(m.id, s.frames[0])}" loading="lazy" alt="${s.frames[0]}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                <span class="absolute bottom-1 left-1 text-[9px] px-1 rounded bg-black/70 text-amber-200 font-mono">首幀</span>
+              </button>
+              <button type="button" class="still-thumb group relative rounded-lg overflow-hidden aspect-[9/16] bg-slate-950 border border-white/10" data-lb-idx="${stillBaseIdx + 1}">
+                <img src="${assetUrl(m.id, s.frames[1])}" loading="lazy" alt="${s.frames[1]}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                <span class="absolute bottom-1 left-1 text-[9px] px-1 rounded bg-black/70 text-sky-200 font-mono">尾幀</span>
+              </button>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap mb-1">
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30">${s.code}</span>
+                <span class="text-[11px] font-mono text-slate-400">${fmtTime(s.start)} – ${fmtTime(s.end)}</span>
+                <h4 class="text-sm font-bold text-white">${s.title}</h4>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">${s.script}</p>
+            </div>
+            <span class="text-[11px] text-amber-400/90 flex items-center gap-1 flex-shrink-0">
+              <i class="fa-solid fa-play"></i>跳轉
+            </span>
+          </div>
+        `;
+      }).join("");
+
+      sbEl.querySelectorAll(".scene-row").forEach(row => {
+        row.addEventListener("click", (e) => {
+          if (e.target.closest(".still-thumb")) return;
+          const t = parseFloat(row.dataset.start);
+          videoEl.currentTime = t;
+          videoEl.volume = userVolume;
+          videoEl.play().catch(() => {});
+        });
+      });
+      sbEl.querySelectorAll(".still-thumb").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openLightbox(allStills, parseInt(btn.dataset.lbIdx, 10));
+        });
+      });
+
+      // Render Characters Tab
+      const charEl = document.getElementById("tab-characters");
+      charEl.innerHTML = m.characters.map((c, idx) => `
+        <button type="button" class="char-thumb group text-left rounded-2xl overflow-hidden bg-slate-900/75 border border-slate-800 hover:border-amber-500/50 transition-all" data-lb-idx="${idx}">
+          <div class="aspect-[9/16] overflow-hidden bg-slate-950">
+            <img src="${assetUrl(m.id, c.file)}" loading="lazy" alt="${c.label}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-2.5 text-xs text-slate-200 font-medium text-center">${c.label}</div>
+        </button>
+      `).join("");
+      charEl.querySelectorAll(".char-thumb").forEach(btn => {
+        btn.addEventListener("click", () => openLightbox(allStills, parseInt(btn.dataset.lbIdx, 10)));
+      });
+
+      // Render Raw Clips Tab (v01~v05)
+      const clipsEl = document.getElementById("tab-clips");
+      clipsEl.innerHTML = m.scenes.map(s => `
+        <div class="rounded-2xl p-3 bg-slate-900/70 border border-slate-800 flex items-center gap-3">
+          <img src="${assetUrl(m.id, s.frames[0])}" loading="lazy" alt="${s.code}" class="w-12 aspect-[9/16] object-cover rounded-lg flex-shrink-0 border border-white/10" />
+          <div class="flex-1 min-w-0">
+            <div class="text-xs font-bold text-white truncate">${s.code}｜${s.title}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">8 秒原始首尾幀生成片段 (360p)</div>
+            <div class="flex items-center gap-2 mt-2">
+              <button type="button" class="play-raw-btn px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 text-[11px] border border-amber-500/30" data-clip-url="${assetUrl(m.id, s.code + '.mp4')}" data-poster="${assetUrl(m.id, s.frames[0])}">
+                <i class="fa-solid fa-play mr-1"></i>在影院預覽
+              </button>
+              <a href="${assetUrl(m.id, s.code + '.mp4')}" download="${m.id}_${s.code}.mp4" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] border border-slate-700">
+                <i class="fa-solid fa-download mr-1"></i>下載
+              </a>
+            </div>
+          </div>
+        </div>
+      `).join("");
+      clipsEl.querySelectorAll(".play-raw-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          videoEl.poster = btn.dataset.poster;
+          videoEl.src = btn.dataset.clipUrl;
+          videoEl.load();
+          videoEl.volume = userVolume;
+          videoEl.play().catch(() => {});
+        });
+      });
+
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("movies-grid");
+      const filtered = MOVIES.map((m, idx) => ({ m, idx })).filter(({ m }) => {
+        const catOk = currentCat === "all" || m.category === currentCat;
+        const q = currentQuery.trim().toLowerCase();
+        const text = `${m.title} ${m.subtitle} ${m.summary} ${m.scenes.map(s => s.title + s.script).join(" ")}`.toLowerCase();
+        return catOk && (!q || text.includes(q));
+      });
+
+      document.getElementById("grid-count").textContent = `（顯示 ${filtered.length} / ${MOVIES.length} 部）`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-sm">找不到符合條件的 AI 微電影作品</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(({ m, idx }) => {
+        const isActive = idx === activeIndex;
+        return `
+          <article class="glass-card ${isActive ? 'active-movie' : ''} rounded-2xl overflow-hidden flex flex-col cursor-pointer" data-movie-idx="${idx}">
+            <div class="relative aspect-[9/16] max-h-[380px] overflow-hidden bg-slate-950">
+              <img src="${assetUrl(m.id, 'cover.jpg')}" loading="lazy" alt="${m.title}" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+              <span class="absolute top-2.5 left-2.5 text-[11px] px-2.5 py-0.5 rounded-full font-medium border backdrop-blur-md ${m.badgeClass}">${m.categoryLabel}</span>
+              <span class="absolute top-2.5 right-2.5 text-[11px] px-2 py-0.5 rounded-md bg-black/70 text-slate-200 font-mono">${m.duration}</span>
+              ${isActive ? `<span class="absolute bottom-3 left-3 text-[11px] px-2.5 py-1 rounded-full bg-amber-500 text-slate-950 font-bold flex items-center gap-1"><i class="fa-solid fa-play"></i>正在影院播放</span>` : ``}
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <h4 class="serif-title text-base font-bold text-white leading-snug">${m.title}</h4>
+                <p class="text-xs text-slate-400 mt-1 line-clamp-2">${m.summary}</p>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-800/80">
+                <span class="font-mono">${m.date}・${m.size}</span>
+                <span class="text-amber-300 font-medium">立即觀看 <i class="fa-solid fa-chevron-right ml-0.5"></i></span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("article[data-movie-idx]").forEach(card => {
+        card.addEventListener("click", () => {
+          loadMovie(parseInt(card.dataset.movieIdx, 10), true);
+          document.getElementById("cinema-section").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
+
+    // Highlight active storyboard row while playing
+    videoEl.addEventListener("timeupdate", () => {
+      const t = videoEl.currentTime;
+      document.querySelectorAll("#tab-storyboard .scene-row").forEach(row => {
+        const s = parseFloat(row.dataset.start);
+        const e = parseFloat(row.dataset.end);
+        row.classList.toggle("is-current", t >= s && t < e);
+      });
+    });
+
+    videoEl.addEventListener("loadedmetadata", () => {
+      videoEl.volume = userVolume;
+    });
+
+    videoEl.addEventListener("volumechange", () => {
+      if (!videoEl.muted) {
+        userVolume = videoEl.volume;
+        volSlider.value = Math.round(userVolume * 100);
+        volLabel.textContent = `${Math.round(userVolume * 100)}%`;
+      }
+    });
+
+    videoEl.addEventListener("ended", () => {
+      if (autoNextEl.checked && MOVIES.length > 1) {
+        loadMovie(activeIndex + 1, true);
+      }
+    });
+
+    volSlider.addEventListener("input", () => {
+      applyVolume(parseInt(volSlider.value, 10) / 100);
+    });
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        ["storyboard", "characters", "clips"].forEach(name => {
+          document.getElementById(`tab-${name}`).classList.toggle("hidden", name !== target);
+        });
+      });
+    });
+
+    // Category filter & search
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        renderGrid();
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      currentQuery = e.target.value;
+      renderGrid();
+    });
+
+    document.getElementById("btn-prev-movie").addEventListener("click", () => loadMovie(activeIndex - 1, true));
+    document.getElementById("btn-next-movie").addEventListener("click", () => loadMovie(activeIndex + 1, true));
+
+    // Lightbox events
+    document.getElementById("lightbox-close").addEventListener("click", () => lightbox.close());
+    document.getElementById("lightbox-prev").addEventListener("click", () => {
+      lightboxIdx = (lightboxIdx - 1 + lightboxItems.length) % lightboxItems.length;
+      renderLightbox();
+    });
+    document.getElementById("lightbox-next").addEventListener("click", () => {
+      lightboxIdx = (lightboxIdx + 1) % lightboxItems.length;
+      renderLightbox();
+    });
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.open) return;
+      if (e.key === "ArrowLeft") document.getElementById("lightbox-prev").click();
+      if (e.key === "ArrowRight") document.getElementById("lightbox-next").click();
+    });
+
+    // Compute dynamic stats
+    const totalSec = MOVIES.reduce((acc, m) => acc + m.durationSec, 0);
+    const totalStills = MOVIES.reduce((acc, m) => acc + m.characters.length + m.scenes.length * 2, 0);
+    document.getElementById("stat-movies").textContent = MOVIES.length;
+    document.getElementById("stat-duration").textContent = fmtTime(totalSec);
+    document.getElementById("stat-stills").textContent = `${totalStills} 張`;
+
+    // Support URL hash or ?id= param to open a specific movie directly
+    const params = new URLSearchParams(window.location.search);
+    const reqId = params.get("id");
+    const initIdx = reqId ? Math.max(0, MOVIES.findIndex(m => m.id === reqId)) : 0;
+
+    applyVolume(0.15);
+    loadMovie(initIdx, false);
+  </script>
+</body>
+</html>

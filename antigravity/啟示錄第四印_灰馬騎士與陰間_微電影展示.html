@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>《啟示錄第四印：灰馬騎士與陰間》AI 史詩微電影展示室</title>
   <style>
     :root {
@@ -20,15 +20,37 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Noto Serif TC", "PingFang TC", sans-serif;
       min-height: 100vh;
-      padding: 2rem 1.25rem 4rem;
+      padding: calc(1.5rem + env(safe-area-inset-top)) 1.25rem calc(3.5rem + env(safe-area-inset-bottom));
       line-height: 1.65;
     }
     .container { max-width: 1120px; margin: 0 auto; }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      text-decoration: none;
+      color: var(--gold);
+      background: rgba(216, 181, 116, 0.12);
+      border: 1px solid rgba(216, 181, 116, 0.35);
+      transition: background 0.2s;
+    }
+    .nav-link:hover { background: rgba(216, 181, 116, 0.24); }
     header {
       text-align: center;
-      margin-bottom: 2.2rem;
+      margin-bottom: 2rem;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 1.5rem;
+      padding-bottom: 1.4rem;
     }
     .badge {
       display: inline-block;
@@ -37,23 +59,22 @@
       border: 1px solid var(--border);
       padding: 0.25rem 0.85rem;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       margin-bottom: 0.65rem;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
     h1 {
-      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-size: clamp(1.65rem, 3.5vw, 2.4rem);
       color: var(--gold);
       letter-spacing: 0.06em;
       margin-bottom: 0.4rem;
     }
-    .subtitle { color: var(--muted); font-size: 1rem; }
+    .subtitle { color: var(--muted); font-size: 0.96rem; }
     .hero-grid {
       display: grid;
       grid-template-columns: 360px 1fr;
       gap: 2rem;
       align-items: start;
-      margin-bottom: 2.5rem;
     }
     @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
     .player-card {
@@ -76,6 +97,22 @@
       font-size: 0.82rem;
       color: var(--accent);
     }
+    .dl-row {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+    }
+    .dl-btn {
+      flex: 1;
+      text-decoration: none;
+      text-align: center;
+      padding: 0.48rem 0.6rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: #fff;
+      background: rgba(124, 196, 184, 0.16);
+      border: 1px solid var(--border);
+    }
     .info-panel { display: flex; flex-direction: column; gap: 1.25rem; }
     .panel-box {
       background: var(--card);
@@ -84,12 +121,9 @@
       padding: 1.35rem 1.5rem;
     }
     .panel-box h2 {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       color: var(--gold);
       margin-bottom: 0.85rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
     }
     .char-grid {
       display: grid;
@@ -103,6 +137,7 @@
       overflow: hidden;
       border: 1px solid rgba(255,255,255,0.08);
       text-align: center;
+      cursor: pointer;
     }
     .char-item img {
       width: 100%;
@@ -112,8 +147,8 @@
     }
     .char-item span {
       display: block;
-      padding: 0.4rem;
-      font-size: 0.8rem;
+      padding: 0.45rem 0.35rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
     .timeline-list { display: grid; gap: 0.85rem; }
@@ -126,7 +161,9 @@
       border-radius: 12px;
       padding: 0.85rem;
       align-items: center;
+      cursor: pointer;
     }
+    .scene-row:hover { border-color: var(--border); }
     .pair-thumbs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -138,99 +175,127 @@
       object-fit: cover;
       border-radius: 6px;
     }
-    .scene-meta h3 { font-size: 0.98rem; color: #fff; margin-bottom: 0.25rem; }
-    .scene-meta p { font-size: 0.88rem; color: var(--muted); }
+    .tag {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+      background: rgba(124, 196, 184, 0.18);
+      color: var(--accent);
+      margin-left: 0.35rem;
+    }
+    .scene-meta h3 { font-size: 0.96rem; color: #fff; margin-bottom: 0.25rem; }
+    .scene-meta p { font-size: 0.86rem; color: var(--muted); }
+    dialog#preview {
+      margin: auto;
+      border: none;
+      background: transparent;
+      max-width: 92vw;
+      max-height: 90vh;
+    }
+    dialog#preview::backdrop { background: rgba(0,0,0,0.85); }
+    dialog#preview img { max-width: 88vw; max-height: 84vh; border-radius: 12px; display: block; }
   </style>
 </head>
 <body>
   <div class="container">
+    <nav class="top-nav">
+      <a class="nav-link" href="https://fun.jktai123.com/antigravity/ai_movies.html">🎬 返回 AI 微電影整合影院</a>
+      <a class="nav-link" href="https://fun.jktai123.com/all_html.html">🏠 總目錄</a>
+    </nav>
+
     <header>
       <span class="badge">AI Short Movie Flow × Google Flow Omni 1.2 Flash × Concat MCP</span>
       <h1>《啟示錄第四印：灰馬騎士與陰間》</h1>
-      <p class="subtitle">啟示錄 6:8｜1080×1920 黑暗史詩微電影（總長 46.2 秒｜含繁中字幕 ＋ 15% 配樂混音）</p>
+      <p class="subtitle">啟示錄 6:8｜1080×1920 黑暗史詩微電影（總長 46.2 秒｜含繁中字幕 ＋ 15% 配樂混音｜Cloudflare R2 串流）</p>
     </header>
 
     <div class="hero-grid">
       <div class="player-card">
-        <video id="mainVideo" controls playsinline preload="metadata" poster="/Volumes/512G/ChromeDownload_512G/啟示錄第四印：灰馬騎士與陰間/封面_957f7690.jpg">
-          <source src="exports/啟示錄第四印_灰馬騎士與陰間_1080p.mp4" type="video/mp4">
+        <video id="mainVideo" controls playsinline webkit-playsinline preload="metadata" poster="https://media.jktai123.com/ai_movies/revelation_fourth_seal/cover.jpg">
+          <source src="https://media.jktai123.com/ai_movies/revelation_fourth_seal/movie.mp4" type="video/mp4">
         </video>
         <div class="vol-note">🔊 播放器預設音量已自動鎖定為 15%（含繁中字幕與 15% 襯底配樂）</div>
+        <div class="dl-row">
+          <a class="dl-btn" href="https://media.jktai123.com/ai_movies/revelation_fourth_seal/movie.mp4" download="啟示錄第四印_灰馬騎士與陰間_1080p.mp4">⬇️ 下載 1080p MP4</a>
+          <a class="dl-btn" href="https://media.jktai123.com/ai_movies/revelation_fourth_seal/subtitles.srt" download="啟示錄第四印_灰馬騎士與陰間.srt">💬 下載 SRT 字幕</a>
+        </div>
       </div>
 
       <div class="info-panel">
         <div class="panel-box">
-          <h2>⚔️ 角色三視圖定妝照與片頭／片尾海報</h2>
+          <h2>⚔️ 角色三視圖定妝照與片頭／片尾海報（點擊放大）</h2>
           <div class="char-grid">
-            <div class="char-item">
-              <img src="/Volumes/512G/ChromeDownload_512G/啟示錄第四印：灰馬騎士與陰間/定妝照_灰馬騎士死亡_3a4e1ed2.jpg" alt="定妝照_灰馬騎士死亡">
+            <div class="char-item" data-zoom="https://media.jktai123.com/ai_movies/revelation_fourth_seal/char_1.jpg">
+              <img src="https://media.jktai123.com/ai_movies/revelation_fourth_seal/char_1.jpg" loading="lazy" alt="定妝照_灰馬騎士死亡">
               <span>定妝照：灰馬騎士「死亡」</span>
             </div>
-            <div class="char-item">
-              <img src="/Volumes/512G/ChromeDownload_512G/啟示錄第四印：灰馬騎士與陰間/定妝照_灰馬與陰間黑影_6fa98a7c.jpg" alt="定妝照_灰馬與陰間黑影">
+            <div class="char-item" data-zoom="https://media.jktai123.com/ai_movies/revelation_fourth_seal/char_2.jpg">
+              <img src="https://media.jktai123.com/ai_movies/revelation_fourth_seal/char_2.jpg" loading="lazy" alt="定妝照_灰馬與陰間黑影">
               <span>定妝照：灰馬與陰間黑影</span>
             </div>
-            <div class="char-item">
-              <img src="/Volumes/512G/ChromeDownload_512G/啟示錄第四印：灰馬騎士與陰間/封面_957f7690.jpg" alt="片頭封面">
+            <div class="char-item" data-zoom="https://media.jktai123.com/ai_movies/revelation_fourth_seal/cover.jpg">
+              <img src="https://media.jktai123.com/ai_movies/revelation_fourth_seal/cover.jpg" loading="lazy" alt="片頭封面">
               <span>片頭封面 (00:00-00:03)</span>
             </div>
-            <div class="char-item">
-              <img src="/Volumes/512G/ChromeDownload_512G/啟示錄第四印：灰馬騎士與陰間/封底_799670a3.jpg" alt="片尾封底">
+            <div class="char-item" data-zoom="https://media.jktai123.com/ai_movies/revelation_fourth_seal/outro.jpg">
+              <img src="https://media.jktai123.com/ai_movies/revelation_fourth_seal/outro.jpg" loading="lazy" alt="片尾封底">
               <span>片尾封底 (00:43-00:46)</span>
             </div>
           </div>
         </div>
 
         <div class="panel-box">
-          <h2>🎞️ 五段首尾幀分鏡與經文旁白時間軸</h2>
+          <h2>🎞️ 五段首尾幀分鏡與經文旁白時間軸（點擊段落跳轉播放）</h2>
           <div class="timeline-list">
-            <div class="scene-row">
+            <div class="scene-row" data-seek="3">
               <div class="pair-thumbs">
-                <img src="/Volumes/512G/ChromeDownload_512G/啟示錄第四印：灰馬騎士與陰間/p01-1_d5558c9a.jpg" alt="p01-1">
-                <img src="/Volumes/512G/ChromeDownload_512G/啟示錄第四印：灰馬騎士與陰間/p01-2_8357b610.jpg" alt="p01-2">
+                <img src="https://media.jktai123.com/ai_movies/revelation_fourth_seal/p01-1.jpg" loading="lazy" alt="p01-1" data-zoom="https://media.jktai123.com/ai_movies/revelation_fourth_seal/p01-1.jpg">
+                <img src="https://media.jktai123.com/ai_movies/revelation_fourth_seal/p01-2.jpg" loading="lazy" alt="p01-2" data-zoom="https://media.jktai123.com/ai_movies/revelation_fourth_seal/p01-2.jpg">
               </div>
               <div class="scene-meta">
-                <h3>v01 (00:03 - 00:11)｜第四印揭開・灰馬現身 (`p01-1` → `p01-2`)</h3>
+                <h3>v01 (00:03 - 00:11)｜第四印揭開・灰馬現身 <span class="tag">p01-1 → p01-2</span></h3>
                 <p>旁白：「我一看，看見一匹灰色的馬；那騎馬的名叫『死亡』。」</p>
               </div>
             </div>
-            <div class="scene-row">
+            <div class="scene-row" data-seek="11.04">
               <div class="pair-thumbs">
-                <img src="/Volumes/512G/ChromeDownload_512G/啟示錄第四印：灰馬騎士與陰間/p02-1_1e6f6fd6.jpg" alt="p02-1">
-                <img src="/Volumes/512G/ChromeDownload_512G/啟示錄第四印：灰馬騎士與陰間/p02-2_ecc38673.jpg" alt="p02-2">
+                <img src="https://media.jktai123.com/ai_movies/revelation_fourth_seal/p02-1.jpg" loading="lazy" alt="p02-1" data-zoom="https://media.jktai123.com/ai_movies/revelation_fourth_seal/p02-1.jpg">
+                <img src="https://media.jktai123.com/ai_movies/revelation_fourth_seal/p02-2.jpg" loading="lazy" alt="p02-2" data-zoom="https://media.jktai123.com/ai_movies/revelation_fourth_seal/p02-2.jpg">
               </div>
               <div class="scene-meta">
-                <h3>v02 (00:11 - 00:19)｜陰間緊跟著他 (`p02-1` → `p02-2`)</h3>
+                <h3>v02 (00:11 - 00:19)｜陰間緊跟著他 <span class="tag">p02-1 → p02-2</span></h3>
                 <p>旁白：「陰間緊跟著他。他們得了權，管轄四分之一的土地……」</p>
               </div>
             </div>
-            <div class="scene-row">
+            <div class="scene-row" data-seek="19.08">
               <div class="pair-thumbs">
-                <img src="/Volumes/512G/ChromeDownload_512G/啟示錄第四印：灰馬騎士與陰間/p03-1_25756ae3.jpg" alt="p03-1">
-                <img src="/Volumes/512G/ChromeDownload_512G/啟示錄第四印：灰馬騎士與陰間/p03-2_0a9267c2.jpg" alt="p03-2">
+                <img src="https://media.jktai123.com/ai_movies/revelation_fourth_seal/p03-1.jpg" loading="lazy" alt="p03-1" data-zoom="https://media.jktai123.com/ai_movies/revelation_fourth_seal/p03-1.jpg">
+                <img src="https://media.jktai123.com/ai_movies/revelation_fourth_seal/p03-2.jpg" loading="lazy" alt="p03-2" data-zoom="https://media.jktai123.com/ai_movies/revelation_fourth_seal/p03-2.jpg">
               </div>
               <div class="scene-meta">
-                <h3>v03 (00:19 - 00:27)｜刀劍戰爭與大地饑荒 (`p03-1` → `p03-2`)</h3>
+                <h3>v03 (00:19 - 00:27)｜刀劍戰爭與大地饑荒 <span class="tag">p03-1 → p03-2</span></h3>
                 <p>旁白：「要用刀劍、戰爭與飢荒，奪去地上的太平與糧食……」</p>
               </div>
             </div>
-            <div class="scene-row">
+            <div class="scene-row" data-seek="27.12">
               <div class="pair-thumbs">
-                <img src="/Volumes/512G/ChromeDownload_512G/啟示錄第四印：灰馬騎士與陰間/p04-1_913b085b.jpg" alt="p04-1">
-                <img src="/Volumes/512G/ChromeDownload_512G/啟示錄第四印：灰馬騎士與陰間/p04-2_ec4b0b2b.jpg" alt="p04-2">
+                <img src="https://media.jktai123.com/ai_movies/revelation_fourth_seal/p04-1.jpg" loading="lazy" alt="p04-1" data-zoom="https://media.jktai123.com/ai_movies/revelation_fourth_seal/p04-1.jpg">
+                <img src="https://media.jktai123.com/ai_movies/revelation_fourth_seal/p04-2.jpg" loading="lazy" alt="p04-2" data-zoom="https://media.jktai123.com/ai_movies/revelation_fourth_seal/p04-2.jpg">
               </div>
               <div class="scene-meta">
-                <h3>v04 (00:27 - 00:35)｜瘟疫毒霧與地上野獸 (`p04-1` → `p04-2`)</h3>
+                <h3>v04 (00:27 - 00:35)｜瘟疫毒霧與地上野獸 <span class="tag">p04-1 → p04-2</span></h3>
                 <p>旁白：「更要用致命的瘟疫，和地上的野獸，施行末後的審判。」</p>
               </div>
             </div>
-            <div class="scene-row">
+            <div class="scene-row" data-seek="35.17">
               <div class="pair-thumbs">
-                <img src="/Volumes/512G/ChromeDownload_512G/啟示錄第四印：灰馬騎士與陰間/p05-1_2a2b0c37.jpg" alt="p05-1">
-                <img src="/Volumes/512G/ChromeDownload_512G/啟示錄第四印：灰馬騎士與陰間/p05-2_ef0ba5bf.jpg" alt="p05-2">
+                <img src="https://media.jktai123.com/ai_movies/revelation_fourth_seal/p05-1.jpg" loading="lazy" alt="p05-1" data-zoom="https://media.jktai123.com/ai_movies/revelation_fourth_seal/p05-1.jpg">
+                <img src="https://media.jktai123.com/ai_movies/revelation_fourth_seal/p05-2.jpg" loading="lazy" alt="p05-2" data-zoom="https://media.jktai123.com/ai_movies/revelation_fourth_seal/p05-2.jpg">
               </div>
               <div class="scene-meta">
-                <h3>v05 (00:35 - 00:43)｜末世警鐘・生命之光 (`p05-1` → `p05-2`)</h3>
+                <h3>v05 (00:35 - 00:43)｜末世警鐘・生命之光 <span class="tag">p05-1 → p05-2</span></h3>
                 <p>旁白：「當第四印揭開，灰馬與陰間行過大地——願世人在警醒中回轉，尋求那勝過死亡的生命之光。」</p>
               </div>
             </div>
@@ -240,12 +305,31 @@
     </div>
   </div>
 
+  <dialog id="preview"><img id="preview-img" src="" alt="劇照放大預覽"></dialog>
+
   <script>
     const vid = document.getElementById('mainVideo');
     if (vid) {
       vid.volume = 0.15;
       vid.addEventListener('loadedmetadata', () => { vid.volume = 0.15; });
     }
+    const dlg = document.getElementById('preview');
+    const dlgImg = document.getElementById('preview-img');
+    document.querySelectorAll('[data-zoom]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dlgImg.src = el.dataset.zoom;
+        dlg.showModal();
+      });
+    });
+    dlg.addEventListener('click', () => dlg.close());
+    document.querySelectorAll('[data-seek]').forEach(row => {
+      row.addEventListener('click', () => {
+        vid.currentTime = parseFloat(row.dataset.seek);
+        vid.volume = 0.15;
+        vid.play().catch(() => {});
+      });
+    });
   </script>
 </body>
 </html>
