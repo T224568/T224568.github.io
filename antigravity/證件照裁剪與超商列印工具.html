@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>證件照裁剪與超商 4×6 列印工具｜身分證・護照・駕照 DIY</title>
+  <meta name="description" content="免上傳雲端！從手機照片庫選圖、對齊護照/身分證/駕照比例裁剪，一鍵排版 300 DPI 超商 4×6（全家立可得／7-11 ibon）相片直接列印。" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #059669;
+      --success-hover: #047857;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      margin: 0;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: #065f46;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid #a7f3d0;
+    }
+
+    .btn-guide-top {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-guide-top:hover {
+      background: var(--surface-muted);
+      border-color: #94a3b8;
+    }
+
+    .steps-bar {
+      max-width: 1280px;
+      margin: 14px auto 0;
+      padding: 0 20px;
+    }
+
+    .steps-track {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--text-subtle);
+      transition: all 0.2s;
+    }
+
+    .step-pill.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .step-pill.done {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--border);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step-pill.active .step-num {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .step-pill.done .step-num {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .workspace {
+      max-width: 1280px;
+      margin: 14px auto 40px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .steps-track {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .spec-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* 選取照片與拖放區 */
+    .upload-zone {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+      padding: 36px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+
+    .upload-zone:hover, .upload-zone.dragover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .upload-icon {
+      font-size: 42px;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .upload-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+
+    .upload-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0 0 16px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.15s, transform 0.1s, opacity 0.15s, border-color 0.15s;
+      text-decoration: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.28);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: var(--success-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-muted);
+      border-color: #94a3b8;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      border-radius: 7px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* 裁剪畫布 */
+    .crop-stage-wrap {
+      position: relative;
+      background: #1e293b;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #cropCanvas {
+      display: block;
+      width: 100%;
+      height: 390px;
+      cursor: grab;
+    }
+
+    #cropCanvas:active {
+      cursor: grabbing;
+    }
+
+    @media (max-width: 600px) {
+      #cropCanvas {
+        height: 330px;
+      }
+    }
+
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .stage-hint {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+    }
+
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* 規格選擇 */
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 16px 0 8px;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 8px;
+    }
+
+    .spec-btn {
+      appearance: none;
+      text-align: left;
+      background: var(--surface-muted);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .spec-btn:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+
+    .spec-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .spec-name {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .spec-dim {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .spec-use {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-subtle);
+      margin-top: 2px;
+    }
+
+    .custom-dim-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--surface-muted);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .input-group input[type="number"],
+    .input-group select {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    /* 控制滑桿 */
+    .controls-panel {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 82px 1fr 54px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+
+    .slider-row label {
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .slider-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .slider-val {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      font-weight: 600;
+    }
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .switch-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    details.advanced-box {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+      padding: 10px 12px;
+    }
+
+    details.advanced-box summary {
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.advanced-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .color-swatches {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .swatch-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .swatch-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.25);
+    }
+
+    /* 右欄：4x6 超商排版區 */
+    .sheet-preview-box {
+      background: #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border-strong);
+      min-height: 250px;
+    }
+
+    #sheetCanvas {
+      max-width: 100%;
+      max-height: 360px;
+      width: auto;
+      height: auto;
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+      background: #fff;
+    }
+
+    .sheet-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-subtle);
+    }
+
+    .stat-val {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .layout-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .layout-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .notice-banner {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      background: var(--warning-soft);
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
+
+    .notice-banner.info {
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+      color: #1e40af;
+    }
+
+    .download-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .btn-download-main {
+      width: 100%;
+      padding: 13px 18px;
+      font-size: 0.98rem;
+      border-radius: 10px;
+    }
+
+    .download-sub-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .download-sub-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 原生 Dialog 超商教學 */
+    dialog.guide-dialog {
+      border: none;
+      border-radius: 16px;
+      padding: 0;
+      max-width: 640px;
+      width: calc(100% - 28px);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+      color: var(--text);
+    }
+
+    dialog.guide-dialog::backdrop {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+    }
+
+    .dialog-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dialog-head h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .dialog-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .dialog-body {
+      padding: 16px 20px 22px;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .tab-panel {
+      display: none;
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .tab-panel ol {
+      padding-left: 20px;
+      margin: 8px 0 12px;
+    }
+
+    .tab-panel li {
+      margin-bottom: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🪪</div>
+        <div>
+          <h1 class="brand-title">證件照裁剪與超商 4×6 列印工具</h1>
+          <p class="brand-sub">從照片庫選圖 → 對齊官方比例裁剪 → 300 DPI 超商直接印</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="privacy-badge">🔒 照片僅在本機瀏覽器處理，絕不上傳</span>
+        <button type="button" class="btn-guide-top" id="btnOpenGuideTop">📖 超商列印教學</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="steps-bar">
+    <div class="steps-track" aria-label="操作步驟">
+      <div class="step-pill active" id="step1Pill"><span class="step-num">1</span>選取照片庫照片</div>
+      <div class="step-pill" id="step2Pill"><span class="step-num">2</span>對齊證件比例裁剪</div>
+      <div class="step-pill" id="step3Pill"><span class="step-num">3</span>下載 4×6 圖檔至超商印</div>
+    </div>
+  </div>
+
+  <main class="workspace">
+    <!-- 左欄：選圖與裁剪工作台 -->
+    <section class="card" aria-label="照片裁剪工作台">
+      <div class="card-header">
+        <h2 class="card-title">✂️ 步驟 1 &amp; 2：選照片與精準裁剪</h2>
+        <span class="spec-chip" id="currentSpecChip">2 吋大頭照 · 35×45 mm</span>
+      </div>
+
+      <input type="file" id="photoInput" accept="image/*" class="hidden" />
+
+      <!-- 未選圖時的上傳區 -->
+      <div class="upload-zone" id="uploadZone" role="button" tabindex="0" aria-label="從照片庫選擇照片或拖放至此">
+        <div class="upload-icon">🖼️</div>
+        <p class="upload-title">點擊從「照片庫／相簿」選取照片</p>
+        <p class="upload-desc">支援手機直拍自動擺正、拖放圖片或 Ctrl+V 直接貼上；建議使用正面、光線均勻、背景單純的半身照</p>
+        <button type="button" class="btn btn-primary" id="btnPickPhoto">📷 開啟照片庫選照片</button>
+      </div>
+
+      <!-- 已選圖後的裁剪畫布區 -->
+      <div id="editorArea" class="hidden">
+        <div class="crop-stage-wrap">
+          <canvas id="cropCanvas"></canvas>
+        </div>
+        <div class="stage-toolbar">
+          <span class="stage-hint">💡 拖曳移動・雙指／滾輪縮放・方向鍵微調</span>
+          <div class="quick-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="btnChangePhoto">🖼️ 更換照片</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnAutoFit">⌖ 自動置中</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 證件規格選擇 -->
+      <div class="section-label">
+        <span>證件照規格</span>
+        <span id="specOutputPxInfo" style="font-weight: 500; color: var(--text-subtle);">輸出 413×531 px @ 300 DPI</span>
+      </div>
+      <div class="spec-grid" id="specGrid">
+        <button type="button" class="spec-btn active" data-spec="tw2">
+          <span class="spec-name">2 吋大頭照</span>
+          <span class="spec-dim">35 × 45 mm</span>
+          <span class="spec-use">護照・身分證・健保卡</span>
+        </button>
+        <button type="button" class="spec-btn" data-spec="tw1">
+          <span class="spec-name">1 吋大頭照</span>
+          <span class="spec-dim">28 × 35 mm</span>
+          <span class="spec-use">駕照・學生證・識別證</span>
+        </button>
+        <button type="button" class="spec-btn" data-spec="tw2half">
+          <span class="spec-name">2 吋半身照</span>
+          <span class="spec-dim">42 × 47 mm</span>
+          <span class="spec-use">履歷・檢定・健檢表</span>
+        </button>
+        <button type="button" class="spec-btn" data-spec="us2x2">
+          <span class="spec-name">美簽 2×2 吋</span>
+          <span class="spec-dim">50 × 50 mm</span>
+          <span class="spec-use">美國簽證・部分外國簽證</span>
+        </button>
+        <button type="button" class="spec-btn" data-spec="custom">
+          <span class="spec-name">自訂尺寸</span>
+          <span class="spec-dim">自定 mm</span>
+          <span class="spec-use">特殊考試・公司證件</span>
+        </button>
+      </div>
+
+      <div class="custom-dim-row hidden" id="customDimRow">
+        <div class="input-group">
+          <label for="customW">寬度 (mm)</label>
+          <input type="number" id="customW" min="15" max="100" step="0.5" value="35" />
+        </div>
+        <div class="input-group">
+          <label for="customH">高度 (mm)</label>
+          <input type="number" id="customH" min="15" max="100" step="0.5" value="45" />
+        </div>
+      </div>
+
+      <!-- 縮放與旋轉微調 -->
+      <div class="controls-panel">
+        <div class="slider-row">
+          <label for="zoomRange">縮放比例</label>
+          <input type="range" id="zoomRange" min="0.3" max="4" step="0.01" value="1" />
+          <span class="slider-val" id="zoomVal">1.00×</span>
+        </div>
+        <div class="slider-row">
+          <label for="rotateRange">水平微調</label>
+          <input type="range" id="rotateRange" min="-15" max="15" step="0.2" value="0" />
+          <span class="slider-val" id="rotateVal">0.0°</span>
+        </div>
+
+        <div class="toggle-row">
+          <div class="quick-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="btnRotLeft">↺ -90°</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnRotRight">↻ +90°</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnFlip">⇄ 鏡像</button>
+          </div>
+          <label class="switch-label">
+            <input type="checkbox" id="chkGuide" checked />
+            顯示頭部比例參考線
+          </label>
+        </div>
+      </div>
+
+      <!-- 進階畫質與底色微調 -->
+      <details class="advanced-box">
+        <summary>
+          <span>🎨 畫質調色、背景增白與底色填滿</span>
+          <span style="font-size: 0.76rem; font-weight: 500;">展開 / 收合 ▾</span>
+        </summary>
+        <div class="controls-panel" style="margin-top: 12px;">
+          <div class="slider-row">
+            <label for="brightRange">亮度</label>
+            <input type="range" id="brightRange" min="-30" max="30" step="1" value="0" />
+            <span class="slider-val" id="brightVal">0</span>
+          </div>
+          <div class="slider-row">
+            <label for="contrastRange">對比</label>
+            <input type="range" id="contrastRange" min="-30" max="30" step="1" value="0" />
+            <span class="slider-val" id="contrastVal">0</span>
+          </div>
+          <div class="slider-row">
+            <label for="satRange">飽和度</label>
+            <input type="range" id="satRange" min="-30" max="30" step="1" value="0" />
+            <span class="slider-val" id="satVal">0</span>
+          </div>
+          <div class="slider-row">
+            <label for="whitenRange">背景增白</label>
+            <input type="range" id="whitenRange" min="0" max="100" step="1" value="0" />
+            <span class="slider-val" id="whitenVal">0%</span>
+          </div>
+
+          <div>
+            <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">底色填充（適用去背透明 PNG 或邊緣留白處）：</span>
+            <div class="color-swatches" id="bgSwatches">
+              <button type="button" class="swatch-btn active" data-bg="#ffffff"><span class="swatch-dot" style="background:#ffffff;"></span>純白</button>
+              <button type="button" class="swatch-btn" data-bg="#438edb"><span class="swatch-dot" style="background:#438edb;"></span>證件藍</button>
+              <button type="button" class="swatch-btn" data-bg="#d92b2b"><span class="swatch-dot" style="background:#d92b2b;"></span>證件紅</button>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; margin-top: 4px;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnResetFilters">↺ 重設調色</button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 右欄：4x6 超商列印排版與輸出 -->
+    <section class="card" aria-label="超商 4x6 列印排版預覽">
+      <div class="card-header">
+        <h2 class="card-title">🖨️ 步驟 3：超商 4×6 排版與下載</h2>
+        <span class="spec-chip" id="sheetCountChip">共 8 張</span>
+      </div>
+
+      <div class="sheet-preview-box">
+        <canvas id="sheetCanvas"></canvas>
+      </div>
+
+      <div class="sheet-stats">
+        <div class="stat-box">
+          <span class="stat-label">輸出紙張</span>
+          <span class="stat-val" id="statPaper">152.4×101.6 mm</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">單張實體尺寸</span>
+          <span class="stat-val" id="statPhotoDim">35×45 mm</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">印刷像素與 DPI</span>
+          <span class="stat-val" id="statDpi">1800×1200 · 300</span>
+        </div>
+      </div>
+
+      <div class="layout-options">
+        <div class="input-group">
+          <label for="paperSelect">超商／紙張機台模式</label>
+          <select id="paperSelect">
+            <option value="photo4x6">全家／萊爾富「立可得」＆相館 4×6 相紙（最推薦）</option>
+            <option value="ibon4x6">7-11 ibon 4×6 明信片用紙（148×100 mm）</option>
+            <option value="a4">家用印表機 A4 相片紙（210×297 mm）</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="countSelect">排版張數</label>
+          <select id="countSelect"></select>
+        </div>
+
+        <div class="input-group">
+          <label for="gapSelect">照片間距（方便剪裁）</label>
+          <select id="gapSelect">
+            <option value="2" selected>標準好剪 (2 mm)</option>
+            <option value="1.5">緊湊最大化 (1.5 mm)</option>
+            <option value="3.5">寬鬆留白 (3.5 mm)</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="cutStyleSelect">裁切輔助線</label>
+          <select id="cutStyleSelect">
+            <option value="dashed" selected>淡灰細虛線框（好剪）</option>
+            <option value="cropmarks">印刷四角裁切線</option>
+            <option value="none">無線條（純白縫隙）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toggle-row" style="margin-top: 8px;">
+        <label class="switch-label">
+          <input type="checkbox" id="chkRuler" checked />
+          印出「2 cm 實體校驗標尺」（確認機台無縮放）
+        </label>
+      </div>
+
+      <div class="notice-banner" id="printerNotice">
+        💡 <strong>護照／身分證建議選全家或萊爾富「立可得」熱昇華相紙</strong>（約 $10~20，相紙質感與滿版精度最高）。7-11 ibon 為彩色雷射明信片紙（約 $6），適合履歷、駕照或一般報名表。
+      </div>
+
+      <div class="download-stack">
+        <button type="button" class="btn btn-success btn-download-main" id="btnDownloadSheet" disabled>
+          📥 下載 4×6 超商列印圖檔 (JPG · 300 DPI)
+        </button>
+        <div class="download-sub-row">
+          <button type="button" class="btn btn-outline" id="btnDownloadSingle" disabled>
+            🖼️ 下載單張電子檔
+          </button>
+          <button type="button" class="btn btn-outline" id="btnOpenGuideBottom">
+            📖 查看超商列印步驟
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 超商列印步驟教學 Dialog -->
+  <dialog class="guide-dialog" id="guideDialog" aria-labelledby="guideTitle">
+    <div class="dialog-head">
+      <h3 id="guideTitle">📖 超商 4×6 證件照直接列印步驟</h3>
+      <button type="button" class="dialog-close" id="btnCloseGuide" aria-label="關閉">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="life">全家／萊爾富 立可得（最推薦）</button>
+        <button type="button" class="tab-btn" data-tab="ibon">7-11 ibon 4×6</button>
+        <button type="button" class="tab-btn" data-tab="cut">列印防縮放與剪裁秘訣</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-life">
+        <p><strong>特色：</strong>採用真正相片熱昇華印表機與光面相紙，畫質細膩、尺寸精準、無雷射網點，辦護照／身分證接受度最高。</p>
+        <ol>
+          <li>下載本頁產生的「<strong>4×6 超商列印圖檔</strong>」（檔名含 <code>4x6</code> 與 <code>300DPI</code>）到手機相簿。</li>
+          <li>前往有「<strong>立可得 PhotoKiosk</strong>」機台的全家或萊爾富門市。</li>
+          <li>機台點選「<strong>相片沖洗</strong>」→ 選「<strong>4×6 數位相片</strong>」→ 選擇傳輸方式（手機 Wi-Fi 直連、LINE 傳圖、或記憶卡／隨身碟）。</li>
+          <li>確認預覽無被裁切掉邊緣照片後送出，印出小白單至櫃檯結帳，約 30 秒即可拿到相片！</li>
+        </ol>
+      </div>
+
+      <div class="tab-panel" id="tab-ibon">
+        <p><strong>特色：</strong>7-11 幾乎每間門市都有，單張僅約 6 元，採用 <code>148×100 mm</code> 彩色雷射明信片紙（適合駕照、學生證、履歷與一般考試報名）。</p>
+        <ol>
+          <li>將上方模式切為「<strong>7-11 ibon 4×6 明信片用紙</strong>」，下載產出的圖檔（本工具已自動避開四周雷射白邊）。</li>
+          <li>手機打開 <strong>OPEN POINT App</strong> →「<strong>行動列印</strong>」→「<strong>圖片列印</strong>」上傳圖片，或至 <a href="https://print.ibon.com.tw/" target="_blank" rel="noopener noreferrer">ibon 雲端列印網頁</a> 上傳取得「取件編號 / QR Code」。</li>
+          <li>到 7-11 ibon 機台點「<strong>列印／掃描</strong>」→「<strong>雲端列印</strong>」→「<strong>ibon 文件下載</strong>」，掃碼或輸入取件編號。</li>
+          <li>列印設定：紙張尺寸選「<strong>4×6</strong>」（明信片／特殊用紙）、<strong>色彩：彩色</strong>、列印比例選「<strong>符合紙張／不放大裁切</strong>」，印出小白單至櫃檯取件。</li>
+        </ol>
+      </div>
+
+      <div class="tab-panel" id="tab-cut">
+        <ol>
+          <li><strong>印完先量校驗尺：</strong>本工具會在角落印出「<strong>2 cm 實體校驗標尺</strong>」，拿尺量一下如果是精確 2.0 cm，就代表每張證件照都是 100% 精準的 35×45 mm 或 28×35 mm！</li>
+          <li><strong>自己剪最筆直的方法：</strong>不要直接拿剪刀剪，建議用「<strong>金屬直尺＋美工刀</strong>」（墊切割墊或厚紙板），先對準裁切線輕劃一刀定位，第二刀切斷，邊緣會跟照相館裁的一樣整齊。</li>
+          <li><strong>護照／身分證提醒：</strong>內政部與外交部規定須為 6 個月內正面露耳、露眉、不露齒、素色純白背景；若拍攝現場牆面偏黃或偏灰，可使用本工具「展開調色 → 背景增白」柔和提亮。</li>
+        </ol>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // === 常數與規格定義 ===
+      const DPI = 300;
+      const PX_PER_MM = DPI / 25.4; // 11.811023622047244 px/mm
+
+      const PHOTO_SPECS = {
+        tw2: {
+          name: '2吋大頭照',
+          wMm: 35,
+          hMm: 45,
+          headTopRatio: 0.08,   // 頭頂距上緣約 8%
+          chinRatio: 0.84,      // 頭頂至下巴約 76% (~34.2mm，符合 3.2~3.6cm 規範)
+          eyeRatio: 0.44,
+          note: '台灣護照・身分證・台胞證・健保卡（頭頂至下巴 3.2~3.6 cm）'
+        },
+        tw1: {
+          name: '1吋大頭照',
+          wMm: 28,
+          hMm: 35,
+          headTopRatio: 0.08,
+          chinRatio: 0.83,
+          eyeRatio: 0.44,
+          note: '駕照・學生證・一般識別證'
+        },
+        tw2half: {
+          name: '2吋半身照',
+          wMm: 42,
+          hMm: 47,
+          headTopRatio: 0.09,
+          chinRatio: 0.72,
+          eyeRatio: 0.39,
+          note: '履歷表・健康檢查・語言檢定（含較多肩部）'
+        },
+        us2x2: {
+          name: '美簽2x2吋',
+          wMm: 50,
+          hMm: 50,
+          headTopRatio: 0.10,
+          chinRatio: 0.72,
+          eyeRatio: 0.40,
+          note: '美國簽證・部分外國簽證（50×50 mm）'
+        },
+        custom: {
+          name: '自訂尺寸',
+          wMm: 35,
+          hMm: 45,
+          headTopRatio: 0.08,
+          chinRatio: 0.82,
+          eyeRatio: 0.43,
+          note: '自訂毫米尺寸 @ 300 DPI'
+        }
+      };
+
+      const PAPER_MODES = {
+        photo4x6: {
+          label: '立可得/相館 4×6',
+          wMm: 152.4,
+          hMm: 101.6,
+          marginX: 3.0,
+          marginY: 3.0,
+          noticeType: 'info',
+          noticeHtml: '✅ <strong>全家／萊爾富「立可得」熱昇華相紙（152.4×101.6 mm）</strong>：支援滿版相紙沖印，畫質細膩無網點，適合護照、身分證與各類正式證件。'
+        },
+        ibon4x6: {
+          label: '7-11 ibon 4×6',
+          wMm: 148.0,
+          hMm: 100.0,
+          marginX: 5.0,
+          marginY: 4.0,
+          noticeType: 'warn',
+          noticeHtml: '⚠️ <strong>7-11 ibon 明信片用紙（148×100 mm）</strong>：為避開雷射進紙白邊，已自動預留安全邊距；另因雷射紙質關係，<strong>正式護照／身分證建議優先用全家「立可得」相紙</strong>。'
+        },
+        a4: {
+          label: '家用 A4 相片紙',
+          wMm: 210.0,
+          hMm: 297.0,
+          marginX: 10.0,
+          marginY: 10.0,
+          noticeType: 'info',
+          noticeHtml: '🏠 <strong>家用 A4 相片紙（210×297 mm）</strong>：列印時請於電腦列印視窗選擇「實際大小 (100%)」，切勿勾選「縮放符合頁面」。'
+        }
+      };
+
+      // === 應用程式狀態 ===
+      const state = {
+        image: null,          // ImageBitmap 或 HTMLImageElement
+        imgW: 0,
+        imgH: 0,
+        specKey: 'tw2',
+        customW: 35,
+        customH: 45,
+        paperKey: 'photo4x6',
+        gapMm: 2.0,
+        selectedCount: null,  // null 代表自動排滿最多張數
+        cutStyle: 'dashed',
+        showGuide: true,
+        showRuler: true,
+        // 變換狀態（相對於裁剪框寬度的正規化偏移與封面倍率）
+        zoom: 1.0,
+        panX: 0,              // 以裁剪框寬度 (boxW) 為 1.0 的位移比例
+        panY: 0,
+        fineRotate: 0,        // -15 ~ +15 度
+        baseRotate: 0,        // 0, 90, 180, 270
+        flipH: false,
+        // 調色狀態
+        brightness: 0,
+        contrast: 0,
+        saturation: 0,
+        whiten: 0,
+        bgColor: '#ffffff'
+      };
+
+      // === DOM 參照 ===
+      const el = {
+        photoInput: document.getElementById('photoInput'),
+        uploadZone: document.getElementById('uploadZone'),
+        btnPickPhoto: document.getElementById('btnPickPhoto'),
+        btnChangePhoto: document.getElementById('btnChangePhoto'),
+        btnAutoFit: document.getElementById('btnAutoFit'),
+        editorArea: document.getElementById('editorArea'),
+        cropCanvas: document.getElementById('cropCanvas'),
+        sheetCanvas: document.getElementById('sheetCanvas'),
+        currentSpecChip: document.getElementById('currentSpecChip'),
+        specOutputPxInfo: document.getElementById('specOutputPxInfo'),
+        specGrid: document.getElementById('specGrid'),
+        customDimRow: document.getElementById('customDimRow'),
+        customW: document.getElementById('customW'),
+        customH: document.getElementById('customH'),
+        zoomRange: document.getElementById('zoomRange'),
+        zoomVal: document.getElementById('zoomVal'),
+        rotateRange: document.getElementById('rotateRange'),
+        rotateVal: document.getElementById('rotateVal'),
+        btnRotLeft: document.getElementById('btnRotLeft'),
+        btnRotRight: document.getElementById('btnRotRight'),
+        btnFlip: document.getElementById('btnFlip'),
+        chkGuide: document.getElementById('chkGuide'),
+        brightRange: document.getElementById('brightRange'),
+        brightVal: document.getElementById('brightVal'),
+        contrastRange: document.getElementById('contrastRange'),
+        contrastVal: document.getElementById('contrastVal'),
+        satRange: document.getElementById('satRange'),
+        satVal: document.getElementById('satVal'),
+        whitenRange: document.getElementById('whitenRange'),
+        whitenVal: document.getElementById('whitenVal'),
+        bgSwatches: document.getElementById('bgSwatches'),
+        btnResetFilters: document.getElementById('btnResetFilters'),
+        paperSelect: document.getElementById('paperSelect'),
+        countSelect: document.getElementById('countSelect'),
+        gapSelect: document.getElementById('gapSelect'),
+        cutStyleSelect: document.getElementById('cutStyleSelect'),
+        chkRuler: document.getElementById('chkRuler'),
+        printerNotice: document.getElementById('printerNotice'),
+        sheetCountChip: document.getElementById('sheetCountChip'),
+        statPaper: document.getElementById('statPaper'),
+        statPhotoDim: document.getElementById('statPhotoDim'),
+        statDpi: document.getElementById('statDpi'),
+        btnDownloadSheet: document.getElementById('btnDownloadSheet'),
+        btnDownloadSingle: document.getElementById('btnDownloadSingle'),
+        guideDialog: document.getElementById('guideDialog'),
+        btnOpenGuideTop: document.getElementById('btnOpenGuideTop'),
+        btnOpenGuideBottom: document.getElementById('btnOpenGuideBottom'),
+        btnCloseGuide: document.getElementById('btnCloseGuide'),
+        step1Pill: document.getElementById('step1Pill'),
+        step2Pill: document.getElementById('step2Pill'),
+        step3Pill: document.getElementById('step3Pill'),
+        toast: document.getElementById('toast')
+      };
+
+      const cropCtx = el.cropCanvas.getContext('2d');
+      const sheetCtx = el.sheetCanvas.getContext('2d');
+
+      // 離屏快取單張證件照渲染結果，提升 4x6 預覽即時性
+      const singleOffscreen = document.createElement('canvas');
+      const singleCtx = singleOffscreen.getContext('2d');
+
+      let toastTimer = null;
+      let renderScheduled = false;
+
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2600);
+      }
+
+      function getActiveSpec() {
+        const base = PHOTO_SPECS[state.specKey];
+        if (state.specKey === 'custom') {
+          return {
+            ...base,
+            wMm: Math.min(100, Math.max(15, Number(state.customW) || 35)),
+            hMm: Math.min(100, Math.max(15, Number(state.customH) || 45))
+          };
+        }
+        return base;
+      }
+
+      // === 步驟進度條更新 ===
+      function updateStepsUI() {
+        if (!state.image) {
+          el.step1Pill.className = 'step-pill active';
+          el.step2Pill.className = 'step-pill';
+          el.step3Pill.className = 'step-pill';
+        } else {
+          el.step1Pill.className = 'step-pill done';
+          el.step2Pill.className = 'step-pill active';
+          el.step3Pill.className = 'step-pill active';
+        }
+      }
+
+      // === 載入圖片（自動套用 EXIF Orientation） ===
+      async function loadImageFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('請選擇圖片檔案（JPG、PNG、HEIC 等）');
+          return;
+        }
+        try {
+          let imgObj = null;
+          let w = 0;
+          let h = 0;
+          if (typeof createImageBitmap === 'function') {
+            try {
+              const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+              imgObj = bmp;
+              w = bmp.width;
+              h = bmp.height;
+            } catch {
+              const bmpFallback = await createImageBitmap(file);
+              imgObj = bmpFallback;
+              w = bmpFallback.width;
+              h = bmpFallback.height;
+            }
+          } else {
+            const url = URL.createObjectURL(file);
+            const img = await new Promise((resolve, reject) => {
+              const im = new Image();
+              im.onload = () => resolve(im);
+              im.onerror = reject;
+              im.src = url;
+            });
+            URL.revokeObjectURL(url);
+            imgObj = img;
+            w = img.naturalWidth;
+            h = img.naturalHeight;
+          }
+
+          if (state.image && typeof state.image.close === 'function') {
+            state.image.close();
+          }
+
+          state.image = imgObj;
+          state.imgW = w;
+          state.imgH = h;
+          resetTransform();
+
+          el.uploadZone.classList.add('hidden');
+          el.editorArea.classList.remove('hidden');
+          el.btnDownloadSheet.disabled = false;
+          el.btnDownloadSingle.disabled = false;
+          updateStepsUI();
+          resizeCropCanvas();
+          scheduleRender();
+          showToast('照片已載入，拖曳或縮放對齊頭型參考線');
+        } catch (err) {
+          console.error(err);
+          showToast('無法讀取此照片，請改試 JPG 或 PNG 格式');
+        }
+      }
+
+      function resetTransform() {
+        state.zoom = 1.0;
+        state.panX = 0;
+        state.panY = 0;
+        state.fineRotate = 0;
+        state.baseRotate = 0;
+        state.flipH = false;
+        syncTransformControls();
+      }
+
+      function syncTransformControls() {
+        el.zoomRange.value = state.zoom.toFixed(2);
+        el.zoomVal.textContent = `${state.zoom.toFixed(2)}×`;
+        el.rotateRange.value = state.fineRotate.toFixed(1);
+        el.rotateVal.textContent = `${state.fineRotate.toFixed(1)}°`;
+      }
+
+      // === 裁剪框幾何計算 ===
+      function getCropBoxRect(canvasCssW, canvasCssH) {
+        const spec = getActiveSpec();
+        const pad = 26;
+        const availW = Math.max(80, canvasCssW - pad * 2);
+        const availH = Math.max(80, canvasCssH - pad * 2);
+        const aspect = spec.wMm / spec.hMm;
+
+        let boxW = availW;
+        let boxH = boxW / aspect;
+        if (boxH > availH) {
+          boxH = availH;
+          boxW = boxH * aspect;
+        }
+        return {
+          x: (canvasCssW - boxW) / 2,
+          y: (canvasCssH - boxH) / 2,
+          w: boxW,
+          h: boxH
+        };
+      }
+
+      function resizeCropCanvas() {
+        const rect = el.cropCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        el.cropCanvas.width = Math.round(rect.width * dpr);
+        el.cropCanvas.height = Math.round(rect.height * dpr);
+        el.cropCanvas.dataset.cssW = rect.width;
+        el.cropCanvas.dataset.cssH = rect.height;
+      }
+
+      // 計算將照片「cover 填滿裁剪框」所需的基準倍數
+      function getCoverScale(boxW, boxH) {
+        if (!state.imgW || !state.imgH) return 1;
+        const rotQuarter = Math.abs(state.baseRotate % 180) === 90;
+        const effW = rotQuarter ? state.imgH : state.imgW;
+        const effH = rotQuarter ? state.imgW : state.imgH;
+        return Math.max(boxW / effW, boxH / effH);
+      }
+
+      // === 統一繪製單張裁切影像（共用核心，確保預覽與輸出 100% 一致） ===
+      function drawPhotoInBox(ctx, boxX, boxY, boxW, boxH) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(boxX, boxY, boxW, boxH);
+        ctx.clip();
+
+        // 底色填滿
+        ctx.fillStyle = state.bgColor;
+        ctx.fillRect(boxX, boxY, boxW, boxH);
+
+        if (state.image) {
+          const coverScale = getCoverScale(boxW, boxH);
+          const scale = coverScale * state.zoom;
+          const cx = boxX + boxW / 2 + state.panX * boxW;
+          const cy = boxY + boxH / 2 + state.panY * boxW;
+          const totalRad = ((state.baseRotate + state.fineRotate) * Math.PI) / 180;
+
+          ctx.translate(cx, cy);
+          ctx.rotate(totalRad);
+          ctx.scale(state.flipH ? -scale : scale, scale);
+          ctx.drawImage(state.image, -state.imgW / 2, -state.imgH / 2, state.imgW, state.imgH);
+        }
+        ctx.restore();
+      }
+
+      // === 像素級調色與背景增白處理（零外部相依、跨瀏覽器一致） ===
+      function hasActiveColorAdjustments() {
+        return state.brightness !== 0 || state.contrast !== 0 || state.saturation !== 0 || state.whiten > 0;
+      }
+
+      function applyPixelAdjustments(ctx, width, height) {
+        if (!hasActiveColorAdjustments()) return;
+        const imgData = ctx.getImageData(0, 0, width, height);
+        const d = imgData.data;
+
+        const brightOffset = state.brightness * 2.1; // -63..+63
+        const cVal = state.contrast * 2.55;
+        const contrastFactor = (259 * (cVal + 255)) / (255 * (259 - cVal));
+        const satFactor = 1 + state.saturation / 100;
+        const whitenAmt = state.whiten / 100; // 0..1
+
+        for (let i = 0; i < d.length; i += 4) {
+          let r = d[i];
+          let g = d[i + 1];
+          let b = d[i + 2];
+
+          // 1. 亮度與對比
+          if (state.brightness !== 0 || state.contrast !== 0) {
+            r = contrastFactor * (r + brightOffset - 128) + 128;
+            g = contrastFactor * (g + brightOffset - 128) + 128;
+            b = contrastFactor * (b + brightOffset - 128) + 128;
+          }
+
+          // 2. 飽和度
+          if (state.saturation !== 0) {
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+            r = lum + (r - lum) * satFactor;
+            g = lum + (g - lum) * satFactor;
+            b = lum + (b - lum) * satFactor;
+          }
+
+          // 3. 背景增白：只對高亮度、低彩度區域柔和拉向純白，避免誤傷深色髮絲與膚色
+          if (whitenAmt > 0) {
+            const maxC = Math.max(r, g, b);
+            const minC = Math.min(r, g, b);
+            const lum = (maxC + minC) * 0.5;
+            const chroma = maxC - minC;
+            const threshold = 215 - whitenAmt * 55; // 160..215
+            if (lum > threshold && chroma < 42) {
+              const lumaWeight = Math.min(1, (lum - threshold) / 48);
+              const chromaWeight = 1 - chroma / 42;
+              const blend = Math.min(1, lumaWeight * chromaWeight * (0.45 + whitenAmt * 0.55));
+              r = r + (255 - r) * blend;
+              g = g + (255 - g) * blend;
+              b = b + (255 - b) * blend;
+            }
+          }
+
+          d[i] = r < 0 ? 0 : r > 255 ? 255 : r;
+          d[i + 1] = g < 0 ? 0 : g > 255 ? 255 : g;
+          d[i + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
+        }
+
+        ctx.putImageData(imgData, 0, 0);
+      }
+
+      // === 繪製裁剪工作台（含遮罩與台灣證件照頭型參考線） ===
+      function renderCropWorkspace() {
+        const cssW = Number(el.cropCanvas.dataset.cssW) || 500;
+        const cssH = Number(el.cropCanvas.dataset.cssH) || 380;
+        const dpr = el.cropCanvas.width / cssW;
+        const box = getCropBoxRect(cssW, cssH);
+
+        cropCtx.save();
+        cropCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cropCtx.clearRect(0, 0, cssW, cssH);
+
+        // 整體底色與半透明全圖預覽（方便看清邊界外裁切狀況）
+        cropCtx.fillStyle = '#0f172a';
+        cropCtx.fillRect(0, 0, cssW, cssH);
+
+        if (state.image) {
+          cropCtx.save();
+          cropCtx.globalAlpha = 0.28;
+          const coverScale = getCoverScale(box.w, box.h);
+          const scale = coverScale * state.zoom;
+          const cx = box.x + box.w / 2 + state.panX * box.w;
+          const cy = box.y + box.h / 2 + state.panY * box.w;
+          const totalRad = ((state.baseRotate + state.fineRotate) * Math.PI) / 180;
+          cropCtx.translate(cx, cy);
+          cropCtx.rotate(totalRad);
+          cropCtx.scale(state.flipH ? -scale : scale, scale);
+          cropCtx.drawImage(state.image, -state.imgW / 2, -state.imgH / 2, state.imgW, state.imgH);
+          cropCtx.restore();
+        }
+
+        // 裁剪框內實際結果（含即時濾鏡）
+        if (hasActiveColorAdjustments() && state.image) {
+          // 借用離屏緩衝處理像素，避免影響全畫面 alpha
+          const tempW = Math.max(1, Math.round(box.w));
+          const tempH = Math.max(1, Math.round(box.h));
+          const tmp = document.createElement('canvas');
+          tmp.width = tempW;
+          tmp.height = tempH;
+          const tctx = tmp.getContext('2d');
+          drawPhotoInBox(tctx, 0, 0, tempW, tempH);
+          applyPixelAdjustments(tctx, tempW, tempH);
+          cropCtx.drawImage(tmp, box.x, box.y, box.w, box.h);
+        } else {
+          drawPhotoInBox(cropCtx, box.x, box.y, box.w, box.h);
+        }
+
+        // 裁剪框外框線
+        cropCtx.strokeStyle = '#ffffff';
+        cropCtx.lineWidth = 2;
+        cropCtx.strokeRect(box.x, box.y, box.w, box.h);
+
+        // 官方比例參考線
+        if (state.showGuide) {
+          const spec = getActiveSpec();
+          const cx = box.x + box.w / 2;
+          const headTopY = box.y + box.h * spec.headTopRatio;
+          const chinY = box.y + box.h * spec.chinRatio;
+          const eyeY = box.y + box.h * spec.eyeRatio;
+          const headCenterY = (headTopY + chinY) / 2;
+          const headRx = box.w * 0.28;
+          const headRy = (chinY - headTopY) / 2;
+
+          cropCtx.save();
+          // 垂直中心線
+          cropCtx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
+          cropCtx.lineWidth = 1;
+          cropCtx.setLineDash([4, 4]);
+          cropCtx.beginPath();
+          cropCtx.moveTo(cx, box.y + 4);
+          cropCtx.lineTo(cx, box.y + box.h - 4);
+          cropCtx.stroke();
+
+          // 頭頂基準線、眼線、下巴基準線
+          cropCtx.strokeStyle = 'rgba(34, 197, 94, 0.85)';
+          cropCtx.beginPath();
+          cropCtx.moveTo(box.x + 8, headTopY);
+          cropCtx.lineTo(box.x + box.w - 8, headTopY);
+          cropCtx.moveTo(box.x + 8, chinY);
+          cropCtx.lineTo(box.x + box.w - 8, chinY);
+          cropCtx.stroke();
+
+          cropCtx.strokeStyle = 'rgba(250, 204, 21, 0.78)';
+          cropCtx.beginPath();
+          cropCtx.moveTo(box.x + 14, eyeY);
+          cropCtx.lineTo(box.x + box.w - 14, eyeY);
+          cropCtx.stroke();
+
+          // 頭部橢圓輪廓
+          cropCtx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+          cropCtx.lineWidth = 1.5;
+          cropCtx.setLineDash([6, 4]);
+          cropCtx.beginPath();
+          cropCtx.ellipse(cx, headCenterY, headRx, headRy, 0, 0, Math.PI * 2);
+          cropCtx.stroke();
+
+          // 肩線輪廓
+          const shoulderY = chinY + box.h * 0.05;
+          cropCtx.beginPath();
+          cropCtx.moveTo(box.x + box.w * 0.12, box.y + box.h);
+          cropCtx.quadraticCurveTo(box.x + box.w * 0.22, shoulderY, cx - headRx * 0.55, chinY - headRy * 0.08);
+          cropCtx.moveTo(box.x + box.w * 0.88, box.y + box.h);
+          cropCtx.quadraticCurveTo(box.x + box.w * 0.78, shoulderY, cx + headRx * 0.55, chinY - headRy * 0.08);
+          cropCtx.stroke();
+
+          // 參考線說明文字
+          cropCtx.setLineDash([]);
+          cropCtx.font = '600 11px sans-serif';
+          cropCtx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+          cropCtx.fillRect(box.x + 6, headTopY - 16, 46, 15);
+          cropCtx.fillRect(box.x + 6, chinY + 2, 46, 15);
+          cropCtx.fillStyle = '#86efac';
+          cropCtx.fillText('頭頂線', box.x + 10, headTopY - 5);
+          cropCtx.fillText('下巴線', box.x + 10, chinY + 13);
+          cropCtx.restore();
+        }
+
+        cropCtx.restore();
+      }
+
+      // === 產出高解析度單張證件照離屏 Canvas (@ 300 DPI) ===
+      function renderSingleHiRes() {
+        const spec = getActiveSpec();
+        const wPx = Math.max(100, Math.round(spec.wMm * PX_PER_MM));
+        const hPx = Math.max(100, Math.round(spec.hMm * PX_PER_MM));
+        singleOffscreen.width = wPx;
+        singleOffscreen.height = hPx;
+
+        if (!state.image) {
+          singleCtx.fillStyle = '#f8fafc';
+          singleCtx.fillRect(0, 0, wPx, hPx);
+          singleCtx.strokeStyle = '#cbd5e1';
+          singleCtx.lineWidth = 4;
+          singleCtx.strokeRect(2, 2, wPx - 4, hPx - 4);
+          singleCtx.fillStyle = '#94a3b8';
+          singleCtx.font = `600 ${Math.round(wPx * 0.09)}px sans-serif`;
+          singleCtx.textAlign = 'center';
+          singleCtx.textBaseline = 'middle';
+          singleCtx.fillText('尚未選取照片', wPx / 2, hPx / 2);
+          return { wPx, hPx };
+        }
+
+        drawPhotoInBox(singleCtx, 0, 0, wPx, hPx);
+        applyPixelAdjustments(singleCtx, wPx, hPx);
+        return { wPx, hPx };
+      }
+
+      // === 計算紙張最佳排版（自動橫/直向最大化張數） ===
+      function computeSheetLayout(paper, photoW, photoH, gapMm) {
+        const EPS = 0.05; // 浮點數容差
+        const orientations = [
+          { wMm: paper.wMm, hMm: paper.hMm, mx: paper.marginX, my: paper.marginY, label: '橫式' },
+          { wMm: paper.hMm, hMm: paper.wMm, mx: paper.marginY, my: paper.marginX, label: '直式' }
+        ];
+
+        let best = null;
+        for (const ori of orientations) {
+          const usableW = ori.wMm - ori.mx * 2 + EPS;
+          const usableH = ori.hMm - ori.my * 2 + EPS;
+          if (usableW < photoW || usableH < photoH) continue;
+
+          // 1. 照片不旋轉擺放
+          const colsA = Math.floor((usableW + gapMm) / (photoW + gapMm));
+          const rowsA = Math.floor((usableH + gapMm) / (photoH + gapMm));
+          const totalA = colsA * rowsA;
+
+          // 2. 照片轉 90 度擺放
+          const colsB = Math.floor((usableW + gapMm) / (photoH + gapMm));
+          const rowsB = Math.floor((usableH + gapMm) / (photoW + gapMm));
+          const totalB = colsB * rowsB;
+
+          const candidates = [
+            { ...ori, cols: colsA, rows: rowsA, total: totalA, cellW: photoW, cellH: photoH, rotated: false },
+            { ...ori, cols: colsB, rows: rowsB, total: totalB, cellW: photoH, cellH: photoW, rotated: true }
+          ];
+
+          for (const c of candidates) {
+            if (!best || c.total > best.total || (c.total === best.total && !c.rotated && best.rotated)) {
+              best = c;
+            }
+          }
+        }
+
+        if (!best || best.total <= 0) {
+          return {
+            wMm: paper.wMm,
+            hMm: paper.hMm,
+            cols: 1,
+            rows: 1,
+            total: 1,
+            cellW: Math.min(photoW, paper.wMm - 4),
+            cellH: Math.min(photoH, paper.hMm - 4),
+            rotated: false
+          };
+        }
+        return best;
+      }
+
+      function syncCountOptions(maxTotal) {
+        const prevVal = state.selectedCount;
+        const options = [{ val: 'max', label: `排滿最多 (${maxTotal} 張)` }];
+        const presets = [1, 2, 4, 6, 8, 9, 12, 16, 20, 24];
+        for (const p of presets) {
+          if (p < maxTotal) {
+            options.push({ val: String(p), label: `僅印 ${p} 張` });
+          }
+        }
+
+        el.countSelect.innerHTML = '';
+        for (const opt of options) {
+          const o = document.createElement('option');
+          o.value = opt.val;
+          o.textContent = opt.label;
+          el.countSelect.appendChild(o);
+        }
+
+        if (prevVal && prevVal < maxTotal && options.some(o => o.val === String(prevVal))) {
+          el.countSelect.value = String(prevVal);
+        } else {
+          el.countSelect.value = 'max';
+          state.selectedCount = null;
+        }
+      }
+
+      // === 繪製 4x6 超商排版紙張（@ 300 DPI 全解析度） ===
+      function renderPrintSheet() {
+        const spec = getActiveSpec();
+        const paper = PAPER_MODES[state.paperKey];
+        const layout = computeSheetLayout(paper, spec.wMm, spec.hMm, state.gapMm);
+
+        syncCountOptions(layout.total);
+        const activeCount = state.selectedCount ? Math.min(state.selectedCount, layout.total) : layout.total;
+
+        const sheetW = Math.round(layout.wMm * PX_PER_MM);
+        const sheetH = Math.round(layout.hMm * PX_PER_MM);
+        el.sheetCanvas.width = sheetW;
+        el.sheetCanvas.height = sheetH;
+
+        // 先產生高畫質單張
+        renderSingleHiRes();
+
+        // 純白底紙
+        sheetCtx.fillStyle = '#ffffff';
+        sheetCtx.fillRect(0, 0, sheetW, sheetH);
+
+        const cellWpx = Math.round(layout.cellW * PX_PER_MM);
+        const cellHpx = Math.round(layout.cellH * PX_PER_MM);
+        const gapPx = Math.round(state.gapMm * PX_PER_MM);
+
+        // 計算實際使用的列數以讓垂直與水平置中對稱
+        const usedCols = Math.min(layout.cols, activeCount);
+        const usedRows = Math.ceil(activeCount / layout.cols);
+        const gridW = usedCols * cellWpx + (usedCols - 1) * gapPx;
+        const gridH = usedRows * cellHpx + (usedRows - 1) * gapPx;
+
+        // 若開啟校驗標尺，檢查底部留白是否夠放標尺文字；若不夠則微上移 1mm（僅當上方留白充足時）
+        const startX = Math.round((sheetW - gridW) / 2);
+        let startY = Math.round((sheetH - gridH) / 2);
+        const bottomMarginPx = sheetH - (startY + gridH);
+        const rulerNeedPx = Math.round(3.6 * PX_PER_MM);
+        if (state.showRuler && bottomMarginPx < rulerNeedPx && startY > rulerNeedPx) {
+          startY = Math.round((sheetH - gridH - Math.round(2.5 * PX_PER_MM)) / 2);
+        }
+
+        // 逐張貼上
+        let drawn = 0;
+        for (let r = 0; r < usedRows; r++) {
+          for (let c = 0; c < layout.cols; c++) {
+            if (drawn >= activeCount) break;
+            const x = startX + c * (cellWpx + gapPx);
+            const y = startY + r * (cellHpx + gapPx);
+
+            sheetCtx.save();
+            if (layout.rotated) {
+              sheetCtx.translate(x + cellWpx / 2, y + cellHpx / 2);
+              sheetCtx.rotate(-Math.PI / 2);
+              sheetCtx.drawImage(singleOffscreen, -cellHpx / 2, -cellWpx / 2, cellHpx, cellWpx);
+            } else {
+              sheetCtx.drawImage(singleOffscreen, x, y, cellWpx, cellHpx);
+            }
+            sheetCtx.restore();
+
+            // 裁切輔助線
+            if (state.cutStyle === 'dashed') {
+              sheetCtx.save();
+              sheetCtx.strokeStyle = '#94a3b8';
+              sheetCtx.lineWidth = 2;
+              sheetCtx.setLineDash([8, 6]);
+              sheetCtx.strokeRect(x, y, cellWpx, cellHpx);
+              sheetCtx.restore();
+            } else if (state.cutStyle === 'cropmarks') {
+              sheetCtx.save();
+              sheetCtx.strokeStyle = '#475569';
+              sheetCtx.lineWidth = 2;
+              const markLen = Math.round(Math.min(gapPx * 0.48, 22));
+              const m = Math.max(8, markLen);
+              const corners = [
+                [x, y, -1, -1],
+                [x + cellWpx, y, 1, -1],
+                [x, y + cellHpx, -1, 1],
+                [x + cellWpx, y + cellHpx, 1, 1]
+              ];
+              sheetCtx.beginPath();
+              for (const [cx, cy, dx, dy] of corners) {
+                sheetCtx.moveTo(cx + dx * 3, cy);
+                sheetCtx.lineTo(cx + dx * m, cy);
+                sheetCtx.moveTo(cx, cy + dy * 3);
+                sheetCtx.lineTo(cx, cy + dy * m);
+              }
+              sheetCtx.stroke();
+              sheetCtx.restore();
+            }
+
+            drawn++;
+          }
+        }
+
+        // 2 cm 實體校驗標尺（精確 20 mm = 236.22 px @ 300 DPI）
+        if (state.showRuler) {
+          const rulerLenPx = Math.round(20 * PX_PER_MM);
+          const marginAvail = sheetH - (startY + gridH);
+          const fontPx = Math.max(18, Math.round(1.9 * PX_PER_MM));
+          const tickH = Math.max(8, Math.round(1.0 * PX_PER_MM));
+          const infoText = `${spec.name} ${spec.wMm}×${spec.hMm}mm · ${activeCount}張 · 300DPI · 校驗尺 2 cm`;
+
+          sheetCtx.save();
+          sheetCtx.strokeStyle = '#334155';
+          sheetCtx.fillStyle = '#334155';
+          sheetCtx.lineWidth = 2;
+          sheetCtx.font = `600 ${fontPx}px sans-serif`;
+
+          if (marginAvail >= Math.round(3.2 * PX_PER_MM)) {
+            const ry = startY + gridH + Math.round(marginAvail * 0.55);
+            const rx = Math.round(layout.mx ? layout.mx * PX_PER_MM : 40);
+            sheetCtx.beginPath();
+            sheetCtx.moveTo(rx, ry - tickH);
+            sheetCtx.lineTo(rx, ry);
+            sheetCtx.lineTo(rx + rulerLenPx, ry);
+            sheetCtx.lineTo(rx + rulerLenPx, ry - tickH);
+            // 中間 1cm 刻度
+            sheetCtx.moveTo(rx + rulerLenPx / 2, ry - tickH * 0.65);
+            sheetCtx.lineTo(rx + rulerLenPx / 2, ry);
+            sheetCtx.stroke();
+
+            sheetCtx.textAlign = 'left';
+            sheetCtx.textBaseline = 'middle';
+            sheetCtx.fillText(infoText, rx + rulerLenPx + 14, ry - tickH * 0.3);
+          } else if (startX >= Math.round(4.5 * PX_PER_MM)) {
+            // 若上下太滿，直立繪於左側邊緣
+            const rx = Math.round(startX * 0.5);
+            const ry = startY;
+            sheetCtx.beginPath();
+            sheetCtx.moveTo(rx - tickH, ry);
+            sheetCtx.lineTo(rx, ry);
+            sheetCtx.lineTo(rx, ry + rulerLenPx);
+            sheetCtx.lineTo(rx - tickH, ry + rulerLenPx);
+            sheetCtx.stroke();
+          }
+          sheetCtx.restore();
+        }
+
+        // 更新統計數據與提示
+        el.sheetCountChip.textContent = `共 ${activeCount} 張`;
+        el.statPaper.textContent = `${layout.wMm}×${layout.hMm} mm`;
+        el.statPhotoDim.textContent = `${spec.wMm}×${spec.hMm} mm`;
+        el.statDpi.textContent = `${sheetW}×${sheetH} · 300`;
+        el.currentSpecChip.textContent = `${spec.name} · ${spec.wMm}×${spec.hMm} mm`;
+        el.specOutputPxInfo.textContent = `輸出 ${Math.round(spec.wMm * PX_PER_MM)}×${Math.round(spec.hMm * PX_PER_MM)} px @ 300 DPI`;
+
+        el.printerNotice.innerHTML = paper.noticeHtml;
+        el.printerNotice.className = paper.noticeType === 'info' ? 'notice-banner info' : 'notice-banner';
+      }
+
+      function scheduleRender() {
+        if (renderScheduled) return;
+        renderScheduled = true;
+        requestAnimationFrame(() => {
+          renderScheduled = false;
+          renderCropWorkspace();
+          renderPrintSheet();
+        });
+      }
+
+      // === JFIF 300 DPI 標頭注入（讓超商與沖印機台識別實體尺寸） ===
+      async function injectJpegDpi(blob, dpi = 300) {
+        const buf = await blob.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        // 檢查 JPEG SOI (FF D8)
+        if (bytes.length < 20 || bytes[0] !== 0xFF || bytes[1] !== 0xD8) {
+          return blob;
+        }
+        const hi = (dpi >> 8) & 0xFF;
+        const lo = dpi & 0xFF;
+
+        // 檢查是否已有 APP0 JFIF (FF E0 [lenH lenL] J F I F \0)
+        if (
+          bytes[2] === 0xFF && bytes[3] === 0xE0 &&
+          bytes[6] === 0x4A && bytes[7] === 0x46 && bytes[8] === 0x49 && bytes[9] === 0x46 && bytes[10] === 0x00
+        ) {
+          const out = new Uint8Array(bytes);
+          out[13] = 1;  // units: 1 = dots per inch
+          out[14] = hi;
+          out[15] = lo;
+          out[16] = hi;
+          out[17] = lo;
+          return new Blob([out], { type: 'image/jpeg' });
+        }
+
+        // 若無標準 JFIF APP0，於 FF D8 後方插入標準 18-byte APP0 區段
+        const app0 = new Uint8Array([
+          0xFF, 0xE0, 0x00, 0x10,
+          0x4A, 0x46, 0x49, 0x46, 0x00,
+          0x01, 0x01, 0x01,
+          hi, lo, hi, lo,
+          0x00, 0x00
+        ]);
+        const out = new Uint8Array(bytes.length + app0.length);
+        out.set(bytes.subarray(0, 2), 0);
+        out.set(app0, 2);
+        out.set(bytes.subarray(2), 2 + app0.length);
+        return new Blob([out], { type: 'image/jpeg' });
+      }
+
+      function triggerDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
+
+      async function canvasTo300DpiJpeg(canvas, filename) {
+        const rawBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.96));
+        if (!rawBlob) {
+          showToast('匯出失敗，請重試');
+          return;
+        }
+        const dpiBlob = await injectJpegDpi(rawBlob, DPI);
+        triggerDownload(dpiBlob, filename);
+        showToast(`✅ 已下載：${filename}`);
+      }
+
+      // === 互動手勢：拖曳、滾輪與雙指捏合縮放 ===
+      const pointers = new Map();
+      let lastPinchDist = null;
+      let lastPointerPos = null;
+
+      function getPinchInfo() {
+        const pts = Array.from(pointers.values());
+        const dx = pts[1].x - pts[0].x;
+        const dy = pts[1].y - pts[0].y;
+        return {
+          dist: Math.hypot(dx, dy),
+          cx: (pts[0].x + pts[1].x) / 2,
+          cy: (pts[0].y + pts[1].y) / 2
+        };
+      }
+
+      el.cropCanvas.addEventListener('pointerdown', (e) => {
+        if (!state.image) return;
+        el.cropCanvas.setPointerCapture(e.pointerId);
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 1) {
+          lastPointerPos = { x: e.clientX, y: e.clientY };
+          lastPinchDist = null;
+        } else if (pointers.size === 2) {
+          lastPinchDist = getPinchInfo().dist;
+        }
+      });
+
+      el.cropCanvas.addEventListener('pointermove', (e) => {
+        if (!pointers.has(e.pointerId) || !state.image) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        const cssW = Number(el.cropCanvas.dataset.cssW) || 500;
+        const cssH = Number(el.cropCanvas.dataset.cssH) || 380;
+        const box = getCropBoxRect(cssW, cssH);
+
+        if (pointers.size === 1 && lastPointerPos) {
+          const dx = e.clientX - lastPointerPos.x;
+          const dy = e.clientY - lastPointerPos.y;
+          state.panX += dx / box.w;
+          state.panY += dy / box.w;
+          lastPointerPos = { x: e.clientX, y: e.clientY };
+          scheduleRender();
+        } else if (pointers.size === 2) {
+          const info = getPinchInfo();
+          if (lastPinchDist && lastPinchDist > 0) {
+            const ratio = info.dist / lastPinchDist;
+            const nextZoom = Math.min(4.0, Math.max(0.3, state.zoom * ratio));
+            state.zoom = nextZoom;
+            syncTransformControls();
+            scheduleRender();
+          }
+          lastPinchDist = info.dist;
+        }
+      });
+
+      function handlePointerUp(e) {
+        pointers.delete(e.pointerId);
+        if (pointers.size === 1) {
+          const remain = Array.from(pointers.values())[0];
+          lastPointerPos = { x: remain.x, y: remain.y };
+          lastPinchDist = null;
+        } else if (pointers.size === 0) {
+          lastPointerPos = null;
+          lastPinchDist = null;
+        }
+      }
+
+      el.cropCanvas.addEventListener('pointerup', handlePointerUp);
+      el.cropCanvas.addEventListener('pointercancel', handlePointerUp);
+
+      el.cropCanvas.addEventListener('wheel', (e) => {
+        if (!state.image) return;
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.05 : 0.95;
+        state.zoom = Math.min(4.0, Math.max(0.3, state.zoom * factor));
+        syncTransformControls();
+        scheduleRender();
+      }, { passive: false });
+
+      // 鍵盤方向鍵微調
+      document.addEventListener('keydown', (e) => {
+        if (!state.image) return;
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+        const step = e.shiftKey ? 0.025 : 0.004;
+        let handled = true;
+        if (e.key === 'ArrowLeft') state.panX -= step;
+        else if (e.key === 'ArrowRight') state.panX += step;
+        else if (e.key === 'ArrowUp') state.panY -= step;
+        else if (e.key === 'ArrowDown') state.panY += step;
+        else handled = false;
+        if (handled) {
+          e.preventDefault();
+          scheduleRender();
+        }
+      });
+
+      // === 檔案選取、拖放與貼上 ===
+      el.btnPickPhoto.addEventListener('click', (e) => {
+        e.stopPropagation();
+        el.photoInput.click();
+      });
+
+      el.uploadZone.addEventListener('click', () => el.photoInput.click());
+      el.uploadZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          el.photoInput.click();
+        }
+      });
+
+      el.btnChangePhoto.addEventListener('click', () => el.photoInput.click());
+
+      el.photoInput.addEventListener('change', () => {
+        if (el.photoInput.files && el.photoInput.files[0]) {
+          loadImageFile(el.photoInput.files[0]);
+          el.photoInput.value = '';
+        }
+      });
+
+      ['dragenter', 'dragover'].forEach(ev => {
+        el.uploadZone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          el.uploadZone.classList.add('dragover');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach(ev => {
+        el.uploadZone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          el.uploadZone.classList.remove('dragover');
+        });
+      });
+
+      el.uploadZone.addEventListener('drop', (e) => {
+        const file = e.dataTransfer?.files?.[0];
+        if (file) loadImageFile(file);
+      });
+
+      window.addEventListener('paste', (e) => {
+        const items = e.clipboardData?.items;
+        if (!items) return;
+        for (const item of items) {
+          if (item.type.startsWith('image/')) {
+            const file = item.getAsFile();
+            if (file) loadImageFile(file);
+            break;
+          }
+        }
+      });
+
+      // === 規格與控制項綁定 ===
+      el.specGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('.spec-btn');
+        if (!btn) return;
+        el.specGrid.querySelectorAll('.spec-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.specKey = btn.dataset.spec;
+        el.customDimRow.classList.toggle('hidden', state.specKey !== 'custom');
+        state.selectedCount = null;
+        scheduleRender();
+      });
+
+      [el.customW, el.customH].forEach(inp => {
+        inp.addEventListener('input', () => {
+          state.customW = Number(el.customW.value) || 35;
+          state.customH = Number(el.customH.value) || 45;
+          state.selectedCount = null;
+          scheduleRender();
+        });
+      });
+
+      el.btnAutoFit.addEventListener('click', () => {
+        state.zoom = 1.0;
+        state.panX = 0;
+        state.panY = 0;
+        state.fineRotate = 0;
+        syncTransformControls();
+        scheduleRender();
+        showToast('已自動置中並適配比例');
+      });
+
+      el.zoomRange.addEventListener('input', () => {
+        state.zoom = Number(el.zoomRange.value);
+        el.zoomVal.textContent = `${state.zoom.toFixed(2)}×`;
+        scheduleRender();
+      });
+
+      el.rotateRange.addEventListener('input', () => {
+        state.fineRotate = Number(el.rotateRange.value);
+        el.rotateVal.textContent = `${state.fineRotate.toFixed(1)}°`;
+        scheduleRender();
+      });
+
+      el.btnRotLeft.addEventListener('click', () => {
+        state.baseRotate = (state.baseRotate - 90 + 360) % 360;
+        scheduleRender();
+      });
+
+      el.btnRotRight.addEventListener('click', () => {
+        state.baseRotate = (state.baseRotate + 90) % 360;
+        scheduleRender();
+      });
+
+      el.btnFlip.addEventListener('click', () => {
+        state.flipH = !state.flipH;
+        scheduleRender();
+      });
+
+      el.chkGuide.addEventListener('change', () => {
+        state.showGuide = el.chkGuide.checked;
+        scheduleRender();
+      });
+
+      // 調色綁定
+      el.brightRange.addEventListener('input', () => {
+        state.brightness = Number(el.brightRange.value);
+        el.brightVal.textContent = state.brightness > 0 ? `+${state.brightness}` : String(state.brightness);
+        scheduleRender();
+      });
+
+      el.contrastRange.addEventListener('input', () => {
+        state.contrast = Number(el.contrastRange.value);
+        el.contrastVal.textContent = state.contrast > 0 ? `+${state.contrast}` : String(state.contrast);
+        scheduleRender();
+      });
+
+      el.satRange.addEventListener('input', () => {
+        state.saturation = Number(el.satRange.value);
+        el.satVal.textContent = state.saturation > 0 ? `+${state.saturation}` : String(state.saturation);
+        scheduleRender();
+      });
+
+      el.whitenRange.addEventListener('input', () => {
+        state.whiten = Number(el.whitenRange.value);
+        el.whitenVal.textContent = `${state.whiten}%`;
+        scheduleRender();
+      });
+
+      el.bgSwatches.addEventListener('click', (e) => {
+        const btn = e.target.closest('.swatch-btn');
+        if (!btn) return;
+        el.bgSwatches.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.bgColor = btn.dataset.bg;
+        scheduleRender();
+      });
+
+      el.btnResetFilters.addEventListener('click', () => {
+        state.brightness = 0;
+        state.contrast = 0;
+        state.saturation = 0;
+        state.whiten = 0;
+        state.bgColor = '#ffffff';
+        el.brightRange.value = '0';
+        el.brightVal.textContent = '0';
+        el.contrastRange.value = '0';
+        el.contrastVal.textContent = '0';
+        el.satRange.value = '0';
+        el.satVal.textContent = '0';
+        el.whitenRange.value = '0';
+        el.whitenVal.textContent = '0%';
+        el.bgSwatches.querySelectorAll('.swatch-btn').forEach((b, idx) => b.classList.toggle('active', idx === 0));
+        scheduleRender();
+        showToast('已重設畫質與底色設定');
+      });
+
+      // 右欄排版控制
+      el.paperSelect.addEventListener('change', () => {
+        state.paperKey = el.paperSelect.value;
+        state.selectedCount = null;
+        scheduleRender();
+      });
+
+      el.countSelect.addEventListener('change', () => {
+        const v = el.countSelect.value;
+        state.selectedCount = v === 'max' ? null : Number(v);
+        scheduleRender();
+      });
+
+      el.gapSelect.addEventListener('change', () => {
+        state.gapMm = Number(el.gapSelect.value);
+        state.selectedCount = null;
+        scheduleRender();
+      });
+
+      el.cutStyleSelect.addEventListener('change', () => {
+        state.cutStyle = el.cutStyleSelect.value;
+        scheduleRender();
+      });
+
+      el.chkRuler.addEventListener('change', () => {
+        state.showRuler = el.chkRuler.checked;
+        scheduleRender();
+      });
+
+      // 下載按鈕
+      el.btnDownloadSheet.addEventListener('click', async () => {
+        if (!state.image) return;
+        renderPrintSheet();
+        const spec = getActiveSpec();
+        const paper = PAPER_MODES[state.paperKey];
+        const layout = computeSheetLayout(paper, spec.wMm, spec.hMm, state.gapMm);
+        const count = state.selectedCount ? Math.min(state.selectedCount, layout.total) : layout.total;
+        const tag = state.paperKey === 'ibon4x6' ? 'ibon4x6' : state.paperKey === 'a4' ? 'A4' : '4x6';
+        await canvasTo300DpiJpeg(el.sheetCanvas, `證件照_${spec.name}_${tag}_${count}張_300DPI.jpg`);
+      });
+
+      el.btnDownloadSingle.addEventListener('click', async () => {
+        if (!state.image) return;
+        renderSingleHiRes();
+        const spec = getActiveSpec();
+        await canvasTo300DpiJpeg(singleOffscreen, `證件照_${spec.name}_單張電子檔_300DPI.jpg`);
+      });
+
+      // 教學 Dialog
+      function openGuide() {
+        if (typeof el.guideDialog.showModal === 'function') {
+          el.guideDialog.showModal();
+        }
+      }
+
+      el.btnOpenGuideTop.addEventListener('click', openGuide);
+      el.btnOpenGuideBottom.addEventListener('click', openGuide);
+      el.btnCloseGuide.addEventListener('click', () => el.guideDialog.close());
+      el.guideDialog.addEventListener('click', (e) => {
+        if (e.target === el.guideDialog) el.guideDialog.close();
+      });
+
+      el.guideDialog.querySelectorAll('.tab-btn').forEach(tab => {
+        tab.addEventListener('click', () => {
+          el.guideDialog.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+          el.guideDialog.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById(`tab-${tab.dataset.tab}`)?.classList.add('active');
+        });
+      });
+
+      // 視窗縮放適配
+      window.addEventListener('resize', () => {
+        resizeCropCanvas();
+        scheduleRender();
+      });
+
+      // 初始化
+      resizeCropCanvas();
+      updateStepsUI();
+      renderPrintSheet();
+    })();
+  </script>
+</body>
+</html>
