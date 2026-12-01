@@ -115,6 +115,10 @@
           <span class="text-slate-400">音檔容量</span>
           <span class="font-bold text-pink-400">34.5 MB</span>
         </div>
+        <button id="btn-skill-guide" class="px-3 py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/30 font-medium flex items-center gap-1.5 transition-all cursor-pointer">
+          <i class="fa-solid fa-book-open"></i>
+          <span>Skill 使用說明</span>
+        </button>
         <a href="https://fun.jktai123.com/antigravity/ig_list.html" class="px-3 py-1.5 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 border border-pink-500/30 font-medium flex items-center gap-1.5 transition-all">
           <i class="fa-brands fa-instagram"></i>
           <span>IG 影音素材庫</span>
@@ -260,6 +264,162 @@
     </aside>
 
   </main>
+
+  <!-- /mp3-lyric-player Skill Usage Guide Section -->
+  <section id="skill-guide" class="max-w-7xl mx-auto px-4 lg:px-8 mt-10">
+    <details id="skill-guide-details" class="glass rounded-3xl border border-indigo-500/25 overflow-hidden shadow-2xl group" open>
+      <summary class="px-6 py-4 flex items-center justify-between gap-4 cursor-pointer list-none select-none bg-gradient-to-r from-indigo-950/60 via-slate-900/60 to-amber-950/30 hover:from-indigo-900/50 transition-all">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2 flex-wrap">
+              <span>/mp3-lyric-player Skill 使用說明</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">全自動 320k MP3 × AI 雙語動態歌詞</span>
+            </h2>
+            <p class="text-xs text-slate-400">快速觸發語句、6 步驟自動化管線、進階 CLI 參數與鍵盤快捷鍵一覽</p>
+          </div>
+        </div>
+        <span class="text-xs text-slate-400 flex items-center gap-1.5 shrink-0">
+          <span class="hidden sm:inline">展開 / 收合</span>
+          <i class="fa-solid fa-chevron-down transition-transform duration-200 group-open:rotate-180 text-indigo-300"></i>
+        </span>
+      </summary>
+
+      <div class="p-6 space-y-6 border-t border-slate-800/80 text-xs sm:text-sm">
+
+        <!-- 1. Chat Quick Prompts -->
+        <div class="space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-2">
+            <i class="fa-solid fa-comments"></i>
+            <span>一、在 Antigravity 對話框直接呼叫（點擊指令即可複製）</span>
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-3.5 flex flex-col justify-between gap-2.5">
+              <div>
+                <div class="text-xs font-bold text-emerald-300 mb-1"><i class="fa-solid fa-file-audio mr-1.5"></i>本地 MP3 / 影片直接轉製</div>
+                <p class="text-[11px] text-slate-400 mb-2">拖曳或貼上本機音檔 / MP4 路徑加上斜線指令：</p>
+                <code class="block text-[11px] font-mono text-slate-200 bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 break-all">'路徑/檔名.mp3' /mp3-lyric-player</code>
+              </div>
+              <button type="button" onclick="copyText(this, &quot;'/Volumes/512G/IG/檔名.mp4' /mp3-lyric-player&quot;)" class="self-end px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] transition-all cursor-pointer">
+                <i class="fa-regular fa-copy mr-1"></i>複製範例
+              </button>
+            </div>
+
+            <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-3.5 flex flex-col justify-between gap-2.5">
+              <div>
+                <div class="text-xs font-bold text-pink-300 mb-1"><i class="fa-brands fa-youtube mr-1.5"></i>YouTube / IG / FB 網址一條龍</div>
+                <p class="text-[11px] text-slate-400 mb-2">自動串接 <code>/download-ig</code> 下載影片再轉成 MP3 播放器：</p>
+                <code class="block text-[11px] font-mono text-slate-200 bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 break-all">下載這首並用 /mp3-lyric-player 做成 MP3 播放器 https://youtu.be/xxxxx</code>
+              </div>
+              <button type="button" onclick="copyText(this, '下載這首並用 /mp3-lyric-player 做成 MP3 播放器 ')" class="self-end px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] transition-all cursor-pointer">
+                <i class="fa-regular fa-copy mr-1"></i>複製前綴
+              </button>
+            </div>
+
+            <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-3.5 flex flex-col justify-between gap-2.5">
+              <div>
+                <div class="text-xs font-bold text-sky-300 mb-1"><i class="fa-solid fa-bolt mr-1.5"></i>自然語句自動觸發關鍵字</div>
+                <p class="text-[11px] text-slate-400 mb-2">對話中提到以下任一詞彙皆會自動啟動技能：</p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="px-2 py-0.5 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 font-mono text-[11px]">/mp3-lyric-player</span>
+                  <span class="px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300 text-[11px]">變成mp3播放功能</span>
+                  <span class="px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300 text-[11px]">轉MP3播放器</span>
+                  <span class="px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300 text-[11px]">動態歌詞播放器</span>
+                </div>
+              </div>
+              <div class="text-[10px] text-slate-500 font-mono truncate">~/.gemini/config/skills/mp3-lyric-player</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Automated Pipeline -->
+        <div class="space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-2">
+            <i class="fa-solid fa-diagram-project"></i>
+            <span>二、全自動處理流程與規格</span>
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+            <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-3">
+              <div class="text-amber-400 font-mono font-bold text-[11px] mb-1">01 音軌抽離</div>
+              <div class="text-slate-300 text-[11px] leading-relaxed">以 <code>ffmpeg</code> 轉出 320kbps 高音質 MP3 存於 <code>/Volumes/512G/IG</code></div>
+            </div>
+            <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-3">
+              <div class="text-pink-400 font-mono font-bold text-[11px] mb-1">02 AI 轉字幕</div>
+              <div class="text-slate-300 text-[11px] leading-relaxed">Gemini 2.5 Flash 注入歌名上下文自動校對同音字，精準對齊 0.1 秒</div>
+            </div>
+            <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-3">
+              <div class="text-purple-400 font-mono font-bold text-[11px] mb-1">03 雙語對照</div>
+              <div class="text-slate-300 text-[11px] leading-relaxed">外語自動附繁中翻譯，經典聖詩自動帶入英文原詞雙語呈現</div>
+            </div>
+            <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-3">
+              <div class="text-sky-400 font-mono font-bold text-[11px] mb-1">04 R2 雲端串流</div>
+              <div class="text-slate-300 text-[11px] leading-relaxed">透過 <code>rclone</code> 上傳至 Cloudflare R2 (<code>media.jktai123.com</code>)</div>
+            </div>
+            <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-3">
+              <div class="text-emerald-400 font-mono font-bold text-[11px] mb-1">05 黑膠播放器</div>
+              <div class="text-slate-300 text-[11px] leading-relaxed">產出單曲頁，強制預設 <strong>15% 音量</strong>，附下載 MP3 / LRC 按鈕</div>
+            </div>
+            <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-3">
+              <div class="text-indigo-400 font-mono font-bold text-[11px] mb-1">06 同步發佈</div>
+              <div class="text-slate-300 text-[11px] leading-relaxed">自動重編 <code>mp3_list.html</code>、<code>ig_list.html</code> 與總目錄推送上線</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Advanced CLI & Shortcuts -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-8 rounded-2xl bg-slate-950/75 border border-slate-800 p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-sky-300 flex items-center gap-2">
+                <i class="fa-solid fa-terminal"></i>
+                <span>三、進階終端機 CLI 指令（build_mp3_player.py）</span>
+              </h3>
+              <button type="button" onclick="copyText(this, document.getElementById('cli-cmd-sample').textContent)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] transition-all cursor-pointer">
+                <i class="fa-regular fa-copy mr-1"></i>複製 CLI 指令
+              </button>
+            </div>
+            <pre id="cli-cmd-sample" class="text-[11px] font-mono text-slate-200 bg-slate-900/90 border border-slate-800 rounded-xl p-3 overflow-x-auto leading-relaxed">python3 /Volumes/512G/Antigravity/mp3-lyric-player/scripts/build_mp3_player.py   "/Volumes/512G/IG/&lt;影片或音檔&gt;.mp4"   --title "歌手 — 歌曲名稱"   --artist "歌手名稱"   --album "專輯或詩歌集"   --html-name "&lt;英文檔名&gt;_player.html"</pre>
+            <p class="text-[11px] text-slate-400">
+              <i class="fa-solid fa-circle-info text-sky-400 mr-1"></i>
+              進階參數：可加 <code>--lyrics-lrc 檔.lrc</code> 或 <code>--lyrics-json 檔.json</code> 直接匯入現成歌詞；加 <code>--source-video-url &lt;R2網址&gt;</code> 會自動顯示「原影片 / MV」按鈕。
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 rounded-2xl bg-slate-950/75 border border-slate-800 p-4 space-y-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-2">
+              <i class="fa-solid fa-keyboard"></i>
+              <span>四、播放器互動與快捷鍵</span>
+            </h3>
+            <ul class="space-y-2 text-xs text-slate-300">
+              <li class="flex items-center justify-between gap-2">
+                <span><i class="fa-solid fa-hand-pointer text-amber-400 w-4"></i>點擊任意歌詞</span>
+                <span class="text-[11px] text-slate-400">精準跳轉至該句秒數</span>
+              </li>
+              <li class="flex items-center justify-between gap-2">
+                <span><i class="fa-solid fa-volume-low text-amber-400 w-4"></i>預設舒適音量</span>
+                <span class="font-mono text-[11px] text-amber-300">15% (可自由拖曳)</span>
+              </li>
+              <li class="flex items-center justify-between gap-2">
+                <span><i class="fa-solid fa-magnifying-glass text-amber-400 w-4"></i>全文歌詞檢索</span>
+                <span class="text-[11px] text-slate-400">搜尋框支援搜中英歌詞</span>
+              </li>
+              <li class="flex items-center justify-between gap-2">
+                <span><i class="fa-solid fa-repeat text-amber-400 w-4"></i>獨立播放器快捷鍵</span>
+                <span class="font-mono text-[11px] text-slate-400">Space / ↑ ↓ ← →</span>
+              </li>
+              <li class="flex items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
+                <span class="text-[11px] text-slate-400">整合頁重編腳本</span>
+                <code class="text-[10px] text-indigo-300">generate_mp3_list.py</code>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </details>
+  </section>
 
   <!-- Sticky Bottom Master Audio Bar (Default 15% Volume) -->
   <footer class="fixed bottom-0 inset-x-0 z-50 glass border-t border-slate-800/90 px-4 lg:px-8 py-3 shadow-2xl">
@@ -709,6 +869,25 @@
       document.getElementById('view-list').className = 'view-btn px-2.5 py-1.5 rounded-lg text-white bg-slate-700';
       document.getElementById('view-grid').className = 'view-btn px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white';
     });
+
+    // Skill Guide Quick Jump & Copy Helper
+    function copyText(btn, text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-check mr-1 text-emerald-400"></i>已複製';
+        setTimeout(() => { btn.innerHTML = orig; }, 1600);
+      }).catch(() => {});
+    }
+
+    const btnSkillGuide = document.getElementById('btn-skill-guide');
+    if (btnSkillGuide) {
+      btnSkillGuide.addEventListener('click', () => {
+        const detailsEl = document.getElementById('skill-guide-details');
+        const sectionEl = document.getElementById('skill-guide');
+        if (detailsEl) detailsEl.open = true;
+        if (sectionEl) sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
 
     // Init render and load first song into stage (paused, ready to play at 15% volume)
     renderSongs();
