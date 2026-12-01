@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>obsidian-ai-toolkit 完整使用手冊｜Obsidian 執行長四大開源 AI 工具</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --bg-elev: #ffffff;
+      --bg-muted: #f1f5f9;
+      --bg-code: #0f172a;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-code: #e2e8f0;
+      --border: #e2e8f0;
+      --accent: #7c3aed;
+      --accent-soft: #f5f3ff;
+      --accent-text: #5b21b6;
+      --ok: #059669;
+      --ok-soft: #ecfdf5;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 14px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      &:has(> head > meta[name="color-scheme"][content="dark"]) {
+        color-scheme: dark;
+      }
+      &:has(> head > meta[name="color-scheme"][content="light"]) {
+        color-scheme: light;
+      }
+    }
+
+    @supports (color: light-dark(#fff, #000)) {
+      :root {
+        --bg: light-dark(#f8fafc, #0b1120);
+        --bg-elev: light-dark(#ffffff, #111827);
+        --bg-muted: light-dark(#f1f5f9, #1e293b);
+        --bg-code: light-dark(#0f172a, #020617);
+        --text: light-dark(#0f172a, #f1f5f9);
+        --text-muted: light-dark(#475569, #94a3b8);
+        --text-code: #e2e8f0;
+        --border: light-dark(#e2e8f0, #1f2937);
+        --accent: light-dark(#7c3aed, #a78bfa);
+        --accent-soft: light-dark(#f5f3ff, #2e1065);
+        --accent-text: light-dark(#5b21b6, #ddd6fe);
+        --ok: light-dark(#059669, #34d399);
+        --ok-soft: light-dark(#ecfdf5, #064e3b);
+        --warn: light-dark(#d97706, #fbbf24);
+        --warn-soft: light-dark(#fffbeb, #451a03);
+        --danger: light-dark(#dc2626, #f87171);
+        --danger-soft: light-dark(#fef2f2, #450a0a);
+        --shadow: light-dark(
+          0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 14px rgba(15, 23, 42, 0.04),
+          0 1px 3px rgba(0, 0, 0, 0.4), 0 6px 20px rgba(0, 0, 0, 0.35)
+        );
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+        --bg: #0b1120;
+        --bg-elev: #111827;
+        --bg-muted: #1e293b;
+        --bg-code: #020617;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --border: #1f2937;
+        --accent: #a78bfa;
+        --accent-soft: #2e1065;
+        --accent-text: #ddd6fe;
+        --ok: #34d399;
+        --ok-soft: #064e3b;
+        --warn: #fbbf24;
+        --warn-soft: #451a03;
+        --danger: #f87171;
+        --danger-soft: #450a0a;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 15.5px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--border);
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box input {
+      padding: 7px 12px 7px 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-muted);
+      color: var(--text);
+      font-size: 13.5px;
+      width: 220px;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 10px;
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--bg-muted); border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { opacity: 0.92; background: var(--accent); }
+    .btn-sm { padding: 4px 10px; font-size: 12.5px; border-radius: 6px; }
+
+    /* Theme button state icons */
+    :root .icon-sun { display: none; }
+    :root .icon-moon { display: inline-flex; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .icon-sun { display: inline-flex; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .icon-moon { display: none; }
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .icon-sun { display: inline-flex; }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .icon-moon { display: none; }
+    }
+
+    .layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 18px 60px;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static !important; }
+    }
+
+    .toc {
+      position: sticky;
+      top: 72px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .toc-title {
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+    .toc nav { display: flex; flex-direction: column; gap: 4px; }
+    .toc a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .toc a:hover, .toc a.active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .main { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--accent-soft), var(--bg-elev));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.3; }
+    .hero p { margin: 0 0 14px; color: var(--text-muted); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+
+    .card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 76px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h3 { margin: 18px 0 8px; font-size: 16.5px; }
+    .muted { color: var(--text-muted); font-size: 14px; }
+
+    .callout {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin: 12px 0;
+      font-size: 14.5px;
+    }
+    .callout-info { background: var(--accent-soft); color: var(--accent-text); }
+    .callout-warn { background: var(--warn-soft); border-color: var(--warn); }
+    .callout-ok { background: var(--ok-soft); border-color: var(--ok); }
+    .callout-danger { background: var(--danger-soft); border-color: var(--danger); }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg-muted);
+    }
+    .code-block {
+      position: relative;
+      background: var(--bg-code);
+      color: var(--text-code);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.58;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 6px 0 10px;
+    }
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive tables (Modern Web Guidance) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(560px, 78vh);
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--bg-muted);
+    }
+    thead th { font-weight: 700; border-bottom: 2px solid var(--border); }
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: var(--bg-elev);
+      font-weight: 600;
+      z-index: 1;
+    }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr {
+        margin-block-end: 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        background: var(--bg-muted);
+        z-index: 2;
+      }
+      td::before {
+        content: attr(data-label) "：";
+        font-weight: 700;
+        color: var(--text-muted);
+        display: inline-block;
+        margin-right: 4px;
+      }
+    }
+
+    /* Native Accordion (Modern Web Guidance) */
+    .accordion { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .accordion-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-elev);
+      overflow: hidden;
+    }
+    summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.6ch;
+      padding: 12px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--bg-muted);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before {
+      content: "";
+      inline-size: 1.05em;
+      block-size: 1.05em;
+      flex-shrink: 0;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='currentColor'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E") no-repeat center / contain;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='currentColor'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E") no-repeat center / contain;
+      rotate: -90deg;
+    }
+    details[open] > summary::before { rotate: 0deg; }
+    @media (prefers-reduced-motion: no-preference) {
+      summary::before { transition: rotate 0.2s; }
+    }
+    .details-body { padding: 14px 16px; }
+    [command="--toggle-all"][aria-expanded="true"] .expand-lbl,
+    [command="--toggle-all"][aria-expanded="false"] .collapse-lbl { display: none; }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .subcard {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--bg-muted);
+    }
+    .subcard h4 { margin: 0 0 6px; font-size: 15px; }
+
+    /* Interactive Tools */
+    .tool-box {
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px;
+      background: var(--bg-muted);
+      margin-top: 14px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    label.field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+    label.field input, label.field select {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      cursor: pointer;
+    }
+    .check-row input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--accent); }
+    .check-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+
+    .search-hit { outline: 2px solid var(--accent); }
+    .hidden-by-filter { display: none !important; }
+
+    @media print {
+      .topbar, .toc, .no-print { display: none !important; }
+      .layout { grid-template-columns: 1fr; padding: 0; }
+      .card, .hero { box-shadow: none; break-inside: avoid; }
+      details { display: block; }
+      details > summary { background: #eee; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>🧠 obsidian-ai-toolkit 完整使用手冊</span>
+        <span class="brand-badge">100% 離線版</span>
+      </div>
+      <div class="toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd"/>
+          </svg>
+          <input id="doc-search" type="search" placeholder="搜尋關鍵字（如 base、canvas、CLI）" aria-label="搜尋手冊內容">
+        </div>
+        <button id="theme-toggle" type="button" class="btn" aria-label="切換亮色或暗色主題">
+          <span class="icon-moon" aria-hidden="true">🌙 切換暗色</span>
+          <span class="icon-sun" aria-hidden="true">☀️ 切換亮色</span>
+        </button>
+        <button type="button" class="btn" onclick="window.print()">🖨️ 列印 / 存PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="手冊目錄">
+      <p class="toc-title">章節導覽</p>
+      <nav>
+        <a href="#sec-1">1. 四大日常場景與觸發詞</a>
+        <a href="#sec-2">2. Defuddle 去雜訊指令產生器</a>
+        <a href="#sec-3">3. Obsidian Bases (.base) 產生器</a>
+        <a href="#sec-4">4. JSON Canvas (.canvas) 與 CLI</a>
+        <a href="#sec-5">5. Web Clipper 與 Importer</a>
+        <a href="#sec-6">6. 格式驗收勾選與呼叫範例</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <h1>Obsidian AI 全能工具箱 (<code>obsidian-ai-toolkit</code>)</h1>
+        <p>整合 Obsidian 執行長（Steph Ango / <code>kepano</code>）主導之四大開源工具鏈：<strong>obsidian-skills</strong>、<strong>defuddle</strong>、<strong>Web Clipper</strong> 與 <strong>Importer</strong>，並深度對接本機雙端 <code>secondbrain</code> 知識庫。</p>
+        <div class="pill-row">
+          <span class="pill">🧹 defuddle.md 省 Token 剪藏</span>
+          <span class="pill">📊 .base 合法 YAML 資料表</span>
+          <span class="pill">🗺️ .canvas 1.0 視覺白板</span>
+          <span class="pill">⌨️ 官方 Obsidian CLI</span>
+          <span class="pill">🔄 iCloud ＋ GDrive 雙端同步</span>
+        </div>
+      </section>
+
+      <!-- 1. 四大場景 -->
+      <section id="sec-1" class="card searchable">
+        <h2 id="tbl-1-cap">1. 四大日常使用場景與觸發方式</h2>
+        <p class="muted">輸入 <code>/obsidian-ai-toolkit</code> 或直接用中文觸發詞即可呼叫對應功能。</p>
+        <div tabindex="0" role="region" aria-labelledby="tbl-1-cap" class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>使用場景</th>
+                <th>觸發關鍵字範例</th>
+                <th>AI 自動執行與產出內容</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>① 網頁去雜訊 / 剪藏</th>
+                <td data-label="觸發關鍵字範例"><code>defuddle</code>、<code>網頁轉乾淨Markdown</code></td>
+                <td data-label="AI 自動執行與產出內容">透過 <code>defuddle_clip.py</code> 濾除廣告側邊欄與推薦文省 Token，可只輸出全文或雙端存進 <code>secondbrain/Clippings/</code></td>
+              </tr>
+              <tr>
+                <th>② 建立 .base 資料表</th>
+                <td data-label="觸發關鍵字範例"><code>Obsidian Bases</code>、<code>建立.base資料表</code></td>
+                <td data-label="AI 自動執行與產出內容">依官方 Schema 產出合法 YAML（自動加 <code>note.</code> 前綴與單引號包篩選），支援表格/卡片/看板檢視</td>
+              </tr>
+              <tr>
+                <th>③ 生成 .canvas 白板</th>
+                <td data-label="觸發關鍵字範例"><code>生成.canvas白板</code>、<code>Obsidian寫筆記</code></td>
+                <td data-label="AI 自動執行與產出內容">依 JSON Canvas 1.0 程式序列化產出 16 碼 hex ID、<code>nodes</code> 與 <code>edges</code>，杜絕白板打不開</td>
+              </tr>
+              <tr>
+                <th>④ CLI 控管與遷移模板</th>
+                <td data-label="觸發關鍵字範例"><code>Obsidian CLI</code>、<code>Web Clipper模板</code>、<code>從Notion搬到Obsidian</code></td>
+                <td data-label="AI 自動執行與產出內容">呼叫本機 CLI 勾選每日待辦或搜全庫，並設定 Web Clipper AI 摘要模板或 Importer 搬家流程</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. Defuddle -->
+      <section id="sec-2" class="card searchable">
+        <h2>2. <code>defuddle</code> 網頁去雜訊轉乾淨 Markdown（含指令產生器）</h2>
+        <p class="muted">任何網址前加上 <code>https://defuddle.md/</code>，即可只保留標題、作者、字數、來源與乾淨正文 Markdown。本機已內建零依賴腳本 <code>defuddle_clip.py</code> 支援一鍵雙端存檔。</p>
+
+        <div class="tool-box no-print" aria-label="Defuddle 指令產生器">
+          <strong>🧹 互動工具：Defuddle 端點與剪藏指令產生器</strong>
+          <div class="form-grid">
+            <label class="field">目標網頁網址<input id="df-url" type="url" value="https://stephango.com/now" placeholder="https://example.com/article"></label>
+            <label class="field">剪藏標籤（逗號分隔）<input id="df-tags" type="text" value="AI,閱讀筆記" placeholder="AI,閱讀筆記"></label>
+          </div>
+
+          <div class="code-header">
+            <strong>① Defuddle 乾淨網址（瀏覽器或 curl 直接讀正文）</strong>
+            <button type="button" class="btn btn-sm copy-btn" data-target="out-df-url">📋 複製網址</button>
+          </div>
+          <pre id="out-df-url" class="code-block"></pre>
+
+          <div class="code-header">
+            <strong>② 終端預覽資訊與前 15 行</strong>
+            <button type="button" class="btn btn-sm copy-btn" data-target="out-df-preview">📋 複製指令</button>
+          </div>
+          <pre id="out-df-preview" class="code-block"></pre>
+
+          <div class="code-header">
+            <strong>③ 輸出完整乾淨 Markdown（餵給 AI 分析最省 Token）</strong>
+            <button type="button" class="btn btn-sm copy-btn" data-target="out-df-stdout">📋 複製指令</button>
+          </div>
+          <pre id="out-df-stdout" class="code-block"></pre>
+
+          <div class="code-header">
+            <strong>④ 一鍵雙端剪藏至 iCloud ＋ Google Drive <code>secondbrain/Clippings/</code></strong>
+            <button type="button" class="btn btn-sm btn-primary copy-btn" data-target="out-df-save">📋 複製剪藏指令</button>
+          </div>
+          <pre id="out-df-save" class="code-block"></pre>
+        </div>
+      </section>
+
+      <!-- 3. Bases (.base) -->
+      <section id="sec-3" class="card searchable">
+        <h2>3. Obsidian Bases (<code>.base</code> 資料表) 規格與 YAML 產生器</h2>
+        <div class="callout callout-info">
+          <strong>使用前置：</strong>在 Obsidian「設定 ➔ 核心外掛」確認已開啟 <strong>Bases</strong>。針對你現有 <code>Clippings/</code> 筆記的真實屬性（<code>title</code>、<code>created</code>、<code>source</code>、<code>tags</code>），設定顯示名稱時<strong>必須加上 <code>note.</code> 前綴</strong>（如 <code>note.created</code>），否則會被忽略。
+        </div>
+
+        <div class="tool-box no-print" aria-label="Obsidian Bases YAML 產生器">
+          <strong>📊 互動工具：合法 <code>.base</code> YAML 產生器</strong>
+          <div class="form-grid">
+            <label class="field">目標資料夾
+              <select id="base-folder">
+                <option value="Clippings" selected>Clippings（剪藏庫）</option>
+                <option value="知識庫">知識庫</option>
+                <option value="創作庫">創作庫</option>
+                <option value="每日筆記">每日筆記</option>
+                <option value="ALL">全 Vault 不限資料夾</option>
+              </select>
+            </label>
+            <label class="field">篩選標籤（選填）<input id="base-tag" type="text" placeholder="留空不篩選，或填 clippings"></label>
+            <label class="field">預設視圖類型
+              <select id="base-view">
+                <option value="table" selected>table（表格）</option>
+                <option value="cards">cards（卡片牆）</option>
+                <option value="list">list（清單）</option>
+                <option value="kanban">kanban（看板）</option>
+              </select>
+            </label>
+            <label class="field">排序欄位（降冪）
+              <select id="base-sort">
+                <option value="created" selected>created（剪藏日期）</option>
+                <option value="date">date（筆記日期）</option>
+                <option value="file.mtime">file.mtime（最後修改）</option>
+              </select>
+            </label>
+          </div>
+          <div class="code-header">
+            <strong>生成的合法 <code>.base</code> 內容（可存為 <code>Clippings_總覽.base</code>）</strong>
+            <button type="button" class="btn btn-sm btn-primary copy-btn" data-target="out-base-yaml">📋 複製 .base YAML</button>
+          </div>
+          <pre id="out-base-yaml" class="code-block"></pre>
+        </div>
+
+        <h3>⚠️ .base 撰寫三大避雷重點</h3>
+        <ul>
+          <li><strong>運算式加引號</strong>：<code>filters</code> 條件含雙引號或特殊字元時，外層務必以單引號包覆（例：<code>'file.hasTag("reading")'</code>）。</li>
+          <li><strong>屬性加 <code>note.</code> 前綴</strong>：<code>properties:</code> 底下對應筆記 Frontmatter 欄位必須寫 <code>note.欄位名</code>；計算欄位則寫 <code>formula.公式名</code>。</li>
+          <li><strong>公式先定義再引用</strong>：於 <code>order</code> 或 <code>properties</code> 引用 <code>formula.X</code> 前，務必確認 <code>formulas:</code> 區塊已定義 <code>X</code>。</li>
+        </ul>
+      </section>
+
+      <!-- 4. Canvas & CLI -->
+      <section id="sec-4" class="card searchable accordion">
+        <div class="accordion-header">
+          <h2 style="margin:0;">4. JSON Canvas (<code>.canvas</code>) 1.0 與官方 Obsidian CLI</h2>
+          <button type="button" class="btn btn-sm" commandfor="sec-4" command="--toggle-all" aria-expanded="false">
+            <span class="expand-lbl">全部展開</span>
+            <span class="collapse-lbl">全部收合</span>
+          </button>
+        </div>
+
+        <details open>
+          <summary>🗺️ JSON Canvas (.canvas) Spec 1.0 合法範例與防呆規則</summary>
+          <div class="details-body">
+            <ul>
+              <li>頂層固定包含 <code>nodes</code> 與 <code>edges</code> 兩個陣列；每個物件皆需唯一 <strong>16 碼十六進位 ID</strong>（例：<code>"6f0ad84f44ce9c17"</code>）。</li>
+              <li><code>type</code> 支援 <code>text</code>（Markdown 卡片）、<code>file</code>（嵌入庫內 <code>.md</code>）、<code>link</code>（網頁）與 <code>group</code>（群組框），相鄰節點建議保持 <code>50~100px</code> 間距。</li>
+              <li><strong>嚴禁手工拼字串</strong>：換行用 <code>\n</code>（不可寫字面 <code>\\n</code>）、雙引號用 <code>\"</code>，一律透過 <code>json.dumps</code> 生成並檢查所有 <code>fromNode / toNode</code> 存在。</li>
+            </ul>
+            <div class="code-header">
+              <strong>合法 .canvas JSON 結構範例</strong>
+              <button type="button" class="btn btn-sm copy-btn" data-target="canvas-sample">📋 複製 JSON</button>
+            </div>
+            <pre id="canvas-sample" class="code-block">{
+  "nodes": [
+    {
+      "id": "6f0ad84f44ce9c17",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 160,
+      "color": "6",
+      "text": "# 核心主題\n\n支援 **Obsidian Markdown** 與 `[[雙括號連結]]`。"
+    },
+    {
+      "id": "a1b2c3d4e5f60718",
+      "type": "file",
+      "x": 460,
+      "y": 0,
+      "width": 340,
+      "height": 160,
+      "file": "📚 Clippings 剪藏知識庫總覽.md"
+    }
+  ],
+  "edges": [
+    {
+      "id": "9f8e7d6c5b4a3210",
+      "fromNode": "6f0ad84f44ce9c17",
+      "fromSide": "right",
+      "toNode": "a1b2c3d4e5f60718",
+      "toSide": "left",
+      "label": "索引關聯"
+    }
+  ]
+}</pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>⌨️ 本機官方 Obsidian CLI 常用指令（勾待辦、搜全庫）</summary>
+          <div class="details-body">
+            <p class="muted">本機 Obsidian 執行檔位於 <code>/Applications/Obsidian.app/Contents/MacOS/obsidian</code>（使用時需開著 Obsidian 桌面端並於設定啟用 CLI）。</p>
+            <div class="code-header">
+              <strong>常用 CLI 命令（查看/勾選每日待辦、全庫搜尋）</strong>
+              <button type="button" class="btn btn-sm copy-btn" data-target="cli-sample">📋 複製指令</button>
+            </div>
+            <pre id="cli-sample" class="code-block"># 列出今日每日筆記待辦
+/Applications/Obsidian.app/Contents/MacOS/obsidian tasks daily
+
+# 勾選今日每日筆記第 2 行待辦
+/Applications/Obsidian.app/Contents/MacOS/obsidian task daily line=2
+
+# 搜尋整個 Vault 並印出符合行
+/Applications/Obsidian.app/Contents/MacOS/obsidian search query="Prompt" matches</pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>🔌 一鍵安裝 kepano 官方原版插件（可選）</summary>
+          <div class="details-body">
+            <p>若希望將官方 <code>obsidianmd/obsidian-skills</code>（含 <code>obsidian-markdown</code>、<code>obsidian-bases</code>、<code>json-canvas</code>、<code>defuddle</code>、<code>obsidian-cli</code>、<code>obsidian-headless</code>、<code>knap</code>）完整掛載到 Antigravity：</p>
+            <div class="code-header">
+              <strong>Antigravity CLI 安裝指令</strong>
+              <button type="button" class="btn btn-sm copy-btn" data-target="agy-plugin-cmd">📋 複製指令</button>
+            </div>
+            <pre id="agy-plugin-cmd" class="code-block">agy plugin install https://github.com/obsidianmd/obsidian-skills</pre>
+          </div>
+        </details>
+      </section>
+
+      <!-- 5. Web Clipper, Importer & Vaults -->
+      <section id="sec-5" class="card searchable">
+        <h2>5. Web Clipper AI 摘要、Importer 搬家與雙端 Vault 路徑</h2>
+        <div class="grid-2">
+          <div class="subcard">
+            <h4>📎 Web Clipper（底層即 defuddle）</h4>
+            <p class="muted">瀏覽器擴充（<code>obsidian.md/clipper</code>）支援設定 <strong>Interpreter</strong> 串接 Gemini / Claude API，剪藏時先自動產出三點摘要，並填入 <code>author</code>、<code>year</code>、<code>tags</code> 等欄位，直接流進 <code>.base</code> 資料表。</p>
+            <div class="code-header">
+              <strong>Web Clipper AI 摘要模板變數範例</strong>
+              <button type="button" class="btn btn-sm copy-btn" data-target="clipper-prompt">複製</button>
+            </div>
+            <pre id="clipper-prompt" class="code-block">{{"請以繁體中文列出本篇文章最核心的 3 個實戰重點，並附上 1 個具體落地應用場景"}}</pre>
+          </div>
+          <div class="subcard">
+            <h4>📦 Importer（整包轉 .md）</h4>
+            <p class="muted">於 Obsidian「設定 ➔ 第三方外掛」安裝官方 <strong>Importer</strong>（<code>community.obsidian.md/plugins/obsidian-importer</code>）。</p>
+            <ul>
+              <li>支援 <strong>Notion（HTML/ZIP）、Evernote（.enex）、Apple Notes、OneNote、Google Keep</strong>。</li>
+              <li>每則筆記自動轉成純淨 Markdown 並整理附件圖檔，匯入後可用 <code>.base</code> 統一篩選管理。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout callout-ok">
+          <strong>🔄 本機 <code>secondbrain</code> 雙端同步路徑：</strong><br>
+          • <strong>iCloud Vault</strong>：<code>/Users/jktai/Library/Mobile Documents/iCloud~md~obsidian/Documents/secondbrain</code><br>
+          • <strong>Google Drive Vault</strong>：<code>/Users/jktai/Library/CloudStorage/GoogleDrive-jktai123@gmail.com/我的雲端硬碟/secondbrain</code>
+        </div>
+      </section>
+
+      <!-- 6. 驗收勾選與呼叫範例 -->
+      <section id="sec-6" class="card searchable">
+        <h2>6. 格式驗收防呆勾選表與常用呼叫範例</h2>
+        <div id="review-status" class="callout callout-warn no-print">⏳ 檢核進度：0 / 5 項已確認</div>
+        <div class="check-list">
+          <label class="check-row"><input type="checkbox" class="review-chk"><span><strong>① Bases 屬性前綴：</strong><code>.base</code> 的 <code>properties:</code> 底下對筆記 Frontmatter 設定名稱時已加上 <code>note.</code> 前綴。</span></label>
+          <label class="check-row"><input type="checkbox" class="review-chk"><span><strong>② Bases 篩選與公式：</strong><code>filters</code> 條件含雙引號已用單引號包住，且引用的 <code>formula.X</code> 皆有定義。</span></label>
+          <label class="check-row"><input type="checkbox" class="review-chk"><span><strong>③ Canvas JSON 安全性：</strong><code>.canvas</code> 用程式 <code>json.dumps</code> 輸出，換行是 <code>\n</code>（非 <code>\\n</code>），所有邊線指向有效節點 ID。</span></label>
+          <label class="check-row"><input type="checkbox" class="review-chk"><span><strong>④ Defuddle 剪藏完整性：</strong>透過 <code>defuddle_clip.py --save</code> 存檔後，已補齊 <code>date</code> 與 <code>tags</code> 且無雜訊選單殘留。</span></label>
+          <label class="check-row"><input type="checkbox" class="review-chk"><span><strong>⑤ 雙端同步確認：</strong>新筆記、<code>.base</code> 或 <code>.canvas</code> 已同步寫入 iCloud 與 Google Drive 兩端 <code>secondbrain/</code>。</span></label>
+        </div>
+
+        <h3>📋 一鍵複製呼叫範例</h3>
+        <div class="grid-2">
+          <div class="subcard">
+            <div class="code-header"><strong>幫 Clippings 建立 .base 資料表</strong><button type="button" class="btn btn-sm copy-btn" data-target="ex-1">複製</button></div>
+            <pre id="ex-1" class="code-block">/obsidian-ai-toolkit 幫我在雙端 secondbrain 建立一個 Clippings 總覽 .base 資料表，可依 tags 篩選並依 created 降冪排序</pre>
+          </div>
+          <div class="subcard">
+            <div class="code-header"><strong>Defuddle 乾淨剪藏網頁</strong><button type="button" class="btn btn-sm copy-btn" data-target="ex-2">複製</button></div>
+            <pre id="ex-2" class="code-block">/obsidian-ai-toolkit 用 defuddle 把這篇網頁轉成乾淨 Markdown 並雙端存進 Clippings，標籤加 AI,教學：[貼上網址]</pre>
+          </div>
+          <div class="subcard">
+            <div class="code-header"><strong>生成合法 .canvas 視覺白板</strong><button type="button" class="btn btn-sm copy-btn" data-target="ex-3">複製</button></div>
+            <pre id="ex-3" class="code-block">/obsidian-ai-toolkit 把這份筆記架構轉成合法的 .canvas 白板檔放到雙端 secondbrain 創作庫</pre>
+          </div>
+          <div class="subcard">
+            <div class="code-header"><strong>Obsidian CLI 勾待辦 / 搜全庫</strong><button type="button" class="btn btn-sm copy-btn" data-target="ex-4">複製</button></div>
+            <pre id="ex-4" class="code-block">/obsidian-ai-toolkit 用 Obsidian CLI 幫我列出今天每日筆記的待辦，並搜尋全庫關於 Prompt 的筆記</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // 1. Two-state dark mode toggle (Modern Web Guidance)
+    (function initThemeToggle() {
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      const btn = document.getElementById("theme-toggle");
+      const mql = window.matchMedia("(prefers-color-scheme: dark)");
+
+      function getSystemScheme() { return mql.matches ? "dark" : "light"; }
+      function getCurrentScheme() {
+        try {
+          const saved = localStorage.getItem("color-scheme");
+          if (saved === "light" || saved === "dark") return saved;
+        } catch (_) {}
+        return getSystemScheme();
+      }
+
+      btn.addEventListener("click", () => {
+        const target = getCurrentScheme() === "dark" ? "light" : "dark";
+        const sys = getSystemScheme();
+        if (target === sys) {
+          try { localStorage.removeItem("color-scheme"); } catch (_) {}
+          meta.content = "light dark";
+        } else {
+          try { localStorage.setItem("color-scheme", target); } catch (_) {}
+          meta.content = target;
+        }
+      });
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === "color-scheme") {
+          meta.content = (e.newValue === "light" || e.newValue === "dark") ? e.newValue : "light dark";
+        }
+      });
+    })();
+
+    // 2. Accordion Expand/Collapse All (with fallback)
+    (function initAccordionControls() {
+      const toggleBtn = document.querySelector('[command="--toggle-all"]');
+      const acc = document.getElementById("sec-4");
+      if (!toggleBtn || !acc) return;
+
+      function syncState() {
+        const items = acc.querySelectorAll(":scope > details");
+        const allOpen = Array.prototype.every.call(items, d => d.open);
+        toggleBtn.setAttribute("aria-expanded", String(allOpen));
+      }
+
+      function toggleAll() {
+        const expand = toggleBtn.getAttribute("aria-expanded") !== "true";
+        acc.querySelectorAll(":scope > details").forEach(d => { d.open = expand; });
+        syncState();
+      }
+
+      if (Object.hasOwn(HTMLButtonElement.prototype, "commandForElement")) {
+        document.addEventListener("command", (e) => {
+          if (e.command === "--toggle-all" && e.target === acc) toggleAll();
+        }, { capture: true });
+      } else {
+        toggleBtn.addEventListener("click", toggleAll);
+      }
+
+      acc.addEventListener("toggle", (e) => {
+        if (e.target.matches("#sec-4 > details")) syncState();
+      }, { capture: true });
+      syncState();
+    })();
+
+    // 3. Defuddle Command Generator
+    (function initDefuddleGen() {
+      const urlIn = document.getElementById("df-url");
+      const tagsIn = document.getElementById("df-tags");
+      const outUrl = document.getElementById("out-df-url");
+      const outPreview = document.getElementById("out-df-preview");
+      const outStdout = document.getElementById("out-df-stdout");
+      const outSave = document.getElementById("out-df-save");
+      const script = "/Volumes/512G/Antigravity/obsidian-ai-toolkit/scripts/defuddle_clip.py";
+
+      function update() {
+        const raw = (urlIn.value || "").trim() || "https://stephango.com/now";
+        const tags = (tagsIn.value || "").trim() || "AI,閱讀筆記";
+        const clean = raw.replace(/^https?:\/\//i, "").replace(/^defuddle\.md\//i, "");
+        outUrl.textContent = "https://defuddle.md/" + clean;
+        outPreview.textContent = `python3 ${script} "${raw}"`;
+        outStdout.textContent = `python3 ${script} "${raw}" --stdout`;
+        outSave.textContent = `python3 ${script} "${raw}" --save --tags "${tags}"`;
+      }
+      urlIn.addEventListener("input", update);
+      tagsIn.addEventListener("input", update);
+      update();
+    })();
+
+    // 4. Obsidian Bases (.base) YAML Generator
+    (function initBaseGen() {
+      const folderEl = document.getElementById("base-folder");
+      const tagEl = document.getElementById("base-tag");
+      const viewEl = document.getElementById("base-view");
+      const sortEl = document.getElementById("base-sort");
+      const outYaml = document.getElementById("out-base-yaml");
+
+      function update() {
+        const folder = folderEl.value;
+        const tag = (tagEl.value || "").trim().replace(/"/g, "");
+        const view = viewEl.value;
+        const sortProp = sortEl.value;
+
+        const filterLines = [];
+        if (folder !== "ALL") filterLines.push(`    - 'file.inFolder("${folder}")'`);
+        if (tag) filterLines.push(`    - 'file.hasTag("${tag}")'`);
+
+        const filterBlock = filterLines.length
+          ? `filters:\n  and:\n${filterLines.join("\n")}\n\n`
+          : "";
+
+        const viewName = (folder === "ALL" ? "全庫" : folder) + "總覽";
+        const yaml = `${filterBlock}properties:
+  note.title:
+    displayName: "標題"
+  note.${sortProp === "date" ? "date" : "created"}:
+    displayName: "日期"
+  note.source:
+    displayName: "來源網址"
+  note.tags:
+    displayName: "標籤"
+
+views:
+  - type: ${view}
+    name: "${viewName}"
+    sort:
+      - property: ${sortProp}
+        direction: DESC
+    order:
+      - file.name
+      - ${sortProp === "file.mtime" ? "created" : sortProp}
+      - tags
+      - source`;
+
+        outYaml.textContent = yaml;
+      }
+
+      [folderEl, tagEl, viewEl, sortEl].forEach(el => {
+        el.addEventListener("input", update);
+        el.addEventListener("change", update);
+      });
+      update();
+    })();
+
+    // 5. Validation Checklist
+    (function initReviewChecklist() {
+      const chks = Array.from(document.querySelectorAll(".review-chk"));
+      const banner = document.getElementById("review-status");
+      function update() {
+        const done = chks.filter(c => c.checked).length;
+        if (done === chks.length) {
+          banner.className = "callout callout-ok no-print";
+          banner.textContent = "✅ 已完成全部 " + done + " / " + chks.length + " 項格式與同步檢核，可放心在 Obsidian 開啟使用！";
+        } else {
+          banner.className = "callout callout-warn no-print";
+          banner.textContent = "⏳ 檢核進度：" + done + " / " + chks.length + " 項已確認";
+        }
+      }
+      chks.forEach(c => c.addEventListener("change", update));
+      update();
+    })();
+
+    // 6. Offline-Safe Copy Buttons
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const target = document.getElementById(btn.dataset.target);
+        if (!target) return;
+        const text = target.textContent;
+        const orig = btn.textContent;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          btn.textContent = "✅ 已複製";
+        } catch (_) {
+          btn.textContent = "複製失敗";
+        }
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+
+    // 7. Instant Search & Filter
+    (function initSearch() {
+      const input = document.getElementById("doc-search");
+      const sections = Array.from(document.querySelectorAll(".searchable"));
+      input.addEventListener("input", () => {
+        const q = input.value.trim().toLowerCase();
+        sections.forEach(sec => {
+          sec.classList.remove("search-hit");
+          if (!q) {
+            sec.classList.remove("hidden-by-filter");
+            return;
+          }
+          const matched = sec.textContent.toLowerCase().includes(q);
+          sec.classList.toggle("hidden-by-filter", !matched);
+          if (matched) {
+            sec.classList.add("search-hit");
+            sec.querySelectorAll("details").forEach(d => {
+              if (d.textContent.toLowerCase().includes(q)) d.open = true;
+            });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
