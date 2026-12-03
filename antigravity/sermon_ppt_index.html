@@ -115,8 +115,11 @@
                 top: 0;
                 left: 0;
                 right: 0;
-                margin: 0.5rem auto;
-                width: max-content;
+                margin: 0.4rem auto;
+                width: fit-content;
+                max-width: 100%;
+                flex-wrap: wrap;
+                justify-content: center;
             }
         }
 
@@ -307,6 +310,29 @@
         @media (max-width: 768px) {
             .main-layout {
                 grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem 0.6rem;
+            }
+            .container {
+                padding: 1.4rem 1rem;
+                border-radius: 18px;
+            }
+            h1 {
+                font-size: 1.75rem;
+            }
+            .tabs-header {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0.35rem;
+            }
+            .tab-btn {
+                font-size: 0.85rem;
+                padding: 0.65rem 0.4rem;
+                white-space: nowrap;
             }
         }
 
@@ -1725,7 +1751,7 @@
             <button class="tab-btn active" id="tab-lyrics">🎵 聖歌隊歌詞排版</button>
             <button class="tab-btn" id="tab-scripture">📖 聖經經文抓取</button>
             <button class="tab-btn" id="tab-intro-bg">🖼️ 直播片頭背景</button>
-            <button class="tab-btn" id="tab-intro-music">☁️ 直播片頭音樂</button>
+            <button class="tab-btn" id="tab-intro-music">🎧 直播片頭音樂</button>
         </div>
 
         <main>
@@ -2533,10 +2559,10 @@
     <!-- 載入 YouTube IFrame Player API、QRCode 與 JSZip -->
     <script src="https://www.youtube.com/iframe_api"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <script src="./jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script>
         if (typeof JSZip === 'undefined') {
-            document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"><\\/script>');
+            document.write('<script src="./jszip.min.js"><\\/script>');
         }
     </script>
 
@@ -2712,6 +2738,11 @@
         document.getElementById('tab-audio')?.addEventListener('click', () => switchTab('audio'));
         document.getElementById('tab-intro-bg')?.addEventListener('click', () => switchTab('intro-bg'));
         document.getElementById('tab-intro-music')?.addEventListener('click', () => switchTab('intro-music'));
+
+        ['audio-html-player', 'audio-player-online', 'audio-player-local'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.volume = 0.15;
+        });
 
         function stopAllPlayback() {
             if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
@@ -4253,7 +4284,10 @@
 
             try {
                 if (!templatePptxCache) {
-                    const resp = await fetch('./template.pptx');
+                    let resp = await fetch('./template.pptx').catch(() => null);
+                    if (!resp || !resp.ok) {
+                        resp = await fetch('https://www.jktai123.com/Gemini/sermon_ppt/template.pptx');
+                    }
                     if (!resp.ok) {
                         throw new Error(`無法載入 template.pptx (HTTP ${resp.status})`);
                     }
@@ -4836,6 +4870,7 @@
                         playlist: videoId
                     },
                     events: {
+                        onReady: (event) => { try { event.target.setVolume(15); } catch(e) {} },
                         onStateChange: onPlayerStateChange
                     }
                 });
@@ -4905,6 +4940,7 @@
                         loop: 0
                     },
                     events: {
+                        onReady: (event) => { try { event.target.setVolume(15); } catch(e) {} },
                         onStateChange: (event) => {
                             if (event.data === YT.PlayerState.ENDED) {
                                 console.log("Audio YouTube ended, playing next chapter...");
@@ -6035,6 +6071,16 @@
         }
 
         /* ================= 禮拜直播片頭背景圖管理與預覽邏輯 ================= */
+        function getLiveIntroUrl(service) {
+            const fileName = (service === 'mandarin')
+                ? '南門教會華語禮拜直播片頭_v2.html'
+                : '南門教會直播片頭_v2.html';
+            if (window.location.pathname.toLowerCase().includes('/antigravity/')) {
+                return './' + fileName;
+            }
+            return '../../youtube/' + fileName;
+        }
+
         const INTRO_SHEET_URL = "https://docs.google.com/spreadsheets/d/1-ilHZPwGq_nGIHBLerb49LHqf-RsOqYiaCWryc7hhfw/edit?usp=sharing";
         const GDRIVE_UPLOAD_API = "https://script.google.com/macros/s/AKfycbwhjTAwi2CpX4YRhMUM6IbQ2DEpjKL-m0vfRXIo4d4fjzgI6_LUJkRzCc2X3lRgXzzfrw/exec";
         const GDRIVE_DEFAULT_FOLDER = "https://drive.google.com/drive/folders/1z5tqpjtNoHaCCUb7EDTOB6y9kSIzV3Ho?usp=sharing";
@@ -6585,9 +6631,7 @@
                 const btnOpenLive = document.getElementById('btn-intro-open-live');
                 if (btnOpenLive) {
                     btnOpenLive.addEventListener('click', () => {
-                        const targetHtml = (introService === 'mandarin') 
-                            ? '../../youtube/南門教會華語禮拜直播片頭_v2.html' 
-                            : '../../youtube/南門教會直播片頭_v2.html';
+                        const targetHtml = getLiveIntroUrl(introService);
                         window.open(targetHtml, '_blank');
                     });
                 }
@@ -6781,7 +6825,7 @@
                 opt: 'a',
                 url: 'https://media.jktai123.com/%E5%8F%B0%E8%AA%9E%E7%89%87%E9%A0%AD%E9%9F%B3%E6%A8%82.mp3',
                 displayUrl: 'https://media.jktai123.com/台語片頭音樂.mp3',
-                liveHtml: '../../youtube/南門教會直播片頭_v2.html'
+                liveHtml: getLiveIntroUrl('taiwanese')
             },
             'b': {
                 name: '華語片頭音樂.mp3',
@@ -6790,7 +6834,7 @@
                 opt: 'b',
                 url: 'https://media.jktai123.com/%E8%8F%AF%E8%AA%9E%E7%89%87%E9%A0%AD%E9%9F%B3%E6%A8%82.mp3',
                 displayUrl: 'https://media.jktai123.com/華語片頭音樂.mp3',
-                liveHtml: '../../youtube/南門教會華語禮拜直播片頭_v2.html'
+                liveHtml: getLiveIntroUrl('mandarin')
             }
         };
 
