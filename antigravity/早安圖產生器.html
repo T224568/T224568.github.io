@@ -293,11 +293,19 @@
             🖼️ 選手機裡的照片
             <input id="bgInput" type="file" accept="image/*" hidden />
           </label>
+          <label class="btn btn-outline" style="margin:0;">
+            📷 直接立刻拍照
+            <input id="camInput" type="file" accept="image/*" capture="environment" hidden />
+          </label>
+          <button id="pasteBtn" type="button" class="btn btn-ghost">
+            📋 貼上剪貼簿圖片
+          </button>
           <label class="btn btn-ghost" style="margin:0;">
             👶 疊加去背孫子／花朵
             <input id="fgInput" type="file" accept="image/*" hidden />
           </label>
         </div>
+        <p class="hint" style="text-align:left; margin-top:8px;">💡 支援直接按 <strong>Cmd+V / Ctrl+V</strong> 貼上圖片（若為透明去背圖會自動疊加在前景）</p>
 
         <label class="field-label">沒有照片？直接選內建風景底圖：</label>
         <div class="grid-4">
@@ -533,22 +541,89 @@
       reader.readAsDataURL(file);
     }
 
-    document.getElementById('bgInput').addEventListener('change', (e) => {
-      loadFile(e.target.files[0], (img) => {
-        state.bgImage = img;
-        document.querySelectorAll('.preset-bg-btn').forEach(b => b.classList.remove('active'));
-        render();
+    function applyBgImage(img) {
+      state.bgImage = img;
+      document.querySelectorAll('.preset-bg-btn').forEach(b => b.classList.remove('active'));
+      render();
+    }
+
+    function applyFgImage(img) {
+      state.fgImage = img;
+      state.fgX = W * 0.5;
+      state.fgY = H * 0.42;
+      document.getElementById('fgControls').style.display = 'block';
+      render();
+    }
+
+    // 判斷圖片是否含透明背景（例如 iPhone 長按拷貝主體），自動決定放前景還是底圖
+    function hasTransparency(img) {
+      const c = document.createElement('canvas');
+      const size = 64;
+      c.width = size; c.height = size;
+      const x = c.getContext('2d');
+      x.drawImage(img, 0, 0, size, size);
+      const data = x.getImageData(0, 0, size, size).data;
+      for (let i = 3; i < data.length; i += 16) {
+        if (data[i] < 245) return true;
+      }
+      return false;
+    }
+
+    function handlePastedBlob(blob) {
+      loadFile(blob, (img) => {
+        if (hasTransparency(img)) {
+          applyFgImage(img);
+        } else {
+          applyBgImage(img);
+        }
       });
+    }
+
+    document.getElementById('bgInput').addEventListener('change', (e) => {
+      loadFile(e.target.files[0], applyBgImage);
+    });
+
+    document.getElementById('camInput').addEventListener('change', (e) => {
+      loadFile(e.target.files[0], applyBgImage);
     });
 
     document.getElementById('fgInput').addEventListener('change', (e) => {
-      loadFile(e.target.files[0], (img) => {
-        state.fgImage = img;
-        state.fgX = W * 0.5;
-        state.fgY = H * 0.42;
-        document.getElementById('fgControls').style.display = 'block';
-        render();
-      });
+      loadFile(e.target.files[0], applyFgImage);
+    });
+
+    // 點按鈕讀取剪貼簿圖片
+    document.getElementById('pasteBtn').addEventListener('click', async () => {
+      if (!navigator.clipboard || !navigator.clipboard.read) {
+        alert('請直接在網頁空白處按 Ctrl+V (Mac 按 Cmd+V) 貼上圖片喔！');
+        return;
+      }
+      try {
+        const items = await navigator.clipboard.read();
+        for (const item of items) {
+          const imgType = item.types.find(t => t.startsWith('image/'));
+          if (imgType) {
+            const blob = await item.getType(imgType);
+            handlePastedBlob(blob);
+            return;
+          }
+        }
+        alert('剪貼簿裡目前沒有圖片喔！請先複製照片或「拷貝主體」後再試。');
+      } catch (err) {
+        alert('無法讀取剪貼簿，請允許瀏覽器權限，或直接按 Ctrl+V / Cmd+V 貼上！');
+      }
+    });
+
+    // 全頁監聽 Cmd+V / Ctrl+V 貼上圖片
+    window.addEventListener('paste', (e) => {
+      const items = e.clipboardData && e.clipboardData.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          e.preventDefault();
+          handlePastedBlob(item.getAsFile());
+          return;
+        }
+      }
     });
 
     document.getElementById('clearFgBtn').addEventListener('click', () => {
