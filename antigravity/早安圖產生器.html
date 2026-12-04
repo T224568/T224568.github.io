@@ -277,8 +277,9 @@
       <canvas id="canvas" width="1080" height="1080"></canvas>
       <p class="hint">💡 若有加入去背人物／孫子照，可直接在圖上拖曳位置</p>
       <div style="margin-top: 14px; display: grid; gap: 10px;">
-        <button id="downloadBtn" class="btn btn-green">📥 存進手機相簿（下載圖片）</button>
-        <button id="shareBtn" class="btn btn-primary" style="display:none;">📤 直接傳送給家人 / LINE</button>
+        <button id="downloadBtn" class="btn btn-green">📥 存進相簿（下載圖片）</button>
+        <button id="copyBtn" class="btn btn-primary">📋 複製圖片（切到 LINE 直接貼上）</button>
+        <button id="shareBtn" class="btn btn-outline" style="display:none;">📤 系統分享（手機版可選 LINE）</button>
       </div>
     </section>
 
@@ -656,9 +657,24 @@
       a.click();
     });
 
-    // 手機原生分享（可直接選 LINE 傳送）
+    // 複製圖片到剪貼簿（電腦版 / 手機皆可去 LINE 直接貼上）
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('copyBtn');
+      try {
+        const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        const orig = btn.textContent;
+        btn.textContent = '✅ 已複製！去 LINE 按貼上 (Cmd+V) 就好';
+        setTimeout(() => { btn.textContent = orig; }, 2600);
+      } catch (err) {
+        alert('您的瀏覽器不支援直接複製圖片，請改點綠色「下載圖片」後再傳送喔！');
+      }
+    });
+
+    // 手機原生分享（僅在支援分享檔案的裝置顯示，Mac 分享選單通常無 LINE）
     const shareBtn = document.getElementById('shareBtn');
-    if (navigator.canShare) {
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    if (isMobile && navigator.canShare) {
       shareBtn.style.display = 'inline-flex';
       shareBtn.addEventListener('click', () => {
         canvas.toBlob(async (blob) => {
