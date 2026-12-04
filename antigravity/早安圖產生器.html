@@ -363,11 +363,17 @@
           <button class="color-btn" data-fill="#be185d" data-stroke="#ffffff">🌸 粉字白框</button>
         </div>
 
+        <label class="field-label">文字排列方向：</label>
+        <div class="grid-2" id="dirWrap">
+          <button class="color-btn active" data-dir="horizontal">↔️ 橫式（由左到右）</button>
+          <button class="color-btn" data-dir="vertical">↕️ 直式（由上到下）</button>
+        </div>
+
         <label class="field-label">文字位置：</label>
         <div class="grid-4" style="grid-template-columns: repeat(3, 1fr);" id="posWrap">
-          <button class="color-btn" data-pos="top">⬆️ 放上面</button>
-          <button class="color-btn" data-pos="center">⏺️ 放中間</button>
-          <button class="color-btn active" data-pos="bottom">⬇️ 放下面</button>
+          <button class="color-btn" data-pos="top" id="posBtn1">⬆️ 放上面</button>
+          <button class="color-btn" data-pos="center" id="posBtn2">⏺️ 放中間</button>
+          <button class="color-btn active" data-pos="bottom" id="posBtn3">⬇️ 放下面</button>
         </div>
 
         <div class="slider-row" style="margin-top:14px;">
@@ -401,6 +407,7 @@
       showDate: true,
       fill: '#fde047',
       stroke: '#111827',
+      dir: 'horizontal',
       pos: 'bottom',
       fontSize: 128,
     };
@@ -477,6 +484,15 @@
       ctx.fillText(text, x, y);
     }
 
+    function drawVerticalOutlinedText(text, x, startY, size, fill, stroke, strokeRatio = 0.16) {
+      const chars = Array.from(text);
+      const step = size * 1.08;
+      chars.forEach((ch, idx) => {
+        const displayCh = ch === '—' || ch === '-' ? '｜' : ch;
+        drawOutlinedText(displayCh, x, startY + idx * step, size, fill, stroke, strokeRatio);
+      });
+    }
+
     function render() {
       ctx.clearRect(0, 0, W, H);
       if (state.bgImage) {
@@ -514,18 +530,44 @@
         ctx.restore();
       }
 
-      // 主標題與副標位置計算
+      // 主標題與副標位置計算（支援橫式與直式）
       const mainSize = Number(state.fontSize);
       const subSize = Math.round(mainSize * 0.44);
-      let baseY = H * 0.78;
-      if (state.pos === 'top') baseY = H * 0.24;
-      if (state.pos === 'center') baseY = H * 0.50;
+      const main = state.mainText.trim();
+      const sub = state.subText.trim();
 
-      if (state.mainText.trim()) {
-        drawOutlinedText(state.mainText.trim(), W / 2, baseY, mainSize, state.fill, state.stroke);
-      }
-      if (state.subText.trim()) {
-        drawOutlinedText(state.subText.trim(), W / 2, baseY + mainSize * 0.78, subSize, '#ffffff', '#111827', 0.22);
+      if (state.dir === 'horizontal') {
+        let baseY = H * 0.78;
+        if (state.pos === 'top') baseY = H * 0.24;
+        if (state.pos === 'center') baseY = H * 0.50;
+        if (main) drawOutlinedText(main, W / 2, baseY, mainSize, state.fill, state.stroke);
+        if (sub) drawOutlinedText(sub, W / 2, baseY + mainSize * 0.78, subSize, '#ffffff', '#111827', 0.22);
+      } else {
+        // 直式（傳統由右到左：主標在右行，副標在左行）
+        let anchorX = W * 0.80;
+        if (state.pos === 'top') anchorX = W * 0.22;
+        if (state.pos === 'center') anchorX = W * 0.54;
+
+        const mainChars = Array.from(main);
+        const subChars = Array.from(sub);
+        const mainStep = mainSize * 1.08;
+        const subStep = subSize * 1.12;
+        // 避免直排超過畫布高度，超過自動微縮行內字級
+        const maxH = H * 0.76;
+        const effMainSize = mainChars.length * mainStep > maxH ? Math.floor(maxH / (mainChars.length * 1.08)) : mainSize;
+        const effSubSize = subChars.length * subStep > maxH ? Math.floor(maxH / (subChars.length * 1.12)) : subSize;
+
+        if (main) {
+          const totalH = (mainChars.length - 1) * effMainSize * 1.08;
+          const startY = (H - totalH) / 2 + 24;
+          drawVerticalOutlinedText(main, anchorX, startY, effMainSize, state.fill, state.stroke);
+        }
+        if (sub) {
+          const subX = main ? anchorX - effMainSize * 0.82 : anchorX;
+          const totalH = (subChars.length - 1) * effSubSize * 1.12;
+          const startY = (H - totalH) / 2 + 24;
+          drawVerticalOutlinedText(sub, subX, startY, effSubSize, '#ffffff', '#111827', 0.22);
+        }
       }
     }
 
@@ -706,6 +748,23 @@
         btn.classList.add('active');
         state.fill = btn.dataset.fill;
         state.stroke = btn.dataset.stroke;
+        render();
+      });
+    });
+    document.querySelectorAll('#dirWrap .color-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#dirWrap .color-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.dir = btn.dataset.dir;
+        const p1 = document.getElementById('posBtn1');
+        const p3 = document.getElementById('posBtn3');
+        if (state.dir === 'vertical') {
+          p1.textContent = '⬅️ 放左邊';
+          p3.textContent = '➡️ 放右邊';
+        } else {
+          p1.textContent = '⬆️ 放上面';
+          p3.textContent = '⬇️ 放下面';
+        }
         render();
       });
     });
