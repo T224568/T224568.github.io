@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
+  <title>長輩早安圖產生器｜免費・無廣告・一分鐘完成</title>
+  <style>
+    :root {
+      --bg: #fdfaf5;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #57534e;
+      --primary: #d97706;
+      --primary-hover: #b45309;
+      --green: #15803d;
+      --green-hover: #166534;
+      --border: #e7e0d6;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+    header {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border-bottom: 2px solid #f59e0b;
+      padding: 18px 16px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      color: #78350f;
+      letter-spacing: 0.5px;
+    }
+    header p {
+      margin: 6px 0 0;
+      font-size: 1.05rem;
+      color: #92400e;
+      font-weight: 600;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 20px auto;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 860px) {
+      .container {
+        grid-template-columns: 430px 1fr;
+        align-items: start;
+      }
+      .preview-col {
+        position: sticky;
+        top: 16px;
+      }
+    }
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin: 0 0 14px;
+      color: #78350f;
+    }
+    .step-badge {
+      background: var(--primary);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 2px solid #d6d3d1;
+      display: block;
+      background: #eee;
+      touch-action: none;
+      cursor: grab;
+    }
+    canvas:active { cursor: grabbing; }
+    .hint {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 8px 0 0;
+      text-align: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: var(--green-hover); }
+    .btn-outline {
+      background: #fffbeb;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+    .btn-outline:hover { background: #fef3c7; }
+    .btn-ghost {
+      background: #f5f5f4;
+      border-color: #d6d3d1;
+      color: #44403c;
+      font-size: 1rem;
+      padding: 10px 12px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    @media (min-width: 480px) {
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+    .preset-bg-btn {
+      padding: 10px 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 12px;
+      border: 2px solid #e7e5e4;
+      background: #fafaf9;
+      cursor: pointer;
+    }
+    .preset-bg-btn.active {
+      border-color: var(--primary);
+      background: #fef3c7;
+      color: #78350f;
+    }
+    .phrase-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .chip {
+      padding: 9px 14px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      border-radius: 999px;
+      border: 2px solid #e7e5e4;
+      background: #fff;
+      cursor: pointer;
+    }
+    .chip:hover, .chip.active {
+      border-color: var(--primary);
+      background: #fef3c7;
+      color: #78350f;
+    }
+    label.field-label {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 12px 0 6px;
+      color: #44403c;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1.15rem;
+      border: 2px solid #d6d3d1;
+      border-radius: 12px;
+      background: #fff;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .color-btn {
+      padding: 11px 8px;
+      font-size: 1rem;
+      font-weight: 800;
+      border-radius: 12px;
+      border: 2px solid #d6d3d1;
+      background: #fff;
+      cursor: pointer;
+    }
+    .color-btn.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px #fde68a;
+    }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .slider-row input[type="range"] {
+      flex: 1;
+      height: 28px;
+      accent-color: var(--primary);
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .toggle-row input {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+    }
+    .sub-box {
+      margin-top: 12px;
+      padding: 12px;
+      background: #fafaf9;
+      border: 1.5px dashed #d6d3d1;
+      border-radius: 14px;
+    }
+    .actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      padding: 0 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>☀️ 長輩早安圖產生器</h1>
+    <p>免下載 App・完全無廣告・照片只留在你的手機裡</p>
+  </header>
+
+  <main class="container">
+    <!-- 左側（手機為最上方）：即時預覽 -->
+    <section class="preview-col card">
+      <h2 class="step-title"><span class="step-badge">看</span> 完成預覽（手指可拖曳貼圖）</h2>
+      <canvas id="canvas" width="1080" height="1080"></canvas>
+      <p class="hint">💡 若有加入去背人物／孫子照，可直接在圖上拖曳位置</p>
+      <div style="margin-top: 14px; display: grid; gap: 10px;">
+        <button id="downloadBtn" class="btn btn-green">📥 存進手機相簿（下載圖片）</button>
+        <button id="shareBtn" class="btn btn-primary" style="display:none;">📤 直接傳送給家人 / LINE</button>
+      </div>
+    </section>
+
+    <!-- 右側：三步驟操作區 -->
+    <div class="actions-col">
+      <!-- 步驟 1 -->
+      <section class="card">
+        <h2 class="step-title"><span class="step-badge">1</span> 挑一張漂亮照片</h2>
+        <div class="grid-2">
+          <label class="btn btn-outline" style="margin:0;">
+            🖼️ 選手機裡的照片
+            <input id="bgInput" type="file" accept="image/*" hidden />
+          </label>
+          <label class="btn btn-ghost" style="margin:0;">
+            👶 疊加去背孫子／花朵
+            <input id="fgInput" type="file" accept="image/*" hidden />
+          </label>
+        </div>
+
+        <label class="field-label">沒有照片？直接選內建風景底圖：</label>
+        <div class="grid-4">
+          <button class="preset-bg-btn active" data-preset="sunrise">🌅 暖陽晨曦</button>
+          <button class="preset-bg-btn" data-preset="sakura">🌸 粉嫩花園</button>
+          <button class="preset-bg-btn" data-preset="forest">🌿 翠綠山林</button>
+          <button class="preset-bg-btn" data-preset="gold">🌾 金色福氣</button>
+        </div>
+
+        <div id="fgControls" class="sub-box" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>✨ 去背主角調整（可在預覽圖拖曳）</strong>
+            <button id="clearFgBtn" class="btn-ghost" style="width:auto; padding:4px 10px; border-radius:8px; border:1px solid #d6d3d1; cursor:pointer;">移除主角</button>
+          </div>
+          <div class="slider-row">
+            <span>大小</span>
+            <input id="fgScale" type="range" min="25" max="110" value="60" />
+            <span id="fgScaleVal">60%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 步驟 2 -->
+      <section class="card">
+        <h2 class="step-title"><span class="step-badge">2</span> 選問候語（不用自己打字）</h2>
+        <div class="phrase-wrap" id="phraseWrap">
+          <button class="chip active" data-main="早安吉祥" data-sub="平安健康・天天順心">早安吉祥</button>
+          <button class="chip" data-main="早安愉快" data-sub="事事順心・笑口常開">早安愉快</button>
+          <button class="chip" data-main="平安喜樂" data-sub="幸福滿滿・健康自在">平安喜樂</button>
+          <button class="chip" data-main="順心如意" data-sub="好運跟著來・元氣滿滿">順心如意</button>
+          <button class="chip" data-main="知足常樂" data-sub="身體勇健・福氣自然來">知足常樂</button>
+          <button class="chip" data-main="早安問候" data-sub="天氣變化・記得多添衣">天冷添衣</button>
+        </div>
+
+        <label class="field-label" for="mainText">主標題（建議 4～6 字，最清楚）：</label>
+        <input id="mainText" type="text" value="早安吉祥" maxlength="14" />
+
+        <label class="field-label" for="subText">小字祝福（建議 1 行內）：</label>
+        <input id="subText" type="text" value="平安健康・天天順心" maxlength="26" />
+
+        <label class="toggle-row">
+          <input id="showDate" type="checkbox" checked />
+          自動加上今天日期與星期（<span id="datePreview"></span>）
+        </label>
+      </section>
+
+      <!-- 步驟 3 -->
+      <section class="card">
+        <h2 class="step-title"><span class="step-badge">3</span> 調大字體與粗框（老花眼也看得清）</h2>
+        <label class="field-label">字體顏色搭配（粗外框高對比）：</label>
+        <div class="grid-4" id="styleWrap">
+          <button class="color-btn active" data-fill="#fde047" data-stroke="#111827">🌞 黃字黑框</button>
+          <button class="color-btn" data-fill="#ffffff" data-stroke="#111827">🤍 白字黑框</button>
+          <button class="color-btn" data-fill="#dc2626" data-stroke="#ffffff">❤️ 紅字白框</button>
+          <button class="color-btn" data-fill="#be185d" data-stroke="#ffffff">🌸 粉字白框</button>
+        </div>
+
+        <label class="field-label">文字位置：</label>
+        <div class="grid-4" style="grid-template-columns: repeat(3, 1fr);" id="posWrap">
+          <button class="color-btn" data-pos="top">⬆️ 放上面</button>
+          <button class="color-btn" data-pos="center">⏺️ 放中間</button>
+          <button class="color-btn active" data-pos="bottom">⬇️ 放下面</button>
+        </div>
+
+        <div class="slider-row" style="margin-top:14px;">
+          <strong>字體大小</strong>
+          <input id="fontSize" type="range" min="80" max="175" value="128" />
+          <span id="fontSizeVal">大</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    🔒 隱私保護：本網頁 100% 在您的手機或電腦本機端運算，照片不會上傳到任何伺服器。<br />
+    📌 提醒：直接刪除付費 App 不等於退訂，請務必使用免安裝網頁或官方設定取消訂閱。
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const W = 1080, H = 1080;
+
+    const state = {
+      preset: 'sunrise',
+      bgImage: null,
+      fgImage: null,
+      fgX: W * 0.5,
+      fgY: H * 0.45,
+      fgScale: 0.6,
+      mainText: '早安吉祥',
+      subText: '平安健康・天天順心',
+      showDate: true,
+      fill: '#fde047',
+      stroke: '#111827',
+      pos: 'bottom',
+      fontSize: 128,
+    };
+
+    const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+    function getTodayText() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}.${m}.${day} ${weekdays[d.getDay()]}`;
+    }
+    document.getElementById('datePreview').textContent = getTodayText();
+
+    // 繪製內建高質感風景漸層與裝飾（不依賴外部圖片網址）
+    function drawPresetBg(name) {
+      const palettes = {
+        sunrise: ['#7c2d12', '#ea580c', '#fbbf24', '#fef3c7'],
+        sakura: ['#831843', '#db2777', '#f9a8d4', '#fdf2f8'],
+        forest: ['#064e3b', '#059669', '#6ee7b7', '#ecfdf5'],
+        gold: ['#713f12', '#ca8a04', '#fde047', '#fefce8'],
+      };
+      const p = palettes[name] || palettes.sunrise;
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, p[0]);
+      g.addColorStop(0.38, p[1]);
+      g.addColorStop(0.75, p[2]);
+      g.addColorStop(1, p[3]);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+
+      // 柔和太陽光暈
+      const sun = ctx.createRadialGradient(W * 0.72, H * 0.28, 20, W * 0.72, H * 0.28, 420);
+      sun.addColorStop(0, 'rgba(255,255,255,0.85)');
+      sun.addColorStop(0.25, 'rgba(255,245,200,0.45)');
+      sun.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = sun;
+      ctx.fillRect(0, 0, W, H);
+
+      // 遠山剪影增添層次
+      ctx.fillStyle = 'rgba(0,0,0,0.16)';
+      ctx.beginPath();
+      ctx.moveTo(0, H * 0.78);
+      ctx.quadraticCurveTo(W * 0.28, H * 0.62, W * 0.55, H * 0.74);
+      ctx.quadraticCurveTo(W * 0.82, H * 0.84, W, H * 0.68);
+      ctx.lineTo(W, H);
+      ctx.lineTo(0, H);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawImageCover(img) {
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      const scale = Math.max(W / iw, H / ih);
+      const dw = iw * scale, dh = ih * scale;
+      ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    }
+
+    function drawOutlinedText(text, x, y, size, fill, stroke, strokeRatio = 0.16) {
+      ctx.font = `900 ${size}px "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+      ctx.miterLimit = 2;
+      ctx.shadowColor = 'rgba(0,0,0,0.35)';
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 4;
+      ctx.lineWidth = Math.max(8, Math.round(size * strokeRatio));
+      ctx.strokeStyle = stroke;
+      ctx.strokeText(text, x, y);
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      ctx.fillStyle = fill;
+      ctx.fillText(text, x, y);
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, W, H);
+      if (state.bgImage) {
+        drawImageCover(state.bgImage);
+      } else {
+        drawPresetBg(state.preset);
+      }
+
+      // 疊加去背前景照片（如孫子/寵物）
+      if (state.fgImage) {
+        const aspect = state.fgImage.naturalWidth / state.fgImage.naturalHeight;
+        const fh = H * state.fgScale;
+        const fw = fh * aspect;
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.3)';
+        ctx.shadowBlur = 18;
+        ctx.drawImage(state.fgImage, state.fgX - fw / 2, state.fgY - fh / 2, fw, fh);
+        ctx.restore();
+      }
+
+      // 日期小標固定於左上角
+      if (state.showDate) {
+        ctx.save();
+        const dateStr = getTodayText();
+        ctx.font = '800 40px "PingFang TC", "Microsoft JhengHei", sans-serif';
+        const tw = ctx.measureText(dateStr).width + 44;
+        ctx.fillStyle = 'rgba(0,0,0,0.52)';
+        ctx.beginPath();
+        ctx.roundRect(36, 36, tw, 64, 32);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(dateStr, 58, 69);
+        ctx.restore();
+      }
+
+      // 主標題與副標位置計算
+      const mainSize = Number(state.fontSize);
+      const subSize = Math.round(mainSize * 0.44);
+      let baseY = H * 0.78;
+      if (state.pos === 'top') baseY = H * 0.24;
+      if (state.pos === 'center') baseY = H * 0.50;
+
+      if (state.mainText.trim()) {
+        drawOutlinedText(state.mainText.trim(), W / 2, baseY, mainSize, state.fill, state.stroke);
+      }
+      if (state.subText.trim()) {
+        drawOutlinedText(state.subText.trim(), W / 2, baseY + mainSize * 0.78, subSize, '#ffffff', '#111827', 0.22);
+      }
+    }
+
+    // 載入本機圖片
+    function loadFile(file, cb) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => cb(img);
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById('bgInput').addEventListener('change', (e) => {
+      loadFile(e.target.files[0], (img) => {
+        state.bgImage = img;
+        document.querySelectorAll('.preset-bg-btn').forEach(b => b.classList.remove('active'));
+        render();
+      });
+    });
+
+    document.getElementById('fgInput').addEventListener('change', (e) => {
+      loadFile(e.target.files[0], (img) => {
+        state.fgImage = img;
+        state.fgX = W * 0.5;
+        state.fgY = H * 0.42;
+        document.getElementById('fgControls').style.display = 'block';
+        render();
+      });
+    });
+
+    document.getElementById('clearFgBtn').addEventListener('click', () => {
+      state.fgImage = null;
+      document.getElementById('fgInput').value = '';
+      document.getElementById('fgControls').style.display = 'none';
+      render();
+    });
+
+    document.getElementById('fgScale').addEventListener('input', (e) => {
+      state.fgScale = Number(e.target.value) / 100;
+      document.getElementById('fgScaleVal').textContent = e.target.value + '%';
+      render();
+    });
+
+    // 預覽圖拖曳去背貼圖
+    let dragging = false;
+    function pointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (W / rect.width),
+        y: (clientY - rect.top) * (H / rect.height),
+      };
+    }
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!state.fgImage) return;
+      dragging = true;
+      const p = pointerPos(e);
+      state.fgX = p.x; state.fgY = p.y;
+      render();
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const p = pointerPos(e);
+      state.fgX = p.x; state.fgY = p.y;
+      render();
+    });
+    window.addEventListener('pointerup', () => { dragging = false; });
+
+    // 內建底圖切換
+    document.querySelectorAll('.preset-bg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.bgImage = null;
+        state.preset = btn.dataset.preset;
+        document.querySelectorAll('.preset-bg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        render();
+      });
+    });
+
+    // 問候語快選
+    document.querySelectorAll('#phraseWrap .chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#phraseWrap .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.mainText = btn.dataset.main;
+        state.subText = btn.dataset.sub;
+        document.getElementById('mainText').value = state.mainText;
+        document.getElementById('subText').value = state.subText;
+        render();
+      });
+    });
+
+    document.getElementById('mainText').addEventListener('input', (e) => {
+      state.mainText = e.target.value; render();
+    });
+    document.getElementById('subText').addEventListener('input', (e) => {
+      state.subText = e.target.value; render();
+    });
+    document.getElementById('showDate').addEventListener('change', (e) => {
+      state.showDate = e.target.checked; render();
+    });
+
+    // 配色與位置
+    document.querySelectorAll('#styleWrap .color-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#styleWrap .color-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.fill = btn.dataset.fill;
+        state.stroke = btn.dataset.stroke;
+        render();
+      });
+    });
+    document.querySelectorAll('#posWrap .color-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#posWrap .color-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.pos = btn.dataset.pos;
+        render();
+      });
+    });
+    document.getElementById('fontSize').addEventListener('input', (e) => {
+      state.fontSize = Number(e.target.value);
+      const v = state.fontSize;
+      document.getElementById('fontSizeVal').textContent = v < 105 ? '中' : v < 145 ? '大' : '超大';
+      render();
+    });
+
+    // 下載存圖
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.download = `早安圖_${new Date().toISOString().slice(0,10)}.jpg`;
+      a.href = canvas.toDataURL('image/jpeg', 0.94);
+      a.click();
+    });
+
+    // 手機原生分享（可直接選 LINE 傳送）
+    const shareBtn = document.getElementById('shareBtn');
+    if (navigator.canShare) {
+      shareBtn.style.display = 'inline-flex';
+      shareBtn.addEventListener('click', () => {
+        canvas.toBlob(async (blob) => {
+          const file = new File([blob], `早安圖_${new Date().toISOString().slice(0,10)}.jpg`, { type: 'image/jpeg' });
+          if (navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({ files: [file], title: '早安問候圖' });
+            } catch (_) {}
+          } else {
+            document.getElementById('downloadBtn').click();
+          }
+        }, 'image/jpeg', 0.94);
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
