@@ -193,7 +193,7 @@
       margin: 12px 0 6px;
       color: #44403c;
     }
-    input[type="text"] {
+    input[type="text"], select {
       width: 100%;
       padding: 12px 14px;
       font-size: 1.15rem;
@@ -201,7 +201,7 @@
       border-radius: 12px;
       background: #fff;
     }
-    input[type="text"]:focus {
+    input[type="text"]:focus, select:focus {
       outline: none;
       border-color: var(--primary);
     }
@@ -340,7 +340,47 @@
           <button class="chip" data-main="早安問候" data-sub="天氣變化・記得多添衣">天冷添衣</button>
         </div>
 
-        <label class="field-label" for="mainText">主標題（建議 4～6 字，最清楚）：</label>
+        <label class="field-label" for="titleSelect">快速選取主標題（一般版 ／ 信仰版）：</label>
+        <select id="titleSelect" style="margin-bottom: 10px; font-weight: 700;">
+          <optgroup label="🌞 經典早安問候">
+            <option value="早安吉祥">早安吉祥</option>
+            <option value="早安愉快">早安愉快</option>
+            <option value="平安喜樂">平安喜樂</option>
+            <option value="順心如意">順心如意</option>
+            <option value="知足常樂">知足常樂</option>
+            <option value="早安問候">早安問候</option>
+          </optgroup>
+          <optgroup label="🌿 一般版高頻主標題">
+            <option value="晨光序曲">晨光序曲</option>
+            <option value="靜心踏實">靜心踏實</option>
+            <option value="晨光啟程">晨光啟程</option>
+            <option value="輕盈舒暢">輕盈舒暢</option>
+            <option value="歲月靜好">歲月靜好</option>
+            <option value="晨光啟航">晨光啟航</option>
+            <option value="心存感恩">心存感恩</option>
+            <option value="悠然時光">悠然時光</option>
+            <option value="心享安息">心享安息</option>
+            <option value="安然靜好">安然靜好</option>
+            <option value="悠然舒心">悠然舒心</option>
+            <option value="溫暖相伴">溫暖相伴</option>
+          </optgroup>
+          <optgroup label="✝️ 信仰版高頻主標題">
+            <option value="腳前的燈">腳前的燈</option>
+            <option value="每早晨都是新的">每早晨都是新的</option>
+            <option value="專心仰賴">專心仰賴</option>
+            <option value="靠主常樂">靠主常樂</option>
+            <option value="如鷹展翅">如鷹展翅</option>
+            <option value="平靜安穩">平靜安穩</option>
+            <option value="主賜平安">主賜平安</option>
+            <option value="出人意外的平安">出人意外的平安</option>
+            <option value="重新得力">重新得力</option>
+            <option value="得享安息">得享安息</option>
+            <option value="恩典更新">恩典更新</option>
+            <option value="溪水旁安歇">溪水旁安歇</option>
+          </optgroup>
+        </select>
+
+        <label class="field-label" for="mainText">主標題（可自由修改，建議 4～6 字）：</label>
         <input id="mainText" type="text" value="早安吉祥" maxlength="14" />
 
         <label class="field-label" for="subText">小字祝福（建議 1 行內）：</label>
@@ -729,6 +769,13 @@
         document.getElementById('subText').value = state.subText;
         render();
       });
+    });
+
+    document.getElementById('titleSelect').addEventListener('change', (e) => {
+      state.mainText = e.target.value;
+      document.getElementById('mainText').value = state.mainText;
+      document.querySelectorAll('#phraseWrap .chip').forEach(b => b.classList.remove('active'));
+      render();
     });
 
     document.getElementById('mainText').addEventListener('input', (e) => {
