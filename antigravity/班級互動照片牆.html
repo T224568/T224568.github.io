@@ -1321,6 +1321,27 @@ button:disabled { background: #ccc; cursor: not-allowed; }
         <div style="font-size: 14px; font-weight: bold; color: #0288d1;">點選下方功能直接創作，完成後往下滑即可上傳作品投票！</div>
     </div>
 
+    <!-- 🌟 12月課程內容一覽（共13堂・依日期排序・點擊直達單元） -->
+    <details id="details-dec-schedule" open style="background: #fffbeb; border: 2px solid #fde68a; border-radius: 16px; padding: 14px 16px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(245,158,11,0.1);">
+        <summary style="font-size: 16px; font-weight: 900; color: #92400e; cursor: pointer; display: flex; align-items: center; justify-content: space-between; user-select: none; flex-wrap: wrap; gap: 6px;">
+            <span>📅 12月課程內容一覽（依日期排序｜共13堂）</span>
+            <span style="font-size: 12px; color: #b45309; background: #fef3c7; padding: 3px 10px; border-radius: 12px; border: 1px solid #fcd34d;">點擊展開 / 收合 ▾</span>
+        </summary>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; margin-bottom: 10px;">
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12px; font-weight: bold;">
+                <span style="display:inline-flex; align-items:center; gap:5px; color:#991b1b;"><span style="display:inline-block; width:18px; height:11px; border-radius:6px; background:#fca5a5;"></span>大安區</span>
+                <span style="display:inline-flex; align-items:center; gap:5px; color:#166534;"><span style="display:inline-block; width:18px; height:11px; border-radius:6px; background:#86efac;"></span>文山區</span>
+                <span style="color:#78716c; font-weight:normal;">（點擊卡片直接開啟教材）</span>
+            </div>
+            <div style="display: flex; gap: 6px;">
+                <button type="button" id="dec-filter-all" onclick="renderDecSchedule('all')" style="padding: 4px 10px; font-size: 12px; font-weight: bold; border-radius: 999px; border: 1.5px solid #d97706; background: #d97706; color: #fff; cursor: pointer;">全部 (13)</button>
+                <button type="button" id="dec-filter-daan" onclick="renderDecSchedule('大安區')" style="padding: 4px 10px; font-size: 12px; font-weight: bold; border-radius: 999px; border: 1.5px solid #fca5a5; background: #fff; color: #b91c1c; cursor: pointer;">大安區 (9)</button>
+                <button type="button" id="dec-filter-wenshan" onclick="renderDecSchedule('文山區')" style="padding: 4px 10px; font-size: 12px; font-weight: bold; border-radius: 999px; border: 1.5px solid #86efac; background: #fff; color: #15803d; cursor: pointer;">文山區 (4)</button>
+            </div>
+        </div>
+        <div id="dec-schedule-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 10px;"></div>
+    </details>
+
     <!-- 🌟 首頁課程按鈕（置頂優先） -->
     <!-- 🌟 歷屆主題創作精選（折疊收攏，釋放首頁空間） -->
     <details id="details-legacy-courses" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 12px 16px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.03);">
@@ -1329,15 +1350,20 @@ button:disabled { background: #ccc; cursor: not-allowed; }
             <span style="font-size: 12px; color: #0284c7; background: #e0f2fe; padding: 3px 8px; border-radius: 12px;">點擊展開 ▾</span>
         </summary>
         <div class="home-course-grid" style="margin-top: 6px;">
+        <button class="home-course-btn" style="background: linear-gradient(135deg, #e11d48, #f43f5e); color:#fff;" onclick="openExternalView('view-9101')">🧧 9101 節慶祝福圖</button>
+        <button class="home-course-btn" style="background: linear-gradient(135deg, #0f172a, #334155); color:#fff;" onclick="openExternalView('view-9107')">📰 9107 雜誌封面人物</button>
+        <button class="home-course-btn" style="background: linear-gradient(135deg, #0ea5e9, #0284c7); color:#fff;" onclick="openExternalView('view-9205')">📖 9205 我的繪本故事-下</button>
+        <button class="home-course-btn" style="background: linear-gradient(135deg, #f59e0b, #d97706); color:#fff;" onclick="openExternalView('view-9206')">🎬 9206 讓我的繪本活起來</button>
+
         <button class="travel-home-btn" onclick="openExternalView('view-travel-comic')">AI 旅行四格漫畫</button>
         <button class="figurine-home-btn" onclick="openExternalView('view-figurine-story')">AI 公仔系列</button>
         <button class="sticker-video-home-btn" onclick="openExternalView('view-sticker-video')">AI 貼圖影片指令</button>
         <button class="retouch-home-btn" onclick="openExternalView('view-photo-retouch')">✨ AI 專業相片修圖大師</button>
 
-        <button class="home-course-btn" style="background:#9c27b0;" onclick="openExternalView('view-9104')">AI 藝術創作</button>
+        <button class="home-course-btn" style="background:#9c27b0;" onclick="openExternalView('view-9104')">9104 藝術風格實驗</button>
         <button class="home-course-btn" style="background:#e91e63;" onclick="openExternalView('view-9106')">AI 商業廣告</button>
 
-        <button class="home-course-btn home-yellow-btn" onclick="openExternalView('view-9201')">AI 人生故事</button>
+        <button class="home-course-btn home-yellow-btn" onclick="openExternalView('view-9201')">9201 讓照片說故事</button>
         <button class="home-course-btn home-yellow-btn" onclick="openExternalView('view-9202')">AI 萌寵變身</button>
 
         <button class="home-course-btn home-wide-btn" style="background: linear-gradient(135deg, #0288d1, #00acc1); color: #fff; font-size:16px;" onclick="openExternalView('view-travel-planner')">✈️ AI 旅行規劃師（5大實作單元）</button>
@@ -6753,6 +6779,228 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
     </div>
 </div>
 
+<!-- ========================================== -->
+<!-- 🌟 9101 我也能當 AI 藝術家！專屬節慶祝福圖自己做 -->
+<!-- ========================================== -->
+<div id="view-9101" class="view-section container" style="max-width: 960px;">
+    <button class="back-btn" onclick="switchView('view-upload')" style="margin-bottom: 20px;">回首頁</button>
+    <div style="clear: both;"></div>
+
+    <div style="background: linear-gradient(135deg, #be123c, #e11d48, #f97316); color: #fff; border-radius: 18px; padding: 22px; margin-bottom: 18px; box-shadow: 0 8px 22px rgba(225,29,72,0.28); text-align: left;">
+        <div style="font-size: 13px; font-weight: bold; opacity: 0.9; margin-bottom: 6px;">課程代碼：9101｜萬祥里・住安里・誠安里・明興里</div>
+        <h2 style="margin: 0 0 8px 0; font-size: 24px; color: #fff;">🧧 我也能當 AI 藝術家！專屬節慶祝福圖自己做</h2>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.6; opacity: 0.95;">不用再轉傳網路早安圖！選好節慶主題、畫風與主角元素，寫上自己的祝福語與署名，一鍵複製指令貼到 Gemini，馬上做出獨一無二的專屬賀卡。</p>
+        <button type="button" onclick="randomize9101()" style="margin-top: 12px; padding: 9px 18px; border-radius: 999px; border: none; background: #fff; color: #be123c; font-weight: 900; font-size: 14px; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.15);">🎲 隨機換一組節慶靈感</button>
+    </div>
+
+    <div style="background: #fff; border: 1.5px solid #fecdd3; border-radius: 16px; padding: 18px; margin-bottom: 18px; text-align: left; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px;">
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #881337; margin-bottom: 4px;">1. 節慶主題：</label>
+                <select id="c9101-festival" onchange="update9101Prompt()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fda4af; font-weight: bold; background: #fff1f2; color: #1e293b;">
+                    <option value="溫馨聖誕節（閃亮聖誕樹、雪花與暖色燈串）">🎄 溫馨聖誕節</option>
+                    <option value="歡樂跨年與元旦新年（絢麗煙火與金色日出）">🎆 跨年 / 元旦新年</option>
+                    <option value="喜氣農曆春節（紅燈籠、桃花、金元寶與祥雲）">🧧 農曆春節拜年</option>
+                    <option value="暖心冬至團圓（熱騰騰湯圓與溫暖燭光）">🍡 暖心冬至團圓</option>
+                    <option value="每日早安平安祝福（晨光朝露、綻放蓮花與藍天）">☀️ 每日早安平安</option>
+                    <option value="生日快樂慶生賀卡（精緻蛋糕、氣球與彩帶）">🎂 生日快樂賀卡</option>
+                </select>
+            </div>
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #881337; margin-bottom: 4px;">2. 藝術畫風：</label>
+                <select id="c9101-style" onchange="update9101Prompt()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fda4af; font-weight: bold; background: #fff1f2; color: #1e293b;">
+                    <option value="溫暖手繪水彩插畫風，筆觸柔和、色調明亮療癒">🎨 溫暖手繪水彩風</option>
+                    <option value="現代國畫工筆花鳥金箔質感，高雅喜氣">🖌️ 國畫工筆金箔風</option>
+                    <option value="3D 可愛立體公仔粘土風，圓潤討喜、柔焦光影">🧸 3D 可愛立體風</option>
+                    <option value="日式和風木版畫與金線刺繡質感，精緻典雅">🌸 日式和風典雅風</option>
+                    <option value="華麗剪紙與立體紙雕藝術，層次豐富有立體感">✂️ 立體剪紙藝術風</option>
+                </select>
+            </div>
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #881337; margin-bottom: 4px;">3. 畫面主角（可搭配上傳照片）：</label>
+                <select id="c9101-subject" onchange="update9101Prompt()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fda4af; font-weight: bold; background: #fff1f2; color: #1e293b;">
+                    <option value="我上傳照片中的人物，保持本人親切微笑與五官特徵">📸 我本人（搭配上傳照片）</option>
+                    <option value="一隻可愛俏皮的招財小橘貓與盛開的福氣花卉">🐱 可愛小橘貓＋花卉</option>
+                    <option value="一對喜氣洋洋的 Q 版財神爺與吉祥小馬">🧧 Q版財神與吉祥物</option>
+                    <option value="盛開的牡丹花、松柏與飛舞的金色蝴蝶">🌺 富貴牡丹與金蝶</option>
+                    <option value="一家人圍坐在一起微笑舉杯祝福的溫馨畫面">👨‍👩‍👧‍👦 溫馨全家福氛圍</option>
+                </select>
+            </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px;">
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #881337; margin-bottom: 4px;">4. 賀卡上的繁體中文祝福語：</label>
+                <input type="text" id="c9101-greeting" value="平安喜樂，新年快樂！" oninput="update9101Prompt()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fda4af; font-weight: bold; box-sizing: border-box;">
+            </div>
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #881337; margin-bottom: 4px;">5. 署名（選填）：</label>
+                <input type="text" id="c9101-sign" placeholder="例：戴老師 敬賀" oninput="update9101Prompt()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fda4af; font-weight: bold; box-sizing: border-box;">
+            </div>
+        </div>
+
+        <h3 style="margin: 8px 0; color: #be123c; font-size: 16px;">💡 專屬節慶祝福圖指令（一鍵複製貼到 Gemini）：</h3>
+        <div class="prompt-text" id="prompt-9101" style="background: #fff1f2; border: 1.5px solid #fda4af; border-radius: 10px; padding: 14px; font-size: 15px; line-height: 1.7; color: #1e293b; white-space: pre-wrap; margin-bottom: 12px;"></div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-9101')" style="background: #e11d48; flex: 1; min-width: 180px; padding: 13px; font-size: 15px; border-radius: 10px; border: none; color: #fff; font-weight: bold; cursor: pointer;">📋 複製 節慶祝福圖指令</button>
+            <a href="https://gemini.google.com/" target="_blank" rel="noopener" style="background: #1e1f20; color: #fff; padding: 13px 20px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 15px; display: inline-flex; align-items: center; justify-content: center;">✨ 開啟 Gemini 生成</a>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- 🌟 9107 今天我是雜誌封面人物！ -->
+<!-- ========================================== -->
+<div id="view-9107" class="view-section container" style="max-width: 960px;">
+    <button class="back-btn" onclick="switchView('view-upload')" style="margin-bottom: 20px;">回首頁</button>
+    <div style="clear: both;"></div>
+
+    <div style="background: linear-gradient(135deg, #0f172a, #1e293b, #475569); color: #fff; border-radius: 18px; padding: 22px; margin-bottom: 18px; box-shadow: 0 8px 22px rgba(15,23,42,0.3); text-align: left;">
+        <div style="font-size: 13px; font-weight: bold; color: #fbbf24; margin-bottom: 6px;">課程代碼：9107｜文山區 樟腳里</div>
+        <h2 style="margin: 0 0 8px 0; font-size: 24px; color: #fff;">📰 今天我是雜誌封面人物！</h2>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.6; opacity: 0.95;">上傳一張清晰的個人照片，挑選國際知名雜誌版型與主題標題，AI 立刻為您打造猶如攝影棚拍攝的大師級雜誌封面！</p>
+        <button type="button" onclick="randomize9107()" style="margin-top: 12px; padding: 9px 18px; border-radius: 999px; border: none; background: #fbbf24; color: #0f172a; font-weight: 900; font-size: 14px; cursor: pointer;">🎲 隨機換雜誌造型</button>
+    </div>
+
+    <div style="background: #fff; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px; margin-bottom: 18px; text-align: left; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px;">
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #0f172a; margin-bottom: 4px;">1. 雜誌刊頭類型：</label>
+                <select id="c9107-mag" onchange="update9107Prompt()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #64748b; font-weight: bold; background: #f8fafc; color: #1e293b;">
+                    <option value="《VOGUE》國際時尚雜誌封面，高雅大氣的襯線字體刊頭">👠 《VOGUE》時尚雜誌</option>
+                    <option value="《TIME 時代雜誌》經典紅框年度風雲人物封面">🔴 《TIME》年度風雲人物</option>
+                    <option value="《National Geographic 國家地理》經典黃框探索人物封面">🟨 《國家地理》探索人物</option>
+                    <option value="《Forbes 富比士》商業領袖專訪封面，沉穩質感">💼 《Forbes》商業領袖</option>
+                    <option value="《康健・樂活人生》陽光健康生活封面，溫暖清新">🌿 《樂活人生》健康雜誌</option>
+                </select>
+            </div>
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #0f172a; margin-bottom: 4px;">2. 服裝與場景：</label>
+                <select id="c9107-outfit" onchange="update9107Prompt()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #64748b; font-weight: bold; background: #f8fafc; color: #1e293b;">
+                    <option value="身穿剪裁俐落的時尚西裝外套與絲質襯衫，站在高級攝影棚柔光背景前，自信微笑">🧥 時尚攝影棚俐落造型</option>
+                    <option value="身穿優雅質感風衣與圍巾，漫步在秋日歐風大道咖啡座旁，自然街拍感">🍂 歐風街拍優雅風衣</option>
+                    <option value="身穿戶外機能探索服與遮陽帽，背景為壯麗山嵐與日出雲海，神采奕奕">⛰️ 戶外山林探索家</option>
+                    <option value="身穿溫暖針織毛衣在陽光灑落的書房窗邊，手捧咖啡，知性從容">☕ 知性書房暖陽穿搭</option>
+                </select>
+            </div>
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #0f172a; margin-bottom: 4px;">3. 封面主標題（繁體中文）：</label>
+                <input type="text" id="c9107-headline" value="活出精彩：AI 時代的樂齡生活家" oninput="update9107Prompt()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #64748b; font-weight: bold; box-sizing: border-box;">
+            </div>
+        </div>
+
+        <h3 style="margin: 8px 0; color: #0f172a; font-size: 16px;">💡 雜誌封面人物生成指令（請先在 Gemini 上傳您的正面照再貼上）：</h3>
+        <div class="prompt-text" id="prompt-9107" style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 14px; font-size: 15px; line-height: 1.7; color: #1e293b; white-space: pre-wrap; margin-bottom: 12px;"></div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-9107')" style="background: #0f172a; flex: 1; min-width: 180px; padding: 13px; font-size: 15px; border-radius: 10px; border: none; color: #fff; font-weight: bold; cursor: pointer;">📋 複製 雜誌封面指令</button>
+            <a href="https://gemini.google.com/" target="_blank" rel="noopener" style="background: #2563eb; color: #fff; padding: 13px 20px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 15px; display: inline-flex; align-items: center; justify-content: center;">✨ 開啟 Gemini 上傳照片</a>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- 🌟 9205 我的繪本故事-下 -->
+<!-- ========================================== -->
+<div id="view-9205" class="view-section container" style="max-width: 960px;">
+    <button class="back-btn" onclick="switchView('view-upload')" style="margin-bottom: 20px;">回首頁</button>
+    <div style="clear: both;"></div>
+
+    <div style="background: linear-gradient(135deg, #0369a1, #0284c7, #06b6d4); color: #fff; border-radius: 18px; padding: 22px; margin-bottom: 18px; box-shadow: 0 8px 22px rgba(2,132,199,0.28); text-align: left;">
+        <div style="font-size: 13px; font-weight: bold; color: #e0f2fe; margin-bottom: 6px;">課程代碼：9205｜大安區 永健長青促進協會</div>
+        <h2 style="margin: 0 0 8px 0; font-size: 24px; color: #fff;">📖 我的繪本故事-下（角色定裝＆逐頁插畫實戰）</h2>
+        <p style="margin: 0 0 12px 0; font-size: 14.5px; line-height: 1.6; opacity: 0.95;">接續上集的故事腳本，這堂課帶你把每一頁畫出來！重點祕訣是「先做主角定裝照，再鎖定畫風逐頁生成」，讓主角每一頁都長得一樣！</p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" onclick="openExternalView('view-9204')" style="padding: 8px 14px; border-radius: 999px; border: 1px solid #fff; background: rgba(255,255,255,0.18); color: #fff; font-weight: bold; font-size: 13px; cursor: pointer;">⬅️ 回到 9204 寫故事大綱</button>
+            <button type="button" onclick="openExternalView('view-9206')" style="padding: 8px 14px; border-radius: 999px; border: none; background: #fef08a; color: #0c4a6e; font-weight: bold; font-size: 13px; cursor: pointer;">➡️ 下一堂：9206 讓繪本活起來</button>
+        </div>
+    </div>
+
+    <div style="background: #fff; border: 1.5px solid #bae6fd; border-radius: 16px; padding: 18px; margin-bottom: 16px; text-align: left;">
+        <h3 style="margin: 0 0 8px 0; color: #0369a1; font-size: 18px;">步驟 1：先畫「主角定裝照」（保持角色一致性的關鍵！）</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 10px;">
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #0c4a6e; margin-bottom: 4px;">繪本主角設定：</label>
+                <input type="text" id="c9205-hero" value="戴著紅色毛線帽、背著藍色小書包的可愛小刺蝟" oninput="update9205Prompt()" style="width:100%; padding: 8px; border-radius: 8px; border: 2px solid #7dd3fc; font-weight: bold; box-sizing: border-box;">
+            </div>
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #0c4a6e; margin-bottom: 4px;">統一繪本畫風：</label>
+                <select id="c9205-style" onchange="update9205Prompt()" style="width:100%; padding: 8px; border-radius: 8px; border: 2px solid #7dd3fc; font-weight: bold; background: #f0f9ff;">
+                    <option value="溫暖療癒的吉卜力風手繪水彩插畫">🎨 溫暖手繪水彩風</option>
+                    <option value="細膩柔和的色鉛筆童書插畫風">🖍️ 柔和色鉛筆童書風</option>
+                    <option value="可愛立體的皮克斯 3D 動畫繪本風">🧸 3D 動畫繪本風</option>
+                    <option value="充滿童趣的粉彩蠟筆繪本風">🌈 童趣粉彩蠟筆風</option>
+                </select>
+            </div>
+        </div>
+        <div class="prompt-text" id="prompt-9205-sheet" style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; padding: 12px; font-size: 14.5px; line-height: 1.6; white-space: pre-wrap; margin-bottom: 10px;"></div>
+        <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-9205-sheet')" style="background: #0284c7; color: #fff; border: none; padding: 11px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%;">📋 複製 步驟1 主角定裝照指令</button>
+    </div>
+
+    <div style="background: #fff; border: 1.5px solid #bae6fd; border-radius: 16px; padding: 18px; text-align: left;">
+        <h3 style="margin: 0 0 8px 0; color: #0369a1; font-size: 18px;">步驟 2：逐頁生成繪本內頁（上傳定裝照＋填寫該頁情節）</h3>
+        <div style="margin-bottom: 10px;">
+            <label style="display:block; font-size: 13px; font-weight: bold; color: #0c4a6e; margin-bottom: 4px;">這一頁要畫什麼情節與場景？</label>
+            <input type="text" id="c9205-scene" value="在陽光灑落的森林小路上，遇到一隻迷路的小松鼠，兩位好朋友一起看地圖" oninput="update9205Prompt()" style="width:100%; padding: 8px; border-radius: 8px; border: 2px solid #7dd3fc; font-weight: bold; box-sizing: border-box;">
+        </div>
+        <div class="prompt-text" id="prompt-9205-page" style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; padding: 12px; font-size: 14.5px; line-height: 1.6; white-space: pre-wrap; margin-bottom: 10px;"></div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-9205-page')" style="background: #0369a1; flex: 1; min-width: 180px; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer;">📋 複製 步驟2 內頁插畫指令</button>
+            <a href="https://gemini.google.com/" target="_blank" rel="noopener" style="background: #1e1f20; color: #fff; padding: 12px 18px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; justify-content: center;">✨ 開啟 Gemini 畫內頁</a>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- 🌟 9206 讓我的繪本活起來 -->
+<!-- ========================================== -->
+<div id="view-9206" class="view-section container" style="max-width: 960px;">
+    <button class="back-btn" onclick="switchView('view-upload')" style="margin-bottom: 20px;">回首頁</button>
+    <div style="clear: both;"></div>
+
+    <div style="background: linear-gradient(135deg, #d97706, #f59e0b, #ea580c); color: #fff; border-radius: 18px; padding: 22px; margin-bottom: 18px; box-shadow: 0 8px 22px rgba(217,119,6,0.3); text-align: left;">
+        <div style="font-size: 13px; font-weight: bold; color: #fef3c7; margin-bottom: 6px;">課程代碼：9206｜大安區 永健長青促進協會</div>
+        <h2 style="margin: 0 0 8px 0; font-size: 24px; color: #fff;">🎬 讓我的繪本活起來（圖生影片 × 說書配樂）</h2>
+        <p style="margin: 0 0 12px 0; font-size: 14.5px; line-height: 1.6; opacity: 0.95;">把靜態的繪本插畫變成會動、會說話的有聲動畫繪本！依照下方 3 個步驟，就能在 Google Flow / Gemini / CapCut 完成專屬微電影。</p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" onclick="openExternalView('view-google-flow')" style="padding: 8px 14px; border-radius: 999px; border: none; background: #1e3a8a; color: #fff; font-weight: bold; font-size: 13px; cursor: pointer;">🎬 開啟 Google Flow 影片教學</button>
+            <button type="button" onclick="openExternalView('view-google-flow-music')" style="padding: 8px 14px; border-radius: 999px; border: none; background: #9f1239; color: #fff; font-weight: bold; font-size: 13px; cursor: pointer;">🎵 開啟 Google Flow 配樂工作站</button>
+        </div>
+    </div>
+
+    <div style="background: #fff; border: 1.5px solid #fde68a; border-radius: 16px; padding: 18px; margin-bottom: 16px; text-align: left;">
+        <h3 style="margin: 0 0 8px 0; color: #b45309; font-size: 18px;">1️⃣ 圖生影片動態運鏡指令（上傳繪本插畫到 Google Flow / Grok / Kling）</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 10px;">
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #92400e; margin-bottom: 4px;">動作效果：</label>
+                <select id="c9206-motion" onchange="update9206Prompt()" style="width:100%; padding: 8px; border-radius: 8px; border: 2px solid #fbbf24; font-weight: bold; background: #fffbeb;">
+                    <option value="主角開心地眨眼微笑、輕輕揮手，衣服與頭髮隨著微風輕拂">😊 角色微笑揮手＋微風</option>
+                    <option value="主角邁開腳步向前走去，背景樹葉緩緩飄落、陽光閃爍">🚶 角色散步＋落葉飄動</option>
+                    <option value="繪本頁面如魔法般發光，花朵緩緩綻放、蝴蝶繞著主角飛舞">✨ 魔法花開＋蝴蝶飛舞</option>
+                    <option value="溫馨的營火或燭光輕輕搖曳，角色開懷大笑點頭">🔥 溫暖光影搖曳＋角色互動</option>
+                </select>
+            </div>
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #92400e; margin-bottom: 4px;">鏡頭移動：</label>
+                <select id="c9206-camera" onchange="update9206Prompt()" style="width:100%; padding: 8px; border-radius: 8px; border: 2px solid #fbbf24; font-weight: bold; background: #fffbeb;">
+                    <option value="鏡頭緩慢向前推進（Slow Push-in），營造沉浸故事感">🔍 緩慢推進（特寫聚焦）</option>
+                    <option value="鏡頭由左向右平穩平移（Slow Pan），展現繪本寬闊風景">↔️ 橫向平移（展現風景）</option>
+                    <option value="鏡頭輕柔拉遠（Slow Pull-back），呈現完整童話場景">🔭 緩慢拉遠（全景收尾）</option>
+                </select>
+            </div>
+        </div>
+        <div class="prompt-text" id="prompt-9206-video" style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 12px; font-size: 14.5px; line-height: 1.6; white-space: pre-wrap; margin-bottom: 10px;"></div>
+        <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-9206-video')" style="background: #d97706; color: #fff; border: none; padding: 11px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%;">📋 複製 繪本圖生影片指令</button>
+    </div>
+
+    <div style="background: #fff; border: 1.5px solid #fde68a; border-radius: 16px; padding: 18px; text-align: left;">
+        <h3 style="margin: 0 0 8px 0; color: #b45309; font-size: 18px;">2️⃣ 繪本說書旁白＋配音稿生成指令（貼給 Gemini）</h3>
+        <div class="prompt-text" id="prompt-9206-voice" style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 12px; font-size: 14.5px; line-height: 1.6; white-space: pre-wrap; margin-bottom: 10px;">請幫我把這張繪本插畫變成「有聲繪本旁白」：
+1. 用溫暖親切、像阿公阿嬤說床邊故事的口吻，寫一段約 40～60 字的繁體中文旁白（適合唸出來約 10～15 秒）。
+2. 標註建議的停頓點與語氣提示（例如：輕聲、微笑、驚喜）。
+3. 推薦一種適合搭配這頁的背景音樂情緒（如：溫柔鋼琴、輕快木吉他）。</div>
+        <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-9206-voice')" style="background: #ea580c; color: #fff; border: none; padding: 11px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%;">📋 複製 說書旁白生成指令</button>
+    </div>
+</div>
+
 <div id="view-history" class="view-section container" style="max-width: 800px;">
     <button class="back-btn" onclick="switchView('view-upload')">回首頁</button>
     <h2 style="margin-top:30px;">📚 歷史作品館</h2>
@@ -11193,6 +11441,18 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
         } else if (viewId === 'view-9204') {
             switchView('view-9204');
             initializeBookWizard();
+        } else if (viewId === 'view-9101') {
+            switchView('view-9101');
+            update9101Prompt();
+        } else if (viewId === 'view-9107') {
+            switchView('view-9107');
+            update9107Prompt();
+        } else if (viewId === 'view-9205') {
+            switchView('view-9205');
+            update9205Prompt();
+        } else if (viewId === 'view-9206') {
+            switchView('view-9206');
+            update9206Prompt();
         } else {
             switchView(viewId);
         }
@@ -17011,6 +17271,153 @@ window.addEventListener('pageshow', (event) => {
             showToast('您的瀏覽器暫不支援 Web Audio 試聽');
         }
     }
+
+    // === 12月課程內容一覽 (共13堂) 與 9101 / 9107 / 9205 / 9206 控制邏輯 ===
+    const DEC_COURSE_SCHEDULE = [
+        { no: 1,  date: '12/7 (一) 09:30-11:30',  dist: '大安區', place: '永健長青促進協會', code: '9205', title: '我的繪本故事-下', viewId: 'view-9205' },
+        { no: 2,  date: '12/11 (五) 18:30-20:00', dist: '文山區', place: '樟腳里',           code: '9107', title: '今天我是雜誌封面人物！', viewId: 'view-9107' },
+        { no: 3,  date: '12/13 (日) 10:00-11:30', dist: '文山區', place: '萬祥里',           code: '9101', title: '我也能當 AI 藝術家！專屬節慶祝福圖自己做', viewId: 'view-9101' },
+        { no: 4,  date: '12/14 (一) 09:30-11:30', dist: '大安區', place: '永健長青促進協會', code: '9206', title: '讓我的繪本活起來', viewId: 'view-9206' },
+        { no: 5,  date: '12/14 (一) 13:30-15:00', dist: '大安區', place: '住安里',           code: '9101', title: '我也能當 AI 藝術家！專屬節慶祝福圖自己做 (複習)', viewId: 'view-9101' },
+        { no: 6,  date: '12/15 (二) 10:00-11:30', dist: '大安區', place: '誠安里',           code: '9101', title: '我也能當 AI 藝術家！專屬節慶祝福圖自己做 (複習)', viewId: 'view-9101' },
+        { no: 7,  date: '12/16 (三) 10:00-11:30', dist: '大安區', place: '虎嘯里',           code: '',     title: '課程未定', viewId: '' },
+        { no: 8,  date: '12/18 (五) 10:00-11:30', dist: '大安區', place: '民炤里',           code: '9201', title: '用 AI 讓你的照片說故事', viewId: 'view-9201' },
+        { no: 9,  date: '12/21 (一) 13:30-15:00', dist: '大安區', place: '住安里',           code: '9104', title: '藝術風格實驗 (複習)', viewId: 'view-9104' },
+        { no: 10, date: '12/27 (日) 10:00-11:30', dist: '文山區', place: '萬祥里',           code: '9104', title: '藝術風格實驗', viewId: 'view-9104' },
+        { no: 11, date: '12/28 (一) 13:00-14:30', dist: '文山區', place: '明興里',           code: '9101', title: '我也能當 AI 藝術家！專屬節慶祝福圖自己做', viewId: 'view-9101' },
+        { no: 12, date: '12/29 (二) 10:00-11:30', dist: '大安區', place: '誠安里',           code: '9104', title: '藝術風格實驗 (複習)', viewId: 'view-9104' },
+        { no: 13, date: '12/30 (三) 10:00-11:30', dist: '大安區', place: '虎嘯里',           code: '',     title: '課程未定', viewId: '' }
+    ];
+
+    function renderDecSchedule(filterDist) {
+        const grid = document.getElementById('dec-schedule-grid');
+        if (!grid) return;
+
+        const btnAll = document.getElementById('dec-filter-all');
+        const btnDaan = document.getElementById('dec-filter-daan');
+        const btnWenshan = document.getElementById('dec-filter-wenshan');
+        if (btnAll && btnDaan && btnWenshan) {
+            btnAll.style.background = filterDist === 'all' ? '#d97706' : '#fff';
+            btnAll.style.color = filterDist === 'all' ? '#fff' : '#d97706';
+            btnDaan.style.background = filterDist === '大安區' ? '#dc2626' : '#fff';
+            btnDaan.style.color = filterDist === '大安區' ? '#fff' : '#b91c1c';
+            btnWenshan.style.background = filterDist === '文山區' ? '#16a34a' : '#fff';
+            btnWenshan.style.color = filterDist === '文山區' ? '#fff' : '#15803d';
+        }
+
+        const list = filterDist === 'all' ? DEC_COURSE_SCHEDULE : DEC_COURSE_SCHEDULE.filter(c => c.dist === filterDist);
+        grid.innerHTML = list.map(c => {
+            const isDaan = c.dist === '大安區';
+            const borderCol = isDaan ? '#fca5a5' : '#86efac';
+            const barBg = isDaan ? '#fecaca' : '#bbf7d0';
+            const badgeBg = isDaan ? '#ef4444' : '#22c55e';
+            const metaText = c.code ? `${c.place} ｜ ${c.code}` : c.place;
+            const clickAttr = c.viewId
+                ? `onclick="openExternalView('${c.viewId}')"`
+                : `onclick="showToast('📌 ${c.date} ${c.place}：課程主題尚未公佈，敬請期待！')"`;
+            const cursorStyle = c.viewId ? 'cursor:pointer;' : 'cursor:default; opacity:0.85;';
+            const actionBadge = c.viewId
+                ? `<span style="font-size:11px; color:#0284c7; font-weight:bold;">前往單元 ➔</span>`
+                : `<span style="font-size:11px; color:#94a3b8; font-weight:bold;">尚未開放</span>`;
+
+            return `<div ${clickAttr} style="background:#fff; border:2px solid ${borderCol}; border-radius:14px; overflow:hidden; text-align:left; box-shadow:0 2px 6px rgba(0,0,0,0.04); transition:transform 0.15s; ${cursorStyle}" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+                <div style="background:${barBg}; padding:6px 10px; display:flex; align-items:center; justify-content:space-between; gap:6px;">
+                    <div style="display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:900; color:#1e293b;">
+                        <span style="background:${badgeBg}; color:#fff; width:20px; height:20px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:11px;">${c.no}</span>
+                        <span>${c.date}</span>
+                    </div>
+                    <span style="background:${badgeBg}; color:#fff; font-size:11px; font-weight:bold; padding:2px 8px; border-radius:999px;">${c.dist}</span>
+                </div>
+                <div style="padding:8px 11px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:#475569; font-weight:bold; margin-bottom:5px;">
+                        <span>${metaText}</span>
+                        ${actionBadge}
+                    </div>
+                    <div style="background:#fef3c7; border-radius:8px; padding:8px 10px; font-size:14.5px; font-weight:900; color:#1e293b; text-align:center; line-height:1.35;">${c.title}</div>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function update9101Prompt() {
+        const el = document.getElementById('prompt-9101');
+        if (!el) return;
+        const fest = document.getElementById('c9101-festival')?.value || '';
+        const style = document.getElementById('c9101-style')?.value || '';
+        const subj = document.getElementById('c9101-subject')?.value || '';
+        const greet = (document.getElementById('c9101-greeting')?.value || '').trim() || '平安喜樂，順心如意！';
+        const sign = (document.getElementById('c9101-sign')?.value || '').trim();
+        const signText = sign ? `\n右下角加上溫馨署名：「${sign}」。` : '';
+        el.innerText = `請幫我設計一張直式 9:16 比例的節慶祝福賀卡圖片。\n主題氛圍：${fest}。\n畫面主角：${subj}。\n藝術畫風：${style}。\n請在畫面適當留白處，用優雅清晰的繁體中文書法／圓潤字體寫上祝福語：「${greet}」。${signText}\n整體構圖喜氣溫暖、色彩和諧，文字務必清晰正確無錯字。`;
+    }
+
+    function randomize9101() {
+        const pick = id => {
+            const s = document.getElementById(id);
+            if (s && s.options.length) s.selectedIndex = Math.floor(Math.random() * s.options.length);
+        };
+        pick('c9101-festival');
+        pick('c9101-style');
+        pick('c9101-subject');
+        const greets = ['平安喜樂，新年快樂！', '聖誕快樂，幸福常伴！', '冬至團圓，溫暖安康！', '天天開心，福氣滿滿！', '歲歲平安，吉祥如意！'];
+        const gEl = document.getElementById('c9101-greeting');
+        if (gEl) gEl.value = greets[Math.floor(Math.random() * greets.length)];
+        update9101Prompt();
+        showToast('🎲 已隨機換好一組節慶祝福圖靈感！');
+    }
+
+    function update9107Prompt() {
+        const el = document.getElementById('prompt-9107');
+        if (!el) return;
+        const mag = document.getElementById('c9107-mag')?.value || '';
+        const outfit = document.getElementById('c9107-outfit')?.value || '';
+        const head = (document.getElementById('c9107-headline')?.value || '').trim() || '活出精彩人生';
+        el.innerText = `請參考我上傳的正面照片，保持本人最核心的五官特徵、神韻與親和力，為我製作一張專業級的「${mag}」。\n人物造型與場景：${outfit}。\n排版設計：上方放置雜誌經典大刊頭，側邊或下方搭配繁體中文封面主標題：「${head}」，並點綴精緻的雜誌副標題與條碼排版。\n商業棚拍級光影、高畫質人像攝影質感。`;
+    }
+
+    function randomize9107() {
+        const pick = id => {
+            const s = document.getElementById(id);
+            if (s && s.options.length) s.selectedIndex = Math.floor(Math.random() * s.options.length);
+        };
+        pick('c9107-mag');
+        pick('c9107-outfit');
+        const heads = ['活出精彩：AI 時代的樂齡生活家', '風格不設限：我的第二人生首映', '探索世界：永遠保持好奇心的旅人', '溫暖日常：用科技記錄幸福時刻'];
+        const hEl = document.getElementById('c9107-headline');
+        if (hEl) hEl.value = heads[Math.floor(Math.random() * heads.length)];
+        update9107Prompt();
+        showToast('🎲 已隨機換好一組雜誌封面造型！');
+    }
+
+    function update9205Prompt() {
+        const hero = (document.getElementById('c9205-hero')?.value || '').trim() || '可愛的小刺蝟主角';
+        const style = document.getElementById('c9205-style')?.value || '溫暖療癒的手繪水彩插畫';
+        const scene = (document.getElementById('c9205-scene')?.value || '').trim() || '在森林小路上散步';
+        const sheetEl = document.getElementById('prompt-9205-sheet');
+        const pageEl = document.getElementById('prompt-9205-page');
+        if (sheetEl) {
+            sheetEl.innerText = `請為我的兒童繪本設計「主角定裝照（Character Sheet）」。\n主角設定：${hero}。\n畫風：${style}。\n請在同一張純白背景圖中，畫出主角的「正面、側面、背面」三種角度全身照，以及「開心、驚訝、微笑」三種表情，保持服裝與配件完全一致，方便我後續每一頁都參考這張圖。`;
+        }
+        if (pageEl) {
+            pageEl.innerText = `請參考我上傳的這張「主角定裝照」，保持完全相同的主角外觀、服裝配件與「${style}」畫風。\n繪製這一頁的橫式 16:9 繪本跨頁插畫：\n情節與場景：${scene}。\n構圖請在畫面左上方或下方保留適當的乾淨留白空間（方便之後放故事文字），畫面中不要出現任何文字。`;
+        }
+    }
+
+    function update9206Prompt() {
+        const el = document.getElementById('prompt-9206-video');
+        if (!el) return;
+        const motion = document.getElementById('c9206-motion')?.value || '';
+        const camera = document.getElementById('c9206-camera')?.value || '';
+        el.innerText = `請讓這張繪本插畫動起來，保持原本的童話插畫畫風、色彩與主角外觀不變。\n畫面動態：${motion}。\n鏡頭運鏡：${camera}。\n整體節奏柔和溫暖、動畫流暢自然，宛如電影級的繪本動畫短片。`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderDecSchedule('all');
+        update9101Prompt();
+        update9107Prompt();
+        update9205Prompt();
+        update9206Prompt();
+    });
 
 </script>
 </body>
