@@ -32,7 +32,7 @@
     header {
       background: linear-gradient(135deg, #1e3a8a, #2563eb);
       color: #fff;
-      padding: 14px 16px 12px;
+      padding: 12px 16px 11px;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -46,14 +46,28 @@
     }
     h1 {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 700;
       letter-spacing: 0.3px;
     }
     .subtitle {
-      font-size: 0.76rem;
-      opacity: 0.9;
-      margin-top: 2px;
+      font-size: 0.74rem;
+      opacity: 0.92;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255,255,255,0.18);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
     }
     .header-actions {
       display: flex;
@@ -312,7 +326,7 @@
       display: flex;
       align-items: center;
       gap: 7px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .member-no {
       display: inline-flex;
@@ -335,6 +349,12 @@
       font-size: 1.08rem;
       font-weight: 700;
       color: var(--text);
+    }
+    .check-meta {
+      font-size: 0.72rem;
+      color: #15803d;
+      margin-top: 4px;
+      font-weight: 600;
     }
     .phones {
       display: flex;
@@ -427,7 +447,7 @@
       bottom: 72px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 0.92);
       color: #fff;
       padding: 9px 16px;
       border-radius: 999px;
@@ -436,9 +456,78 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
-      z-index: 100;
+      z-index: 120;
+      white-space: nowrap;
     }
     .toast.show { opacity: 1; }
+
+    /* 同工解鎖 Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 360px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    }
+    .modal-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.1rem;
+    }
+    .modal-desc {
+      margin: 0 0 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .field-input:focus { border-color: var(--primary); }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 4px;
+    }
+    .btn-modal {
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-modal.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
   </style>
 </head>
 <body>
@@ -446,7 +535,10 @@
     <div class="header-top">
       <div>
         <h1>🚌 12/12 新竹峨眉一日遊點名</h1>
-        <div class="subtitle">南門夫婦團契 · 保險名單共 35 位</div>
+        <div class="subtitle">
+          <span class="sync-pill" id="syncBadge" onclick="openStaffModal()">🟡 連線同步中...</span>
+          <span id="staffBadge" class="sync-pill" onclick="openStaffModal()">🔒 唯讀瀏覽</span>
+        </div>
       </div>
       <div class="header-actions">
         <a class="btn-header" href="https://fun.jktai123.com/antigravity/nanmen_emei_trip.html" target="_blank">🗺️ 行程表</a>
@@ -510,9 +602,37 @@
     <button class="btn-bottom primary" onclick="copyReport()">📤 複製未到/點名報告</button>
   </div>
 
+  <div class="modal-backdrop" id="staffModal">
+    <div class="modal-card">
+      <h3>🔑 同工點名登入</h3>
+      <p class="modal-desc">多人同步點名時，請輸入您的稱呼與同工 PIN 碼（預設 <strong>1212</strong>）即可解鎖點名與編輯，其他同工手機會即時看到您的點名紀錄。</p>
+      <label class="field-label" for="staffNameInput">您的稱呼（顯示於點名紀錄）</label>
+      <input type="text" id="staffNameInput" class="field-input" placeholder="例如：任寬、震宇、功亮" maxlength="12" />
+      <label class="field-label" for="staffPinInput">同工 PIN 碼</label>
+      <input type="password" id="staffPinInput" class="field-input" inputmode="numeric" placeholder="輸入 4 位數 PIN 碼" maxlength="8" />
+      <div class="modal-actions">
+        <button class="btn-modal" onclick="closeStaffModal()">取消</button>
+        <button class="btn-modal primary" onclick="submitStaffUnlock()">確認解鎖</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      initializeFirestore,
+      persistentLocalCache,
+      persistentMultipleTabManager,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      onSnapshot,
+      deleteField
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
     const MEMBERS = [
   {
     "no": 1,
@@ -725,7 +845,6 @@
     "mobile": ""
   }
 ];
-    const STORAGE_KEY = "trip_20261212_emei_rollcall_v2";
     const DEFAULT_SPOTS = [
   {
     "id": "s1",
@@ -770,30 +889,167 @@
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=大自然文化世界"
   }
 ];
+    const LOCAL_CACHE_KEY = "trip_20261212_emei_rollcall_v3";
+    const STAFF_KEY = "trip_20261212_staff_auth";
+    const STAFF_PIN = "1212";
 
-    let state = loadState();
+    const urlParams = new URLSearchParams(window.location.search);
+    const roomId = urlParams.get("room") || "main";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAYQhNavPSce17XtvDC5xnXyl9iUhW9KjA",
+      authDomain: "teacherstudy-109ef.firebaseapp.com",
+      projectId: "teacherstudy-109ef",
+      storageBucket: "teacherstudy-109ef.firebasestorage.app",
+      messagingSenderId: "196599230156",
+      appId: "1:196599230156:web:cfe55d364df3ae1b9d5c69"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = initializeFirestore(app, {
+      localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+    });
+    const docRef = doc(db, "rollcall_20261212_emei", roomId);
+
+    let state = loadLocalCache();
+    let activeSpotId = localStorage.getItem(LOCAL_CACHE_KEY + "_activeSpot") || (state.spots[0] && state.spots[0].id) || "s1";
     let currentFilter = "all";
+    let staffAuth = loadStaffAuth();
+    let pendingAction = null;
 
-    function loadState() {
+    function loadLocalCache() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(LOCAL_CACHE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed.spots) && parsed.spots.length > 0) {
-            return parsed;
+            return { spots: parsed.spots, checks: parsed.checks || {} };
           }
         }
       } catch (e) {}
-      return {
-        spots: DEFAULT_SPOTS,
-        activeSpotId: DEFAULT_SPOTS[0].id,
-        checks: {}
-      };
+      return { spots: DEFAULT_SPOTS, checks: {} };
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function saveLocalCache() {
+      try {
+        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(state));
+        localStorage.setItem(LOCAL_CACHE_KEY + "_activeSpot", activeSpotId);
+      } catch (e) {}
     }
+
+    function loadStaffAuth() {
+      try {
+        const raw = localStorage.getItem(STAFF_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.unlocked && parsed.name) return parsed;
+        }
+      } catch (e) {}
+      return { unlocked: false, name: "" };
+    }
+
+    function updateSyncBadge(status, text) {
+      const el = document.getElementById("syncBadge");
+      el.textContent = text;
+    }
+
+    function updateStaffBadge() {
+      const el = document.getElementById("staffBadge");
+      if (staffAuth.unlocked) {
+        el.textContent = "👤 同工：" + staffAuth.name;
+      } else {
+        el.textContent = "🔒 唯讀（點此解鎖點名）";
+      }
+    }
+
+    async function initSync() {
+      try {
+        const snap = await getDoc(docRef);
+        if (!snap.exists()) {
+          await setDoc(docRef, {
+            spots: DEFAULT_SPOTS,
+            checks: {},
+            updatedAt: Date.now()
+          });
+        }
+      } catch (e) {
+        console.warn("Initial fetch error (will rely on cache/listener):", e);
+      }
+
+      onSnapshot(docRef, { includeMetadataChanges: true }, (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          if (Array.isArray(data.spots) && data.spots.length > 0) {
+            state.spots = data.spots;
+            if (!state.spots.some(s => s.id === activeSpotId)) {
+              activeSpotId = state.spots[0].id;
+            }
+          }
+          state.checks = data.checks || {};
+          saveLocalCache();
+          renderAll();
+        }
+        const fromCache = snap.metadata.fromCache;
+        const hasPending = snap.metadata.hasPendingWrites;
+        if (hasPending) {
+          updateSyncBadge("syncing", "🟡 離線暫存（待連線同步）");
+        } else if (fromCache && !navigator.onLine) {
+          updateSyncBadge("offline", "🔴 離線模式（本機快取）");
+        } else {
+          updateSyncBadge("online", "🟢 多人即時同步中" + (roomId !== "main" ? " [" + roomId + "]" : ""));
+        }
+      }, (err) => {
+        console.error("Snapshot error:", err);
+        updateSyncBadge("offline", "🔴 離線備援中");
+      });
+    }
+
+    window.addEventListener("online", () => updateSyncBadge("online", "🟢 網路已恢復同步"));
+    window.addEventListener("offline", () => updateSyncBadge("offline", "🔴 離線模式（暫存本機）"));
+
+    function requireStaff(cb) {
+      if (staffAuth.unlocked) {
+        cb();
+        return;
+      }
+      pendingAction = cb;
+      window.openStaffModal();
+    }
+
+    window.openStaffModal = function() {
+      document.getElementById("staffNameInput").value = staffAuth.name || "";
+      document.getElementById("staffPinInput").value = staffAuth.unlocked ? STAFF_PIN : "";
+      document.getElementById("staffModal").classList.add("open");
+      setTimeout(() => document.getElementById("staffNameInput").focus(), 50);
+    };
+
+    window.closeStaffModal = function() {
+      pendingAction = null;
+      document.getElementById("staffModal").classList.remove("open");
+    };
+
+    window.submitStaffUnlock = function() {
+      const name = document.getElementById("staffNameInput").value.trim();
+      const pin = document.getElementById("staffPinInput").value.trim();
+      if (!name) {
+        alert("請輸入您的稱呼（例如：任寬）");
+        return;
+      }
+      if (pin !== STAFF_PIN) {
+        alert("PIN 碼錯誤！提示：活動日期 4 碼");
+        return;
+      }
+      staffAuth = { unlocked: true, name };
+      localStorage.setItem(STAFF_KEY, JSON.stringify(staffAuth));
+      updateStaffBadge();
+      document.getElementById("staffModal").classList.remove("open");
+      showToast("已解鎖！同工：" + name);
+      if (pendingAction) {
+        const fn = pendingAction;
+        pendingAction = null;
+        fn();
+      }
+    };
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -804,24 +1060,24 @@
     }
 
     function getActiveSpot() {
-      return state.spots.find(s => s.id === state.activeSpotId) || state.spots[0];
+      return state.spots.find(s => s.id === activeSpotId) || state.spots[0];
     }
 
-    function getCheckedSet(spotId) {
-      return new Set(state.checks[spotId] || []);
+    function getSpotChecks(spotId) {
+      return (state.checks && state.checks[spotId]) ? state.checks[spotId] : {};
     }
 
     function renderSpots() {
       const bar = document.getElementById("spotsBar");
       bar.innerHTML = "";
       state.spots.forEach(spot => {
-        const checkedCount = getCheckedSet(spot.id).size;
+        const checkedCount = Object.keys(getSpotChecks(spot.id)).length;
         const btn = document.createElement("button");
-        btn.className = "spot-tab" + (spot.id === state.activeSpotId ? " active" : "");
+        btn.className = "spot-tab" + (spot.id === activeSpotId ? " active" : "");
         btn.innerHTML = `<span>${escapeHtml(spot.name)}</span><span class="spot-badge">${checkedCount}/${MEMBERS.length}</span>`;
         btn.onclick = () => {
-          state.activeSpotId = spot.id;
-          saveState();
+          activeSpotId = spot.id;
+          saveLocalCache();
           renderAll();
         };
         bar.appendChild(btn);
@@ -830,92 +1086,140 @@
       const addBtn = document.createElement("button");
       addBtn.className = "spot-add";
       addBtn.textContent = "+ 新增景點";
-      addBtn.onclick = addSpot;
+      addBtn.onclick = () => requireStaff(addSpot);
       bar.appendChild(addBtn);
     }
 
-    function addSpot() {
+    async function addSpot() {
       const name = prompt("請輸入新景點名稱（例如：休息站上車）：");
       if (!name || !name.trim()) return;
       const id = "s_" + Date.now();
-      state.spots.push({
+      const newSpots = [...state.spots, {
         id,
         name: name.trim(),
         time: "自訂站點",
-        note: "臨時新增站點",
+        note: "同工新增站點",
         mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name.trim())
-      });
-      state.activeSpotId = id;
-      saveState();
+      }];
+      state.spots = newSpots;
+      activeSpotId = id;
+      saveLocalCache();
       renderAll();
       showToast("已新增景點：" + name.trim());
+      await updateDoc(docRef, { spots: newSpots, updatedAt: Date.now() });
     }
 
-    function renameCurrentSpot() {
-      const spot = getActiveSpot();
-      const name = prompt("修改景點名稱：", spot.name);
-      if (!name || !name.trim()) return;
-      spot.name = name.trim();
-      saveState();
-      renderAll();
-      showToast("已更新名稱");
-    }
+    window.renameCurrentSpot = function() {
+      requireStaff(async () => {
+        const spot = getActiveSpot();
+        const name = prompt("修改景點名稱：", spot.name);
+        if (!name || !name.trim()) return;
+        const newSpots = state.spots.map(s => s.id === spot.id ? { ...s, name: name.trim() } : s);
+        state.spots = newSpots;
+        saveLocalCache();
+        renderAll();
+        showToast("已更新名稱");
+        await updateDoc(docRef, { spots: newSpots, updatedAt: Date.now() });
+      });
+    };
 
-    function deleteCurrentSpot() {
-      if (state.spots.length <= 1) {
-        alert("至少需保留一個景點站點！");
-        return;
-      }
-      const spot = getActiveSpot();
-      if (!confirm(`確定要刪除「${spot.name}」的點名紀錄嗎？`)) return;
-      state.spots = state.spots.filter(s => s.id !== spot.id);
-      delete state.checks[spot.id];
-      state.activeSpotId = state.spots[0].id;
-      saveState();
-      renderAll();
-      showToast("已刪除景點");
-    }
+    window.deleteCurrentSpot = function() {
+      requireStaff(async () => {
+        if (state.spots.length <= 1) {
+          alert("至少需保留一個景點站點！");
+          return;
+        }
+        const spot = getActiveSpot();
+        if (!confirm(`確定要刪除「${spot.name}」的點名紀錄嗎？（所有同工都會同步刪除）`)) return;
+        const newSpots = state.spots.filter(s => s.id !== spot.id);
+        state.spots = newSpots;
+        delete state.checks[spot.id];
+        activeSpotId = newSpots[0].id;
+        saveLocalCache();
+        renderAll();
+        showToast("已刪除景點");
+        await updateDoc(docRef, {
+          spots: newSpots,
+          [`checks.${spot.id}`]: deleteField(),
+          updatedAt: Date.now()
+        });
+      });
+    };
 
-    function toggleMember(no) {
-      const spotId = state.activeSpotId;
-      const set = getCheckedSet(spotId);
-      if (set.has(no)) set.delete(no);
-      else set.add(no);
-      state.checks[spotId] = Array.from(set);
-      saveState();
-      renderAll();
-    }
+    window.toggleMember = function(no) {
+      requireStaff(async () => {
+        const spotId = activeSpotId;
+        if (!state.checks[spotId]) state.checks[spotId] = {};
+        const key = String(no);
+        const isCurrentlyChecked = Boolean(state.checks[spotId][key]);
 
-    function resetCurrentSpot() {
-      const spot = getActiveSpot();
-      if (!confirm(`確定要清除「${spot.name}」的所有已到紀錄嗎？`)) return;
-      state.checks[spot.id] = [];
-      saveState();
-      renderAll();
-      showToast("已重置「" + spot.name + "」");
-    }
+        if (isCurrentlyChecked) {
+          delete state.checks[spotId][key];
+          saveLocalCache();
+          renderAll();
+          await updateDoc(docRef, {
+            [`checks.${spotId}.${key}`]: deleteField(),
+            updatedAt: Date.now()
+          });
+        } else {
+          const now = new Date().toLocaleTimeString("zh-TW", { hour12: false, hour: "2-digit", minute: "2-digit" });
+          const record = { by: staffAuth.name, at: now };
+          state.checks[spotId][key] = record;
+          saveLocalCache();
+          renderAll();
+          await updateDoc(docRef, {
+            [`checks.${spotId}.${key}`]: record,
+            updatedAt: Date.now()
+          });
+        }
+      });
+    };
 
-    function checkAllCurrent() {
-      const spot = getActiveSpot();
-      if (!confirm(`確定將「${spot.name}」全部 ${MEMBERS.length} 人設為已到嗎？`)) return;
-      state.checks[spot.id] = MEMBERS.map(m => m.no);
-      saveState();
-      renderAll();
-      showToast("已全部標記為已到");
-    }
+    window.resetCurrentSpot = function() {
+      requireStaff(async () => {
+        const spot = getActiveSpot();
+        if (!confirm(`確定要清除「${spot.name}」的所有已到紀錄嗎？（所有同工會同步清除）`)) return;
+        state.checks[spot.id] = {};
+        saveLocalCache();
+        renderAll();
+        showToast("已重置「" + spot.name + "」");
+        await updateDoc(docRef, {
+          [`checks.${spot.id}`]: {},
+          updatedAt: Date.now()
+        });
+      });
+    };
 
-    function setFilter(f) {
+    window.checkAllCurrent = function() {
+      requireStaff(async () => {
+        const spot = getActiveSpot();
+        if (!confirm(`確定將「${spot.name}」全部 ${MEMBERS.length} 人設為已到嗎？`)) return;
+        const now = new Date().toLocaleTimeString("zh-TW", { hour12: false, hour: "2-digit", minute: "2-digit" });
+        const allMap = {};
+        MEMBERS.forEach(m => { allMap[String(m.no)] = { by: staffAuth.name, at: now }; });
+        state.checks[spot.id] = allMap;
+        saveLocalCache();
+        renderAll();
+        showToast("已全部標記為已到");
+        await updateDoc(docRef, {
+          [`checks.${spot.id}`]: allMap,
+          updatedAt: Date.now()
+        });
+      });
+    };
+
+    window.setFilter = function(f) {
       currentFilter = f;
       document.querySelectorAll(".pill").forEach(p => {
         p.classList.toggle("active", p.dataset.filter === f);
       });
-      renderMembers();
-    }
+      window.renderMembers();
+    };
 
     function renderStats() {
       const spot = getActiveSpot();
-      const set = getCheckedSet(spot.id);
-      const checked = set.size;
+      const spotChecks = getSpotChecks(spot.id);
+      const checked = Object.keys(spotChecks).length;
       const missing = MEMBERS.length - checked;
       document.getElementById("currentSpotTitle").textContent = spot.name;
 
@@ -951,14 +1255,14 @@
       document.querySelector('[data-filter="checked"]').textContent = `已到 (${checked})`;
     }
 
-    function renderMembers() {
+    window.renderMembers = function() {
       const list = document.getElementById("memberList");
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const set = getCheckedSet(state.activeSpotId);
+      const spotChecks = getSpotChecks(activeSpotId);
       list.innerHTML = "";
 
       const filtered = MEMBERS.filter(m => {
-        const isChecked = set.has(m.no);
+        const isChecked = Boolean(spotChecks[String(m.no)]);
         if (currentFilter === "checked" && !isChecked) return false;
         if (currentFilter === "missing" && isChecked) return false;
         if (q) {
@@ -974,7 +1278,8 @@
       }
 
       filtered.forEach(m => {
-        const isChecked = set.has(m.no);
+        const rec = spotChecks[String(m.no)];
+        const isChecked = Boolean(rec);
         const card = document.createElement("div");
         card.className = "member-card" + (isChecked ? " checked" : "");
 
@@ -992,6 +1297,10 @@
           phonesHtml = `<span class="no-phone">未留聯絡電話</span>`;
         }
 
+        const metaHtml = isChecked && rec.by
+          ? `<div class="check-meta">✓ ${escapeHtml(rec.by)} · ${escapeHtml(rec.at || "")}</div>`
+          : "";
+
         card.innerHTML = `
           <div class="member-info">
             <div class="member-head">
@@ -999,6 +1308,7 @@
               <span class="member-name">${escapeHtml(m.name)}</span>
             </div>
             <div class="phones">${phonesHtml}</div>
+            ${metaHtml}
           </div>
           <button class="check-btn" onclick="toggleMember(${m.no})">
             ${isChecked ? "✔ 已到" : "點名"}
@@ -1006,14 +1316,15 @@
         `;
         list.appendChild(card);
       });
-    }
+    };
 
-    function copyReport() {
+    window.copyReport = function() {
       const spot = getActiveSpot();
-      const set = getCheckedSet(spot.id);
-      const missing = MEMBERS.filter(m => !set.has(m.no));
+      const spotChecks = getSpotChecks(spot.id);
+      const checkedCount = Object.keys(spotChecks).length;
+      const missing = MEMBERS.filter(m => !spotChecks[String(m.no)]);
       const now = new Date().toLocaleTimeString("zh-TW", { hour12: false, hour: "2-digit", minute: "2-digit" });
-      let text = `【12/12 夫婦團契 新竹峨眉一日遊點名】\n📍 站點：${spot.name}（${now}）\n✅ 已到：${set.size} / ${MEMBERS.length} 人\n`;
+      let text = `【12/12 夫婦團契 新竹峨眉一日遊點名】\n📍 站點：${spot.name}（${now}）\n✅ 已到：${checkedCount} / ${MEMBERS.length} 人\n`;
       if (missing.length === 0) {
         text += "🎉 全員已到齊！";
       } else {
@@ -1025,7 +1336,7 @@
       } else {
         prompt("請複製以下點名報告：", text);
       }
-    }
+    };
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, s => ({
@@ -1036,10 +1347,12 @@
     function renderAll() {
       renderSpots();
       renderStats();
-      renderMembers();
+      window.renderMembers();
     }
 
+    updateStaffBadge();
     renderAll();
+    initSync();
   </script>
 </body>
 </html>
