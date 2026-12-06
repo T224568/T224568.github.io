@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026/12/12 夫婦團契旅遊點名與聯絡表</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --danger: #b91c1c;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 16px 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .subtitle {
+      font-size: 0.78rem;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+    .btn-header {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-header:active { background: rgba(255,255,255,0.3); }
+
+    /* 景點分頁列 */
+    .spots-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 14px 8px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .spots-bar::-webkit-scrollbar { display: none; }
+    .spot-tab {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .spot-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+    }
+    .spot-badge {
+      font-size: 0.74rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.08);
+    }
+    .spot-tab.active .spot-badge {
+      background: rgba(255,255,255,0.25);
+      color: #fff;
+    }
+    .spot-add {
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1.5px dashed #94a3b8;
+      background: transparent;
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 14px;
+    }
+
+    /* 統計儀表板 */
+    .stats-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .spot-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .spot-current-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .spot-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .btn-mini {
+      padding: 4px 9px;
+      font-size: 0.76rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn-mini.danger { color: var(--danger); border-color: #fecaca; background: #fef2f2; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .stat-box {
+      text-align: center;
+      padding: 8px 4px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+    .stat-box.ok { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+    .stat-box.miss { background: var(--warning-bg); border-color: #fcd34d; color: var(--warning); }
+    .stat-num { font-size: 1.35rem; font-weight: 800; line-height: 1.1; }
+    .stat-label { font-size: 0.75rem; font-weight: 600; margin-top: 2px; }
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* 搜尋與篩選 */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .search-box {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.95rem;
+      background: #fff;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); }
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filter-pills { display: flex; gap: 6px; }
+    .pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .pill.active {
+      background: #1e293b;
+      color: #fff;
+      border-color: #1e293b;
+    }
+
+    /* 團員卡片列表 */
+    .member-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    @media (min-width: 640px) {
+      .member-list { grid-template-columns: repeat(2, 1fr); }
+    }
+    .member-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .member-card.checked {
+      background: #f0fdf4;
+      border-color: var(--success-border);
+    }
+    .member-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .member-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+    .member-no {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .member-card.checked .member-no {
+      background: #bbf7d0;
+      color: #166534;
+    }
+    .member-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .phones {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .phone-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 9px;
+      border-radius: 7px;
+      width: fit-content;
+    }
+    .phone-link.tel {
+      color: #475569;
+      background: #f1f5f9;
+      font-weight: 500;
+    }
+    .no-phone {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    /* 點名大按鈕 */
+    .check-btn {
+      flex: 0 0 auto;
+      min-width: 78px;
+      height: 48px;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: #475569;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.12s;
+    }
+    .check-btn:active { transform: scale(0.96); }
+    .member-card.checked .check-btn {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3);
+    }
+
+    /* 底部工具列 */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      z-index: 40;
+    }
+    .btn-bottom {
+      flex: 1;
+      max-width: 240px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-bottom.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .toast {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.9);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div>
+        <h1>🚌 2026/12/12 夫婦團契旅遊點名</h1>
+        <div class="subtitle">資料來源：20261212旅遊保險（共 35 位）</div>
+      </div>
+      <button class="btn-header" onclick="copyReport()">📋 複製點名回報</button>
+    </div>
+  </header>
+
+  <div class="spots-bar" id="spotsBar"></div>
+
+  <div class="container">
+    <div class="stats-card">
+      <div class="spot-title-row">
+        <div class="spot-current-name">📍 <span id="currentSpotTitle"></span></div>
+        <div class="spot-actions">
+          <button class="btn-mini" onclick="renameCurrentSpot()">✏️ 改名</button>
+          <button class="btn-mini danger" onclick="deleteCurrentSpot()">🗑️ 刪除</button>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="statTotal">35</div>
+          <div class="stat-label">應到人數</div>
+        </div>
+        <div class="stat-box ok">
+          <div class="stat-num" id="statChecked">0</div>
+          <div class="stat-label">已到人數</div>
+        </div>
+        <div class="stat-box miss">
+          <div class="stat-num" id="statMissing">35</div>
+          <div class="stat-label">尚未報到</div>
+        </div>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+
+    <div class="controls">
+      <input type="search" class="search-box" id="searchInput" placeholder="🔍 搜尋姓名、編號或電話..." oninput="renderMembers()" />
+      <div class="filter-row">
+        <div class="filter-pills">
+          <button class="pill active" data-filter="all" onclick="setFilter('all')">全部</button>
+          <button class="pill" data-filter="missing" onclick="setFilter('missing')">未到</button>
+          <button class="pill" data-filter="checked" onclick="setFilter('checked')">已到</button>
+        </div>
+        <button class="btn-mini" onclick="resetCurrentSpot()">↺ 重置本站</button>
+      </div>
+    </div>
+
+    <div class="member-list" id="memberList"></div>
+  </div>
+
+  <div class="bottom-bar">
+    <button class="btn-bottom" onclick="checkAllCurrent()">✅ 本站全選已到</button>
+    <button class="btn-bottom primary" onclick="copyReport()">📤 複製未到/點名報告</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const MEMBERS = [
+  {
+    "no": 1,
+    "name": "王功亮",
+    "tel": "2392-1562",
+    "mobile": "0975-835330"
+  },
+  {
+    "no": 2,
+    "name": "曾蓮英",
+    "tel": "2392-1562",
+    "mobile": "0930-939344"
+  },
+  {
+    "no": 3,
+    "name": "胡忠ㄧ",
+    "tel": "2339-5151",
+    "mobile": "0953-866789"
+  },
+  {
+    "no": 4,
+    "name": "楊美娟",
+    "tel": "2339-5151",
+    "mobile": "0953-836789"
+  },
+  {
+    "no": 5,
+    "name": "趙勝雄",
+    "tel": "8677-2182",
+    "mobile": "0937-852664"
+  },
+  {
+    "no": 6,
+    "name": "陳麗珠",
+    "tel": "8677-2182",
+    "mobile": "0915-554970"
+  },
+  {
+    "no": 7,
+    "name": "戴任寬",
+    "tel": "2303-3237",
+    "mobile": "0921-588876"
+  },
+  {
+    "no": 8,
+    "name": "蔡淑蘭",
+    "tel": "2303-3237",
+    "mobile": "0928-808576"
+  },
+  {
+    "no": 9,
+    "name": "陳震宇",
+    "tel": "2769-2527",
+    "mobile": "0975-835356"
+  },
+  {
+    "no": 10,
+    "name": "萬明忠",
+    "tel": "2392-4443",
+    "mobile": "0935-240533"
+  },
+  {
+    "no": 11,
+    "name": "黃玉珍",
+    "tel": "2392-4443",
+    "mobile": "0987-059548"
+  },
+  {
+    "no": 12,
+    "name": "薛伯讚",
+    "tel": "2368-8563",
+    "mobile": "0936-344401"
+  },
+  {
+    "no": 13,
+    "name": "吳惠玉",
+    "tel": "2368-8563",
+    "mobile": "0930-763006"
+  },
+  {
+    "no": 14,
+    "name": "杜崇信",
+    "tel": "",
+    "mobile": "0953-305900"
+  },
+  {
+    "no": 15,
+    "name": "林慈韻",
+    "tel": "",
+    "mobile": "0953-307900"
+  },
+  {
+    "no": 16,
+    "name": "蔡原裕",
+    "tel": "2368-4833",
+    "mobile": "0920-875200"
+  },
+  {
+    "no": 17,
+    "name": "楊美惠",
+    "tel": "2368-4833",
+    "mobile": "0918-779678"
+  },
+  {
+    "no": 18,
+    "name": "許秀琴",
+    "tel": "2303-0918",
+    "mobile": ""
+  },
+  {
+    "no": 19,
+    "name": "林水波",
+    "tel": "",
+    "mobile": "0911-881986"
+  },
+  {
+    "no": 20,
+    "name": "李麗華",
+    "tel": "",
+    "mobile": "0911-881986"
+  },
+  {
+    "no": 21,
+    "name": "蔡正河",
+    "tel": "2795-1186",
+    "mobile": "0910-210708"
+  },
+  {
+    "no": 22,
+    "name": "周民俶",
+    "tel": "2795-1186",
+    "mobile": "0932-300126"
+  },
+  {
+    "no": 23,
+    "name": "陳振光",
+    "tel": "2932-2017",
+    "mobile": ""
+  },
+  {
+    "no": 24,
+    "name": "謝麗容",
+    "tel": "2932-2017",
+    "mobile": "0920-688560"
+  },
+  {
+    "no": 25,
+    "name": "謝康雄",
+    "tel": "2623-3598",
+    "mobile": "0932-215981"
+  },
+  {
+    "no": 26,
+    "name": "徐彩秋",
+    "tel": "2623-3598",
+    "mobile": "0917-516088"
+  },
+  {
+    "no": 27,
+    "name": "蘇美玲",
+    "tel": "2391-0889",
+    "mobile": ""
+  },
+  {
+    "no": 28,
+    "name": "陳美雲",
+    "tel": "2351-5957",
+    "mobile": "0937-053385"
+  },
+  {
+    "no": 29,
+    "name": "陳旭照",
+    "tel": "",
+    "mobile": "0975-836662"
+  },
+  {
+    "no": 30,
+    "name": "胡忠民",
+    "tel": "2362-1029",
+    "mobile": "0955-463120"
+  },
+  {
+    "no": 31,
+    "name": "董惠美",
+    "tel": "2362-1029",
+    "mobile": "0922-249315"
+  },
+  {
+    "no": 32,
+    "name": "徐玉蘭",
+    "tel": "2942-3557",
+    "mobile": "0921-459518"
+  },
+  {
+    "no": 33,
+    "name": "劉月嬌",
+    "tel": "",
+    "mobile": "0933-010876"
+  },
+  {
+    "no": 34,
+    "name": "林萍",
+    "tel": "",
+    "mobile": ""
+  },
+  {
+    "no": 35,
+    "name": "蔡月琴",
+    "tel": "",
+    "mobile": ""
+  }
+];
+    const STORAGE_KEY = "trip_20261212_rollcall_v1";
+    const DEFAULT_SPOTS = [
+      { id: "s1", name: "出發集合" },
+      { id: "s2", name: "景點一" },
+      { id: "s3", name: "午餐餐廳" },
+      { id: "s4", name: "景點二" },
+      { id: "s5", name: "景點三" },
+      { id: "s6", name: "回程返家" }
+    ];
+
+    let state = loadState();
+    let currentFilter = "all";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.spots) && parsed.spots.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return {
+        spots: DEFAULT_SPOTS,
+        activeSpotId: DEFAULT_SPOTS[0].id,
+        checks: {}
+      };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function getActiveSpot() {
+      return state.spots.find(s => s.id === state.activeSpotId) || state.spots[0];
+    }
+
+    function getCheckedSet(spotId) {
+      return new Set(state.checks[spotId] || []);
+    }
+
+    function renderSpots() {
+      const bar = document.getElementById("spotsBar");
+      bar.innerHTML = "";
+      state.spots.forEach(spot => {
+        const checkedCount = getCheckedSet(spot.id).size;
+        const btn = document.createElement("button");
+        btn.className = "spot-tab" + (spot.id === state.activeSpotId ? " active" : "");
+        btn.innerHTML = `<span>${escapeHtml(spot.name)}</span><span class="spot-badge">${checkedCount}/${MEMBERS.length}</span>`;
+        btn.onclick = () => {
+          state.activeSpotId = spot.id;
+          saveState();
+          renderAll();
+        };
+        bar.appendChild(btn);
+      });
+
+      const addBtn = document.createElement("button");
+      addBtn.className = "spot-add";
+      addBtn.textContent = "+ 新增景點";
+      addBtn.onclick = addSpot;
+      bar.appendChild(addBtn);
+    }
+
+    function addSpot() {
+      const name = prompt("請輸入新景點名稱（例如：角板山公園）：");
+      if (!name || !name.trim()) return;
+      const id = "s_" + Date.now();
+      state.spots.push({ id, name: name.trim() });
+      state.activeSpotId = id;
+      saveState();
+      renderAll();
+      showToast("已新增景點：" + name.trim());
+    }
+
+    function renameCurrentSpot() {
+      const spot = getActiveSpot();
+      const name = prompt("修改景點名稱：", spot.name);
+      if (!name || !name.trim()) return;
+      spot.name = name.trim();
+      saveState();
+      renderAll();
+      showToast("已更新名稱");
+    }
+
+    function deleteCurrentSpot() {
+      if (state.spots.length <= 1) {
+        alert("至少需保留一個景點站點！");
+        return;
+      }
+      const spot = getActiveSpot();
+      if (!confirm(`確定要刪除「${spot.name}」的點名紀錄嗎？`)) return;
+      state.spots = state.spots.filter(s => s.id !== spot.id);
+      delete state.checks[spot.id];
+      state.activeSpotId = state.spots[0].id;
+      saveState();
+      renderAll();
+      showToast("已刪除景點");
+    }
+
+    function toggleMember(no) {
+      const spotId = state.activeSpotId;
+      const set = getCheckedSet(spotId);
+      if (set.has(no)) set.delete(no);
+      else set.add(no);
+      state.checks[spotId] = Array.from(set);
+      saveState();
+      renderAll();
+    }
+
+    function resetCurrentSpot() {
+      const spot = getActiveSpot();
+      if (!confirm(`確定要清除「${spot.name}」的所有已到紀錄嗎？`)) return;
+      state.checks[spot.id] = [];
+      saveState();
+      renderAll();
+      showToast("已重置「" + spot.name + "」");
+    }
+
+    function checkAllCurrent() {
+      const spot = getActiveSpot();
+      if (!confirm(`確定將「${spot.name}」全部 ${MEMBERS.length} 人設為已到嗎？`)) return;
+      state.checks[spot.id] = MEMBERS.map(m => m.no);
+      saveState();
+      renderAll();
+      showToast("已全部標記為已到");
+    }
+
+    function setFilter(f) {
+      currentFilter = f;
+      document.querySelectorAll(".pill").forEach(p => {
+        p.classList.toggle("active", p.dataset.filter === f);
+      });
+      renderMembers();
+    }
+
+    function renderStats() {
+      const spot = getActiveSpot();
+      const set = getCheckedSet(spot.id);
+      const checked = set.size;
+      const missing = MEMBERS.length - checked;
+      document.getElementById("currentSpotTitle").textContent = spot.name;
+      document.getElementById("statChecked").textContent = checked;
+      document.getElementById("statMissing").textContent = missing;
+      document.getElementById("progressBar").style.width = Math.round((checked / MEMBERS.length) * 100) + "%";
+
+      document.querySelector('[data-filter="all"]').textContent = `全部 (${MEMBERS.length})`;
+      document.querySelector('[data-filter="missing"]').textContent = `未到 (${missing})`;
+      document.querySelector('[data-filter="checked"]').textContent = `已到 (${checked})`;
+    }
+
+    function renderMembers() {
+      const list = document.getElementById("memberList");
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const set = getCheckedSet(state.activeSpotId);
+      list.innerHTML = "";
+
+      const filtered = MEMBERS.filter(m => {
+        const isChecked = set.has(m.no);
+        if (currentFilter === "checked" && !isChecked) return false;
+        if (currentFilter === "missing" && isChecked) return false;
+        if (q) {
+          const hay = `${m.no} ${m.name} ${m.mobile} ${m.tel}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:32px;color:#64748b;">沒有符合條件的團員</div>`;
+        return;
+      }
+
+      filtered.forEach(m => {
+        const isChecked = set.has(m.no);
+        const card = document.createElement("div");
+        card.className = "member-card" + (isChecked ? " checked" : "");
+
+        let phonesHtml = "";
+        if (m.mobile) {
+          const cleanM = m.mobile.replace(/[^0-9+]/g, "");
+          phonesHtml += `<a class="phone-link" href="tel:${cleanM}">📱 ${escapeHtml(m.mobile)}</a>`;
+        }
+        if (m.tel) {
+          const cleanT = m.tel.replace(/[^0-9+]/g, "");
+          const telDial = cleanT.length <= 8 ? "02" + cleanT : cleanT;
+          phonesHtml += `<a class="phone-link tel" href="tel:${telDial}">☎️ ${escapeHtml(m.tel)}</a>`;
+        }
+        if (!m.mobile && !m.tel) {
+          phonesHtml = `<span class="no-phone">未留聯絡電話</span>`;
+        }
+
+        card.innerHTML = `
+          <div class="member-info">
+            <div class="member-head">
+              <span class="member-no">${m.no}</span>
+              <span class="member-name">${escapeHtml(m.name)}</span>
+            </div>
+            <div class="phones">${phonesHtml}</div>
+          </div>
+          <button class="check-btn" onclick="toggleMember(${m.no})">
+            ${isChecked ? "✔ 已到" : "點名"}
+          </button>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function copyReport() {
+      const spot = getActiveSpot();
+      const set = getCheckedSet(spot.id);
+      const missing = MEMBERS.filter(m => !set.has(m.no));
+      const now = new Date().toLocaleTimeString("zh-TW", { hour12: false, hour: "2-digit", minute: "2-digit" });
+      let text = `【2026/12/12 夫婦團契旅遊點名】
+📍 站點：${spot.name}（${now}）
+✅ 已到：${set.size} / ${MEMBERS.length} 人
+`;
+      if (missing.length === 0) {
+        text += "🎉 全員已到齊！";
+      } else {
+        text += `⏳ 未到（${missing.length} 人）：
+`;
+        text += missing.map(m => `- ${m.no}. ${m.name}${m.mobile ? " (" + m.mobile + ")" : (m.tel ? " (" + m.tel + ")" : "")}`).join("
+");
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("已複製點名報告，可直接貼到 LINE！"));
+      } else {
+        prompt("請複製以下點名報告：", text);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    function renderAll() {
+      renderSpots();
+      renderStats();
+      renderMembers();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
