@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>n8n_SVN 本機 AI 幕僚長指令使用手冊</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: #fff;
+      padding: 28px 20px 24px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      letter-spacing: 0.5px;
+    }
+    header p {
+      margin: 0;
+      font-size: 0.92rem;
+      opacity: 0.9;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .search-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      margin-bottom: 20px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .search-bar input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 0.98rem;
+      color: var(--text);
+      background: transparent;
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .nav-pills a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .nav-pills a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    section h2 {
+      margin: 0 0 12px;
+      font-size: 1.18rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 8px;
+    }
+    .badge {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .badge-safe { background: var(--accent-soft); color: var(--accent); }
+    .badge-admin { background: var(--warn-soft); color: var(--warn); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.84rem;
+    }
+    tr:last-child td { border-bottom: none; }
+    code.cmd {
+      background: var(--code-bg);
+      color: #0f172a;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-block;
+      margin: 2px 2px 2px 0;
+      border: 1px solid transparent;
+    }
+    code.cmd:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .note-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88rem;
+      color: #334155;
+      margin: 10px 0 14px;
+    }
+    .note-box.warn {
+      background: #fffbeb;
+      border-left-color: #d97706;
+    }
+    .subgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .subcard {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #fcfcfd;
+    }
+    .subcard h3 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      color: var(--accent);
+    }
+    .subcard ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+    .subcard li { margin-bottom: 5px; }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🤖 n8n_SVN 本機 AI 幕僚長指令使用手冊</h1>
+    <p>點擊任一指令範例即可複製｜支援私訊白話與群組 @bot 呼叫</p>
+  </header>
+
+  <div class="container">
+    <div class="search-bar">
+      <span>🔍</span>
+      <input id="filterInput" type="text" placeholder="搜尋指令、關鍵字或說明（例如：會籍、生日、新聖詩、備份）..." />
+    </div>
+
+    <div class="nav-pills">
+      <a href="#sec-query">⚡ 即時查詢</a>
+      <a href="#sec-bg">🛠️ 背景技能</a>
+      <a href="#sec-gmember">📇 會籍 Gmember</a>
+      <a href="#sec-admin">🛡️ 系統與群組權限</a>
+      <a href="#sec-ai">💬 AI 自然語言</a>
+    </div>
+
+    <section id="sec-query" class="searchable-sec">
+      <h2>⚡ 一、即時查詢 <span class="badge badge-safe">直接回覆＋網頁連結</span></h2>
+      <table>
+        <thead>
+          <tr><th style="width:34%">指令 / 觸發詞</th><th>說明與範例</th></tr>
+        </thead>
+        <tbody>
+          <tr class="item">
+            <td><code class="cmd">/help</code> <code class="cmd">說明</code> <code class="cmd">指令</code></td>
+            <td>顯示精簡版指令總覽</td>
+          </tr>
+          <tr class="item">
+            <td><code class="cmd">/status</code> <code class="cmd">狀態</code></td>
+            <td>查 Mac 磁碟掛載、剩餘空間、Tunnel 網址與排程日誌</td>
+          </tr>
+          <tr class="item">
+            <td><code class="cmd">/star</code> <code class="cmd">/star add 關鍵字</code></td>
+            <td>查詢或搜尋 <code>all_html.html</code> 星號收藏清單，支援 <code class="cmd">/star del 關鍵字</code></td>
+          </tr>
+          <tr class="item">
+            <td><code class="cmd">/html 關鍵字</code> <code class="cmd">找網頁</code></td>
+            <td>關鍵字搜尋 <code>all_html.html</code> 全部已發布網頁清單</td>
+          </tr>
+          <tr class="item">
+            <td><code class="cmd">/today</code> <code class="cmd">昨天網頁</code></td>
+            <td>查當天或指定日期新增／更新的網頁（例：<code class="cmd">/today 2026-12-03</code>）</td>
+          </tr>
+          <tr class="item">
+            <td><code class="cmd">/bible</code> <code class="cmd">聖經人物</code></td>
+            <td>隨機抽或查詢「聖經 200 核心人物」靈修卡（例：<code class="cmd">/bible 大衛</code>）</td>
+          </tr>
+          <tr class="item">
+            <td><code class="cmd">/lesson</code> <code class="cmd">生命功課</code></td>
+            <td>隨機抽或查詢「77 位人物的生命功課」</td>
+          </tr>
+          <tr class="item">
+            <td><code class="cmd">新聖詩 1 53 382</code> <code class="cmd">/hymn</code></td>
+            <td>查新聖詩伴奏影音／精簡 PDF／PPT／YT／GDrive 連結（支援單首、多首、歌名）</td>
+          </tr>
+          <tr class="item">
+            <td><code class="cmd">啟應文 1</code> <code class="cmd">/resp</code></td>
+            <td>查啟應文伴奏影音／PPT 連結</td>
+          </tr>
+          <tr class="item">
+            <td><code class="cmd">門診</code> <code class="cmd">/clinic 14 汐止</code></td>
+            <td>查陳鈺婷未來 10 天蒔美牙醫門診（可加天數、分院或指定醫師）</td>
+          </tr>
+          <tr class="item">
+            <td><code class="cmd">行程通知</code> <code class="cmd">/agenda 7</code></td>
+            <td>查常用連結、每日金句、臺北市今明天氣預報與行事曆行程</td>
+          </tr>
+          <tr class="item">
+            <td><code class="cmd">/find 關鍵字</code></td>
+            <td>搜尋 <code>/Volumes/512G/詳細摘要/</code> 本地筆記</td>
+          </tr>
+          <tr class="item">
+            <td><code class="cmd">/short 網址</code></td>
+            <td>產生 <code>is.gd</code> 短網址並自動解析網頁真實標題</td>
+          </tr>
+          <tr class="item">
+            <td><code class="cmd">早安圖</code> <code class="cmd">12/3</code></td>
+            <td>回覆當日或指定日期早安圖與信仰圖</td>
+          </tr>
+          <tr class="item">
+            <td><code class="cmd">太5:14-16</code> <code class="cmd">聖經 約3:16</code></td>
+            <td>查詢和合本＋台語巴克禮對照經文</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="sec-bg" class="searchable-sec">
+      <h2>🛠️ 二、背景技能 <span class="badge badge-safe">完成後推播結果</span></h2>
+      <table>
+        <thead>
+          <tr><th style="width:34%">指令 / 觸發詞</th><th>說明與範例</th></tr>
+        </thead>
+        <tbody>
+          <tr class="item">
+            <td><code class="cmd">/stock</code> <code class="cmd">更新股價</code></td>
+            <td>更新 Yahoo 台股即時報價至 <code>JK庫存</code> Google Sheet</td>
+          </tr>
+          <tr class="item">
+            <td><code class="cmd">/devotion</code> <code class="cmd">/devotion --force</code></td>
+            <td>生成並發布今日靈修（每日限一次，加 <code>--force</code> 可重跑）</td>
+          </tr>
+          <tr class="item">
+            <td><code class="cmd">/news</code> <code class="cmd">財經速報</code></td>
+            <td>生成今日財經新聞速報網頁</td>
+          </tr>
+          <tr class="item">
+            <td><code class="cmd">/yt YouTube網址</code></td>
+            <td>下載字幕／逐字稿並生成三段重點摘要</td>
+          </tr>
+          <tr class="item">
+            <td><code class="cmd">/ig IG或Threads網址</code></td>
+            <td>下載貼文圖片與影片至 <code>/Volumes/512G/IG</code></td>
+          </tr>
+          <tr class="item">
+            <td><code class="cmd">/backup</code> <code class="cmd">備份512g</code></td>
+            <td>執行 512G 雙重鏡像備份</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="sec-gmember" class="searchable-sec">
+      <h2>📇 三、南門教會會籍 Gmember 管理 <span class="badge badge-admin">僅限管理者本人</span></h2>
+      <div class="note-box warn">
+        <strong>隱私與安全機制：</strong>僅限 <code>ALLOWED_USER_IDS</code> 管理者使用，查詢結果不寫入公開網頁快取。超過 10 筆時可回覆 <code class="cmd">下一頁</code> 或 <code class="cmd">p2</code> 接續瀏覽；更新與新增須在 60 秒內回覆 <code class="cmd">Y</code> 確認寫入，寫前自動備份並保留 <code>.xlsm</code> 巨集。
+      </div>
+
+      <div class="subgrid">
+        <div class="subcard item">
+          <h3>👤 依姓名查詢</h3>
+          <ul>
+            <li>單人預設：<code class="cmd">/member 王功亮</code> <code class="cmd">查會籍 王功亮</code></li>
+            <li>指定欄位：<code class="cmd">查會籍 王功亮 聯絡資訊</code>（支援 <code>性別</code>、<code>聯絡資訊</code>、<code>緊急聯絡人</code>、<code>身分證</code>、<code>手機</code>、<code>地址</code> 及全部 125 欄）</li>
+            <li>查多人：<code class="cmd">/member 王功亮,曾蓮英 生日 ID</code></li>
+            <li>模糊搜尋：<code class="cmd">查會籍 胡忠</code>（每頁 10 筆，可接 <code class="cmd">下一頁</code>）</li>
+            <li>看可用欄位：<code class="cmd">/member 欄位</code></li>
+          </ul>
+        </div>
+
+        <div class="subcard item">
+          <h3>🎂 依生日查詢</h3>
+          <ul>
+            <li>本月壽星：<code class="cmd">/bday</code> <code class="cmd">壽星</code></li>
+            <li>指定月份：<code class="cmd">/bday 12月</code> <code class="cmd">查生日 12</code></li>
+            <li>指定月/日：<code class="cmd">/bday 12/7</code></li>
+            <li>西元 / 民國年：<code class="cmd">/bday 1953</code> <code class="cmd">查生日 42年</code></li>
+            <li>搭配欄位：<code class="cmd">/bday 12月 聯絡資訊</code></li>
+          </ul>
+        </div>
+
+        <div class="subcard item">
+          <h3>🏠 依住址查詢</h3>
+          <ul>
+            <li>關鍵字查詢：<code class="cmd">/addr 羅斯福路</code> <code class="cmd">查住址 中正區</code></li>
+            <li>多條件 AND：<code class="cmd">查住址 中正區 和平西路</code></li>
+            <li>搭配欄位：<code class="cmd">查住址 羅斯福路 聯絡資訊</code></li>
+            <li>自動正規化 <code>臺/台</code> 與全形數字</li>
+          </ul>
+        </div>
+
+        <div class="subcard item">
+          <h3>📞 依電話 / 手機查詢</h3>
+          <ul>
+            <li>完整或片段：<code class="cmd">/phone 0912345678</code> <code class="cmd">查電話 2365</code></li>
+            <li>自動忽略符號：<code class="cmd">查手機 0912-345</code></li>
+            <li>同時比對：<code>電話</code>、<code>行動電話</code>、<code>緊急連絡人電話1</code></li>
+            <li>搭配欄位：<code class="cmd">查電話 2365 性別 住址</code></li>
+          </ul>
+        </div>
+
+        <div class="subcard item">
+          <h3>✏️ 更新會籍（須回覆 Y 確認）</h3>
+          <ul>
+            <li>指令：<code class="cmd">/member-set</code> <code class="cmd">更新會籍</code> <code class="cmd">修改會籍</code></li>
+            <li>範例：<code class="cmd">更新會籍 王功亮 手機=0912345678 住址=台北市中正區...</code></li>
+            <li>同名多筆可用 <code>#列號</code> 指定（如 <code>王功亮#12</code>）</li>
+            <li>更新 <code>生日</code> 自動同步民國 <code>yy/mm/dd</code></li>
+          </ul>
+        </div>
+
+        <div class="subcard item">
+          <h3>➕ 新增會籍（須回覆 Y 確認）</h3>
+          <ul>
+            <li>指令：<code class="cmd">/member-add</code> <code class="cmd">新增會籍</code></li>
+            <li>範例：<code class="cmd">新增會籍 王小明 性別=男 生日=1990/1/1 手機=0912345678</code></li>
+            <li>自動偵測同名提醒、Excel 鎖定檔偵測、寫前備份至 <code>.bak_gmember/</code></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-admin" class="searchable-sec">
+      <h2>🛡️ 四、系統安全與聊天室權限 <span class="badge badge-admin">僅限管理者本人</span></h2>
+      <table>
+        <thead>
+          <tr><th style="width:34%">指令</th><th>說明</th></tr>
+        </thead>
+        <tbody>
+          <tr class="item">
+            <td><code class="cmd">/shutdown</code> <code class="cmd">安全關機</code></td>
+            <td>執行 Mac 安全關機（<code>safe-shutdown</code>，須回覆 <code class="cmd">Y</code> 二次確認）</td>
+          </tr>
+          <tr class="item">
+            <td><code class="cmd">/allow-group</code> <code class="cmd">開放聊天室</code></td>
+            <td>授權目前所在群組／聊天室所有成員使用一般查詢指令</td>
+          </tr>
+          <tr class="item">
+            <td><code class="cmd">/revoke-group</code> <code class="cmd">關閉聊天室</code></td>
+            <td>收回目前聊天室使用權限</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="sec-ai" class="searchable-sec">
+      <h2>💬 五、AI 幕僚長自然語言互動</h2>
+      <div class="note-box">
+        • <strong>私訊</strong>：未命中上述快捷指令時，直接白話提問即可（由 Gemini 2.5 Flash 自動路由至對應技能或直接回答）。<br />
+        • <strong>群組</strong>：需以 <code class="cmd">@bot 問題</code>、<code class="cmd">@n8n_svn 問題</code> 或 <code class="cmd">幕僚長 問題</code> 呼叫，避免群組日常聊天洗版。
+      </div>
+    </section>
+
+    <footer>n8n_SVN 本機 AI 幕僚長指令手冊 ｜ 2026-12-07 更新</footer>
+  </div>
+
+  <div id="toast" class="toast">已複製指令</div>
+
+  <script>
+    const input = document.getElementById('filterInput');
+    const toast = document.getElementById('toast');
+
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      document.querySelectorAll('.searchable-sec').forEach(sec => {
+        const items = sec.querySelectorAll('.item');
+        if (!items.length) {
+          sec.style.display = !q || sec.textContent.toLowerCase().includes(q) ? '' : 'none';
+          return;
+        }
+        let visibleCount = 0;
+        items.forEach(item => {
+          const match = !q || item.textContent.toLowerCase().includes(q);
+          item.style.display = match ? '' : 'none';
+          if (match) visibleCount++;
+        });
+        sec.style.display = visibleCount > 0 ? '' : 'none';
+      });
+    });
+
+    document.querySelectorAll('code.cmd').forEach(el => {
+      el.addEventListener('click', () => {
+        navigator.clipboard.writeText(el.textContent.trim()).then(() => {
+          toast.textContent = `已複製：${el.textContent.trim()}`;
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 1400);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
