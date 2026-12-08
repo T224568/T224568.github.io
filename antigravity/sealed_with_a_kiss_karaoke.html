@@ -16,7 +16,7 @@
   </style>
 </head>
 <body class="h-screen w-screen flex flex-col justify-between relative select-none">
-  <video class="fixed inset-0 w-full h-full object-cover pointer-events-none z-0" src="https://media.jktai123.com/ig_videos/sealed_with_a_kiss_kenburns_bg.mp4" autoplay muted loop playsinline></video>
+  <video id="bg-video" class="fixed inset-0 w-full h-full object-cover pointer-events-none z-0" src="https://media.jktai123.com/ig_videos/sealed_with_a_kiss_kenburns_bg.mp4" preload="auto" muted loop playsinline></video>
   <div class="fixed inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/20 to-slate-950/90 pointer-events-none z-0"></div>
 
   <header class="relative z-20 flex flex-wrap items-center justify-between gap-3 px-4 md:px-8 py-3.5">
@@ -51,7 +51,7 @@
     <div class="glass-bar rounded-2xl px-4 md:px-6 py-3 max-w-5xl mx-auto flex flex-col gap-2.5">
       <div class="flex items-center gap-3 text-xs font-mono text-slate-300">
         <span id="time-cur" class="w-11 text-right">00:00</span>
-        <input id="seek-bar" type="range" min="0" max="170.1" step="0.05" value="0" class="flex-1 h-1.5 bg-slate-700/80 rounded-lg appearance-none cursor-pointer accent-amber-400" />
+        <input id="seek-bar" type="range" min="0" max="170.2" step="0.05" value="0" class="flex-1 h-1.5 bg-slate-700/80 rounded-lg appearance-none cursor-pointer accent-amber-400" />
         <span id="time-tot" class="w-11">00:00</span>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-3">
@@ -1120,9 +1120,19 @@
       if (!activeAudio.paused) requestAnimationFrame(updateFrame);
     }
 
-    const playActive = () => { activeAudio.play(); iconPlay.className = 'fa-solid fa-pause'; requestAnimationFrame(updateFrame); };
-    const pauseActive = () => { activeAudio.pause(); iconPlay.className = 'fa-solid fa-play ml-0.5'; };
-    const jumpTo = t => { activeAudio.currentTime = Math.max(0, t); updateFrame(); if (activeAudio.paused) playActive(); };
+    const bgVideo = document.getElementById('bg-video');
+    const syncBgVideo = (t, shouldPlay) => {
+      if (!bgVideo) return;
+      if (isFinite(bgVideo.duration) && bgVideo.duration > 0 && Math.abs(bgVideo.currentTime - (t % bgVideo.duration)) > 0.6) {
+        bgVideo.currentTime = t % bgVideo.duration;
+      }
+      bgVideo.playbackRate = activeAudio.playbackRate;
+      if (shouldPlay && bgVideo.paused) bgVideo.play().catch(() => {});
+      else if (!shouldPlay && !bgVideo.paused) bgVideo.pause();
+    };
+    const playActive = () => { activeAudio.play(); iconPlay.className = 'fa-solid fa-pause'; syncBgVideo(activeAudio.currentTime, true); requestAnimationFrame(updateFrame); };
+    const pauseActive = () => { activeAudio.pause(); iconPlay.className = 'fa-solid fa-play ml-0.5'; syncBgVideo(activeAudio.currentTime, false); };
+    const jumpTo = t => { activeAudio.currentTime = Math.max(0, t); syncBgVideo(activeAudio.currentTime, !activeAudio.paused); updateFrame(); if (activeAudio.paused) playActive(); };
 
     function switchTrack(mode) {
       if (mode === trackMode) return;
@@ -1140,13 +1150,13 @@
     document.getElementById('btn-prev').onclick = () => jumpTo(LYRICS[Math.max(0, activeIdx - 1)].start);
     document.getElementById('btn-next').onclick = () => jumpTo(LYRICS[Math.min(LYRICS.length - 1, activeIdx + 1)].start);
     document.getElementById('btn-replay').onclick = () => jumpTo(LYRICS[Math.max(0, activeIdx)].start);
-    seekBar.oninput = () => { activeAudio.currentTime = parseFloat(seekBar.value); updateFrame(); };
+    seekBar.oninput = () => { activeAudio.currentTime = parseFloat(seekBar.value); syncBgVideo(activeAudio.currentTime, !activeAudio.paused); updateFrame(); };
     volBar.oninput = () => { const v = parseFloat(volBar.value); audioOrig.volume = audioInst.volume = v; };
-    document.getElementById('rate-select').onchange = e => { audioOrig.playbackRate = audioInst.playbackRate = parseFloat(e.target.value); };
+    document.getElementById('rate-select').onchange = e => { audioOrig.playbackRate = audioInst.playbackRate = parseFloat(e.target.value); if (bgVideo) bgVideo.playbackRate = parseFloat(e.target.value); };
     document.getElementById('btn-loop').onclick = e => { isLoop = !isLoop; audioOrig.loop = audioInst.loop = isLoop; e.currentTarget.classList.toggle('text-amber-300', isLoop); };
     document.getElementById('btn-fs').onclick = () => !document.fullscreenElement ? document.documentElement.requestFullscreen() : document.exitFullscreen();
     [audioOrig, audioInst].forEach(el => {
-      el.onloadedmetadata = () => { seekBar.max = el.duration || 170.1; timeTot.textContent = fmtTime(el.duration || 170.1); };
+      el.onloadedmetadata = () => { seekBar.max = el.duration || 170.2; timeTot.textContent = fmtTime(el.duration || 170.2); };
       el.onended = () => !isLoop && pauseActive();
     });
     window.onkeydown = e => {
