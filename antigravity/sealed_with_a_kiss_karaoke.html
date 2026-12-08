@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎤 Bobby Vinton — Sealed With A Kiss (以吻封緘) | 雙音軌卡拉 OK</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap');
+    body { font-family: 'Noto Sans TC', system-ui, sans-serif; background: #070b14; color: #f8fafc; overflow: hidden; }
+    .bg-stage { background-image: url(''); background-size: cover; background-position: center; animation: slowZoom 28s ease-in-out infinite alternate; }
+    @keyframes slowZoom { 0% { transform: scale(1); } 100% { transform: scale(1.06); } }
+    .ktv-stroke { text-shadow: -2px -2px 0 #0b0907, 2px -2px 0 #0b0907, -2px 2px 0 #0b0907, 2px 2px 0 #0b0907, 0 4px 14px rgba(0,0,0,.85); }
+    .glass-bar { background: rgba(10,15,28,.72); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.12); }
+  </style>
+</head>
+<body class="h-screen w-screen flex flex-col justify-between relative select-none">
+  <video class="fixed inset-0 w-full h-full object-cover pointer-events-none z-0" src="https://media.jktai123.com/ig_videos/sealed_with_a_kiss_kenburns_bg.mp4" autoplay muted loop playsinline></video>
+  <div class="fixed inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/20 to-slate-950/90 pointer-events-none z-0"></div>
+
+  <header class="relative z-20 flex flex-wrap items-center justify-between gap-3 px-4 md:px-8 py-3.5">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-400 to-rose-500 flex items-center justify-center shadow-lg text-slate-950">
+        <i class="fa-solid fa-microphone-lines text-lg"></i>
+      </div>
+      <div>
+        <h1 class="text-base md:text-lg font-bold text-white ktv-stroke">Bobby Vinton — Sealed With A Kiss (以吻封緘)</h1>
+        <p class="text-xs text-amber-300/90">雙音軌互動卡拉 OK ‧ 逐字變色版</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="glass-bar rounded-xl p-1 flex items-center gap-1 ">
+        <button id="mode-orig" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 shadow">🎤 原唱導唱</button>
+        <button id="mode-inst" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white">🎵 純伴奏 (消人聲)</button>
+      </div>
+      <button id="btn-drawer" class="glass-bar px-3 py-2 rounded-xl text-xs text-slate-200 hover:text-amber-300"><i class="fa-solid fa-list-ul mr-1"></i>點歌歌詞</button>
+      <button id="btn-fs" class="glass-bar px-3 py-2 rounded-xl text-xs text-slate-200 hover:text-amber-300"><i class="fa-solid fa-expand"></i></button>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-1 flex flex-col items-center justify-end pb-8 md:pb-14 px-4 md:px-12 text-center">
+    <div id="countdown-box" class="h-10 mb-3 flex items-center justify-center gap-3 text-teal-300 text-2xl md:text-3xl font-black tracking-widest opacity-0 transition-opacity ktv-stroke">● ● ●</div>
+    <div id="main-line-wrap" class="relative inline-block max-w-full text-2xl sm:text-4xl md:text-6xl font-black leading-snug">
+      <span class="text-white ktv-stroke">♪ 準備歡唱：Sealed With A Kiss (以吻封緘) ♪</span>
+    </div>
+    <div id="next-line-box" class="mt-4 md:mt-6 text-sm sm:text-lg md:text-2xl font-semibold text-slate-200/80 ktv-stroke min-h-[2rem]">點擊下方播放鍵或按空白鍵開始歡唱</div>
+  </main>
+
+  <footer class="relative z-20 px-4 md:px-8 pb-4 md:pb-6">
+    <div class="glass-bar rounded-2xl px-4 md:px-6 py-3 max-w-5xl mx-auto flex flex-col gap-2.5">
+      <div class="flex items-center gap-3 text-xs font-mono text-slate-300">
+        <span id="time-cur" class="w-11 text-right">00:00</span>
+        <input id="seek-bar" type="range" min="0" max="170.1" step="0.05" value="0" class="flex-1 h-1.5 bg-slate-700/80 rounded-lg appearance-none cursor-pointer accent-amber-400" />
+        <span id="time-tot" class="w-11">00:00</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="btn-prev" class="w-9 h-9 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-200 flex items-center justify-center"><i class="fa-solid fa-backward-step"></i></button>
+          <button id="btn-play" class="w-11 h-11 rounded-full bg-gradient-to-tr from-amber-400 to-rose-500 text-slate-950 font-bold flex items-center justify-center shadow-lg"><i id="icon-play" class="fa-solid fa-play ml-0.5"></i></button>
+          <button id="btn-next" class="w-9 h-9 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-200 flex items-center justify-center"><i class="fa-solid fa-forward-step"></i></button>
+          <button id="btn-replay" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700"><i class="fa-solid fa-rotate-left mr-1"></i>重唱本句</button>
+        </div>
+        <div class="flex items-center gap-3">
+          <select id="rate-select" class="bg-slate-800/90 text-slate-200 text-xs rounded-lg px-2 py-1.5 border border-slate-700">
+            <option value="0.9">0.9x 慢板</option><option value="1" selected>1.0x 原速</option><option value="1.1">1.1x 輕快</option>
+          </select>
+          <button id="btn-loop" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 text-slate-300 text-xs border border-slate-700"><i class="fa-solid fa-repeat"></i></button>
+          <div class="flex items-center gap-1.5">
+            <i id="vol-icon" class="fa-solid fa-volume-low text-slate-300 text-xs w-4"></i>
+            <input id="vol-bar" type="range" min="0" max="1" step="0.01" value="0.15" class="w-20 h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-amber-400" title="音量 (預設 15%)" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <aside id="lyrics-drawer" class="fixed top-0 right-0 h-full w-80 sm:w-96 glass-bar z-30 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+      <h2 class="font-bold text-amber-300">點擊歌詞跳唱</h2>
+      <button id="btn-close-drawer" class="w-8 h-8 rounded-lg hover:bg-white/10 text-slate-300"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="drawer-list" class="flex-1 overflow-y-auto p-3 space-y-1.5"></div>
+  </aside>
+
+  <audio id="audio-orig" preload="auto" crossorigin="anonymous"><source src="https://media.jktai123.com/ig_videos/sealed_with_a_kiss.mp3" type="audio/mpeg" /></audio>
+  <audio id="audio-inst" preload="auto" crossorigin="anonymous"><source src="https://media.jktai123.com/ig_videos/sealed_with_a_kiss_karaoke_bgm.mp3" type="audio/mpeg" /></audio>
+
+  <script>
+    const LYRICS = [
+  {
+    "start": 0.0,
+    "end": 15.37,
+    "text": "♪ Intro ♪",
+    "instrumental": true,
+    "words": []
+  },
+  {
+    "start": 15.37,
+    "end": 23.38,
+    "text": "Though we gotta say goodbye for the summer,",
+    "words": [
+      {
+        "w": "Though ",
+        "s": 15.37,
+        "e": 15.77
+      },
+      {
+        "w": "we ",
+        "s": 15.77,
+        "e": 16.05
+      },
+      {
+        "w": "gotta ",
+        "s": 16.05,
+        "e": 16.32
+      },
+      {
+        "w": "say ",
+        "s": 16.32,
+        "e": 16.61
+      },
+      {
+        "w": "goodbye ",
+        "s": 16.61,
+        "e": 19.82
+      },
+      {
+        "w": "for ",
+        "s": 19.82,
+        "e": 20.15
+      },
+      {
+        "w": "the ",
+        "s": 20.15,
+        "e": 20.41
+      },
+      {
+        "w": "summer,",
+        "s": 20.41,
+        "e": 21.78
+      }
+    ]
+  },
+  {
+    "start": 23.38,
+    "end": 26.91,
+    "text": "baby I promise you this,",
+    "words": [
+      {
+        "w": "baby ",
+        "s": 23.38,
+        "e": 23.82
+      },
+      {
+        "w": "I ",
+        "s": 23.82,
+        "e": 24.16
+      },
+      {
+        "w": "promise ",
+        "s": 24.16,
+        "e": 24.75
+      },
+      {
+        "w": "you ",
+        "s": 24.75,
+        "e": 25.06
+      },
+      {
+        "w": "this,",
+        "s": 25.06,
+        "e": 26.91
+      }
+    ]
+  },
+  {
+    "start": 26.91,
+    "end": 27.5,
+    "text": "I'll send",
+    "words": [
+      {
+        "w": "I'll ",
+        "s": 26.91,
+        "e": 27.17
+      },
+      {
+        "w": "send",
+        "s": 27.17,
+        "e": 27.5
+      }
+    ]
+  },
+  {
+    "start": 27.5,
+    "end": 27.75,
+    "text": "you ",
+    "words": [
+      {
+        "w": "I'll ",
+        "s": 26.91,
+        "e": 27.17
+      },
+      {
+        "w": "send ",
+        "s": 27.17,
+        "e": 27.5
+      },
+      {
+        "w": "you ",
+        "s": 27.5,
+        "e": 27.75
+      }
+    ]
+  },
+  {
+    "start": 27.75,
+    "end": 35.95,
+    "text": "all my love every day in a letter,",
+    "words": [
+      {
+        "w": "all ",
+        "s": 27.75,
+        "e": 28.02
+      },
+      {
+        "w": "my ",
+        "s": 28.02,
+        "e": 28.28
+      },
+      {
+        "w": "love ",
+        "s": 28.28,
+        "e": 30.65
+      },
+      {
+        "w": "every ",
+        "s": 30.65,
+        "e": 31.25
+      },
+      {
+        "w": "day ",
+        "s": 31.25,
+        "e": 31.66
+      },
+      {
+        "w": "in ",
+        "s": 31.66,
+        "e": 32.38
+      },
+      {
+        "w": "a ",
+        "s": 32.38,
+        "e": 32.82
+      },
+      {
+        "w": "letter,",
+        "s": 32.82,
+        "e": 35.09
+      }
+    ]
+  },
+  {
+    "start": 35.95,
+    "end": 37.87,
+    "text": "sealed with a kiss.",
+    "words": [
+      {
+        "w": "sealed ",
+        "s": 35.95,
+        "e": 36.49
+      },
+      {
+        "w": "with ",
+        "s": 36.49,
+        "e": 36.82
+      },
+      {
+        "w": "a ",
+        "s": 36.82,
+        "e": 37.3
+      },
+      {
+        "w": "kiss.",
+        "s": 37.3,
+        "e": 37.87
+      }
+    ]
+  },
+  {
+    "start": 37.87,
+    "end": 38.17,
+    "text": "Yes,",
+    "words": [
+      {
+        "w": "Yes,",
+        "s": 37.87,
+        "e": 38.17
+      }
+    ]
+  },
+  {
+    "start": 38.17,
+    "end": 39.39,
+    "text": "it's gonna be a",
+    "words": [
+      {
+        "w": "it's ",
+        "s": 38.17,
+        "e": 38.43
+      },
+      {
+        "w": "gonna ",
+        "s": 38.43,
+        "e": 38.75
+      },
+      {
+        "w": "be ",
+        "s": 38.75,
+        "e": 39.04
+      },
+      {
+        "w": "a",
+        "s": 39.04,
+        "e": 39.39
+      }
+    ]
+  },
+  {
+    "start": 39.39,
+    "end": 45.74,
+    "text": "cold lonely summer, \n",
+    "words": [
+      {
+        "w": "cold ",
+        "s": 39.39,
+        "e": 44.81
+      },
+      {
+        "w": "lonely ",
+        "s": 39.39,
+        "e": 44.81
+      },
+      {
+        "w": "summer, ",
+        "s": 39.39,
+        "e": 44.81
+      }
+    ]
+  },
+  {
+    "start": 45.74,
+    "end": 49.31,
+    "text": "but I'll feel the emptiness.",
+    "words": [
+      {
+        "w": "but ",
+        "s": 45.74,
+        "e": 46.1
+      },
+      {
+        "w": "I'll ",
+        "s": 46.1,
+        "e": 46.5
+      },
+      {
+        "w": "feel ",
+        "s": 46.5,
+        "e": 46.86
+      },
+      {
+        "w": "the ",
+        "s": 46.86,
+        "e": 47.09
+      },
+      {
+        "w": "emptiness.",
+        "s": 47.09,
+        "e": 49.31
+      }
+    ]
+  },
+  {
+    "start": 49.31,
+    "end": 54.52,
+    "text": "I'll send you all my dreams every day",
+    "words": [
+      {
+        "w": "I'll ",
+        "s": 49.31,
+        "e": 49.96
+      },
+      {
+        "w": "send ",
+        "s": 49.96,
+        "e": 50.26
+      },
+      {
+        "w": "you ",
+        "s": 50.26,
+        "e": 50.54
+      },
+      {
+        "w": "all ",
+        "s": 50.54,
+        "e": 50.82
+      },
+      {
+        "w": "my ",
+        "s": 50.82,
+        "e": 51.07
+      },
+      {
+        "w": "dreams ",
+        "s": 51.07,
+        "e": 53.48
+      },
+      {
+        "w": "every ",
+        "s": 53.48,
+        "e": 54.13
+      },
+      {
+        "w": "day",
+        "s": 54.13,
+        "e": 54.52
+      }
+    ]
+  },
+  {
+    "start": 54.52,
+    "end": 58.3,
+    "text": "in a letter,",
+    "words": [
+      {
+        "w": "in ",
+        "s": 54.52,
+        "e": 55.18
+      },
+      {
+        "w": "a ",
+        "s": 55.18,
+        "e": 55.49
+      },
+      {
+        "w": "letter,",
+        "s": 55.49,
+        "e": 57.8
+      }
+    ]
+  },
+  {
+    "start": 58.3,
+    "end": 61.97,
+    "text": "sealed with a kiss.",
+    "words": [
+      {
+        "w": "sealed ",
+        "s": 58.3,
+        "e": 58.8
+      },
+      {
+        "w": "with ",
+        "s": 58.8,
+        "e": 59.12
+      },
+      {
+        "w": "a ",
+        "s": 59.12,
+        "e": 59.39
+      },
+      {
+        "w": "kiss.",
+        "s": 59.39,
+        "e": 61.06
+      }
+    ]
+  },
+  {
+    "start": 61.97,
+    "end": 67.91,
+    "text": "I'll see you in the sunlight,",
+    "words": [
+      {
+        "w": "I'll ",
+        "s": 61.97,
+        "e": 62.33
+      },
+      {
+        "w": "see ",
+        "s": 62.33,
+        "e": 62.56
+      },
+      {
+        "w": "you ",
+        "s": 62.56,
+        "e": 63.93
+      },
+      {
+        "w": "in ",
+        "s": 63.93,
+        "e": 64.5
+      },
+      {
+        "w": "the ",
+        "s": 64.5,
+        "e": 64.69
+      },
+      {
+        "w": "sunlight,",
+        "s": 64.69,
+        "e": 67.7
+      }
+    ]
+  },
+  {
+    "start": 67.91,
+    "end": 72.98,
+    "text": "I'll hear your voice everywhere,",
+    "words": [
+      {
+        "w": "I'll ",
+        "s": 67.91,
+        "e": 68.33
+      },
+      {
+        "w": "hear ",
+        "s": 68.33,
+        "e": 68.6
+      },
+      {
+        "w": "your ",
+        "s": 68.6,
+        "e": 68.97
+      },
+      {
+        "w": "voice ",
+        "s": 68.97,
+        "e": 69.51
+      },
+      {
+        "w": "everywhere,",
+        "s": 69.51,
+        "e": 72.5
+      }
+    ]
+  },
+  {
+    "start": 72.98,
+    "end": 79.2,
+    "text": "I'll run to tenderly hold you,",
+    "words": [
+      {
+        "w": "I'll ",
+        "s": 72.98,
+        "e": 73.54
+      },
+      {
+        "w": "run ",
+        "s": 73.54,
+        "e": 73.91
+      },
+      {
+        "w": "to ",
+        "s": 73.91,
+        "e": 74.21
+      },
+      {
+        "w": "tenderly ",
+        "s": 74.21,
+        "e": 74.76
+      },
+      {
+        "w": "hold ",
+        "s": 74.76,
+        "e": 76.85
+      },
+      {
+        "w": "you,",
+        "s": 76.85,
+        "e": 77.21
+      }
+    ]
+  },
+  {
+    "start": 79.2,
+    "end": 82.87,
+    "text": "but baby you won't be there.",
+    "words": [
+      {
+        "w": "but ",
+        "s": 79.2,
+        "e": 79.5
+      },
+      {
+        "w": "baby ",
+        "s": 79.5,
+        "e": 79.97
+      },
+      {
+        "w": "you ",
+        "s": 79.97,
+        "e": 80.43
+      },
+      {
+        "w": "won't ",
+        "s": 80.43,
+        "e": 80.75
+      },
+      {
+        "w": "be ",
+        "s": 80.75,
+        "e": 81.04
+      },
+      {
+        "w": "there.",
+        "s": 81.04,
+        "e": 81.32
+      }
+    ]
+  },
+  {
+    "start": 82.87,
+    "end": 87.22,
+    "text": "I don't want to say goodbye for the",
+    "words": [
+      {
+        "w": "I ",
+        "s": 82.87,
+        "e": 83.3
+      },
+      {
+        "w": "don't ",
+        "s": 83.3,
+        "e": 83.62
+      },
+      {
+        "w": "want ",
+        "s": 83.62,
+        "e": 83.92
+      },
+      {
+        "w": "to ",
+        "s": 83.92,
+        "e": 84.18
+      },
+      {
+        "w": "say ",
+        "s": 84.18,
+        "e": 84.45
+      },
+      {
+        "w": "goodbye ",
+        "s": 84.45,
+        "e": 84.84
+      },
+      {
+        "w": "for ",
+        "s": 86.68,
+        "e": 87.01
+      },
+      {
+        "w": "the",
+        "s": 87.01,
+        "e": 87.22
+      }
+    ]
+  },
+  {
+    "start": 87.22,
+    "end": 90.2,
+    "text": "summer,",
+    "words": [
+      {
+        "w": "summer,",
+        "s": 87.22,
+        "e": 88.8
+      }
+    ]
+  },
+  {
+    "start": 90.2,
+    "end": 94.3,
+    "text": "knowing the love we'll miss.",
+    "words": [
+      {
+        "w": "knowing ",
+        "s": 90.2,
+        "e": 90.83
+      },
+      {
+        "w": "the ",
+        "s": 91.38,
+        "e": 91.53
+      },
+      {
+        "w": "love ",
+        "s": 91.14,
+        "e": 92.91
+      },
+      {
+        "w": "we'll ",
+        "s": 92.91,
+        "e": 93.31
+      },
+      {
+        "w": "miss.",
+        "s": 93.31,
+        "e": 93.82
+      }
+    ]
+  },
+  {
+    "start": 94.3,
+    "end": 95.26,
+    "text": "So let us",
+    "words": [
+      {
+        "w": "So ",
+        "s": 94.3,
+        "e": 94.71
+      },
+      {
+        "w": "let ",
+        "s": 94.71,
+        "e": 95.02
+      },
+      {
+        "w": "us",
+        "s": 95.02,
+        "e": 95.26
+      }
+    ]
+  },
+  {
+    "start": 95.26,
+    "end": 95.59,
+    "text": "make ",
+    "words": [
+      {
+        "w": "let ",
+        "s": 95.02,
+        "e": 95.26
+      },
+      {
+        "w": "us ",
+        "s": 95.26,
+        "e": 95.59
+      }
+    ]
+  },
+  {
+    "start": 95.59,
+    "end": 103.72,
+    "text": "a pledge to meet in September and seal",
+    "words": [
+      {
+        "w": "a ",
+        "s": 95.59,
+        "e": 95.78
+      },
+      {
+        "w": "pledge ",
+        "s": 95.78,
+        "e": 96.25
+      },
+      {
+        "w": "to ",
+        "s": 96.25,
+        "e": 96.74
+      },
+      {
+        "w": "meet ",
+        "s": 96.74,
+        "e": 97.14
+      },
+      {
+        "w": "in ",
+        "s": 97.14,
+        "e": 97.58
+      },
+      {
+        "w": "September ",
+        "s": 97.58,
+        "e": 99.81
+      },
+      {
+        "w": "and ",
+        "s": 102.81,
+        "e": 103.35
+      },
+      {
+        "w": "seal",
+        "s": 103.35,
+        "e": 103.72
+      }
+    ]
+  },
+  {
+    "start": 103.72,
+    "end": 106.36,
+    "text": "it with a kiss.",
+    "words": [
+      {
+        "w": "it ",
+        "s": 103.72,
+        "e": 104.02
+      },
+      {
+        "w": "with ",
+        "s": 104.02,
+        "e": 104.31
+      },
+      {
+        "w": "a ",
+        "s": 104.31,
+        "e": 104.56
+      },
+      {
+        "w": "kiss.",
+        "s": 104.56,
+        "e": 106.36
+      }
+    ]
+  },
+  {
+    "start": 106.36,
+    "end": 127.0,
+    "text": "♪ Interlude ♪",
+    "instrumental": true,
+    "words": []
+  },
+  {
+    "start": 127.0,
+    "end": 136.49,
+    "text": "Yes, it's gonna be a cold, lonely summer,",
+    "words": [
+      {
+        "w": "Yes, ",
+        "s": 127.0,
+        "e": 129.23
+      },
+      {
+        "w": "it's ",
+        "s": 129.23,
+        "e": 129.73
+      },
+      {
+        "w": "gonna ",
+        "s": 129.73,
+        "e": 130.03
+      },
+      {
+        "w": "be ",
+        "s": 130.03,
+        "e": 130.39
+      },
+      {
+        "w": "a ",
+        "s": 130.39,
+        "e": 130.73
+      },
+      {
+        "w": "cold, ",
+        "s": 130.73,
+        "e": 133.83
+      },
+      {
+        "w": "lonely ",
+        "s": 133.83,
+        "e": 134.33
+      },
+      {
+        "w": "summer, ",
+        "s": 134.33,
+        "e": 136.49
+      }
+    ]
+  },
+  {
+    "start": 136.49,
+    "end": 144.65,
+    "text": "But I'll fill the emptiness,",
+    "words": [
+      {
+        "w": "But ",
+        "s": 136.49,
+        "e": 137.45
+      },
+      {
+        "w": "I'll ",
+        "s": 137.45,
+        "e": 137.79
+      },
+      {
+        "w": "fill ",
+        "s": 137.79,
+        "e": 138.23
+      },
+      {
+        "w": "the ",
+        "s": 138.23,
+        "e": 139.11
+      },
+      {
+        "w": "emptiness, ",
+        "s": 139.11,
+        "e": 144.65
+      }
+    ]
+  },
+  {
+    "start": 144.65,
+    "end": 153.25,
+    "text": "I'll send you all my love every day in a letter,",
+    "words": [
+      {
+        "w": "I'll ",
+        "s": 144.65,
+        "e": 144.85
+      },
+      {
+        "w": "send ",
+        "s": 144.85,
+        "e": 145.09
+      },
+      {
+        "w": "you ",
+        "s": 145.09,
+        "e": 145.33
+      },
+      {
+        "w": "all ",
+        "s": 145.33,
+        "e": 145.59
+      },
+      {
+        "w": "my ",
+        "s": 145.59,
+        "e": 145.91
+      },
+      {
+        "w": "love ",
+        "s": 145.91,
+        "e": 147.89
+      },
+      {
+        "w": "every ",
+        "s": 147.89,
+        "e": 148.21
+      },
+      {
+        "w": "day ",
+        "s": 148.21,
+        "e": 148.57
+      },
+      {
+        "w": "in ",
+        "s": 148.57,
+        "e": 148.75
+      },
+      {
+        "w": "a ",
+        "s": 148.75,
+        "e": 148.93
+      },
+      {
+        "w": "letter, ",
+        "s": 148.93,
+        "e": 153.25
+      }
+    ]
+  },
+  {
+    "start": 153.25,
+    "end": 158.85,
+    "text": "Sealed with a kiss,",
+    "words": [
+      {
+        "w": "Sealed ",
+        "s": 153.25,
+        "e": 156.17
+      },
+      {
+        "w": "with ",
+        "s": 156.17,
+        "e": 156.41
+      },
+      {
+        "w": "a ",
+        "s": 156.41,
+        "e": 156.61
+      },
+      {
+        "w": "kiss, ",
+        "s": 156.61,
+        "e": 158.85
+      }
+    ]
+  },
+  {
+    "start": 158.85,
+    "end": 164.67,
+    "text": "Sealed with a kiss,",
+    "words": [
+      {
+        "w": "Sealed ",
+        "s": 158.85,
+        "e": 161.71
+      },
+      {
+        "w": "with ",
+        "s": 161.71,
+        "e": 161.99
+      },
+      {
+        "w": "a ",
+        "s": 161.99,
+        "e": 162.19
+      },
+      {
+        "w": "kiss, ",
+        "s": 162.19,
+        "e": 164.67
+      }
+    ]
+  },
+  {
+    "start": 164.67,
+    "end": 167.0,
+    "text": "Sealed with a kiss",
+    "words": [
+      {
+        "w": "Sealed ",
+        "s": 164.67,
+        "e": 166.55
+      },
+      {
+        "w": "with ",
+        "s": 166.55,
+        "e": 166.75
+      },
+      {
+        "w": "a ",
+        "s": 166.75,
+        "e": 166.91
+      },
+      {
+        "w": "kiss",
+        "s": 166.91,
+        "e": 167.0
+      }
+    ]
+  },
+  {
+    "start": 167.0,
+    "end": 170.2,
+    "text": "♪ Outro ♪",
+    "instrumental": true,
+    "words": []
+  }
+];
+    const audioOrig = document.getElementById('audio-orig');
+    const audioInst = document.getElementById('audio-inst');
+    audioOrig.volume = 0.15;
+    audioInst.volume = 0.15;
+    let trackMode = 'orig', activeAudio = audioOrig, isLoop = false, activeIdx = -1, tokenBoxes = [];
+
+    const mainWrap = document.getElementById('main-line-wrap'), nextBox = document.getElementById('next-line-box'),
+          countdownBox = document.getElementById('countdown-box'), iconPlay = document.getElementById('icon-play'),
+          seekBar = document.getElementById('seek-bar'), timeCur = document.getElementById('time-cur'),
+          timeTot = document.getElementById('time-tot'), volBar = document.getElementById('vol-bar'),
+          drawer = document.getElementById('lyrics-drawer'), drawerList = document.getElementById('drawer-list');
+
+    const fmtTime = s => !isFinite(s) ? '00:00' : `${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+
+    drawerList.innerHTML = LYRICS.map((it, idx) => `<button data-idx="${idx}" class="drawer-item w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-white/10 flex items-start gap-2.5 text-sm text-slate-300"><span class="text-xs font-mono text-amber-400/80 mt-0.5 shrink-0">${fmtTime(it.start)}</span><span>${it.text}</span></button>`).join('');
+    drawerList.querySelectorAll('.drawer-item').forEach(b => b.onclick = () => { jumpTo(LYRICS[+b.dataset.idx].start); drawer.classList.add('translate-x-full'); });
+    document.getElementById('btn-drawer').onclick = () => drawer.classList.remove('translate-x-full');
+    document.getElementById('btn-close-drawer').onclick = () => drawer.classList.add('translate-x-full');
+
+    function renderLineDOM(idx) {
+      const item = LYRICS[idx]; if (!item) return;
+      if (item.instrumental || !item.words?.length) {
+        mainWrap.innerHTML = `<span class="text-cyan-300 ktv-stroke">${item.text}</span>`;
+        tokenBoxes = [];
+      } else {
+        mainWrap.innerHTML = item.words.map(w =>
+          `<span class="relative inline-block whitespace-pre"><span class="text-white ktv-stroke">${w.w}</span><span class="kw-gold absolute inset-0 text-[#FFD426] ktv-stroke pointer-events-none" style="clip-path: inset(0 100% 0 0)">${w.w}</span></span>`
+        ).join('');
+        const golds = mainWrap.querySelectorAll('.kw-gold');
+        tokenBoxes = item.words.map((w, i) => ({ s: w.s, e: w.e, el: golds[i] }));
+      }
+      nextBox.textContent = idx + 1 < LYRICS.length ? (LYRICS[idx+1].instrumental ? LYRICS[idx+1].text : `下一句：${LYRICS[idx+1].text}`) : '♪ 感謝歡唱 ♪';
+      drawerList.querySelectorAll('.drawer-item').forEach((el, i) => {
+        el.classList.toggle('bg-amber-400/20', i === idx); el.classList.toggle('text-amber-300', i === idx);
+      });
+    }
+
+    function updateFrame() {
+      const t = activeAudio.currentTime; seekBar.value = t; timeCur.textContent = fmtTime(t);
+      let found = 0;
+      for (let i = 0; i < LYRICS.length; i++) {
+        if (t >= LYRICS[i].start && t < LYRICS[i].end) { found = i; break; }
+        if (t >= LYRICS[i].end) found = i;
+      }
+      if (found !== activeIdx) { activeIdx = found; renderLineDOM(activeIdx); }
+      const cur = LYRICS[activeIdx];
+      if (cur?.instrumental && activeIdx + 1 < LYRICS.length && !LYRICS[activeIdx+1].instrumental && cur.end - t > 0 && cur.end - t <= 3.0) {
+        countdownBox.textContent = '● '.repeat(Math.min(3, Math.floor(cur.end - t) + 1)).trim();
+        countdownBox.style.opacity = '1';
+      } else countdownBox.style.opacity = '0';
+
+      for (const tb of tokenBoxes) {
+        let p = 0;
+        if (t >= tb.e) p = 100;
+        else if (t > tb.s) p = ((t - tb.s) / Math.max(0.01, tb.e - tb.s)) * 100;
+        tb.el.style.clipPath = `inset(0 ${(100 - p).toFixed(1)}% 0 0)`;
+      }
+      if (!activeAudio.paused) requestAnimationFrame(updateFrame);
+    }
+
+    const playActive = () => { activeAudio.play(); iconPlay.className = 'fa-solid fa-pause'; requestAnimationFrame(updateFrame); };
+    const pauseActive = () => { activeAudio.pause(); iconPlay.className = 'fa-solid fa-play ml-0.5'; };
+    const jumpTo = t => { activeAudio.currentTime = Math.max(0, t); updateFrame(); if (activeAudio.paused) playActive(); };
+
+    function switchTrack(mode) {
+      if (mode === trackMode) return;
+      const was = !activeAudio.paused, t = activeAudio.currentTime, r = activeAudio.playbackRate;
+      activeAudio.pause(); trackMode = mode; activeAudio = mode === 'orig' ? audioOrig : audioInst;
+      activeAudio.volume = parseFloat(volBar.value); activeAudio.playbackRate = r; activeAudio.loop = isLoop; activeAudio.currentTime = t;
+      document.getElementById('mode-orig').className = mode === 'orig' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 shadow' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white';
+      document.getElementById('mode-inst').className = mode === 'inst' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-400 text-slate-950 shadow' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white';
+      was ? playActive() : updateFrame();
+    }
+
+    document.getElementById('mode-orig').onclick = () => switchTrack('orig');
+    document.getElementById('mode-inst').onclick = () => switchTrack('inst');
+    document.getElementById('btn-play').onclick = () => activeAudio.paused ? playActive() : pauseActive();
+    document.getElementById('btn-prev').onclick = () => jumpTo(LYRICS[Math.max(0, activeIdx - 1)].start);
+    document.getElementById('btn-next').onclick = () => jumpTo(LYRICS[Math.min(LYRICS.length - 1, activeIdx + 1)].start);
+    document.getElementById('btn-replay').onclick = () => jumpTo(LYRICS[Math.max(0, activeIdx)].start);
+    seekBar.oninput = () => { activeAudio.currentTime = parseFloat(seekBar.value); updateFrame(); };
+    volBar.oninput = () => { const v = parseFloat(volBar.value); audioOrig.volume = audioInst.volume = v; };
+    document.getElementById('rate-select').onchange = e => { audioOrig.playbackRate = audioInst.playbackRate = parseFloat(e.target.value); };
+    document.getElementById('btn-loop').onclick = e => { isLoop = !isLoop; audioOrig.loop = audioInst.loop = isLoop; e.currentTarget.classList.toggle('text-amber-300', isLoop); };
+    document.getElementById('btn-fs').onclick = () => !document.fullscreenElement ? document.documentElement.requestFullscreen() : document.exitFullscreen();
+    [audioOrig, audioInst].forEach(el => {
+      el.onloadedmetadata = () => { seekBar.max = el.duration || 170.1; timeTot.textContent = fmtTime(el.duration || 170.1); };
+      el.onended = () => !isLoop && pauseActive();
+    });
+    window.onkeydown = e => {
+      if (e.code === 'Space') { e.preventDefault(); activeAudio.paused ? playActive() : pauseActive(); }
+      else if (e.code === 'ArrowLeft') jumpTo(LYRICS[Math.max(0, activeIdx - 1)].start);
+      else if (e.code === 'ArrowRight') jumpTo(LYRICS[Math.min(LYRICS.length - 1, activeIdx + 1)].start);
+      else if (e.key === 'r' || e.key === 'R') jumpTo(LYRICS[Math.max(0, activeIdx)].start);
+    };
+    renderLineDOM(0);
+  </script>
+</body>
+</html>
