@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎤 小啼大作 Play BIG Music — 蘑菇濃湯 | 雙音軌卡拉 OK</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap');
+    body { font-family: 'Noto Sans TC', system-ui, sans-serif; background: #070b14; color: #f8fafc; overflow: hidden; }
+    .bg-stage { background-image: url(''); background-size: cover; background-position: center; animation: slowZoom 28s ease-in-out infinite alternate; }
+    @keyframes slowZoom { 0% { transform: scale(1); } 100% { transform: scale(1.06); } }
+    .ktv-stroke { text-shadow: -2px -2px 0 #0b0907, 2px -2px 0 #0b0907, -2px 2px 0 #0b0907, 2px 2px 0 #0b0907, 0 4px 14px rgba(0,0,0,.85); }
+    .glass-bar { background: rgba(10,15,28,.72); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.12); }
+  </style>
+</head>
+<body class="h-screen w-screen flex flex-col justify-between relative select-none">
+  <video id="bg-video" class="fixed inset-0 w-full h-full object-cover pointer-events-none z-0" src="https://media.jktai123.com/ig_videos/mogu_mogu_kenburns_bg.mp4" preload="auto" muted loop playsinline></video>
+  <div class="fixed inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/20 to-slate-950/90 pointer-events-none z-0"></div>
+
+  <header class="relative z-20 flex flex-wrap items-center justify-between gap-3 px-4 md:px-8 py-3.5">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-400 to-rose-500 flex items-center justify-center shadow-lg text-slate-950">
+        <i class="fa-solid fa-microphone-lines text-lg"></i>
+      </div>
+      <div>
+        <h1 class="text-base md:text-lg font-bold text-white ktv-stroke">小啼大作 Play BIG Music — 蘑菇濃湯</h1>
+        <p class="text-xs text-amber-300/90">雙音軌互動卡拉 OK ‧ 逐字變色版</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="glass-bar rounded-xl p-1 flex items-center gap-1 ">
+        <button id="mode-orig" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 shadow">🎤 原唱導唱</button>
+        <button id="mode-inst" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white">🎵 純伴奏 (消人聲)</button>
+      </div>
+      <button id="btn-drawer" class="glass-bar px-3 py-2 rounded-xl text-xs text-slate-200 hover:text-amber-300"><i class="fa-solid fa-list-ul mr-1"></i>點歌歌詞</button>
+      <button id="btn-fs" class="glass-bar px-3 py-2 rounded-xl text-xs text-slate-200 hover:text-amber-300"><i class="fa-solid fa-expand"></i></button>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-1 flex flex-col items-center justify-end pb-8 md:pb-14 px-4 md:px-12 text-center">
+    <div id="countdown-box" class="h-10 mb-3 flex items-center justify-center gap-3 text-teal-300 text-2xl md:text-3xl font-black tracking-widest opacity-0 transition-opacity ktv-stroke">● ● ●</div>
+    <div id="main-line-wrap" class="relative inline-block max-w-full text-2xl sm:text-4xl md:text-6xl font-black leading-snug">
+      <span class="text-white ktv-stroke">♪ 準備歡唱：蘑菇濃湯 ♪</span>
+    </div>
+    <div id="next-line-box" class="mt-4 md:mt-6 text-sm sm:text-lg md:text-2xl font-semibold text-slate-200/80 ktv-stroke min-h-[2rem]">點擊下方播放鍵或按空白鍵開始歡唱</div>
+  </main>
+
+  <footer class="relative z-20 px-4 md:px-8 pb-4 md:pb-6">
+    <div class="glass-bar rounded-2xl px-4 md:px-6 py-3 max-w-5xl mx-auto flex flex-col gap-2.5">
+      <div class="flex items-center gap-3 text-xs font-mono text-slate-300">
+        <span id="time-cur" class="w-11 text-right">00:00</span>
+        <input id="seek-bar" type="range" min="0" max="117.4" step="0.05" value="0" class="flex-1 h-1.5 bg-slate-700/80 rounded-lg appearance-none cursor-pointer accent-amber-400" />
+        <span id="time-tot" class="w-11">00:00</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="btn-prev" class="w-9 h-9 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-200 flex items-center justify-center"><i class="fa-solid fa-backward-step"></i></button>
+          <button id="btn-play" class="w-11 h-11 rounded-full bg-gradient-to-tr from-amber-400 to-rose-500 text-slate-950 font-bold flex items-center justify-center shadow-lg"><i id="icon-play" class="fa-solid fa-play ml-0.5"></i></button>
+          <button id="btn-next" class="w-9 h-9 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-200 flex items-center justify-center"><i class="fa-solid fa-forward-step"></i></button>
+          <button id="btn-replay" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700"><i class="fa-solid fa-rotate-left mr-1"></i>重唱本句</button>
+        </div>
+        <div class="flex items-center gap-3">
+          <select id="rate-select" class="bg-slate-800/90 text-slate-200 text-xs rounded-lg px-2 py-1.5 border border-slate-700">
+            <option value="0.9">0.9x 慢板</option><option value="1" selected>1.0x 原速</option><option value="1.1">1.1x 輕快</option>
+          </select>
+          <button id="btn-loop" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 text-slate-300 text-xs border border-slate-700"><i class="fa-solid fa-repeat"></i></button>
+          <div class="flex items-center gap-1.5">
+            <i id="vol-icon" class="fa-solid fa-volume-low text-slate-300 text-xs w-4"></i>
+            <input id="vol-bar" type="range" min="0" max="1" step="0.01" value="0.15" class="w-20 h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-amber-400" title="音量 (預設 15%)" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <aside id="lyrics-drawer" class="fixed top-0 right-0 h-full w-80 sm:w-96 glass-bar z-30 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+      <h2 class="font-bold text-amber-300">點擊歌詞跳唱</h2>
+      <button id="btn-close-drawer" class="w-8 h-8 rounded-lg hover:bg-white/10 text-slate-300"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="drawer-list" class="flex-1 overflow-y-auto p-3 space-y-1.5"></div>
+  </aside>
+
+  <audio id="audio-orig" preload="auto" crossorigin="anonymous"><source src="https://media.jktai123.com/ig_videos/mogu_mogu.mp3" type="audio/mpeg" /></audio>
+  <audio id="audio-inst" preload="auto" crossorigin="anonymous"><source src="https://media.jktai123.com/ig_videos/mogu_mogu_karaoke_bgm.mp3" type="audio/mpeg" /></audio>
+
+  <script>
+    const LYRICS = [
+  {
+    "start": 0.0,
+    "end": 9.64,
+    "text": "♪ 前奏 ♪",
+    "instrumental": true,
+    "words": []
+  },
+  {
+    "start": 9.64,
+    "end": 11.09,
+    "text": "蘑菇蘑菇",
+    "words": [
+      {
+        "w": "蘑",
+        "s": 9.64,
+        "e": 9.9
+      },
+      {
+        "w": "菇",
+        "s": 9.9,
+        "e": 10.15
+      },
+      {
+        "w": "蘑",
+        "s": 10.15,
+        "e": 10.45
+      },
+      {
+        "w": "菇",
+        "s": 10.45,
+        "e": 11.09
+      }
+    ]
+  },
+  {
+    "start": 11.09,
+    "end": 14.08,
+    "text": "躲在市場的角落",
+    "words": [
+      {
+        "w": "躲",
+        "s": 11.09,
+        "e": 11.53
+      },
+      {
+        "w": "在",
+        "s": 11.53,
+        "e": 11.85
+      },
+      {
+        "w": "市",
+        "s": 11.85,
+        "e": 12.19
+      },
+      {
+        "w": "場",
+        "s": 12.19,
+        "e": 12.63
+      },
+      {
+        "w": "的",
+        "s": 12.63,
+        "e": 12.83
+      },
+      {
+        "w": "角",
+        "s": 13.31,
+        "e": 13.67
+      },
+      {
+        "w": "落",
+        "s": 13.67,
+        "e": 14.08
+      }
+    ]
+  },
+  {
+    "start": 14.08,
+    "end": 15.4,
+    "text": "蘑菇蘑菇",
+    "words": [
+      {
+        "w": "蘑",
+        "s": 14.08,
+        "e": 14.47
+      },
+      {
+        "w": "菇",
+        "s": 14.47,
+        "e": 14.67
+      },
+      {
+        "w": "蘑",
+        "s": 14.67,
+        "e": 15.01
+      },
+      {
+        "w": "菇",
+        "s": 15.01,
+        "e": 15.4
+      }
+    ]
+  },
+  {
+    "start": 15.4,
+    "end": 18.24,
+    "text": "讓我把你帶回家",
+    "words": [
+      {
+        "w": "讓",
+        "s": 15.4,
+        "e": 15.77
+      },
+      {
+        "w": "我",
+        "s": 15.77,
+        "e": 16.03
+      },
+      {
+        "w": "把",
+        "s": 16.03,
+        "e": 16.31
+      },
+      {
+        "w": "你",
+        "s": 16.31,
+        "e": 16.71
+      },
+      {
+        "w": "帶",
+        "s": 17.21,
+        "e": 17.57
+      },
+      {
+        "w": "回",
+        "s": 17.57,
+        "e": 17.85
+      },
+      {
+        "w": "家",
+        "s": 17.85,
+        "e": 18.24
+      }
+    ]
+  },
+  {
+    "start": 18.24,
+    "end": 19.6,
+    "text": "蘑菇蘑菇",
+    "words": [
+      {
+        "w": "蘑",
+        "s": 18.24,
+        "e": 18.66
+      },
+      {
+        "w": "菇",
+        "s": 18.66,
+        "e": 18.9
+      },
+      {
+        "w": "蘑",
+        "s": 18.9,
+        "e": 19.24
+      },
+      {
+        "w": "菇",
+        "s": 19.24,
+        "e": 19.6
+      }
+    ]
+  },
+  {
+    "start": 19.6,
+    "end": 22.56,
+    "text": "放進我的牛奶鍋",
+    "words": [
+      {
+        "w": "放",
+        "s": 19.6,
+        "e": 20.04
+      },
+      {
+        "w": "進",
+        "s": 20.04,
+        "e": 20.31
+      },
+      {
+        "w": "我",
+        "s": 20.31,
+        "e": 20.69
+      },
+      {
+        "w": "的",
+        "s": 20.69,
+        "e": 20.89
+      },
+      {
+        "w": "牛",
+        "s": 21.29,
+        "e": 21.75
+      },
+      {
+        "w": "奶",
+        "s": 21.75,
+        "e": 22.01
+      },
+      {
+        "w": "鍋",
+        "s": 22.01,
+        "e": 22.56
+      }
+    ]
+  },
+  {
+    "start": 22.56,
+    "end": 24.08,
+    "text": "蘑菇蘑菇",
+    "words": [
+      {
+        "w": "蘑",
+        "s": 22.56,
+        "e": 23.01
+      },
+      {
+        "w": "菇",
+        "s": 23.01,
+        "e": 23.33
+      },
+      {
+        "w": "蘑",
+        "s": 23.33,
+        "e": 23.63
+      },
+      {
+        "w": "菇",
+        "s": 23.63,
+        "e": 24.08
+      }
+    ]
+  },
+  {
+    "start": 24.08,
+    "end": 26.84,
+    "text": "做成一碗湯",
+    "words": [
+      {
+        "w": "做",
+        "s": 24.08,
+        "e": 24.49
+      },
+      {
+        "w": "成",
+        "s": 24.49,
+        "e": 24.81
+      },
+      {
+        "w": "一",
+        "s": 25.13,
+        "e": 25.59
+      },
+      {
+        "w": "碗",
+        "s": 25.99,
+        "e": 26.35
+      },
+      {
+        "w": "湯",
+        "s": 26.35,
+        "e": 26.84
+      }
+    ]
+  },
+  {
+    "start": 26.84,
+    "end": 31.16,
+    "text": "要不要再加一點胡椒",
+    "words": [
+      {
+        "w": "要",
+        "s": 27.24,
+        "e": 27.53
+      },
+      {
+        "w": "不",
+        "s": 27.53,
+        "e": 27.75
+      },
+      {
+        "w": "要",
+        "s": 27.75,
+        "e": 28.01
+      },
+      {
+        "w": "再",
+        "s": 28.33,
+        "e": 28.53
+      },
+      {
+        "w": "加",
+        "s": 28.53,
+        "e": 28.81
+      },
+      {
+        "w": "一",
+        "s": 28.81,
+        "e": 29.07
+      },
+      {
+        "w": "点",
+        "s": 29.07,
+        "e": 29.35
+      },
+      {
+        "w": "胡",
+        "s": 29.93,
+        "e": 30.33
+      },
+      {
+        "w": "椒",
+        "s": 30.33,
+        "e": 31.16
+      }
+    ]
+  },
+  {
+    "start": 31.16,
+    "end": 35.48,
+    "text": "還可以再加一點香草",
+    "words": [
+      {
+        "w": "還",
+        "s": 31.48,
+        "e": 31.81
+      },
+      {
+        "w": "可",
+        "s": 31.81,
+        "e": 31.99
+      },
+      {
+        "w": "以",
+        "s": 31.99,
+        "e": 32.25
+      },
+      {
+        "w": "再",
+        "s": 32.65,
+        "e": 32.89
+      },
+      {
+        "w": "加",
+        "s": 32.89,
+        "e": 33.15
+      },
+      {
+        "w": "一",
+        "s": 33.15,
+        "e": 33.35
+      },
+      {
+        "w": "点",
+        "s": 33.35,
+        "e": 33.67
+      },
+      {
+        "w": "香",
+        "s": 34.25,
+        "e": 34.61
+      },
+      {
+        "w": "草",
+        "s": 34.61,
+        "e": 35.48
+      }
+    ]
+  },
+  {
+    "start": 35.48,
+    "end": 40.48,
+    "text": "然後再用心地把它攪一攪啊",
+    "words": [
+      {
+        "w": "然",
+        "s": 35.77,
+        "e": 36.19
+      },
+      {
+        "w": "後",
+        "s": 36.19,
+        "e": 36.43
+      },
+      {
+        "w": "再",
+        "s": 36.71,
+        "e": 37.01
+      },
+      {
+        "w": "用",
+        "s": 37.01,
+        "e": 37.29
+      },
+      {
+        "w": "心",
+        "s": 37.29,
+        "e": 37.53
+      },
+      {
+        "w": "地",
+        "s": 37.53,
+        "e": 37.67
+      },
+      {
+        "w": "把",
+        "s": 37.67,
+        "e": 38.07
+      },
+      {
+        "w": "它",
+        "s": 38.07,
+        "e": 38.31
+      },
+      {
+        "w": "攪",
+        "s": 38.89,
+        "e": 39.29
+      },
+      {
+        "w": "一",
+        "s": 39.29,
+        "e": 39.47
+      },
+      {
+        "w": "攪",
+        "s": 39.47,
+        "e": 39.77
+      },
+      {
+        "w": "啊",
+        "s": 39.77,
+        "e": 40.48
+      }
+    ]
+  },
+  {
+    "start": 40.48,
+    "end": 46.36,
+    "text": "拿起我的湯匙我要咕嚕咕嚕咕嚕",
+    "words": [
+      {
+        "w": "拿",
+        "s": 40.91,
+        "e": 41.27
+      },
+      {
+        "w": "起",
+        "s": 41.27,
+        "e": 41.51
+      },
+      {
+        "w": "我",
+        "s": 41.51,
+        "e": 41.81
+      },
+      {
+        "w": "的",
+        "s": 41.81,
+        "e": 41.97
+      },
+      {
+        "w": "湯",
+        "s": 41.97,
+        "e": 42.27
+      },
+      {
+        "w": "匙",
+        "s": 42.27,
+        "e": 42.47
+      },
+      {
+        "w": "我",
+        "s": 42.47,
+        "e": 42.71
+      },
+      {
+        "w": "要",
+        "s": 42.71,
+        "e": 42.97
+      },
+      {
+        "w": "咕",
+        "s": 43.19,
+        "e": 43.43
+      },
+      {
+        "w": "嚕",
+        "s": 43.43,
+        "e": 43.79
+      },
+      {
+        "w": "咕",
+        "s": 43.79,
+        "e": 44.07
+      },
+      {
+        "w": "嚕",
+        "s": 44.07,
+        "e": 44.33
+      },
+      {
+        "w": "咕",
+        "s": 44.33,
+        "e": 44.69
+      },
+      {
+        "w": "嚕",
+        "s": 44.69,
+        "e": 46.36
+      }
+    ]
+  },
+  {
+    "start": 46.36,
+    "end": 50.64,
+    "text": "吃掉",
+    "words": [
+      {
+        "w": "吃",
+        "s": 46.66,
+        "e": 47.19
+      },
+      {
+        "w": "掉",
+        "s": 47.19,
+        "e": 50.64
+      }
+    ]
+  },
+  {
+    "start": 50.64,
+    "end": 54.76,
+    "text": "♪ 間奏 ♪",
+    "instrumental": true,
+    "words": []
+  },
+  {
+    "start": 54.76,
+    "end": 56.12,
+    "text": "蘑菇蘑菇",
+    "words": [
+      {
+        "w": "蘑",
+        "s": 54.76,
+        "e": 55.12
+      },
+      {
+        "w": "菇",
+        "s": 55.12,
+        "e": 55.36
+      },
+      {
+        "w": "蘑",
+        "s": 55.36,
+        "e": 55.72
+      },
+      {
+        "w": "菇",
+        "s": 55.72,
+        "e": 56.12
+      }
+    ]
+  },
+  {
+    "start": 56.12,
+    "end": 59.0,
+    "text": "泡在我的牛奶鍋",
+    "words": [
+      {
+        "w": "泡",
+        "s": 56.12,
+        "e": 56.57
+      },
+      {
+        "w": "在",
+        "s": 56.57,
+        "e": 56.81
+      },
+      {
+        "w": "我",
+        "s": 56.81,
+        "e": 57.17
+      },
+      {
+        "w": "的",
+        "s": 57.17,
+        "e": 57.37
+      },
+      {
+        "w": "牛",
+        "s": 57.73,
+        "e": 58.17
+      },
+      {
+        "w": "奶",
+        "s": 58.17,
+        "e": 58.45
+      },
+      {
+        "w": "鍋",
+        "s": 58.45,
+        "e": 59.0
+      }
+    ]
+  },
+  {
+    "start": 59.0,
+    "end": 60.48,
+    "text": "蘑菇蘑菇",
+    "words": [
+      {
+        "w": "蘑",
+        "s": 59.0,
+        "e": 59.45
+      },
+      {
+        "w": "菇",
+        "s": 59.45,
+        "e": 59.69
+      },
+      {
+        "w": "蘑",
+        "s": 59.69,
+        "e": 60.05
+      },
+      {
+        "w": "菇",
+        "s": 60.05,
+        "e": 60.48
+      }
+    ]
+  },
+  {
+    "start": 60.48,
+    "end": 63.56,
+    "text": "旁邊坐著紅蘿蔔",
+    "words": [
+      {
+        "w": "旁",
+        "s": 60.48,
+        "e": 60.91
+      },
+      {
+        "w": "邊",
+        "s": 60.91,
+        "e": 61.17
+      },
+      {
+        "w": "坐",
+        "s": 61.47,
+        "e": 61.77
+      },
+      {
+        "w": "著",
+        "s": 61.77,
+        "e": 62.01
+      },
+      {
+        "w": "紅",
+        "s": 62.33,
+        "e": 62.71
+      },
+      {
+        "w": "蘿",
+        "s": 62.71,
+        "e": 62.97
+      },
+      {
+        "w": "蔔",
+        "s": 62.97,
+        "e": 63.56
+      }
+    ]
+  },
+  {
+    "start": 63.56,
+    "end": 64.64,
+    "text": "蘑菇蘑菇",
+    "words": [
+      {
+        "w": "蘑",
+        "s": 63.56,
+        "e": 63.99
+      },
+      {
+        "w": "菇",
+        "s": 63.99,
+        "e": 64.21
+      },
+      {
+        "w": "蘑",
+        "s": 64.21,
+        "e": 64.43
+      },
+      {
+        "w": "菇",
+        "s": 64.43,
+        "e": 64.64
+      }
+    ]
+  },
+  {
+    "start": 64.64,
+    "end": 67.76,
+    "text": "我把玩具收一收",
+    "words": [
+      {
+        "w": "我",
+        "s": 64.64,
+        "e": 65.05
+      },
+      {
+        "w": "把",
+        "s": 65.05,
+        "e": 65.27
+      },
+      {
+        "w": "玩",
+        "s": 65.57,
+        "e": 65.91
+      },
+      {
+        "w": "具",
+        "s": 65.91,
+        "e": 66.21
+      },
+      {
+        "w": "收",
+        "s": 66.69,
+        "e": 66.95
+      },
+      {
+        "w": "一",
+        "s": 66.95,
+        "e": 67.21
+      },
+      {
+        "w": "收",
+        "s": 67.21,
+        "e": 67.76
+      }
+    ]
+  },
+  {
+    "start": 67.76,
+    "end": 68.84,
+    "text": "蘑菇蘑菇",
+    "words": [
+      {
+        "w": "蘑",
+        "s": 67.76,
+        "e": 68.17
+      },
+      {
+        "w": "菇",
+        "s": 68.17,
+        "e": 68.39
+      },
+      {
+        "w": "蘑",
+        "s": 68.39,
+        "e": 68.61
+      },
+      {
+        "w": "菇",
+        "s": 68.61,
+        "e": 68.84
+      }
+    ]
+  },
+  {
+    "start": 68.84,
+    "end": 71.72,
+    "text": "端出一碗湯",
+    "words": [
+      {
+        "w": "端",
+        "s": 68.84,
+        "e": 69.31
+      },
+      {
+        "w": "出",
+        "s": 69.31,
+        "e": 69.57
+      },
+      {
+        "w": "一",
+        "s": 69.87,
+        "e": 70.33
+      },
+      {
+        "w": "碗",
+        "s": 70.73,
+        "e": 71.05
+      },
+      {
+        "w": "湯",
+        "s": 71.05,
+        "e": 71.72
+      }
+    ]
+  },
+  {
+    "start": 71.72,
+    "end": 76.28,
+    "text": "要不要再加一點胡椒",
+    "words": [
+      {
+        "w": "要",
+        "s": 72.08,
+        "e": 72.39
+      },
+      {
+        "w": "不",
+        "s": 72.39,
+        "e": 72.63
+      },
+      {
+        "w": "要",
+        "s": 72.63,
+        "e": 72.87
+      },
+      {
+        "w": "再",
+        "s": 73.19,
+        "e": 73.41
+      },
+      {
+        "w": "加",
+        "s": 73.41,
+        "e": 73.67
+      },
+      {
+        "w": "一",
+        "s": 73.67,
+        "e": 73.91
+      },
+      {
+        "w": "点",
+        "s": 73.91,
+        "e": 74.19
+      },
+      {
+        "w": "胡",
+        "s": 74.79,
+        "e": 75.19
+      },
+      {
+        "w": "椒",
+        "s": 75.19,
+        "e": 76.28
+      }
+    ]
+  },
+  {
+    "start": 76.28,
+    "end": 80.4,
+    "text": "還可以再加一點香草",
+    "words": [
+      {
+        "w": "還",
+        "s": 76.58,
+        "e": 76.91
+      },
+      {
+        "w": "可",
+        "s": 76.91,
+        "e": 77.09
+      },
+      {
+        "w": "以",
+        "s": 77.09,
+        "e": 77.37
+      },
+      {
+        "w": "再",
+        "s": 77.77,
+        "e": 77.99
+      },
+      {
+        "w": "加",
+        "s": 77.99,
+        "e": 78.27
+      },
+      {
+        "w": "一",
+        "s": 78.27,
+        "e": 78.47
+      },
+      {
+        "w": "点",
+        "s": 78.47,
+        "e": 78.75
+      },
+      {
+        "w": "香",
+        "s": 79.35,
+        "e": 79.73
+      },
+      {
+        "w": "草",
+        "s": 79.73,
+        "e": 80.4
+      }
+    ]
+  },
+  {
+    "start": 80.4,
+    "end": 85.56,
+    "text": "然後再用心地把它攪一攪啊",
+    "words": [
+      {
+        "w": "然",
+        "s": 80.87,
+        "e": 81.27
+      },
+      {
+        "w": "後",
+        "s": 81.27,
+        "e": 81.53
+      },
+      {
+        "w": "再",
+        "s": 81.81,
+        "e": 82.09
+      },
+      {
+        "w": "用",
+        "s": 82.09,
+        "e": 82.37
+      },
+      {
+        "w": "心",
+        "s": 82.37,
+        "e": 82.63
+      },
+      {
+        "w": "地",
+        "s": 82.63,
+        "e": 82.79
+      },
+      {
+        "w": "把",
+        "s": 82.79,
+        "e": 83.17
+      },
+      {
+        "w": "它",
+        "s": 83.17,
+        "e": 83.41
+      },
+      {
+        "w": "攪",
+        "s": 83.99,
+        "e": 84.39
+      },
+      {
+        "w": "一",
+        "s": 84.39,
+        "e": 84.59
+      },
+      {
+        "w": "攪",
+        "s": 84.59,
+        "e": 84.87
+      },
+      {
+        "w": "啊",
+        "s": 84.87,
+        "e": 85.56
+      }
+    ]
+  },
+  {
+    "start": 85.56,
+    "end": 93.0,
+    "text": "拿起我的湯匙我要咕嚕咕嚕咕嚕",
+    "words": [
+      {
+        "w": "拿",
+        "s": 85.99,
+        "e": 86.35
+      },
+      {
+        "w": "起",
+        "s": 86.35,
+        "e": 86.61
+      },
+      {
+        "w": "我",
+        "s": 86.61,
+        "e": 86.89
+      },
+      {
+        "w": "的",
+        "s": 86.89,
+        "e": 87.05
+      },
+      {
+        "w": "湯",
+        "s": 87.05,
+        "e": 87.35
+      },
+      {
+        "w": "匙",
+        "s": 87.35,
+        "e": 87.57
+      },
+      {
+        "w": "我",
+        "s": 87.57,
+        "e": 87.79
+      },
+      {
+        "w": "要",
+        "s": 87.79,
+        "e": 88.07
+      },
+      {
+        "w": "咕",
+        "s": 88.29,
+        "e": 88.53
+      },
+      {
+        "w": "嚕",
+        "s": 88.53,
+        "e": 88.89
+      },
+      {
+        "w": "咕",
+        "s": 88.89,
+        "e": 89.17
+      },
+      {
+        "w": "嚕",
+        "s": 89.17,
+        "e": 89.43
+      },
+      {
+        "w": "咕",
+        "s": 89.43,
+        "e": 89.79
+      },
+      {
+        "w": "嚕",
+        "s": 89.79,
+        "e": 93.0
+      }
+    ]
+  },
+  {
+    "start": 93.0,
+    "end": 117.9,
+    "text": "♪ 尾奏 ♪",
+    "instrumental": true,
+    "words": []
+  }
+];
+    const audioOrig = document.getElementById('audio-orig');
+    const audioInst = document.getElementById('audio-inst');
+    audioOrig.volume = 0.15;
+    audioInst.volume = 0.15;
+    let trackMode = 'orig', activeAudio = audioOrig, isLoop = false, activeIdx = -1, tokenBoxes = [];
+
+    const mainWrap = document.getElementById('main-line-wrap'), nextBox = document.getElementById('next-line-box'),
+          countdownBox = document.getElementById('countdown-box'), iconPlay = document.getElementById('icon-play'),
+          seekBar = document.getElementById('seek-bar'), timeCur = document.getElementById('time-cur'),
+          timeTot = document.getElementById('time-tot'), volBar = document.getElementById('vol-bar'),
+          drawer = document.getElementById('lyrics-drawer'), drawerList = document.getElementById('drawer-list');
+
+    const fmtTime = s => !isFinite(s) ? '00:00' : `${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+
+    drawerList.innerHTML = LYRICS.map((it, idx) => `<button data-idx="${idx}" class="drawer-item w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-white/10 flex items-start gap-2.5 text-sm text-slate-300"><span class="text-xs font-mono text-amber-400/80 mt-0.5 shrink-0">${fmtTime(it.start)}</span><span>${it.text}</span></button>`).join('');
+    drawerList.querySelectorAll('.drawer-item').forEach(b => b.onclick = () => { jumpTo(LYRICS[+b.dataset.idx].start); drawer.classList.add('translate-x-full'); });
+    document.getElementById('btn-drawer').onclick = () => drawer.classList.remove('translate-x-full');
+    document.getElementById('btn-close-drawer').onclick = () => drawer.classList.add('translate-x-full');
+
+    function renderLineDOM(idx) {
+      const item = LYRICS[idx]; if (!item) return;
+      if (item.instrumental || !item.words?.length) {
+        mainWrap.innerHTML = `<span class="text-cyan-300 ktv-stroke">${item.text}</span>`;
+        tokenBoxes = [];
+      } else {
+        mainWrap.innerHTML = item.words.map(w =>
+          `<span class="relative inline-block whitespace-pre"><span class="text-white ktv-stroke">${w.w}</span><span class="kw-gold absolute inset-0 text-[#FFD426] ktv-stroke pointer-events-none" style="clip-path: inset(0 100% 0 0)">${w.w}</span></span>`
+        ).join('');
+        const golds = mainWrap.querySelectorAll('.kw-gold');
+        tokenBoxes = item.words.map((w, i) => ({ s: w.s, e: w.e, el: golds[i] }));
+      }
+      nextBox.textContent = idx + 1 < LYRICS.length ? (LYRICS[idx+1].instrumental ? LYRICS[idx+1].text : `下一句：${LYRICS[idx+1].text}`) : '♪ 感謝歡唱 ♪';
+      drawerList.querySelectorAll('.drawer-item').forEach((el, i) => {
+        el.classList.toggle('bg-amber-400/20', i === idx); el.classList.toggle('text-amber-300', i === idx);
+      });
+    }
+
+    function updateFrame() {
+      const t = activeAudio.currentTime; seekBar.value = t; timeCur.textContent = fmtTime(t);
+      let found = 0;
+      for (let i = 0; i < LYRICS.length; i++) {
+        if (t >= LYRICS[i].start && t < LYRICS[i].end) { found = i; break; }
+        if (t >= LYRICS[i].end) found = i;
+      }
+      if (found !== activeIdx) { activeIdx = found; renderLineDOM(activeIdx); }
+      const cur = LYRICS[activeIdx];
+      if (cur?.instrumental && activeIdx + 1 < LYRICS.length && !LYRICS[activeIdx+1].instrumental && cur.end - t > 0 && cur.end - t <= 3.0) {
+        countdownBox.textContent = '● '.repeat(Math.min(3, Math.floor(cur.end - t) + 1)).trim();
+        countdownBox.style.opacity = '1';
+      } else countdownBox.style.opacity = '0';
+
+      for (const tb of tokenBoxes) {
+        let p = 0;
+        if (t >= tb.e) p = 100;
+        else if (t > tb.s) p = ((t - tb.s) / Math.max(0.01, tb.e - tb.s)) * 100;
+        tb.el.style.clipPath = `inset(0 ${(100 - p).toFixed(1)}% 0 0)`;
+      }
+      if (!activeAudio.paused) requestAnimationFrame(updateFrame);
+    }
+
+    const bgVideo = document.getElementById('bg-video');
+    const syncBgVideo = (t, shouldPlay) => {
+      if (!bgVideo) return;
+      if (isFinite(bgVideo.duration) && bgVideo.duration > 0 && Math.abs(bgVideo.currentTime - (t % bgVideo.duration)) > 0.6) {
+        bgVideo.currentTime = t % bgVideo.duration;
+      }
+      bgVideo.playbackRate = activeAudio.playbackRate;
+      if (shouldPlay && bgVideo.paused) bgVideo.play().catch(() => {});
+      else if (!shouldPlay && !bgVideo.paused) bgVideo.pause();
+    };
+    const playActive = () => { activeAudio.play(); iconPlay.className = 'fa-solid fa-pause'; syncBgVideo(activeAudio.currentTime, true); requestAnimationFrame(updateFrame); };
+    const pauseActive = () => { activeAudio.pause(); iconPlay.className = 'fa-solid fa-play ml-0.5'; syncBgVideo(activeAudio.currentTime, false); };
+    const jumpTo = t => { activeAudio.currentTime = Math.max(0, t); syncBgVideo(activeAudio.currentTime, !activeAudio.paused); updateFrame(); if (activeAudio.paused) playActive(); };
+
+    function switchTrack(mode) {
+      if (mode === trackMode) return;
+      const was = !activeAudio.paused, t = activeAudio.currentTime, r = activeAudio.playbackRate;
+      activeAudio.pause(); trackMode = mode; activeAudio = mode === 'orig' ? audioOrig : audioInst;
+      activeAudio.volume = parseFloat(volBar.value); activeAudio.playbackRate = r; activeAudio.loop = isLoop; activeAudio.currentTime = t;
+      document.getElementById('mode-orig').className = mode === 'orig' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 shadow' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white';
+      document.getElementById('mode-inst').className = mode === 'inst' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-400 text-slate-950 shadow' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white';
+      was ? playActive() : updateFrame();
+    }
+
+    document.getElementById('mode-orig').onclick = () => switchTrack('orig');
+    document.getElementById('mode-inst').onclick = () => switchTrack('inst');
+    document.getElementById('btn-play').onclick = () => activeAudio.paused ? playActive() : pauseActive();
+    document.getElementById('btn-prev').onclick = () => jumpTo(LYRICS[Math.max(0, activeIdx - 1)].start);
+    document.getElementById('btn-next').onclick = () => jumpTo(LYRICS[Math.min(LYRICS.length - 1, activeIdx + 1)].start);
+    document.getElementById('btn-replay').onclick = () => jumpTo(LYRICS[Math.max(0, activeIdx)].start);
+    seekBar.oninput = () => { activeAudio.currentTime = parseFloat(seekBar.value); syncBgVideo(activeAudio.currentTime, !activeAudio.paused); updateFrame(); };
+    volBar.oninput = () => { const v = parseFloat(volBar.value); audioOrig.volume = audioInst.volume = v; };
+    document.getElementById('rate-select').onchange = e => { audioOrig.playbackRate = audioInst.playbackRate = parseFloat(e.target.value); if (bgVideo) bgVideo.playbackRate = parseFloat(e.target.value); };
+    document.getElementById('btn-loop').onclick = e => { isLoop = !isLoop; audioOrig.loop = audioInst.loop = isLoop; e.currentTarget.classList.toggle('text-amber-300', isLoop); };
+    document.getElementById('btn-fs').onclick = () => !document.fullscreenElement ? document.documentElement.requestFullscreen() : document.exitFullscreen();
+    [audioOrig, audioInst].forEach(el => {
+      el.onloadedmetadata = () => { seekBar.max = el.duration || 117.4; timeTot.textContent = fmtTime(el.duration || 117.4); };
+      el.onended = () => !isLoop && pauseActive();
+    });
+    window.onkeydown = e => {
+      if (e.code === 'Space') { e.preventDefault(); activeAudio.paused ? playActive() : pauseActive(); }
+      else if (e.code === 'ArrowLeft') jumpTo(LYRICS[Math.max(0, activeIdx - 1)].start);
+      else if (e.code === 'ArrowRight') jumpTo(LYRICS[Math.min(LYRICS.length - 1, activeIdx + 1)].start);
+      else if (e.key === 'r' || e.key === 'R') jumpTo(LYRICS[Math.max(0, activeIdx)].start);
+    };
+    renderLineDOM(0);
+  </script>
+</body>
+</html>
