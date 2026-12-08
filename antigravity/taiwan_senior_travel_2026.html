@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣 10 大適合高齡長輩的旅行路線｜免開車互動地圖全攻略</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <style>
+    :root {
+      view-transition-name: none;
+      --bg-deep: #0b111e;
+      --bg-card: rgba(20, 30, 50, 0.78);
+      --bg-card-hover: rgba(28, 42, 68, 0.92);
+      --gold: #f4c96b;
+      --gold-soft: rgba(244, 201, 107, 0.16);
+      --emerald: #2a9d8f;
+      --sky: #38bdf8;
+      --coral: #fb7185;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(244, 201, 107, 0.22);
+    }
+
+    ::view-transition { pointer-events: none; }
+    ::view-transition-group(.spot-card-vt) {
+      animation-duration: 0.36s;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    ::view-transition-new(.spot-card-vt):only-child {
+      animation-name: card-enter;
+      animation-duration: 0.32s;
+      animation-timing-function: ease-out;
+    }
+    ::view-transition-old(.spot-card-vt):only-child {
+      animation-name: card-exit;
+      animation-duration: 0.22s;
+      animation-timing-function: ease-in;
+    }
+    @keyframes card-enter { from { opacity: 0; transform: translateY(14px) scale(0.96); } }
+    @keyframes card-exit { to { opacity: 0; transform: scale(0.95); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+        animation: none !important;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(circle at 20% 0%, #1a2744 0%, #0b111e 60%, #070b14 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .app-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 22px 26px;
+      background: linear-gradient(135deg, rgba(28, 41, 71, 0.88), rgba(15, 23, 42, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      margin-bottom: 20px;
+    }
+
+    .title-group h1 {
+      font-size: clamp(1.38rem, 2.5vw, 2.05rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff5d6, #f4c96b, #6ee7b7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.4px;
+    }
+
+    .title-group p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--gold);
+      color: #0b111e;
+    }
+
+    /* Region Quick Chips */
+    .routes-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .route-chip {
+      background: rgba(20, 30, 50, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 13px 16px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .route-chip:hover, .route-chip.active {
+      border-color: var(--gold);
+      background: rgba(244, 201, 107, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .route-chip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 0.95rem;
+    }
+
+    .route-chip-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* Filter Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      background: rgba(15, 23, 42, 0.75);
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .pill:hover { border-color: var(--gold); }
+    .pill.active {
+      background: var(--gold);
+      color: #0b111e;
+      font-weight: 700;
+      border-color: var(--gold);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 240px;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      padding: 8px 14px 8px 34px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus { border-color: var(--gold); }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 45% 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .map-panel { position: relative !important; top: 0 !important; }
+    }
+
+    .map-panel {
+      position: sticky;
+      top: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    #map {
+      width: 100%;
+      height: 560px;
+      background: #0f172a;
+    }
+
+    .map-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: rgba(10, 16, 29, 0.9);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .reset-map-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-main);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .reset-map-btn:hover { background: rgba(244, 201, 107, 0.22); border-color: var(--gold); }
+
+    /* Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .spot-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .spot-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(244, 201, 107, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .spot-card.highlighted {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(244, 201, 107, 0.35), 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-region { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .badge-flat { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-hotspring { background: rgba(251, 113, 133, 0.16); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.35); }
+    .badge-card { background: rgba(244, 201, 107, 0.16); color: #fde68a; border: 1px solid rgba(244, 201, 107, 0.35); }
+
+    .check-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .check-btn.visited {
+      background: #10b981;
+      border-color: #10b981;
+      color: #fff;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.35;
+    }
+
+    .card-theme {
+      font-size: 0.84rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .card-highlights {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-meta {
+      background: rgba(0, 0, 0, 0.26);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-meta strong { color: #e2e8f0; }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .btn-detail {
+      flex: 1;
+      background: rgba(244, 201, 107, 0.14);
+      border: 1px solid rgba(244, 201, 107, 0.4);
+      color: var(--gold);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .btn-detail:hover { background: var(--gold); color: #0b111e; }
+
+    .btn-gmap {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      transition: background 0.18s;
+    }
+    .btn-gmap:hover { background: rgba(255, 255, 255, 0.18); }
+
+    /* Native Dialog */
+    dialog {
+      margin: auto;
+      width: min(92vw, 640px);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, #162238 0%, #0d1526 100%);
+      color: var(--text-main);
+      border: 1px solid var(--gold);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    dialog::backdrop {
+      background-color: rgba(4, 8, 16, 0.75);
+      backdrop-filter: blur(5px);
+    }
+
+    .dialog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .dialog-close {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .dialog-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 0.94rem;
+    }
+
+    .dialog-list {
+      padding-left: 18px;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .dialog-info-box {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .pitfall-box {
+      background: rgba(251, 113, 133, 0.1);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    /* Custom Map Marker */
+    .route-marker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #0f766e;
+      border: 2px solid #f4c96b;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <header>
+      <div class="title-group">
+        <h1>🚆 台灣 10 大適合高齡長輩的旅行路線</h1>
+        <p>免開車、平緩少階梯、善用敬老卡點數與半價優惠｜參考「599坐火車慢遊台灣」與健康大家談整理</p>
+      </div>
+      <div class="header-controls">
+        <div class="live-badge">
+          <span class="pulse-dot"></span>
+          <span>建議時段：週一至週四 09:00–16:00 離峰慢遊</span>
+        </div>
+        <button type="button" id="tips-btn" class="action-btn">
+          💡 四大黃金提醒＆敬老卡查核
+        </button>
+      </div>
+    </header>
+
+    <!-- 區域快速導覽 -->
+    <section class="routes-bar" aria-label="全台分區慢遊路線">
+      <div class="route-chip" data-region="north">
+        <div class="route-chip-header">
+          <span>♨️ 北部經典慢遊線</span>
+          <span>5 條路線</span>
+        </div>
+        <div class="route-chip-desc">北投泡腳 ➔ 淡水八里渡輪 ➔ 平溪十分 ➔ 礁溪傳藝 ➔ 大溪慈湖</div>
+      </div>
+      <div class="route-chip" data-region="central">
+        <div class="route-chip-header">
+          <span>🌅 中部綠道與湖景</span>
+          <span>2 條路線</span>
+        </div>
+        <div class="route-chip-desc">台中綠空鐵道＋309高美濕地夕陽 ➔ 南投日月潭遊艇慢遊</div>
+      </div>
+      <div class="route-chip" data-region="south">
+        <div class="route-chip-header">
+          <span>⛵ 南部水岸與輕軌</span>
+          <span>2 條路線</span>
+        </div>
+        <div class="route-chip-desc">台南安平＋四草竹筏綠色隧道 ➔ 高雄環狀輕軌＋大港橋＋旗津</div>
+      </div>
+      <div class="route-chip" data-region="east">
+        <div class="route-chip-header">
+          <span>🌾 東部稻浪秘境</span>
+          <span>1 條路線</span>
+        </div>
+        <div class="route-chip-desc">台東池上車站 ➔ 四輪電動篷車遊伯朗大道＋大坡池環湖</div>
+      </div>
+    </section>
+
+    <!-- 篩選與搜尋 -->
+    <div class="toolbar">
+      <div class="filter-pills" role="tablist" aria-label="路線特色篩選">
+        <button class="pill active" data-filter="all">全部路線 (10)</button>
+        <button class="pill" data-filter="north">北部 (5)</button>
+        <button class="pill" data-filter="central">中部 (2)</button>
+        <button class="pill" data-filter="south">南部 (2)</button>
+        <button class="pill" data-filter="east">東部 (1)</button>
+        <button class="pill" data-filter="flat">♿ 全程平緩無障礙</button>
+        <button class="pill" data-filter="hotspring">♨️ 免費泡腳 / 溫泉</button>
+        <button class="pill" data-filter="directCard">💳 敬老卡直接刷</button>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="search-input" placeholder="搜尋北投、十分、高美、日月潭、四草、輕軌..." aria-label="搜尋路線" />
+      </div>
+    </div>
+
+    <!-- 主內容：左地圖、右卡片 -->
+    <div class="main-grid">
+      <aside class="map-panel">
+        <div id="map" aria-label="台灣十大長輩慢遊路線互動地圖"></div>
+        <div class="map-footer">
+          <span id="visited-counter">已收藏想去：0 / 10</span>
+          <button type="button" class="reset-map-btn" id="reset-map-btn">顯示全台 10 條座標</button>
+        </div>
+      </aside>
+
+      <main>
+        <div class="cards-grid" id="cards-container"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 路線詳情 Dialog -->
+  <dialog id="spot-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div>
+        <div id="dialog-badges" class="badges" style="margin-bottom:6px;"></div>
+        <h2 id="dialog-title" style="font-size:1.38rem;">路線名稱</h2>
+        <p id="dialog-theme" style="color:var(--gold);font-weight:600;font-size:0.92rem;"></p>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" aria-label="關閉視窗">✕</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <div class="dialog-info-box" id="dialog-meta"></div>
+      <div>
+        <h3 style="font-size:0.95rem;color:var(--gold);margin-bottom:6px;">🗺️ 慢遊動線與美食亮點</h3>
+        <ul class="dialog-list" id="dialog-bullets"></ul>
+      </div>
+      <div class="pitfall-box">
+        <h3 style="font-size:0.95rem;color:#fda4af;margin-bottom:6px;">⚠️ 避坑與安全提醒</h3>
+        <ul class="dialog-list" id="dialog-pitfalls"></ul>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:6px;">
+        <a id="dialog-gmap" href="#" target="_blank" rel="noopener" class="btn-detail" style="text-align:center;text-decoration:none;">📍 開啟 Google Maps 導航</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 四大黃金提醒＆事實查核 Dialog -->
+  <dialog id="tips-dialog" closedby="any" aria-labelledby="tips-title">
+    <div class="dialog-header">
+      <div>
+        <h2 id="tips-title" style="font-size:1.38rem;color:var(--gold);">💡 長輩免開車出遊：四大黃金提醒＆查核補充</h2>
+        <p style="color:var(--text-muted);font-size:0.88rem;">「腿真的等不了兒女，只要打破日常，去哪裡都是旅行。」</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" aria-label="關閉視窗">✕</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <div class="dialog-info-box">
+        <div><strong>1️⃣ 搞懂三張卡、不慌張：</strong>身分證、健保卡、敬老卡放順手拉鍊袋。捷運/輕軌/台鐵區間車用敬老卡刷卡扣點；對號列車與景點半票出示身分證。公車與輕軌養成「上下車/進出站皆刷卡」避免鎖卡。</div>
+        <div><strong>2️⃣ 善用退休族離峰紅利：</strong>週一至週四出門避人潮，平日住宿常半價。早上 9 點吃完早餐再出發，一天排 1~2 個主景點，下午 4 點前準備返程，絕不摸黑趕路。</div>
+        <div><strong>3️⃣ 背包常備三樣寶物：</strong>錢包外側放手寫緊急聯絡卡（含姓名、電話、過敏史與慢性病）；隨身帶兩天份常備藥；手機充飽 100% 並帶輕便行動電源。</div>
+        <div><strong>4️⃣ 轉變「省小錢苦自己」心態：</strong>大眾運輸已省很多，若膝蓋微痠或太陽曬，直接攔計程車（百餘元照顧膝蓋最划算），口渴就進超商吹冷氣 20 分鐘借廁所。</div>
+      </div>
+      <div class="pitfall-box">
+        <h3 style="font-size:0.95rem;color:#fde68a;margin-bottom:6px;">🔍 敬老卡與票價實務查核提醒</h3>
+        <ul class="dialog-list">
+          <li><strong>台鐵敬老卡刷卡限制：</strong>各縣市點數折抵須「起站或迄站之一位於發卡縣市/生活圈轄內」，且有單趟上限（如雙北/基/宜 150 點、桃園 70 點、中彰 45 點）；太魯閣、普悠瑪、EMU3000 不適用直接刷卡，須持身分證預購半價票。</li>
+          <li><strong>跨縣市旅遊：</strong>持台北卡去中南部搭公車或渡輪，社福點數無法跨區扣點，仍會扣卡片「電子錢包現金餘額」（享法定半價），卡內記得儲值少許現金。</li>
+          <li><strong>四草綠色隧道特殊規定：</strong>30 元黑琵票僅限「80 歲以上」長者及 0–6 歲幼童，65–79 歲長者須購買 200 元全票。</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const SPOTS = [
+      {
+        id: "beitou",
+        num: 1,
+        name: "1. 台北｜北投溫泉文化慢遊",
+        theme: "捷運直達免費硫磺足湯・平緩林蔭大道",
+        region: "north",
+        regionLabel: "北部｜台北",
+        flat: true,
+        hotspring: true,
+        directCard: true,
+        budget: "整趟不到 NT$ 200（含排骨麵與古早味紅茶）",
+        transport: "台北捷運紅線至北投站 → 轉新北投支線（1 站即達，出站無陡坡）",
+        cardTip: "雙北敬老卡可扣每月社福點數，來回幾乎免現金",
+        lat: 25.1376,
+        lng: 121.5034,
+        summary: "出站即達林蔭大道北投公園，順遊木造綠建築北投圖書館與冷氣涼爽、廁所充足的北投溫泉博物館，再到復興公園享受免費純正硫磺泡腳池。",
+        bullets: [
+          "捷運新北投站出站就是平緩鋪面，不用爬山路或陡階梯。",
+          "北投圖書館 → 步行 3 分鐘至北投溫泉博物館吹冷氣、上廁所。",
+          "步行 5 分鐘至復興公園免費泡腳池，泡完到捷運站旁吃熱騰騰排骨麵。"
+        ],
+        pitfalls: [
+          "帶小毛巾，穿可捲至膝蓋以上的寬鬆長褲（勿穿緊身褲）。",
+          "每次泡腳限 15 分鐘即起身休息，飯後勿立即泡腳；起身扶穩石台緩慢動作，防姿勢性低血壓頭暈。"
+        ]
+      },
+      {
+        id: "tamsui",
+        num: 2,
+        name: "2. 新北｜淡水金色水岸 ＋ 八里左岸渡輪",
+        theme: "零階梯無障礙河濱・10 元敬老渡輪",
+        region: "north",
+        regionLabel: "北部｜新北",
+        flat: true,
+        hotspring: false,
+        directCard: true,
+        budget: "渡輪敬老半價約 NT$ 10 + 銅板小吃",
+        transport: "台北捷運紅線直達終點站淡水站（免轉車、不怕坐過站）",
+        cardTip: "捷運與雙北敬老卡適用，渡輪憑身分證/敬老卡購買半價票",
+        lat: 25.1678,
+        lng: 121.4452,
+        summary: "出站向右沿金色水岸步行，全段無階梯、輪椅拐杖好推，每隔數十公尺有看海長椅眺望觀音山；搭 10 分鐘渡輪至八里左岸木棧道吃雙胞胎配自備熱茶。",
+        bullets: [
+          "淡水金色水岸平坦寬闊，累了隨時有樹蔭長椅看海吹風。",
+          "淡水渡船頭搭船 10 分鐘到八里左岸，逛平緩木棧道與老街。",
+          "買現炸雙胞胎與孔雀蛤，坐河岸邊配保溫杯烏龍茶。"
+        ],
+        pitfalls: [
+          "絕不選週六、週日下午人擠人；平日 09:30–10:00 抵達最愜意。",
+          "河口海風強，晴天也要帶輕便防風外套護頸。",
+          "上下渡輪跨跳板務必抓緊扶手，船未停穩前切勿搶先起身。"
+        ]
+      },
+      {
+        id: "pingxi",
+        num: 3,
+        name: "3. 新北｜平溪支線 ＋ 十分瀑布",
+        theme: "懷舊山林小火車・平坦木棧道看瀑布",
+        region: "north",
+        regionLabel: "北部｜新北",
+        flat: true,
+        hotspring: false,
+        directCard: true,
+        budget: "交通＋花生捲冰淇淋不到 NT$ 300",
+        transport: "台北車站搭台鐵區間車至瑞芳站 → 轉平溪支線至十分站",
+        cardTip: "65 歲以上台鐵全車種 5 折；北北桃竹敬老卡可直接刷區間車扣點",
+        lat: 25.0493,
+        lng: 121.7875,
+        summary: "火車沿基隆河谷哐當行駛超懷舊！新北市已將十分瀑布觀景步道整修平坦友善，沿木棧道漫步 15 分鐘即可近距離欣賞雪白瀑布與滿滿負離子。",
+        bullets: [
+          "十分站下車後老街平緩，不必再怕以前陡峭階梯。",
+          "沿木棧道悠閒走 15 分鐘抵達觀景平台，近看十分瀑布。",
+          "回程老街吃一份花生捲冰淇淋，懷舊又省錢。"
+        ],
+        pitfalls: [
+          "平溪線約一小時一班，下車第一件事先用手機拍下月台回程時刻表。",
+          "鐵軌旁碎石路不平，務必穿防滑厚底運動鞋；聽見火車鳴笛立即退至黃線外再多退一步。"
+        ]
+      },
+      {
+        id: "jiaoxi",
+        num: 4,
+        name: "4. 宜蘭｜礁溪溫泉 ＋ 傳統藝術中心",
+        theme: "50 分鐘過雪隧直達・湯圍溝免費泡腳",
+        region: "north",
+        regionLabel: "北部｜宜蘭",
+        flat: true,
+        hotspring: true,
+        directCard: true,
+        budget: "客運敬老半價約 NT$ 50 + 蔥油餅",
+        transport: "台北/市府轉運站搭國道客運直達礁溪（約 50 分鐘），或搭台鐵區間車",
+        cardTip: "國道客運憑身分證買敬老半價票；可轉台灣好行冬山河線至傳藝",
+        lat: 24.8271,
+        lng: 121.7711,
+        summary: "出礁溪轉運站平路走 10 分鐘到湯圍溝免費泡腳、吃外酥內嫩礁溪蔥油餅；體力許可再轉台灣好行直達全區無障礙的宜蘭傳藝中心看歌仔戲。",
+        bullets: [
+          "湯圍溝溫泉公園免費泡腳，比自己開車省下油錢與過路費。",
+          "宜蘭傳藝中心全區平坦無障礙，紅磚老街可遮陽避雨。",
+          "廟埕吹風看免費歌仔戲，或付費搭電動船安靜遊冬山河。"
+        ],
+        pitfalls: [
+          "務必週一至週四出發，避開週五下午至週日晚間雪隧塞車（避免在車上憋尿）。",
+          "溫泉周邊長年潮濕易長青苔，泡腳切勿穿鞋底磨平的涼鞋或拖鞋。"
+        ]
+      },
+      {
+        id: "daxi",
+        num: 5,
+        name: "5. 桃園｜大溪和平老街 ＋ 慈湖",
+        theme: "501 台灣好行直達・巴洛克騎樓遮陽避雨",
+        region: "north",
+        regionLabel: "北部｜桃園",
+        flat: false,
+        hotspring: false,
+        directCard: false,
+        budget: "台灣好行 65 歲以上半票 + 豆花豆干",
+        transport: "桃園高鐵站搭台灣好行 501 大溪快線直達大溪老街口與慈湖",
+        cardTip: "65 歲以上憑身分證買半票；桃園敬老卡可享相關公車優惠",
+        lat: 24.8809,
+        lng: 121.2873,
+        summary: "大溪和平老街擁有寬闊巴洛克牌樓與騎樓，曬不到太陽也淋不到雨；下午續搭 501 進慈湖走平緩林蔭湖畔步道，靜看黑天鵝游水。",
+        bullets: [
+          "大溪老街騎樓相連，遇午後雷陣雨也能從頭逛到尾。",
+          "坐下來吃手工豆花、買熱騰騰現滷豆干、欣賞木雕工藝。",
+          "慈湖無陡峭山路，湖畔步道樹蔭濃密，欣賞黑天鵝心情平靜。"
+        ],
+        pitfalls: [
+          "公車站往大溪老街有幾處緩坡，慢慢走勿急，盡量走騎樓內側。",
+          "501 大溪快線平假日班次不同，進慈湖前先確認回程末班車時間。"
+        ]
+      },
+      {
+        id: "taichung",
+        num: 6,
+        name: "6. 台中｜綠空鐵道 ＋ 高美濕地看夕陽",
+        theme: "電梯直達空中綠道・309 公車直衝 18 號風車",
+        region: "central",
+        regionLabel: "中部｜台中",
+        flat: true,
+        hotspring: false,
+        directCard: true,
+        budget: "第二市場百元小吃 + 公車敬老點數/半價",
+        transport: "台鐵至台中車站步行 5 分鐘達綠空鐵道；14:30 回車站搭 309 觀光公車往高美濕地",
+        cardTip: "中台灣敬老卡搭市區公車扣點數，外縣市享半價",
+        lat: 24.1368,
+        lng: 120.6850,
+        summary: "舊鐵道改建的綠空鐵道有電梯直達、完全無機慢車！散步至帝國製糖廠湖濱公園，中午第二市場吃滷肉飯與蘿蔔糕，下午搭 309 公車到高美濕地木棧道賞夕陽。",
+        bullets: [
+          "綠空鐵道高架步道平緩綠意多，電梯直達超友善。",
+          "第二市場百元出頭享用傳統滷肉飯、現煎蘿蔔糕加半熟蛋。",
+          "309 公車直達海邊 18 號風車，黃昏走寬闊木棧道看火燒雲與招潮蟹。"
+        ],
+        pitfalls: [
+          "高美濕地木棧道漲潮時會封閉保護生態，出發前務必先查當日潮汐開放時間。",
+          "海邊風大，帽子須有防風繩、外套拉鍊拉好；賞完夕陽提早 10 分鐘去站牌排隊。"
+        ]
+      },
+      {
+        id: "sunmoonlake",
+        num: 7,
+        name: "7. 南投｜日月潭水陸慢遊",
+        theme: "6670 台灣好行直達・搭遊艇不傷膝蓋",
+        region: "central",
+        regionLabel: "中部｜南投",
+        flat: false,
+        hotspring: false,
+        directCard: false,
+        budget: "65 歲以上好行半價 / Taiwan PASS 台鐵版敬老優惠",
+        transport: "台中車站(干城站)或台中高鐵站搭台灣好行 6670 日月潭線直達水社／向山",
+        cardTip: "65 歲以上憑身分證買半票；多日遊可參考觀光署 Taiwan PASS 敬老優惠",
+        lat: 23.8659,
+        lng: 120.9102,
+        summary: "免開車也不勉強騎單車環湖！在水社碼頭買船票搭遊艇暢遊水社、玄光寺、伊達邵三大碼頭，再到向山遊客中心旁最平緩的湖畔木棧道散步喝紅玉紅茶。",
+        bullets: [
+          "搭遊艇吹湖風看山景，是最聰明又護膝的日月潭玩法。",
+          "向山遊客中心旁平緩環湖木棧道散步 20 分鐘，配台茶 18 號紅玉紅茶。",
+          "冷氣大巴直達水社/向山，完全不用擔心山路暈車找車位。"
+        ],
+        pitfalls: [
+          "玄光寺碼頭往上買阿婆茶葉蛋有一段又陡又長的階梯，膝蓋開過刀或易痠痛者切勿硬爬，留在碼頭平地吹風請同行親友代買即可。",
+          "搭船選船艙中間最穩的位置，登船前半小時少喝水。"
+        ]
+      },
+      {
+        id: "anping",
+        num: 8,
+        name: "8. 台南｜安平老城 ＋ 四草綠色隧道竹筏",
+        theme: "全程坐著遊台版亞馬遜・現燙溫體牛與豆花",
+        region: "south",
+        regionLabel: "南部｜台南",
+        flat: true,
+        hotspring: false,
+        directCard: false,
+        budget: "四草 65–79 歲全票 NT$ 200（80 歲以上黑琵票 NT$ 30）",
+        transport: "台鐵至台南站 → 轉大台南公車 2 路或台灣好行 99 安平台江線直達",
+        cardTip: "四草綠色隧道僅「80 歲以上」可買 30 元敬老黑琵票，65–79 歲須買 200 元全票",
+        lat: 23.0235,
+        lng: 120.1365,
+        summary: "安平地勢全平，逛老榕盤據的安平樹屋、喝溫體牛肉湯配安平豆花；再到四草搭觀光竹筏，免走路坐著聽導覽員解說紅樹林、招潮蟹與彈塗魚。",
+        bullets: [
+          "安平老城平緩好走，美食密集度全台數一數二。",
+          "四草竹筏全程約 30 分鐘，紅樹林綠蔭遮頂涼爽又長知識。",
+          "廟方提供斗笠遮陽，真正「完全不用走路」的秘境行程。"
+        ],
+        pitfalls: [
+          "務必記住四草敬老票規定：僅 80 歲以上享 30 元黑琵票，65–79 歲為 200 元全票，記得帶身分證以免現場誤會。",
+          "船入樹林時部分樹枝低矮，拍照務必坐穩，切勿興奮站起身以免撞頭或失衡。"
+        ]
+      },
+      {
+        id: "kaohsiung",
+        num: 9,
+        name: "9. 高雄｜環狀輕軌 ＋ 駁二 ＋ 大港橋 ＋ 旗津",
+        theme: "全台最溫柔無障礙城市線・高雄敬老卡免費",
+        region: "south",
+        regionLabel: "南部｜高雄",
+        flat: true,
+        hotspring: false,
+        directCard: true,
+        budget: "高雄卡輕軌免費／鼓山旗津渡輪外縣市半價 NT$ 15",
+        transport: "高雄環狀輕軌串聯美術館龍貓隧道、駁二、大港橋、鼓山輪渡站搭船至旗津",
+        cardTip: "設籍高雄敬老卡搭輕軌完全免費不扣點；外縣市享法定優惠。進出站月台務必都刷卡",
+        lat: 22.6195,
+        lng: 120.2815,
+        summary: "全線成圓的高雄輕軌採低地板與月台齊平零門檻！吹冷氣穿過龍貓隧道，逛平坦駁二特區、15:00 看大港橋水平旋轉，再花 5 分鐘搭渡輪去旗津吃炒蛤蜊配薑汁番茄。",
+        bullets: [
+          "月台與車廂完全齊平，推輪椅或拿拐杖上下車毫無障礙。",
+          "每日 15:00 觀賞純白大港橋水平旋轉開合秀。",
+          "旗津街邊百元炒蛤蜊、古早味薑汁醬油番茄切盤，看大貨輪進出港。"
+        ],
+        pitfalls: [
+          "搭輕軌一定要「進站、出站」月台感應機都刷卡，只刷一次容易鎖卡或扣錯款。",
+          "南台灣冬天中午也很曬，11:30–14:00 躲進駁二冷氣倉庫餐廳休息，15:00 後海風最舒適。"
+        ]
+      },
+      {
+        id: "chishang",
+        num: 10,
+        name: "10. 東部｜台東池上稻浪 ＋ 大坡池電動四輪車",
+        theme: "避開震後修復區最安全首選・平坦如砧板",
+        region: "east",
+        regionLabel: "東部｜台東",
+        flat: true,
+        hotspring: false,
+        directCard: false,
+        budget: "台鐵敬老半價 + 百元池上木片便當",
+        transport: "西部搭台鐵自強號或普悠瑪號直達池上站（65 歲以上 5 折半價）",
+        cardTip: "對號列車不可直接刷敬老卡進站，須提前持身分證至窗口/超商/網路預購半價票",
+        lat: 23.1246,
+        lng: 121.2202,
+        summary: "考量太魯閣仍在修復期，東部最安全平坦且絕美的首選就是台東池上！吃完池上木片便當，租有遮陽棚的四輪電動協力車慢遊伯朗大道與大坡池。",
+        bullets: [
+          "走出散發稻米香的池上車站，全鎮地勢平坦如大砧板。",
+          "租「有遮陽棚的四輪電動協力車」（不逞強騎兩輪），輕轉油門吹中央山脈涼風。",
+          "漫步鏡面般的大坡池環湖步道，雙膝零負擔、隨手拍都是明信片。"
+        ],
+        pitfalls: [
+          "台鐵對號列車不能直接刷敬老卡，且東部班距長，務必連同回程票提前買好。",
+          "租四輪電動車前先請老闆教會煞車、轉彎與減速；鄉間小路無護欄，慢開勿超車。"
+        ]
+      }
+    ];
+
+    const visitedIds = new Set(JSON.parse(localStorage.getItem("senior_travel_visited_2026") || "[]"));
+    let currentFilter = "all";
+    let currentRegionChip = null;
+    let searchQuery = "";
+
+    // Initialize Leaflet Map with NLSC Default + 4 Standard Layers
+    const nlscLayer = L.tileLayer("https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}", {
+      maxZoom: 19,
+      attribution: "© 國土測繪圖資服務雲 (NLSC)"
+    });
+    const osmLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap"
+    });
+    const satelliteLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 19,
+      attribution: "Tiles &copy; Esri"
+    });
+    const topoLayer = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
+      maxZoom: 17,
+      attribution: "Map data: &copy; OpenTopoMap"
+    });
+
+    const map = L.map("map", {
+      center: [23.85, 120.95],
+      zoom: 7,
+      layers: [nlscLayer]
+    });
+
+    const baseMaps = {
+      "🇹🇼 台灣通用電子地圖": nlscLayer,
+      "🗺️ OpenStreetMap": osmLayer,
+      "🛰️ 高解析衛星空拍圖": satelliteLayer,
+      "⛰️ 健行等高線地形圖": topoLayer
+    };
+    L.control.layers(baseMaps, null, { position: "topright" }).addTo(map);
+
+    const markersById = {};
+
+    function createMarkerIcon(num) {
+      return L.divIcon({
+        className: "",
+        html: `<div class="route-marker">${num}</div>`,
+        iconSize: [34, 34],
+        iconAnchor: [17, 17]
+      });
+    }
+
+    SPOTS.forEach((spot) => {
+      const marker = L.marker([spot.lat, spot.lng], { icon: createMarkerIcon(spot.num) }).addTo(map);
+      marker.bindPopup(`
+        <div style="color:#0f172a;font-family:sans-serif;min-width:190px;">
+          <strong style="font-size:14px;">${spot.name}</strong><br/>
+          <span style="color:#b45309;font-size:12px;font-weight:600;">${spot.theme}</span><br/>
+          <span style="font-size:12px;color:#475569;">🚆 ${spot.transport}</span>
+        </div>
+      `);
+      marker.on("click", () => highlightCard(spot.id));
+      markersById[spot.id] = marker;
+    });
+
+    function highlightCard(id) {
+      document.querySelectorAll(".spot-card").forEach((el) => el.classList.remove("highlighted"));
+      const card = document.querySelector(`.spot-card[data-id="${id}"]`);
+      if (card) {
+        card.classList.add("highlighted");
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function getFilteredSpots() {
+      return SPOTS.filter((s) => {
+        if (currentRegionChip && s.region !== currentRegionChip) return false;
+        if (["north", "central", "south", "east"].includes(currentFilter) && s.region !== currentFilter) return false;
+        if (currentFilter === "flat" && !s.flat) return false;
+        if (currentFilter === "hotspring" && !s.hotspring) return false;
+        if (currentFilter === "directCard" && !s.directCard) return false;
+
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          const text = `${s.name} ${s.theme} ${s.summary} ${s.transport} ${s.regionLabel}`.toLowerCase();
+          if (!text.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function updateVisitedCount() {
+      document.getElementById("visited-counter").textContent = `已收藏想去：${visitedIds.size} / ${SPOTS.length}`;
+    }
+
+    function renderCards() {
+      const container = document.getElementById("cards-container");
+      const list = getFilteredSpots();
+
+      container.innerHTML = list.map((spot) => {
+        const isVisited = visitedIds.has(spot.id);
+        const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${spot.lat},${spot.lng}`;
+        return `
+          <article class="spot-card" data-id="${spot.id}" style="view-transition-name: card-${spot.id}">
+            <div>
+              <div class="card-top">
+                <div class="badges">
+                  <span class="badge badge-region">${spot.regionLabel}</span>
+                  ${spot.flat ? '<span class="badge badge-flat">♿ 平緩無障礙</span>' : ''}
+                  ${spot.hotspring ? '<span class="badge badge-hotspring">♨️ 泡腳溫泉</span>' : ''}
+                  ${spot.directCard ? '<span class="badge badge-card">💳 可刷敬老卡</span>' : ''}
+                </div>
+                <button type="button" class="check-btn ${isVisited ? 'visited' : ''}" data-check="${spot.id}" title="標記想去／已去">
+                  ✓
+                </button>
+              </div>
+              <h2 class="card-title">${spot.name}</h2>
+              <div class="card-theme">${spot.theme}</div>
+              <p class="card-highlights" style="margin-top:8px;">${spot.summary}</p>
+            </div>
+
+            <div>
+              <div class="card-meta">
+                <div><strong>🚆 交通：</strong>${spot.transport}</div>
+                <div><strong>💰 預算：</strong>${spot.budget}</div>
+              </div>
+              <div class="card-actions" style="margin-top:10px;">
+                <button type="button" class="btn-detail" data-detail="${spot.id}">查看動線與避坑</button>
+                <a href="${gmapUrl}" target="_blank" rel="noopener" class="btn-gmap" onclick="event.stopPropagation()">導航 ↗</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      const group = [];
+      SPOTS.forEach((s) => {
+        const marker = markersById[s.id];
+        if (list.some((item) => item.id === s.id)) {
+          if (!map.hasLayer(marker)) marker.addTo(map);
+          group.push([s.lat, s.lng]);
+        } else {
+          if (map.hasLayer(marker)) map.removeLayer(marker);
+        }
+      });
+
+      if (group.length > 0 && (currentFilter !== "all" || currentRegionChip || searchQuery)) {
+        map.fitBounds(group, { padding: [45, 45], maxZoom: 12 });
+      }
+      updateVisitedCount();
+    }
+
+    function updateCardsWithTransition() {
+      if (document.startViewTransition) {
+        document.startViewTransition(() => renderCards());
+      } else {
+        renderCards();
+      }
+    }
+
+    // Card Clicks
+    document.getElementById("cards-container").addEventListener("click", (e) => {
+      const checkBtn = e.target.closest("[data-check]");
+      if (checkBtn) {
+        e.stopPropagation();
+        const id = checkBtn.dataset.check;
+        if (visitedIds.has(id)) visitedIds.delete(id);
+        else visitedIds.add(id);
+        localStorage.setItem("senior_travel_visited_2026", JSON.stringify([...visitedIds]));
+        checkBtn.classList.toggle("visited");
+        updateVisitedCount();
+        return;
+      }
+
+      const detailBtn = e.target.closest("[data-detail]");
+      const card = e.target.closest(".spot-card");
+      if (detailBtn) {
+        e.stopPropagation();
+        openSpotDialog(detailBtn.dataset.detail);
+        return;
+      }
+      if (card) {
+        const id = card.dataset.id;
+        const spot = SPOTS.find((s) => s.id === id);
+        if (spot) {
+          map.setView([spot.lat, spot.lng], 13, { animate: true });
+          markersById[id].openPopup();
+          highlightCard(id);
+        }
+      }
+    });
+
+    function openSpotDialog(id) {
+      const spot = SPOTS.find((s) => s.id === id);
+      if (!spot) return;
+
+      document.getElementById("dialog-badges").innerHTML = `
+        <span class="badge badge-region">${spot.regionLabel}</span>
+        ${spot.flat ? '<span class="badge badge-flat">♿ 平緩無障礙</span>' : ''}
+        ${spot.hotspring ? '<span class="badge badge-hotspring">♨️ 泡腳溫泉</span>' : ''}
+        ${spot.directCard ? '<span class="badge badge-card">💳 可刷敬老卡</span>' : ''}
+      `;
+      document.getElementById("dialog-title").textContent = spot.name;
+      document.getElementById("dialog-theme").textContent = spot.theme;
+      document.getElementById("dialog-meta").innerHTML = `
+        <div><strong>🚆 交通接駁：</strong>${spot.transport}</div>
+        <div><strong>💳 敬老卡優惠：</strong>${spot.cardTip}</div>
+        <div><strong>💰 預算參考：</strong>${spot.budget}</div>
+      `;
+      document.getElementById("dialog-bullets").innerHTML = spot.bullets.map((b) => `<li>${b}</li>`).join("");
+      document.getElementById("dialog-pitfalls").innerHTML = spot.pitfalls.map((p) => `<li>${p}</li>`).join("");
+      document.getElementById("dialog-gmap").href = `https://www.google.com/maps/search/?api=1&query=${spot.lat},${spot.lng}`;
+
+      document.getElementById("spot-dialog").showModal();
+    }
+
+    // Filter Pills
+    document.querySelectorAll(".pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentFilter = pill.dataset.filter;
+        currentRegionChip = null;
+        document.querySelectorAll(".route-chip").forEach((c) => c.classList.remove("active"));
+        updateCardsWithTransition();
+      });
+    });
+
+    // Region Quick Chips
+    document.querySelectorAll(".route-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const r = chip.dataset.region;
+        if (currentRegionChip === r) {
+          currentRegionChip = null;
+          chip.classList.remove("active");
+        } else {
+          currentRegionChip = r;
+          document.querySelectorAll(".route-chip").forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+        }
+        updateCardsWithTransition();
+      });
+    });
+
+    // Search
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim();
+      updateCardsWithTransition();
+    });
+
+    // Reset Map
+    document.getElementById("reset-map-btn").addEventListener("click", () => {
+      currentFilter = "all";
+      currentRegionChip = null;
+      searchQuery = "";
+      document.getElementById("search-input").value = "";
+      document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
+      document.querySelector('.pill[data-filter="all"]').classList.add("active");
+      document.querySelectorAll(".route-chip").forEach((c) => c.classList.remove("active"));
+      updateCardsWithTransition();
+      map.setView([23.85, 120.95], 7, { animate: true });
+    });
+
+    // Tips Dialog
+    document.getElementById("tips-btn").addEventListener("click", () => {
+      document.getElementById("tips-dialog").showModal();
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>
