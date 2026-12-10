@@ -6,17 +6,18 @@
   <title>2026/12/12 南門夫婦團契｜新竹峨眉旅遊點名與聯絡表</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f6f7f9;
       --card: #ffffff;
-      --primary: #1d4ed8;
-      --primary-light: #eff6ff;
+      --primary: #1a4b84;
+      --primary-hover: #143b69;
+      --primary-light: #eef4fb;
       --success: #15803d;
-      --success-bg: #dcfce7;
+      --success-bg: #ecfdf5;
       --success-border: #86efac;
       --warning: #b45309;
-      --warning-bg: #fef3c7;
+      --warning-bg: #fffbeb;
       --danger: #b91c1c;
-      --text: #1e293b;
+      --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
       --radius: 14px;
@@ -24,36 +25,62 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 84px;
+      padding-bottom: 92px;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
     }
+    .icon-svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .icon-svg.sm { width: 14px; height: 14px; }
     header {
-      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      background: linear-gradient(135deg, #0f2942, #1a4b84);
       color: #fff;
-      padding: 14px 16px 12px;
+      padding: 12px 16px;
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.14);
     }
     .header-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+    }
+    .header-title-wrap {
+      min-width: 0;
     }
     h1 {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: clamp(0.96rem, 2.5vw, 1.15rem);
       font-weight: 700;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .subtitle {
-      font-size: 0.76rem;
-      opacity: 0.9;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.82);
       margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .header-actions {
       display: flex;
@@ -61,19 +88,23 @@
       flex-shrink: 0;
     }
     .btn-header {
-      background: rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.14);
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.35);
-      border-radius: 8px;
-      padding: 6px 9px;
-      font-size: 0.78rem;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 10px;
+      padding: 0 11px;
+      min-height: 44px;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease;
     }
+    .btn-header:hover { background: rgba(255,255,255,0.22); }
     .btn-header:active { background: rgba(255,255,255,0.3); }
 
     /* 景點分頁列 */
@@ -82,7 +113,7 @@
       align-items: center;
       gap: 8px;
       overflow-x: auto;
-      padding: 11px 14px 9px;
+      padding: 10px 14px;
       background: #fff;
       border-bottom: 1px solid var(--border);
       scrollbar-width: none;
@@ -93,7 +124,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 12px;
+      min-height: 44px;
+      padding: 0 14px;
       border-radius: 999px;
       border: 1.5px solid var(--border);
       background: #f8fafc;
@@ -101,27 +133,28 @@
       font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.15s ease;
     }
     .spot-tab.active {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
-      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+      box-shadow: 0 2px 8px rgba(26, 75, 132, 0.24);
     }
     .spot-badge {
       font-size: 0.72rem;
-      padding: 1px 6px;
+      padding: 2px 7px;
       border-radius: 999px;
-      background: rgba(0,0,0,0.08);
+      background: rgba(15,23,42,0.07);
     }
     .spot-tab.active .spot-badge {
-      background: rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.22);
       color: #fff;
     }
     .spot-add {
       flex: 0 0 auto;
-      padding: 8px 12px;
+      min-height: 44px;
+      padding: 0 14px;
       border-radius: 999px;
       border: 1.5px dashed #94a3b8;
       background: transparent;
@@ -129,10 +162,12 @@
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
     }
 
     .container {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
       padding: 12px 14px;
     }
@@ -140,55 +175,68 @@
     /* 行程聯絡人快速撥號卡 */
     .contacts-card {
       background: #fff;
-      border: 1px solid #bfdbfe;
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 10px 12px;
+      padding: 8px 12px;
       margin-bottom: 12px;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
     .contacts-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
+      min-height: 44px;
       font-size: 0.9rem;
       font-weight: 700;
-      color: #1e3a8a;
+      color: var(--primary);
+      gap: 8px;
+    }
+    .contacts-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .contacts-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 8px;
-      margin-top: 9px;
+      margin-top: 6px;
+      padding-bottom: 4px;
     }
     .contact-chip {
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 10px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
     .contact-role {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: var(--muted);
       font-weight: 600;
     }
     .contact-name {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--text);
     }
     .contact-tel {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-size: 0.84rem;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 10px;
+      margin-top: 2px;
+      border-radius: 8px;
+      background: var(--primary-light);
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--primary);
       text-decoration: none;
-      margin-top: 2px;
+      width: fit-content;
     }
 
     /* 統計儀表板 */
@@ -196,30 +244,36 @@
       background: var(--card);
       border-radius: var(--radius);
       padding: 14px;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
       border: 1px solid var(--border);
       margin-bottom: 12px;
     }
     .spot-title-row {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 6px;
+      align-items: center;
+      margin-bottom: 8px;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .spot-current-name {
       font-size: 1.06rem;
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex-wrap: wrap;
     }
+    .spot-pin {
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+    }
     .spot-time-tag {
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       background: #e0f2fe;
       color: #0369a1;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 6px;
       font-weight: 700;
     }
@@ -227,41 +281,57 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-size: 0.82rem;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
       color: var(--muted);
       background: #f8fafc;
-      padding: 7px 10px;
-      border-radius: 8px;
-      line-height: 1.4;
+      padding: 8px 10px;
+      border-radius: 10px;
+      line-height: 1.45;
     }
     .map-btn {
       flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 44px;
+      padding: 0 12px;
       text-decoration: none;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--primary);
       background: var(--primary-light);
-      padding: 4px 8px;
-      border-radius: 6px;
+      border-radius: 8px;
       border: 1px solid #bfdbfe;
     }
     .spot-actions {
       display: flex;
-      gap: 5px;
+      gap: 6px;
       flex-shrink: 0;
     }
     .btn-mini {
-      padding: 4px 8px;
-      font-size: 0.75rem;
-      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 44px;
+      padding: 0 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: #f8fafc;
       color: var(--text);
       cursor: pointer;
     }
-    .btn-mini.danger { color: var(--danger); border-color: #fecaca; background: #fef2f2; }
+    .btn-mini.danger {
+      min-width: 44px;
+      padding: 0 10px;
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -270,15 +340,15 @@
     }
     .stat-box {
       text-align: center;
-      padding: 8px 4px;
+      padding: 9px 4px;
       border-radius: 10px;
       background: #f8fafc;
       border: 1px solid var(--border);
     }
     .stat-box.ok { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
     .stat-box.miss { background: var(--warning-bg); border-color: #fcd34d; color: var(--warning); }
-    .stat-num { font-size: 1.35rem; font-weight: 800; line-height: 1.1; }
-    .stat-label { font-size: 0.75rem; font-weight: 600; margin-top: 2px; }
+    .stat-num { font-size: 1.38rem; font-weight: 800; line-height: 1.15; }
+    .stat-label { font-size: 0.76rem; font-weight: 600; margin-top: 2px; }
     .progress-wrap {
       width: 100%;
       height: 8px;
@@ -300,45 +370,62 @@
       gap: 8px;
       margin-bottom: 12px;
     }
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--muted);
+      pointer-events: none;
+      display: inline-flex;
+    }
     .search-box {
       width: 100%;
-      padding: 10px 14px;
-      border-radius: 10px;
+      min-height: 46px;
+      padding: 10px 14px 10px 40px;
+      border-radius: 11px;
       border: 1.5px solid var(--border);
       font-size: 0.95rem;
       background: #fff;
       outline: none;
+      color: var(--text);
     }
     .search-box:focus { border-color: var(--primary); }
     .filter-row {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
     }
-    .filter-pills { display: flex; gap: 6px; }
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
     .pill {
-      padding: 7px 12px;
+      min-height: 44px;
+      padding: 0 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #fff;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       color: var(--muted);
+      display: inline-flex;
+      align-items: center;
     }
     .pill.active {
-      background: #1e293b;
+      background: #0f172a;
       color: #fff;
-      border-color: #1e293b;
+      border-color: #0f172a;
     }
 
     /* 團員卡片列表 */
     .member-list {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 9px;
+      gap: 10px;
     }
     @media (min-width: 640px) {
       .member-list { grid-template-columns: repeat(2, 1fr); }
@@ -352,7 +439,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      transition: all 0.15s;
+      transition: all 0.15s ease;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
     .member-card.checked {
@@ -367,7 +454,7 @@
       display: flex;
       align-items: center;
       gap: 7px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .member-no {
       display: inline-flex;
@@ -393,20 +480,21 @@
     }
     .phones {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
+      flex-wrap: wrap;
+      gap: 6px;
     }
     .phone-link {
       display: inline-flex;
       align-items: center;
       gap: 5px;
       text-decoration: none;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--primary);
       background: var(--primary-light);
-      padding: 4px 9px;
-      border-radius: 7px;
+      min-height: 44px;
+      padding: 0 11px;
+      border-radius: 8px;
       width: fit-content;
     }
     .phone-link.tel {
@@ -415,34 +503,37 @@
       font-weight: 500;
     }
     .no-phone {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
     }
 
     /* 點名大按鈕 */
     .check-btn {
       flex: 0 0 auto;
-      min-width: 78px;
-      height: 48px;
+      min-width: 82px;
+      min-height: 50px;
       border-radius: 11px;
       border: 1.5px solid #cbd5e1;
       background: #fff;
-      color: #475569;
+      color: #334155;
       font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      transition: all 0.12s;
+      gap: 5px;
+      transition: all 0.12s ease;
     }
     .check-btn:active { transform: scale(0.96); }
     .member-card.checked .check-btn {
       background: #16a34a;
       border-color: #16a34a;
       color: #fff;
-      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3);
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.28);
     }
 
     /* 底部工具列 */
@@ -451,7 +542,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255,255,255,0.95);
+      background: rgba(255,255,255,0.96);
       backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
       padding: 10px 14px;
@@ -463,7 +554,8 @@
     .btn-bottom {
       flex: 1;
       max-width: 240px;
-      padding: 10px 12px;
+      min-height: 46px;
+      padding: 0 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #f8fafc;
@@ -471,6 +563,10 @@
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
     .btn-bottom.primary {
       background: var(--primary);
@@ -479,12 +575,12 @@
     }
     .toast {
       position: fixed;
-      bottom: 72px;
+      bottom: 76px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 0.92);
       color: #fff;
-      padding: 9px 16px;
+      padding: 10px 18px;
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 600;
@@ -499,13 +595,22 @@
 <body>
   <header>
     <div class="header-top">
-      <div>
-        <h1>🚌 12/12 新竹峨眉一日遊點名</h1>
-        <div class="subtitle">南門夫婦團契 · 保險名單共 36 位（單機版）</div>
+      <div class="header-title-wrap">
+        <h1>
+          <svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M4 16v3m16-3v3M3 10h18M7 19h2m6 0h2"/></svg>
+          12/12 新竹峨眉點名
+        </h1>
+        <div class="subtitle">南門夫婦團契 · 36 位團員（單機版）</div>
       </div>
       <div class="header-actions">
-        <a class="btn-header" href="https://fun.jktai123.com/antigravity/nanmen_emei_trip.html" target="_blank">🗺️ 行程表</a>
-        <button class="btn-header" onclick="copyReport()">📋 回報</button>
+        <a class="btn-header" href="https://fun.jktai123.com/antigravity/nanmen_emei_trip.html" target="_blank">
+          <svg class="icon-svg sm" viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+          行程表
+        </a>
+        <button class="btn-header" onclick="copyReport()">
+          <svg class="icon-svg sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          回報
+        </button>
       </div>
     </div>
   </header>
@@ -515,22 +620,25 @@
   <div class="container">
     <div class="contacts-card">
       <div class="contacts-header" onclick="toggleContacts()">
-        <span>📞 行程緊急與業務聯絡人（點擊撥號）</span>
+        <span class="contacts-title">
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          行程緊急與業務聯絡人（點擊撥號）
+        </span>
         <span id="contactsToggleIcon">▾</span>
       </div>
       <div class="contacts-grid" id="contactsGrid">
         <div class="contact-chip">
             <span class="contact-role">團契聯絡人</span>
             <span class="contact-name">胡忠一先生</span>
-            <a class="contact-tel" href="tel:0953866789">📱 0953-866789</a>
+            <a class="contact-tel" href="tel:0953866789"><svg class="icon-svg sm" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>0953-866789</a>
           </div><div class="contact-chip">
             <span class="contact-role">小巴接駁 / 好景莊</span>
             <span class="contact-name">張為欽</span>
-            <a class="contact-tel" href="tel:0910858927">📱 0910-858927</a>
+            <a class="contact-tel" href="tel:0910858927"><svg class="icon-svg sm" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>0910-858927</a>
           </div><div class="contact-chip">
             <span class="contact-role">峨眉湖在地地陪</span>
             <span class="contact-name">曾祥紘</span>
-            <a class="contact-tel" href="tel:0988966980">📱 0988-966980</a>
+            <a class="contact-tel" href="tel:0988966980"><svg class="icon-svg sm" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>0988-966980</a>
           </div><div class="contact-chip">
             <span class="contact-role">歇心茶樓窗口</span>
             <span class="contact-name">張小姐 (4桌合菜)</span>
@@ -542,17 +650,26 @@
     <div class="stats-card">
       <div class="spot-title-row">
         <div class="spot-current-name">
-          <span>📍 <span id="currentSpotTitle"></span></span>
+          <span class="spot-pin"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <span id="currentSpotTitle"></span>
           <span class="spot-time-tag" id="currentSpotTime"></span>
         </div>
         <div class="spot-actions">
-          <button class="btn-mini" onclick="renameCurrentSpot()">✏️ 改名</button>
-          <button class="btn-mini danger" onclick="deleteCurrentSpot()">🗑️</button>
+          <button class="btn-mini" onclick="renameCurrentSpot()">
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            改名
+          </button>
+          <button class="btn-mini danger" aria-label="刪除站點" onclick="deleteCurrentSpot()">
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </button>
         </div>
       </div>
       <div class="spot-note-row" id="spotNoteRow">
         <span id="currentSpotNote"></span>
-        <a class="map-btn" id="currentSpotMap" href="#" target="_blank">📍 導航</a>
+        <a class="map-btn" id="currentSpotMap" href="#" target="_blank">
+          <svg class="icon-svg sm" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          導航
+        </a>
       </div>
       <div class="stats-grid">
         <div class="stat-box">
@@ -572,7 +689,10 @@
     </div>
 
     <div class="controls">
-      <input type="search" class="search-box" id="searchInput" placeholder="🔍 搜尋姓名、編號或電話..." oninput="renderMembers()" />
+      <div class="search-wrap">
+        <span class="search-icon"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        <input type="search" class="search-box" id="searchInput" placeholder="搜尋姓名、編號或電話..." oninput="renderMembers()" />
+      </div>
       <div class="filter-row">
         <div class="filter-pills">
           <button class="pill active" data-filter="all" onclick="setFilter('all')">全部</button>
@@ -587,8 +707,14 @@
   </div>
 
   <div class="bottom-bar">
-    <button class="btn-bottom" onclick="checkAllCurrent()">✅ 本站全選已到</button>
-    <button class="btn-bottom primary" onclick="copyReport()">📤 複製未到/點名報告</button>
+    <button class="btn-bottom" onclick="checkAllCurrent()">
+      <svg class="icon-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      本站全選已到
+    </button>
+    <button class="btn-bottom primary" onclick="copyReport()">
+      <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+      複製未到/點名報告
+    </button>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -897,6 +1023,13 @@
       icon.textContent = hidden ? "▾" : "▸";
     }
 
+    function initContactsResponsive() {
+      if (window.innerWidth < 640) {
+        document.getElementById("contactsGrid").style.display = "none";
+        document.getElementById("contactsToggleIcon").textContent = "▸";
+      }
+    }
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
@@ -924,7 +1057,8 @@
         btn.onclick = () => {
           state.activeSpotId = spot.id;
           saveState();
-          renderAll();
+          initContactsResponsive();
+    renderAll();
         };
         bar.appendChild(btn);
       });
@@ -949,7 +1083,8 @@
       });
       state.activeSpotId = id;
       saveState();
-      renderAll();
+      initContactsResponsive();
+    renderAll();
       showToast("已新增景點：" + name.trim());
     }
 
@@ -959,7 +1094,8 @@
       if (!name || !name.trim()) return;
       spot.name = name.trim();
       saveState();
-      renderAll();
+      initContactsResponsive();
+    renderAll();
       showToast("已更新名稱");
     }
 
@@ -974,7 +1110,8 @@
       delete state.checks[spot.id];
       state.activeSpotId = state.spots[0].id;
       saveState();
-      renderAll();
+      initContactsResponsive();
+    renderAll();
       showToast("已刪除景點");
     }
 
@@ -985,7 +1122,8 @@
       else set.add(no);
       state.checks[spotId] = Array.from(set);
       saveState();
-      renderAll();
+      initContactsResponsive();
+    renderAll();
     }
 
     function resetCurrentSpot() {
@@ -993,7 +1131,8 @@
       if (!confirm(`確定要清除「${spot.name}」的所有已到紀錄嗎？`)) return;
       state.checks[spot.id] = [];
       saveState();
-      renderAll();
+      initContactsResponsive();
+    renderAll();
       showToast("已重置「" + spot.name + "」");
     }
 
@@ -1002,7 +1141,8 @@
       if (!confirm(`確定將「${spot.name}」全部 ${MEMBERS.length} 人設為已到嗎？`)) return;
       state.checks[spot.id] = MEMBERS.map(m => m.no);
       saveState();
-      renderAll();
+      initContactsResponsive();
+    renderAll();
       showToast("已全部標記為已到");
     }
 
@@ -1036,7 +1176,7 @@
         const mapEl = document.getElementById("currentSpotMap");
         if (spot.mapUrl) {
           mapEl.href = spot.mapUrl;
-          mapEl.style.display = "inline-block";
+          mapEl.style.display = "inline-flex";
         } else {
           mapEl.style.display = "none";
         }
@@ -1081,14 +1221,16 @@
         card.className = "member-card" + (isChecked ? " checked" : "");
 
         let phonesHtml = "";
+        const svgMobile = `<svg class="icon-svg sm" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`;
+        const svgTel = `<svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`;
         if (m.mobile) {
           const cleanM = m.mobile.replace(/[^0-9+]/g, "");
-          phonesHtml += `<a class="phone-link" href="tel:${cleanM}">📱 ${escapeHtml(m.mobile)}</a>`;
+          phonesHtml += `<a class="phone-link" href="tel:${cleanM}">${svgMobile}${escapeHtml(m.mobile)}</a>`;
         }
         if (m.tel) {
           const cleanT = m.tel.replace(/[^0-9+]/g, "");
           const telDial = cleanT.length <= 8 ? "02" + cleanT : cleanT;
-          phonesHtml += `<a class="phone-link tel" href="tel:${telDial}">☎️ ${escapeHtml(m.tel)}</a>`;
+          phonesHtml += `<a class="phone-link tel" href="tel:${telDial}">${svgTel}${escapeHtml(m.tel)}</a>`;
         }
         if (!m.mobile && !m.tel) {
           phonesHtml = `<span class="no-phone">未留聯絡電話</span>`;
@@ -1141,6 +1283,7 @@
       renderMembers();
     }
 
+    initContactsResponsive();
     renderAll();
   </script>
 </body>
