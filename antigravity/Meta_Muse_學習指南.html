@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta Muse 學習指南｜Prompt Alchemist 實戰手冊</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --border: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --code-bg: #0b1120;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(circle at top right, #1e1b4b 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+      line-height: 1.25;
+      background: linear-gradient(90deg, #f8fafc, #7dd3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem 1.6rem;
+      margin-bottom: 1.4rem;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .card h2 {
+      margin: 0 0 0.9rem;
+      font-size: 1.2rem;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card h3 {
+      margin: 1.2rem 0 0.5rem;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    .summary-box {
+      border-left: 4px solid var(--accent);
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.1), rgba(30, 41, 59, 0.8));
+    }
+
+    ul, ol {
+      margin: 0.4rem 0;
+      padding-left: 1.35rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    strong {
+      color: #f8fafc;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 0.15rem 0.4rem;
+      border-radius: 6px;
+      color: #7dd3fc;
+      border: 1px solid rgba(51, 65, 85, 0.7);
+    }
+
+    .code-wrap {
+      position: relative;
+      margin: 0.7rem 0 1rem;
+    }
+
+    pre {
+      margin: 0;
+      padding: 1.1rem 1.2rem;
+      padding-top: 2.5rem;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.55rem;
+      right: 0.65rem;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.3rem 0.7rem;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .copy-btn.copied {
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 0.6rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--accent);
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.55);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .steps {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .step-item {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+
+    .step-title {
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0f172a;
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .pill-bad {
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .pill-good {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Prompt Alchemist × Meta Muse</span>
+      <h1>Meta Muse 上手學習指南</h1>
+      <p class="subtitle">2026-12-10｜個人 AI 代理人實戰路徑、指令煉金模板與安全邊界設定</p>
+    </header>
+
+    <section class="card summary-box">
+      <h2>📌 重點摘要</h2>
+      <ul>
+        <li><strong>對象確認</strong>：2026 年主流的 <strong>Muse</strong> 指的是 Meta 推出的個人 AI 代理人 <strong>Muse from Meta</strong>（台灣已於 iOS / Android 正式上線，搭載雲端虛擬機 <code>Muse Secure VM</code>，可在背景執行多步驟任務）。</li>
+        <li><strong>實測邊界說明</strong>：AI 顧問無法在外部替你登入個人帳號實際操作 App，但已核對官方公開機制（<code>SOUL.md</code>、<code>MEMORY.md</code>、主/副聊天室、授權確認卡），整理出最穩妥的 4 步上手路線。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔍 1. 指令診斷（原始需求拆解）</h2>
+      <p>原始指令：<em>「如何學習Muse 你比較行，您先玩玩看，再來教我」</em></p>
+      <ul>
+        <li><strong>目標對象不明</strong>：「Muse」可能指 Meta Muse（AI Agent）、已停更的 Adobe Muse 或其他設計/音樂工具。</li>
+        <li><strong>缺乏情境與程度</strong>：未說明應用場景（日常雜務、社群排程或自動化研究）與現有基礎。</li>
+        <li><strong>交辦成果未定</strong>：「先玩玩看再教我」未定義教學輸出格式（步驟清單、避坑指南或可直接套用的指令範例）。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>⚗️ 2. 優化版指令（可直接複製使用）</h2>
+
+      <h3>A. 請研究型 AI 為你客製 Muse 學習計畫</h3>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">複製指令</button>
+        <pre>請幫我規劃一套「Meta Muse（Meta 個人 AI 代理人）」的新手實戰學習指南：
+- 【目標與情境】：我已經熟悉一般 AI 對話工具，現在想把「日常比價、信箱整理、行程追蹤」交給 Muse 處理，請以台灣已上線版本為準。
+- 【交付格式】：
+  1. 核心差異（Muse 與一般聊天 AI 差在哪）。
+  2. 4 步驟上手路徑（從註冊、調教 SOUL.md 到指派第一個背景任務）。
+  3. 3 個可直接複製貼上的新手安全指令範例（含授權邊界提醒）。
+- 【限制】：只依據官方已公開功能說明，不臆測未支援的外部整合。</pre>
+      </div>
+
+      <h3>B. 進階附贈：裝好 Muse 後，用來「指揮 Muse 幹活」的安全任務模板</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0;">Muse 本身就是會動手操作的 AI Agent，對它下指令最重要的是「限定來源＋禁止未授權結帳/發訊」。</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">複製指令</button>
+        <pre>請執行以下單次背景任務：
+- 【目標與來源】：幫我查詢 [特定商品/餐廳/資訊]，僅查閱 [指定平台如 momo / Klook / 官網]。
+- 【交付格式】：整理成 5 點比較表（含價格、評價重點、來源連結）。
+- 【禁止操作】：僅限蒐集與比對，嚴禁自動結帳、訂位、寄信或填入信用卡資料；需要我做決定時請發送授權卡通知我。</pre>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>⚖️ 3. Meta Muse 與一般聊天 AI 差在哪？</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>維度</th>
+              <th>一般聊天 AI（ChatGPT / Gemini 對話）</th>
+              <th>Meta Muse（個人 AI 代理人）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>運作方式</strong></td>
+              <td>問答回合制，視窗關掉就停止</td>
+              <td>擁有專屬雲端電腦（<strong>Muse Secure VM</strong>），關掉 App 照樣在背景跑任務</td>
+            </tr>
+            <tr>
+              <td><strong>行動能力</strong></td>
+              <td>主要產出文字、程式碼與分析</td>
+              <td>可自主開瀏覽器查資料、填表單、串接生活服務（台灣支援 momo、Klook、長榮等生態合作）</td>
+            </tr>
+            <tr>
+              <td><strong>記憶與人格</strong></td>
+              <td>對話紀錄或單一記憶庫</td>
+              <td>結構化設定檔：<code>SOUL.md</code>（個性語氣）、<code>USER.md</code>（個人背景）、<code>MEMORY.md</code>（長期偏好）</td>
+            </tr>
+            <tr>
+              <td><strong>安全煞車</strong></td>
+              <td>無外部寫入風險</td>
+              <td>涉及<strong>付款、寄信、發布</strong>等關鍵動作前，會跳出「互動授權卡」等你點頭才執行</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🧭 4. 4 步驟實戰學習路徑</h2>
+      <div class="steps">
+        <div class="step-item">
+          <div class="step-title"><span class="step-num">1</span>下載與隱私設定</div>
+          <p>到台灣 App Store / Google Play 搜尋下載 <strong>「Muse from Meta」</strong>（亦支援網頁版 <code>muse.ai</code>、Mac 版與 WhatsApp）。註冊後先進入設定檢查隱私權限，決定是否關閉「提供數據給模型訓練」。</p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-title"><span class="step-num">2</span>先寫好它的靈魂檔（<code>SOUL.md</code>）</div>
+          <p>點進 App 內的助理圖示 ➔ <code>Identity</code> ➔ <code>Soul</code>，直接貼入以下新手安全設定，防止跨對話人格漂移：</p>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">複製範本</button>
+            <pre>- 一律使用繁體中文（台灣用語）回覆，語氣精簡直接、不客套。
+- 執行多步驟研究時，每項結論必須附上原始來源連結與日期。
+- 嚴格遵守安全邊界：任何涉及金錢付款、寄出電子郵件、對外發文或刪除資料的操作，必須先發送授權卡向我確認，絕不擅自執行。</pre>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-title"><span class="step-num">3</span>學會「主 / 副聊天室」分工</div>
+          <ul>
+            <li><strong>主聊天室</strong>：當作日常秘書（問天氣、臨時查資料、整理今日待辦）。</li>
+            <li><strong>副聊天室</strong>：針對單一專案獨立開一間（例如「日本旅遊比價」、「每週財經追蹤」），避免不同任務的脈絡混雜。</li>
+          </ul>
+        </div>
+
+        <div class="step-item">
+          <div class="step-title"><span class="step-num">4</span>從「低風險、背景執行」的第一題開始</div>
+          <ul>
+            <li><span class="pill-bad">❌ 別一開始就叫它</span>：幫我訂機票、幫我回老闆信。</li>
+            <li><span class="pill-good">✅ 推薦新手第一題</span>：請它比較某樣你想買的商品在不同電商的價格與規格，並要求「<em>整理完發通知給我，不要下單</em>」。實際體驗關掉 App 後它還在背景跑、完成再回報的節奏，就掌握 80% 了。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🤝 5. 與 Antigravity 的最佳分工建議</h2>
+      <ul>
+        <li><strong>交給 Meta Muse</strong>：手機端臨時生活雜務、跨網站比價、日常餐廳/旅遊資訊追蹤。</li>
+        <li><strong>留在 Antigravity</strong>：本地專案檔案整理、教會/工作自動化腳本、批次產出 HTML/PDF 報告與固定排程任務。</li>
+      </ul>
+    </section>
+
+    <footer>
+      Generated by Antigravity · Prompt Alchemist Skill
+    </footer>
+  </div>
+
+  <script>
+    function copyCode(btn) {
+      const pre = btn.nextElementSibling;
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = '已複製 ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerText = orig;
+          btn.classList.remove('copied');
+        }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>
