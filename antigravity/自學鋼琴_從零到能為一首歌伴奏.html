@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>自學鋼琴 — 從零到能為一首歌伴奏</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-warm: #f4efe6;
+      --ink: #1c1917;
+      --ink-muted: #57534e;
+      --ink-subtle: #78716c;
+      --accent: #7c4d12;
+      --accent-dark: #5c370a;
+      --accent-soft: #fef3c7;
+      --border: #e7e2d8;
+      --border-strong: #d6cfc2;
+      --c-red: #b91c1c;
+      --radius: 16px;
+      --shadow-sm: 0 2px 8px rgba(28, 25, 23, 0.04);
+      --shadow-md: 0 10px 30px rgba(28, 25, 23, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: "Noto Serif TC", Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hero { padding: 32px 0 28px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.1rem, 4.4vw, 3.25rem);
+      line-height: 1.18;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .hero h1 .highlight {
+      color: var(--accent);
+      display: block;
+    }
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      margin: 0 0 24px;
+      max-width: 56ch;
+    }
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      text-decoration: none;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #292524; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover { background: var(--surface-warm); }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover { background: var(--accent-dark); }
+
+    /* Hero Visual Illustration Card */
+    .hero-art {
+      background: linear-gradient(145deg, #272019, #17130f);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid #3c3227;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-art-caption {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #d6cfc2;
+      font-size: 0.82rem;
+    }
+
+    /* ── Sticky Nav ── */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-scroll {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 0;
+      scrollbar-width: none;
+    }
+    .nav-scroll::-webkit-scrollbar { display: none; }
+    .nav-link {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 13px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-link:hover {
+      background: var(--surface-warm);
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    /* ── Sections ── */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+    .sec-kicker {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .sec-title {
+      margin: 0 0 12px;
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      line-height: 1.28;
+      color: var(--ink);
+    }
+    .sec-desc {
+      margin: 0 0 28px;
+      color: var(--ink-muted);
+      max-width: 68ch;
+      font-size: 1rem;
+    }
+
+    /* ── Roadmap Grid ── */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 900px) { .roadmap-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .roadmap-grid { grid-template-columns: 1fr; } }
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+    .stage-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+      text-decoration: none;
+    }
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .stage-num {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stage-week {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-subtle);
+      background: var(--surface-warm);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .stage-card h3 {
+      margin: 4px 0 0;
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+    .stage-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* ── Interactive Piano Studio ── */
+    .piano-studio {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+    @media (max-width: 600px) { .piano-studio { padding: 16px; } }
+    .studio-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .note-readout {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      background: var(--surface-warm);
+      padding: 10px 16px;
+      border-radius: 12px;
+      min-height: 48px;
+    }
+    .note-readout strong {
+      font-size: 1.05rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .volume-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .volume-ctrl input[type="range"] {
+      accent-color: var(--accent);
+      width: 110px;
+      cursor: pointer;
+    }
+
+    /* Piano Keyboard */
+    .piano-scroll {
+      overflow-x: auto;
+      padding: 10px 8px 10px;
+      background: #1c1917;
+      border-radius: 14px;
+    }
+    .piano-keys {
+      position: relative;
+      display: flex;
+      height: 196px;
+      min-width: 690px;
+      user-select: none;
+      gap: 0;
+    }
+    .key-white {
+      flex: 1;
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #f5f2eb 100%);
+      border: 1px solid #d6cfc2;
+      border-radius: 0 0 8px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-subtle);
+      transition: background 0.08s, transform 0.08s;
+    }
+    .key-white:hover { background: #fef9ee; }
+    .key-white.active {
+      background: #fde68a;
+      color: var(--accent-dark);
+      transform: translateY(2px);
+    }
+    .key-white.middle-c::before {
+      content: "中央Do";
+      position: absolute;
+      top: 118px;
+      font-size: 0.65rem;
+      color: #fff;
+      background: var(--c-red);
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .key-white .jianpu {
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+    .key-black {
+      position: absolute;
+      top: 0;
+      width: 28px;
+      height: 110px;
+      background: linear-gradient(180deg, #332e2a 0%, #141210 100%);
+      border: 1px solid #000;
+      border-radius: 0 0 6px 6px;
+      z-index: 3;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 8px;
+      font-size: 0.64rem;
+      color: #a8a29e;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+      transition: background 0.08s, transform 0.08s;
+    }
+    .key-black.active {
+      background: #92400e;
+      color: #fff;
+      transform: translateY(2px);
+    }
+    .piano-hint {
+      margin: 10px 0 20px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Chord & Progression Buttons */
+    .chord-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 780px) { .chord-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 480px) { .chord-grid { grid-template-columns: repeat(2, 1fr); } }
+    .chord-btn {
+      min-height: 62px;
+      padding: 8px 6px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: all 0.14s ease;
+    }
+    .chord-btn:hover, .chord-btn.playing {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .chord-btn .c-name { font-size: 1.05rem; font-weight: 800; }
+    .chord-btn .c-deg { font-size: 0.74rem; opacity: 0.82; }
+
+    .prog-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .prog-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s;
+    }
+    .prog-btn:hover, .prog-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .prog-btn.stop {
+      color: var(--c-red);
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+    .prog-btn.stop:hover {
+      background: var(--c-red);
+      color: #fff;
+    }
+
+    /* ── Content Cards & Grids ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .four-col {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .three-col, .four-col { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .two-col, .three-col, .four-col { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+    .card p { margin: 0 0 10px; color: var(--ink-muted); font-size: 0.95rem; }
+    .card p:last-child { margin-bottom: 0; }
+    .card ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+    .card li { margin-bottom: 8px; }
+    .card li strong { color: var(--ink); }
+
+    .callout {
+      margin-top: 20px;
+      background: var(--surface-warm);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+    }
+    .callout h4 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--accent-dark);
+    }
+    .callout ul { margin: 0; padding-left: 18px; color: var(--ink); font-size: 0.94rem; }
+    .callout li { margin-bottom: 4px; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-warm);
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    code.kbd {
+      background: var(--surface-warm);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86em;
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    /* Key Selector */
+    .key-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .key-pill {
+      min-width: 48px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      color: var(--ink);
+      transition: all 0.14s;
+    }
+    .key-pill.active, .key-pill:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Accompaniment Demo Buttons */
+    .pattern-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .pattern-card h4 { margin: 0 0 6px; font-size: 1.05rem; color: var(--ink); }
+    .pattern-card p { margin: 0; font-size: 0.9rem; color: var(--ink-muted); }
+
+    /* Song Tabs */
+    .song-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-right: 6px;
+    }
+    .eunyu-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .eunyu-node {
+      min-height: 44px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border-strong);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .eunyu-node:hover { background: var(--accent); color: #fff; }
+    .eunyu-arrow { color: var(--ink-subtle); font-weight: 700; }
+
+    /* Resource Links */
+    .resource-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.16s, border-color 0.16s;
+      color: inherit;
+    }
+    .resource-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .res-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+    .res-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .res-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .res-go {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      text-align: center;
+      color: var(--ink-subtle);
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>
+          自學鋼琴
+          <span class="highlight">從零到能為一首歌伴奏</span>
+        </h1>
+        <p class="hero-lead">
+          這條路線整理自你提供的鋼琴資料庫：不走「練很久才有成果」的延遲滿足老路，而是先懂和弦的底層邏輯——學會 C 大調七個順階和弦與 4536251 萬能進行，雙手就能開始伴奏，再一步步補上識譜、觸鍵與視奏。
+        </p>
+        <div class="hero-chips">
+          <span class="chip">6 個階段</span>
+          <span class="chip">8 套原始教材連結</span>
+          <span class="chip">12 大調順階速查</span>
+          <span class="chip">頁面內可直接彈奏試聽</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#play" class="btn btn-primary">先摸鍵盤試音 ↓</a>
+          <a href="#roadmap" class="btn btn-secondary">看學習地圖</a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 460 280" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3d2c1e" />
+              <stop offset="100%" stop-color="#1e150e" />
+            </linearGradient>
+            <radialGradient id="lamp" cx="75%" cy="18%" r="48%">
+              <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="460" height="280" rx="14" fill="url(#wood)" />
+          <rect width="460" height="280" rx="14" fill="url(#lamp)" />
+          <!-- Sheet music -->
+          <g transform="translate(88, 30) rotate(-3)">
+            <rect x="0" y="0" width="132" height="96" rx="4" fill="#faf5eb" stroke="#d6cfc2" />
+            <rect x="132" y="0" width="132" height="96" rx="4" fill="#f5efe3" stroke="#d6cfc2" />
+            <line x1="16" y1="24" x2="116" y2="24" stroke="#78716c" stroke-width="1.2" />
+            <line x1="16" y1="32" x2="116" y2="32" stroke="#78716c" stroke-width="1.2" />
+            <line x1="16" y1="40" x2="116" y2="40" stroke="#78716c" stroke-width="1.2" />
+            <line x1="16" y1="62" x2="116" y2="62" stroke="#78716c" stroke-width="1.2" />
+            <line x1="16" y1="70" x2="116" y2="70" stroke="#78716c" stroke-width="1.2" />
+            <circle cx="38" cy="32" r="4" fill="#1c1917" />
+            <circle cx="66" cy="24" r="4" fill="#1c1917" />
+            <circle cx="94" cy="40" r="4" fill="#7c4d12" />
+            <line x1="148" y1="24" x2="248" y2="24" stroke="#78716c" stroke-width="1.2" />
+            <line x1="148" y1="32" x2="248" y2="32" stroke="#78716c" stroke-width="1.2" />
+            <line x1="148" y1="40" x2="248" y2="40" stroke="#78716c" stroke-width="1.2" />
+            <circle cx="174" cy="32" r="4" fill="#1c1917" />
+            <circle cx="204" cy="24" r="4" fill="#7c4d12" />
+          </g>
+          <!-- Piano fallboard -->
+          <rect x="24" y="148" width="412" height="14" rx="3" fill="#140f0a" />
+          <!-- White keys -->
+          <g transform="translate(28, 162)">
+            <rect x="0" y="0" width="27" height="92" rx="3" fill="#faf8f5" stroke="#d6cfc2" />
+            <rect x="29" y="0" width="27" height="92" rx="3" fill="#faf8f5" stroke="#d6cfc2" />
+            <rect x="58" y="0" width="27" height="92" rx="3" fill="#faf8f5" stroke="#d6cfc2" />
+            <rect x="87" y="0" width="27" height="92" rx="3" fill="#faf8f5" stroke="#d6cfc2" />
+            <rect x="116" y="0" width="27" height="92" rx="3" fill="#faf8f5" stroke="#d6cfc2" />
+            <rect x="145" y="0" width="27" height="92" rx="3" fill="#faf8f5" stroke="#d6cfc2" />
+            <rect x="174" y="0" width="27" height="92" rx="3" fill="#faf8f5" stroke="#d6cfc2" />
+            <rect x="203" y="0" width="27" height="92" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+            <rect x="232" y="0" width="27" height="92" rx="3" fill="#faf8f5" stroke="#d6cfc2" />
+            <rect x="261" y="0" width="27" height="92" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+            <rect x="290" y="0" width="27" height="92" rx="3" fill="#faf8f5" stroke="#d6cfc2" />
+            <rect x="319" y="0" width="27" height="92" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+            <rect x="348" y="0" width="27" height="92" rx="3" fill="#faf8f5" stroke="#d6cfc2" />
+            <rect x="377" y="0" width="27" height="92" rx="3" fill="#faf8f5" stroke="#d6cfc2" />
+            <!-- Black keys -->
+            <rect x="19" y="0" width="17" height="54" rx="2" fill="#1c1917" />
+            <rect x="48" y="0" width="17" height="54" rx="2" fill="#1c1917" />
+            <rect x="106" y="0" width="17" height="54" rx="2" fill="#1c1917" />
+            <rect x="135" y="0" width="17" height="54" rx="2" fill="#1c1917" />
+            <rect x="164" y="0" width="17" height="54" rx="2" fill="#1c1917" />
+            <rect x="222" y="0" width="17" height="54" rx="2" fill="#1c1917" />
+            <rect x="251" y="0" width="17" height="54" rx="2" fill="#1c1917" />
+            <rect x="309" y="0" width="17" height="54" rx="2" fill="#1c1917" />
+            <rect x="338" y="0" width="17" height="54" rx="2" fill="#1c1917" />
+            <rect x="367" y="0" width="17" height="54" rx="2" fill="#1c1917" />
+          </g>
+        </svg>
+        <div class="hero-art-caption">
+          <span>C 大調 · 1 3 5 和弦結構</span>
+          <span>從聽覺與規律出發</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation -->
+  <nav class="sticky-nav" aria-label="章節導覽">
+    <div class="container nav-scroll">
+      <a class="nav-link" href="#roadmap">學習地圖</a>
+      <a class="nav-link" href="#play">互動鍵盤</a>
+      <a class="nav-link" href="#stage1">① 認識鍵盤</a>
+      <a class="nav-link" href="#stage2">② 基本功</a>
+      <a class="nav-link" href="#stage3">③ 和弦原理</a>
+      <a class="nav-link" href="#stage4">④ 12 大調速查</a>
+      <a class="nav-link" href="#stage5">⑤ 萬能進行</a>
+      <a class="nav-link" href="#stage6">⑥ 實戰曲目</a>
+      <a class="nav-link" href="#plan">練習計畫</a>
+      <a class="nav-link" href="#resources">原始教材</a>
+    </div>
+  </nav>
+
+  <!-- Roadmap -->
+  <section id="roadmap">
+    <div class="container">
+      <div class="sec-kicker">Learning Roadmap</div>
+      <h2 class="sec-title">學習地圖：六個階段，一階一階來</h2>
+      <p class="sec-desc">順序是刻意排的：先建立「鍵盤地圖」和正確觸鍵，再學和弦推導，最後用萬能進行和真實曲目把所有東西串起來。每一階都寫了建議週數與過關標準，達標再往下走。</p>
+      <div class="roadmap-grid">
+        <a class="stage-card" href="#stage1">
+          <div class="stage-top"><span class="stage-num">01</span><span class="stage-week">第 1–2 週</span></div>
+          <h3>認識鍵盤與識譜</h3>
+          <p>中央 Do 在哪、黑鍵 2+3 分組、簡譜 1–7 對照五線譜、坐姿與手型。</p>
+        </a>
+        <a class="stage-card" href="#stage2">
+          <div class="stage-top"><span class="stage-num">02</span><span class="stage-week">第 2–4 週</span></div>
+          <h3>成人基本功</h3>
+          <p>觸鍵放鬆＋控制、手腕呼吸線、常用節奏型——Phoebe《成年人鋼琴必勝秘籍》的核心。</p>
+        </a>
+        <a class="stage-card" href="#stage3">
+          <div class="stage-top"><span class="stage-num">03</span><span class="stage-week">第 3–5 週</span></div>
+          <h3>和弦原理</h3>
+          <p>三和弦用「大三度＋小三度」推導，不死背；再學七和弦、sus、add9 與轉位。</p>
+        </a>
+        <a class="stage-card" href="#stage4">
+          <div class="stage-top"><span class="stage-num">04</span><span class="stage-week">第 5–7 週</span></div>
+          <h3>順階和弦與 12 大調</h3>
+          <p>C 大調七級順階先練熟，再用速查表換到 G、F、D 等常用調。</p>
+        </a>
+        <a class="stage-card" href="#stage5">
+          <div class="stage-top"><span class="stage-num">05</span><span class="stage-week">第 6–9 週</span></div>
+          <h3>萬能進行＋左手伴奏型</h3>
+          <p>1645、4536251、卡農、251 四組進行，配左手四大伴奏模組。</p>
+        </a>
+        <a class="stage-card" href="#stage6">
+          <div class="stage-top"><span class="stage-num">06</span><span class="stage-week">第 9 週起</span></div>
+          <h3>實戰曲目與司琴</h3>
+          <p>《後來》副歌逐拍拆解、Eunyu 十組美麗進行、親子簡譜與敬拜詩歌。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Piano -->
+  <section id="play">
+    <div class="container">
+      <div class="sec-kicker">Interactive Studio</div>
+      <h2 class="sec-title">先彈彈看：互動鍵盤與和弦試聽</h2>
+      <p class="sec-desc">點琴鍵發聲（紅線標記的是中央 Do）。下方的和弦鈕是 C 大調七個順階和弦，再往下可以整組播放 1645 與 4536251 進行，先用耳朵記住它們的「色彩」，後面的樂理會好懂得多。</p>
+
+      <div class="piano-studio">
+        <div class="studio-top">
+          <div class="note-readout" id="noteReadout">
+            <strong>點一個琴鍵</strong>
+            <span>音名與簡譜數字會顯示在這裡</span>
+          </div>
+          <label class="volume-ctrl">
+            音量
+            <input type="range" id="volumeSlider" min="0" max="100" value="15" />
+            <span id="volumeLabel">15%</span>
+          </label>
+        </div>
+
+        <div class="piano-scroll">
+          <div class="piano-keys" id="pianoKeys"></div>
+        </div>
+        <p class="piano-hint">小提示：黑鍵永遠是「兩個一組、三個一組」交替出現；每組兩個黑鍵左邊的那顆白鍵，就是 Do。</p>
+
+        <div class="chord-grid" id="diatonicChordBtns"></div>
+
+        <div class="prog-controls">
+          <button class="prog-btn" onclick="playProgression('1645', this)">▶ 播放 1645 進行（C → Am → F → G）</button>
+          <button class="prog-btn" onclick="playProgression('4536251', this)">▶ 播放 4536251（F → G → Em → Am → Dm → G → C）</button>
+          <button class="prog-btn" onclick="playProgression('canon', this)">▶ 播放卡農進行</button>
+          <button class="prog-btn stop" onclick="stopPlayback()">■ 停止</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stage 1 -->
+  <section id="stage1">
+    <div class="container">
+      <div class="sec-kicker">Stage 01 · 第 1–2 週</div>
+      <h2 class="sec-title">階段一｜認識鍵盤與識譜</h2>
+      <p class="sec-desc">目標：不用看鍵盤也能摸到中央 Do，並看懂簡譜與五線譜的基本對照。這是 Phoebe 電子書反覆強調的第一件事——跳過識譜，就永遠要靠背譜，換一首歌就從頭掙扎一次。</p>
+
+      <div class="three-col">
+        <div class="card">
+          <h3>鍵盤地圖：先認黑鍵</h3>
+          <ul>
+            <li><strong>黑鍵分組：</strong>整台琴的黑鍵只有兩種排法——「2 顆一組」與「3 顆一組」交替，認出分組就永遠不會迷路。</li>
+            <li><strong>中央 Do：</strong>坐在琴正中央，2 顆黑鍵組左邊的白鍵就是中央 C（Do），是所有定位的原點。</li>
+            <li><strong>白鍵音名：</strong>從 Do 往右依序是 <code class="kbd">C D E F G A B</code>，循環不息；往左同理。</li>
+            <li><strong>手指編號：</strong>雙手都一樣——大拇指 1、食指 2、中指 3、無名指 4、小指 5，譜上的小數字就是在指定用哪根手指。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>簡譜 ↔ 五線譜對照（C 大調）</h3>
+          <p><code class="kbd">1=Do=C</code> <code class="kbd">2=Re=D</code> <code class="kbd">3=Mi=E</code> <code class="kbd">4=Fa=F</code> <code class="kbd">5=Sol=G</code> <code class="kbd">6=La=A</code> <code class="kbd">7=Si=B</code></p>
+          <p>數字上方加一點是高八度（如 1̇），下方加一點是低八度（如 5̣）。簡譜適合快速上手伴奏；五線譜則能同時看清雙手與音高關係，兩種都認得，找譜時選擇最多。</p>
+          <p>親子簡譜大百科的 10 首曲子全部用簡譜寫成，正好拿來練這一階（見階段六）。</p>
+        </div>
+
+        <div class="card">
+          <h3>坐姿與手型</h3>
+          <ul>
+            <li>坐椅子前半部，雙腳平放踏地，身體對準中央 Do。</li>
+            <li>手臂自然垂下、前臂與鍵盤大致平行，手腕不要塌陷也不要聳起。</li>
+            <li>手指微彎像握著一顆球，用指腹前端觸鍵；力量來自手臂重量，不是手指硬壓。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <h4>這一階的過關標準</h4>
+        <ul>
+          <li>✓ 閉眼（或不低頭）用右手 1 指摸到中央 Do，連續 5 次不失誤。</li>
+          <li>✓ 隨機指一顆白鍵，能在 3 秒內說出音名與簡譜數字。</li>
+          <li>✓ 右手 1–5 指依序彈 1 2 3 4 5 6 7 1̇，手型不塌、速度均勻。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stage 2 -->
+  <section id="stage2">
+    <div class="container">
+      <div class="sec-kicker">Stage 02 · 第 2–4 週</div>
+      <h2 class="sec-title">階段二｜成人基本功：先避開三個誤區</h2>
+      <p class="sec-desc">內容取自 Phoebe Piano《成年人鋼琴必勝秘籍》（33 頁）。它指出成年人學琴挫敗，多半不是不夠努力，而是方法用的是兒童體系或只練曲子、不練基礎。</p>
+
+      <div class="three-col">
+        <div class="card">
+          <h3>三個幾乎人人都踩過的誤區</h3>
+          <ul>
+            <li><strong>誤區一：只要多練總會好。</strong> 練習內容與順序不對，練越久越容易把緊張與僵硬練成習慣，聲音像打軍鼓卻說不出問題在哪。</li>
+            <li><strong>誤區二：先把一首曲子彈下來再說。</strong> 沒有穩定的觸鍵、指法與視奏能力，每首新曲都是從零掙扎，會的永遠只有背熟的那一首。</li>
+            <li><strong>誤區三：我又不走專業，不用學那麼細。</strong> 成人需要的基礎不是漫長苦練，而是能立刻用進曲子裡的工具——懂了原理，下一首就知道怎麼開始。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>四項必練基本功</h3>
+          <ul>
+            <li><strong>識譜：</strong>能獨立讀譜，才有「鋼琴自由」——看到新譜就能彈。</li>
+            <li><strong>正確觸鍵：</strong>放鬆＋控制，讓聲音流暢而不是「叮叮噹噹」地敲。</li>
+            <li><strong>手腕鬆弛與呼吸線：</strong>90% 成人對自己演奏不滿意，根源常是手腕僵硬；靠手腕的靈活調整讓樂句「會呼吸」。</li>
+            <li><strong>常用節奏型：</strong>音符是骨架、節奏是靈魂。節奏型熟了，沒聽過的曲子也能照譜正確彈出。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>基本功要立刻用進樂曲</h3>
+          <p>書中的比喻：光練基本功不彈樂曲，像學游泳只練姿勢不下水。用《哈農》練手指靈巧，再把觸鍵、呼吸線用進《獻給愛麗絲》、卡農、《雪之花》這類曲子，技巧才會變成音樂。</p>
+          <p><strong>練法建議：</strong>每次練習前 10 分鐘固定做基本功（音階、琶音、節奏型），其餘時間全部花在正在學的曲子上，並刻意把當天的基本功用進去。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stage 3 -->
+  <section id="stage3">
+    <div class="container">
+      <div class="sec-kicker">Stage 03 · 第 3–5 週</div>
+      <h2 class="sec-title">階段三｜和弦原理：不死背，用推導的</h2>
+      <p class="sec-desc">《鋼琴和弦全攻略》的核心通則：掌握「根音＋音程結構」，就能推導全鍵盤所有和弦。大三和弦 = 大三度（4 個半音）＋小三度（3 個半音）；小三和弦順序相反。先在上方鍵盤點 C、Dm、Am 比較聽感，再對照下表。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>和弦種類</th>
+              <th>結構公式</th>
+              <th>C 調範例</th>
+              <th>聽感 / 用途</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>C 大三和弦</strong></td><td>根音＋大三度＋小三度（1-3-5）</td><td>Do Mi Sol</td><td>明亮、穩定、開朗</td></tr>
+            <tr><td><strong>Am 小三和弦</strong></td><td>根音＋小三度＋大三度（6-1-3）</td><td>La Do Mi</td><td>柔和、憂鬱、深沉</td></tr>
+            <tr><td><strong>Caug 增三和弦</strong></td><td>大三度＋大三度（1-3-♯5）</td><td>Do Mi ♯Sol</td><td>懸疑、向外擴張</td></tr>
+            <tr><td><strong>Bdim 減三和弦</strong></td><td>小三度＋小三度（7-2-4）</td><td>Si Re Fa</td><td>緊張，強烈需要解決</td></tr>
+            <tr><td><strong>Fmaj7 大七和弦</strong></td><td>大三和弦＋大七度（4-6-1-3）</td><td>Fa La Do Mi</td><td>夢幻、現代抒情</td></tr>
+            <tr><td><strong>G7 屬七和弦</strong></td><td>大三和弦＋小七度（5-7-2-4）</td><td>Sol Si Re Fa</td><td>三全音張力，強烈想接回 C</td></tr>
+            <tr><td><strong>Am7 小七和弦</strong></td><td>小三和弦＋小七度（6-1-3-5）</td><td>La Do Mi Sol</td><td>圓潤不刺耳，流行樂銜接王</td></tr>
+            <tr><td><strong>Bm7♭5 半減七</strong></td><td>減三和弦＋小七度（7-2-4-6）</td><td>Si Re Fa La</td><td>小調 2-5-1 的二級必備</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>掛留、加音與轉位</h3>
+          <ul>
+            <li><strong>sus4 / sus2：</strong>把三音暫換成四音或二音（Csus4 = 1-4-5），懸空製造期待，通常再接回原三和弦。</li>
+            <li><strong>add9：</strong>三和弦直接疊第九音、不含七音（Cadd9 = 1-3-5-2），現代民謠的清新感來源。</li>
+            <li><strong>分數和弦（Slash）：</strong>如 C/E、G/B——斜線左邊是右手和弦，右邊是左手最低音，讓低音能 1→7→6 順暢下行。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>轉位與聲部導進（Eunyu 的秘訣）</h3>
+          <p>照原位彈，右手要在鍵盤上大跳，音色生硬。Eunyu 的十組和弦全用轉位：高音聲部錨定在同一個音不動、低音聲部半音平滑移動，右手幾乎不用移位，就能彈出高級感的進行。這就是「共同音保留＋半音聲部導進」。</p>
+          <p><strong>過關標準：</strong>給你任一根音，能在鍵盤上自己堆出大三、小三和弦，並說出公式。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stage 4 -->
+  <section id="stage4">
+    <div class="container">
+      <div class="sec-kicker">Stage 04 · 第 5–7 週</div>
+      <h2 class="sec-title">階段四｜順階和弦速查：先 C 大調，再換調</h2>
+      <p class="sec-desc">每個大調都有七個「順階和弦」，順序與性格固定。口訣——三和弦：<strong>大大、小小、大大、減</strong>；七和弦：<strong>大七、小七、小七、大七、屬七、小七、半減七</strong>。點下方調性鈕即可換調對照（資料依《鋼琴和弦全攻略》12 大調總表）。</p>
+
+      <div class="key-pills" id="keyPills"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>級數</th>
+              <th>功能</th>
+              <th>三和弦</th>
+              <th>七和弦</th>
+              <th>組成音（1–7 音階）</th>
+              <th>試聽</th>
+            </tr>
+          </thead>
+          <tbody id="diatonicTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="two-col">
+        <div class="callout" style="margin-top:0;">
+          <h4>左手清澈原則</h4>
+          <p style="margin:0;font-size:0.94rem;">低音區不要彈密集的 1-3-5，聲音會混濁；改彈 <code class="kbd">1 - 5 - 1̇</code>（根音—五音—高八度根音）的開放結構，低音立刻乾淨。</p>
+        </div>
+        <div class="callout" style="margin-top:0;">
+          <h4>延音踏板鐵律：音後踏板</h4>
+          <p style="margin:0;font-size:0.94rem;">順序是「右腳踩、左手彈、換和弦瞬間放開再踩」。兩拍換一個和弦時，踏板每兩拍必換，嚴防低音糊成一團。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stage 5 -->
+  <section id="stage5">
+    <div class="container">
+      <div class="sec-kicker">Stage 05 · 第 6–9 週</div>
+      <h2 class="sec-title">階段五｜四大萬能進行 × 左手四大伴奏型</h2>
+      <p class="sec-desc">流行歌與敬拜詩歌大多逃不出這四組進行。先用上方鍵盤區的播放鈕把 1645、4536251、卡農聽熟，再把左手伴奏型一個一個疊上去。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>進行名稱</th>
+              <th>級數進行</th>
+              <th>C 大調示範</th>
+              <th>適用曲風 / 段落</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>4536251 萬能進行</strong></td>
+              <td><code class="kbd">Ⅳ → Ⅴ → Ⅲm → Ⅵm → Ⅱm → Ⅴ → Ⅰ</code></td>
+              <td>F → G → Em → Am → Dm → G → C</td>
+              <td>華語流行金曲與現代敬拜副歌最愛，涵蓋約 80% 抒情歌高潮段落</td>
+            </tr>
+            <tr>
+              <td><strong>1645 黃金四和弦</strong></td>
+              <td><code class="kbd">Ⅰ → Ⅵm → Ⅳ → Ⅴ</code></td>
+              <td>C → Am → F → G</td>
+              <td>最適合零基礎第一天上手的自彈自唱循環</td>
+            </tr>
+            <tr>
+              <td><strong>卡農進行</strong></td>
+              <td><code class="kbd">Ⅰ → Ⅴ → Ⅵm → Ⅲm → Ⅳ → Ⅰ → Ⅳ → Ⅴ</code></td>
+              <td>C → G → Am → Em → F → C → F → G</td>
+              <td>層次最豐富、情感鋪陳最流暢的經典敘事進行</td>
+            </tr>
+            <tr>
+              <td><strong>敬拜溫柔結尾 251</strong></td>
+              <td><code class="kbd">Ⅱm7 → Ⅴ7sus4 → Ⅴ7 → Ⅰmaj7</code></td>
+              <td>Dm7 → G7sus4 → G7 → Cmaj7</td>
+              <td>詩歌句尾與禱告墊樂，用 sus4 製造期待再解決回主和弦</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="serif" style="margin:24px 0 12px;">左手四大伴奏模組（以 F 和弦示範）</h3>
+      <div class="four-col">
+        <div class="pattern-card">
+          <div>
+            <h4>① 柱狀齊彈</h4>
+            <p><code class="kbd">1+5+1̇</code> 同時按下 — 最穩的起步型態。主歌、安靜段落先用它把和弦位置練熟。</p>
+          </div>
+          <button class="prog-btn" onclick="playPattern('block')">▶ 試聽柱狀</button>
+        </div>
+        <div class="pattern-card">
+          <div>
+            <h4>② 1-5-8 根五八</h4>
+            <p><code class="kbd">1 → 5 → 1̇ → 5</code> — 指法 5 指—2 指—1 指—2 指。萬用八分音符抒情型，最易上手且不易出錯。</p>
+          </div>
+          <button class="prog-btn" onclick="playPattern('158')">▶ 試聽 1-5-8</button>
+        </div>
+        <div class="pattern-card">
+          <div>
+            <h4>③ 1-5-8-9/10 流水分解</h4>
+            <p><code class="kbd">1 → 5 → 1̇ → 2̇ → 3̇ → 2̇ → 1̇ → 5</code> — 彈到高 Do 後，2 指跨過大拇指往上再原路折返，慢板情歌立刻有專業感。</p>
+          </div>
+          <button class="prog-btn" onclick="playPattern('arpeggio')">▶ 試聽流水分解</button>
+        </div>
+        <div class="pattern-card">
+          <div>
+            <h4>④ 切分律動</h4>
+            <p>碰（1 拍）— 恰（半拍）— 搶拍延音 — 恰 — 恰 — 柱式切分是副歌推動的主力：左手低音八度起拍，雙音搶拍延音製造推進感。</p>
+          </div>
+          <button class="prog-btn" onclick="playPattern('sync')">▶ 試聽切分柱式</button>
+        </div>
+      </div>
+
+      <div class="callout">
+        <h4>編排口訣</h4>
+        <p style="margin:0;font-size:0.94rem;">主歌用「柱狀或 1-5-8」，進副歌改用「流水分解或切分」把情緒推上去。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stage 6 -->
+  <section id="stage6">
+    <div class="container">
+      <div class="sec-kicker">Stage 06 · 第 9 週起</div>
+      <h2 class="sec-title">階段六｜實戰曲目：把進行彈成歌</h2>
+      <p class="sec-desc">和弦進行不是背來考試的，是拿來彈歌的。以下四條實戰線由易到難，全部連回原始教材。</p>
+
+      <div class="card" style="margin-bottom:20px;">
+        <h3>實戰 A｜《後來》副歌（C 大調・4536251 逐拍拆解）</h3>
+        <p>攻克重點是「兩拍換一個和弦」。左手全程用 1-5-1̇-5 分解型，數字是簡譜（帶點為高/低八度）：</p>
+        <div class="table-wrap" style="margin-top:12px;">
+          <table>
+            <thead>
+              <tr>
+                <th>小節</th>
+                <th>和弦進行</th>
+                <th>歌詞</th>
+                <th>右手旋律（簡譜）</th>
+                <th>左手伴奏（1-5-1̇-5）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>F（2 拍）→ G（2 拍）</td><td>後來，我總算學會了</td><td><code class="kbd">3̇ 2̇ 1̇ ｜ 7 1̇ 2̇ 3̇</code></td><td><code class="kbd">4̣ 1 4 1 ｜ 5̣ 2 5 2</code></td></tr>
+              <tr><td>2</td><td>Em（2 拍）→ Am（2 拍）</td><td>如何去愛</td><td><code class="kbd">2̇ 1̇ 7 6 ｜ — 0 5</code></td><td><code class="kbd">3̣ 7̣ 3 7̣ ｜ 6̣ 3 6 3</code></td></tr>
+              <tr><td>3</td><td>Dm（4 拍）</td><td>可惜你，早已遠去</td><td><code class="kbd">6 1̇ 2̇ ｜ 1̇ 7 6 5</code></td><td><code class="kbd">2̣ 6̣ 2 6̣ ｜ 2 6̣ 2 6̣</code></td></tr>
+              <tr><td>4</td><td>G（4 拍）</td><td>消失在人海</td><td><code class="kbd">6 5 3 5 ｜ — 0 0</code></td><td><code class="kbd">5̣ 2 5 2 ｜ 5 2 5 2</code></td></tr>
+              <tr><td>5–6</td><td>同第 1–2 小節</td><td>後來，終於在眼淚中明白</td><td>同上</td><td>同上，手型快速定位</td></tr>
+              <tr><td>7</td><td>Dm（2 拍）→ G（2 拍）★</td><td>有些人，一旦錯過就</td><td><code class="kbd">6 1̇ 2̇ ｜ 1̇ 7 6 7</code></td><td><code class="kbd">2̣ 6̣ 2 6̣ ｜ 5̣ 2 5 2</code></td></tr>
+              <tr><td>8</td><td>C（4 拍收尾）</td><td>不在</td><td><code class="kbd">1̇ ｜ — 0 0</code></td><td><code class="kbd">1 5 1̇ 5 ｜ 1 5 1̇ 5</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>雙手合奏三步驟：</strong>① 先單獨練左手第 1–2 小節的小指根音（Fa→Sol→Mi→La）到能盲彈；② 右手在每小節第 1、3 拍的旋律音下方加同和弦的三音或五音，聲音立刻厚實；③ 兩拍換和弦處，踏板每兩拍必換一次。第 7 小節是全曲唯一節奏轉折，特別注意。</p>
+      </div>
+
+      <div class="two-col" style="margin-bottom:20px;">
+        <div class="card">
+          <h3>實戰 B｜Eunyu 十組美麗和弦進行（點擊試聽）</h3>
+          <div class="eunyu-chain" id="eunyuChain"></div>
+          <p>這組進行的演進邏輯：C 主和弦啟程 → E7 副屬和弦傾瀉 → Am7 關係小調 → Gm7 暫借色彩 → C7 轉向下屬 → Fmaj7 浪漫極點 → Em7 → A7 引導至 Dm7 → G7 終止循環。全程用轉位，右手幾乎不移位（見階段三）。</p>
+        </div>
+
+        <div class="card">
+          <h3>實戰 C｜敬拜司琴入門</h3>
+          <p><strong>《新手萬用司琴法 2》</strong>（CWY 敬拜學院韋燁老師）把《這一生最美的祝福》《平安夜》《耶穌恩友》三首詩歌統一轉成 C 大調，用級數與拍點分解練習，並比較「單根音 vs 八度根音」的張力、齊右／齊右左右／齊 58 三種伴奏型態。</p>
+          <p><strong>《如鹿切慕溪水》</strong>則是 A 大調雙手完整演奏譜，適合當作第一首「五線譜正式曲目」。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>實戰 D｜第一批成品曲：親子簡譜 10 首（由易到難排）</h3>
+        <div class="two-col" style="margin-top:12px;">
+          <ul>
+            <li><span class="song-badge">★☆☆</span><strong>1. 鯊魚寶寶 Baby Shark</strong>（只用 2 3 4 5 四顆白鍵・30 小節——全站最容易的第一首）</li>
+            <li><span class="song-badge">★☆☆</span><strong>2. 王老先生有塊地</strong>（只用 1 2 3 5 6 五個音・36 小節）</li>
+            <li><span class="song-badge">★☆☆</span><strong>3. 丟丟銅仔</strong>（台灣五聲音階 1 2 3 5 6 全白鍵・26 小節）</li>
+            <li><span class="song-badge">★☆☆</span><strong>4. 桃花過渡</strong>（全白鍵五聲音階・28 小節，像划船一搖一擺）</li>
+            <li><strong>5. BINGO 賓果歌</strong>（全白鍵・48 小節，6 回合拍手漸進遊戲）</li>
+          </ul>
+          <ul>
+            <li><strong>6. 倫敦鐵橋垮下來</strong>（世界民謠・32 小節）</li>
+            <li><span class="song-badge">★★☆</span><strong>7. 哆啦A夢之歌</strong>（33 小節，竹蜻蜓前奏＋副歌兩遍）</li>
+            <li><strong>8. 豆豆龍：散步</strong>（久石讓《龍貓》片頭・36 小節）</li>
+            <li><strong>9. 頑皮豹主題曲</strong>（A 小調・35 小節，含爵士 Bridge 與經典三連跳收尾）</li>
+            <li><strong>10. 超級瑪利歐 Ground Theme</strong>（完整原曲 54 小節：前奏＋A 段＋B 段半音對位＋C 段切分＋破關號角，畢業挑戰）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Practice Plan -->
+  <section id="plan">
+    <div class="container">
+      <div class="sec-kicker">Daily Routine</div>
+      <h2 class="sec-title">每天 30 分鐘：固定結構，不用想練什麼</h2>
+      <p class="sec-desc">成人練琴最怕「坐下來不知道練什麼」。把時間切成四段固定輪轉，進度自然累積；週末再加一次完整曲目複習。</p>
+
+      <div class="four-col" style="margin-bottom:20px;">
+        <div class="card">
+          <div class="stage-num" style="margin-bottom:6px;">5′</div>
+          <h3>暖手基本功</h3>
+          <p>C 大調音階＋琶音，慢速、注意手腕放鬆與呼吸線。</p>
+        </div>
+        <div class="card">
+          <div class="stage-num" style="margin-bottom:6px;">10′</div>
+          <h3>本週主功課</h3>
+          <p>照學習地圖推進——和弦推導、順階、或左手伴奏型，只練一個重點。</p>
+        </div>
+        <div class="card">
+          <div class="stage-num" style="margin-bottom:6px;">10′</div>
+          <h3>曲目實戰</h3>
+          <p>把主功課用進正在練的歌（例如用 1-5-8 彈《後來》第 1–2 小節）。</p>
+        </div>
+        <div class="card">
+          <div class="stage-num" style="margin-bottom:6px;">5′</div>
+          <h3>聽力與回放</h3>
+          <p>用本頁播放鈕聽一次目標進行，再自己彈，錄下來對照。</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <h4>找影片補強：小暉鋼琴</h4>
+        <p style="margin:0;font-size:0.94rem;">卡關時別亂搜。小暉鋼琴檢索器收錄全頻道 19 個播放清單、去重後 326 支影片（累計觀看逾 213 萬次），可依觀看數、長度、日期排序，找即興伴奏與指法教學最快。建議用法：先照本地圖的階段找對應主題清單，看完立刻回琴上練，不要連看三支不動手。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources -->
+  <section id="resources">
+    <div class="container">
+      <div class="sec-kicker">Source Library</div>
+      <h2 class="sec-title">原始教材庫：本頁內容的出處</h2>
+      <p class="sec-desc">點擊下方卡片可直接前往對應的完整互動工具、電子書與原曲簡譜頁面。</p>
+
+      <div class="four-col">
+        <a class="resource-card" href="https://fun.jktai123.com/antigravity/piano_learning_hub.html" target="_blank">
+          <div>
+            <div class="res-tag">總入口</div>
+            <div class="res-title">鋼琴自學・和弦伴奏與敬拜司琴旗艦總入口</div>
+            <div class="res-desc">整合 7 大互動工具與 11 篇 Obsidian／Notion 核心筆記，含 C 大調順階與 4536251 聽音辨位器。</div>
+          </div>
+          <div class="res-go">開啟頁面 →</div>
+        </a>
+
+        <a class="resource-card" href="https://fun.jktai123.com/antigravity/piano_chord_master_guide.html" target="_blank">
+          <div>
+            <div class="res-tag">和弦百科</div>
+            <div class="res-title">鋼琴和弦全攻略</div>
+            <div class="res-desc">和弦命名規則、12 大調順階總表、流行黃金進行與伴奏實戰手冊，附《後來》副歌逐拍譜。</div>
+          </div>
+          <div class="res-go">開啟頁面 →</div>
+        </a>
+
+        <a class="resource-card" href="https://fun.jktai123.com/antigravity/eunyu_piano_chords_guide.html" target="_blank">
+          <div>
+            <div class="res-tag">五線譜＋原聲</div>
+            <div class="res-title">Eunyu 鋼琴常用十組和弦</div>
+            <div class="res-desc">五線譜與指法對照表，附原聲示範與轉位聲部導進解析。</div>
+          </div>
+          <div class="res-go">開啟頁面 →</div>
+        </a>
+
+        <a class="resource-card" href="https://fun.jktai123.com/antigravity/phoebe_piano_ebook.html" target="_blank">
+          <div>
+            <div class="res-tag">電子書</div>
+            <div class="res-title">Phoebe Piano《成年人鋼琴必勝秘籍》</div>
+            <div class="res-desc">33 頁完整電子書離線典藏版：成人三大誤區與四項必練基本功。</div>
+          </div>
+          <div class="res-go">開啟頁面 →</div>
+        </a>
+
+        <a class="resource-card" href="https://fun.jktai123.com/antigravity/xiaohui_piano_playlists.html" target="_blank">
+          <div>
+            <div class="res-tag">頻道檢索</div>
+            <div class="res-title">小暉鋼琴｜19 個播放清單檢索器</div>
+            <div class="res-desc">326 支教學影片去重後依觀看數排序，含影片長度，可匯出 CSV。</div>
+          </div>
+          <div class="res-go">開啟頁面 →</div>
+        </a>
+
+        <a class="resource-card" href="https://fun.jktai123.com/antigravity/2026-11-21_%E6%96%B0%E6%89%8B%E8%90%AC%E7%94%A8%E5%8F%B8%E7%90%B4%E6%B3%952_%E4%BA%92%E5%8B%95%E6%95%99%E5%AD%B8%E7%B7%B4%E7%BF%92%E5%BA%AB.html" target="_blank">
+          <div>
+            <div class="res-tag">敬拜練習庫</div>
+            <div class="res-title">新手萬用司琴法 2 互動教學練習庫</div>
+            <div class="res-desc">韋燁老師 CWY 敬拜學院：48 鍵即時發聲鋼琴、三首詩歌 C 大調跟彈、20 頁講義。</div>
+          </div>
+          <div class="res-go">開啟頁面 →</div>
+        </a>
+
+        <a class="resource-card" href="https://fun.jktai123.com/antigravity/as_the_deer_piano_sheet.html" target="_blank">
+          <div>
+            <div class="res-tag">敬拜琴譜</div>
+            <div class="res-title">如鹿切慕溪水（As the Deer）</div>
+            <div class="res-desc">A 大調雙手完整演奏琴譜與指法精解，附原聲串流。</div>
+          </div>
+          <div class="res-go">開啟頁面 →</div>
+        </a>
+
+        <a class="resource-card" href="https://fun.jktai123.com/antigravity/%E8%A6%AA%E5%AD%90%E9%8B%BC%E7%90%B4%E7%B0%A1%E8%AD%9C_%E7%91%AA%E5%88%A9%E6%AD%90_BINGO_%E9%A0%91%E7%9A%AE%E8%B1%B9.html" target="_blank">
+          <div>
+            <div class="res-tag">親子簡譜</div>
+            <div class="res-title">親子鋼琴簡譜大百科（10 首）</div>
+            <div class="res-desc">瑪利歐、BINGO、頑皮豹、丟丟銅仔等完整原曲簡譜，可分段播放跟彈。</div>
+          </div>
+          <div class="res-go">開啟頁面 →</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      資料來源：<a href="https://fun.jktai123.com/all_html.html" target="_blank">512G Antigravity｜HTML 總目錄</a> 中的鋼琴相關頁面。本頁互動鍵盤音色以 Web Audio 即時合成（預設音量 15%），僅供練習聽辨。
+    </div>
+  </footer>
+
+  <script>
+    // ── Web Audio Engine (Default volume 15%) ──
+    let audioCtx = null;
+    let masterGain = null;
+    let currentVolume = 0.15;
+    let activeTimers = [];
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = currentVolume;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    document.getElementById("volumeSlider").addEventListener("input", e => {
+      const val = Number(e.target.value);
+      currentVolume = val / 100;
+      document.getElementById("volumeLabel").textContent = val + "%";
+      if (masterGain) masterGain.gain.value = currentVolume;
+    });
+
+    const NOTE_NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+    const JIANPU_MAP = { "C": "1", "C#": "#1", "D": "2", "D#": "#2", "E": "3", "F": "4", "F#": "#4", "G": "5", "G#": "#5", "A": "6", "A#": "#6", "B": "7" };
+
+    function midiToFreq(midi) {
+      return 440 * Math.pow(2, (midi - 69) / 12);
+    }
+
+    function midiToName(midi) {
+      const oct = Math.floor(midi / 12) - 1;
+      const n = NOTE_NAMES[midi % 12];
+      return { name: n + oct, base: n, oct, jianpu: JIANPU_MAP[n] + (oct > 4 ? "̇" : oct < 4 ? "̣" : "") };
+    }
+
+    function playNote(midi, duration = 0.85, delay = 0) {
+      ensureAudio();
+      const now = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = "triangle";
+      osc2.type = "sine";
+      const freq = midiToFreq(midi);
+      osc.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      const g2 = audioCtx.createGain();
+      g2.gain.value = 0.2;
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.8, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+      osc.connect(gain);
+      osc2.connect(g2);
+      g2.connect(gain);
+      gain.connect(masterGain);
+
+      osc.start(now);
+      osc2.start(now);
+      osc.stop(now + duration + 0.05);
+      osc2.stop(now + duration + 0.05);
+
+      // Visual highlight
+      const t1 = setTimeout(() => {
+        const keyEl = document.querySelector(`[data-midi="${midi}"]`);
+        if (keyEl) keyEl.classList.add("active");
+      }, delay * 1000);
+      const t2 = setTimeout(() => {
+        const keyEl = document.querySelector(`[data-midi="${midi}"]`);
+        if (keyEl) keyEl.classList.remove("active");
+      }, (delay + Math.min(duration, 0.5)) * 1000);
+      activeTimers.push(t1, t2);
+    }
+
+    function playChord(midis, duration = 1.1, delay = 0) {
+      midis.forEach((m, idx) => playNote(m, duration, delay + idx * 0.02));
+    }
+
+    // ── Build Piano Keyboard (C3=48 to C5=72) ──
+    const pianoEl = document.getElementById("pianoKeys");
+    const whiteMidis = [];
+    for (let m = 48; m <= 72; m++) {
+      const n = NOTE_NAMES[m % 12];
+      if (!n.includes("#")) whiteMidis.push(m);
+    }
+
+    whiteMidis.forEach(m => {
+      const info = midiToName(m);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "key-white" + (m === 60 ? " middle-c" : "");
+      btn.dataset.midi = m;
+      btn.innerHTML = `<span>${info.name}</span><span class="jianpu">${info.jianpu}</span>`;
+      btn.addEventListener("click", () => {
+        playNote(m);
+        document.getElementById("noteReadout").innerHTML = `<strong>${info.name}（簡譜 ${info.jianpu}）</strong><span>頻率 ${midiToFreq(m).toFixed(1)} Hz</span>`;
+      });
+      pianoEl.appendChild(btn);
+    });
+
+    // Position black keys mathematically at white-key boundaries (15 white keys total)
+    const blackOffsets = [
+      { midi: 49, gapIdx: 1 },
+      { midi: 51, gapIdx: 2 },
+      { midi: 54, gapIdx: 4 },
+      { midi: 56, gapIdx: 5 },
+      { midi: 58, gapIdx: 6 },
+      { midi: 61, gapIdx: 8 },
+      { midi: 63, gapIdx: 9 },
+      { midi: 66, gapIdx: 11 },
+      { midi: 68, gapIdx: 12 },
+      { midi: 70, gapIdx: 13 }
+    ];
+    blackOffsets.forEach(b => {
+      const info = midiToName(b.midi);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "key-black";
+      btn.dataset.midi = b.midi;
+      btn.style.left = `calc(${(b.gapIdx / 15) * 100}% - 14px)`;
+      btn.textContent = info.base;
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        playNote(b.midi);
+        document.getElementById("noteReadout").innerHTML = `<strong>${info.name}（黑鍵）</strong><span>頻率 ${midiToFreq(b.midi).toFixed(1)} Hz</span>`;
+      });
+      pianoEl.appendChild(btn);
+    });
+
+    // ── C Major Diatonic Chord Buttons ──
+    const C_DIATONIC = [
+      { name: "C", deg: "Ⅰ 級・1 3 5", midis: [60, 64, 67] },
+      { name: "Dm", deg: "Ⅱm 級・2 4 6", midis: [62, 65, 69] },
+      { name: "Em", deg: "Ⅲm 級・3 5 7", midis: [64, 67, 71] },
+      { name: "F", deg: "Ⅳ 級・4 6 1̇", midis: [53, 57, 60] },
+      { name: "G", deg: "Ⅴ 級・5 7 2̇", midis: [55, 59, 62] },
+      { name: "Am", deg: "Ⅵm 級・6 1̇ 3̇", midis: [57, 60, 64] },
+      { name: "Bdim", deg: "Ⅶ° 級・7 2̇ 4̇", midis: [59, 62, 65] }
+    ];
+
+    const chordBtnsEl = document.getElementById("diatonicChordBtns");
+    C_DIATONIC.forEach(ch => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chord-btn";
+      btn.innerHTML = `<span class="c-name">${ch.name}</span><span class="c-deg">${ch.deg}</span>`;
+      btn.addEventListener("click", () => {
+        playChord(ch.midis, 1.1);
+        document.getElementById("noteReadout").innerHTML = `<strong>${ch.name} 和弦</strong><span>${ch.deg}</span>`;
+      });
+      chordBtnsEl.appendChild(btn);
+    });
+
+    // ── Progressions ──
+    const PROGRESSIONS = {
+      "1645": [
+        { name: "C", midis: [48, 60, 64, 67] },
+        { name: "Am", midis: [57, 60, 64, 69] },
+        { name: "F", midis: [53, 60, 65, 69] },
+        { name: "G", midis: [55, 59, 62, 67] }
+      ],
+      "4536251": [
+        { name: "F", midis: [53, 60, 65, 69] },
+        { name: "G", midis: [55, 59, 62, 67] },
+        { name: "Em", midis: [52, 59, 64, 67] },
+        { name: "Am", midis: [57, 60, 64, 69] },
+        { name: "Dm", midis: [50, 57, 62, 65] },
+        { name: "G", midis: [55, 59, 62, 67] },
+        { name: "C", midis: [48, 60, 64, 67] }
+      ],
+      "canon": [
+        { name: "C", midis: [48, 60, 64, 67] },
+        { name: "G", midis: [55, 59, 62, 67] },
+        { name: "Am", midis: [57, 60, 64, 69] },
+        { name: "Em", midis: [52, 59, 64, 67] },
+        { name: "F", midis: [53, 60, 65, 69] },
+        { name: "C", midis: [48, 60, 64, 67] },
+        { name: "F", midis: [53, 60, 65, 69] },
+        { name: "G", midis: [55, 59, 62, 67] }
+      ]
+    };
+
+    function stopPlayback() {
+      activeTimers.forEach(t => clearTimeout(t));
+      activeTimers = [];
+      document.querySelectorAll(".key-white.active, .key-black.active, .prog-btn.active").forEach(el => el.classList.remove("active"));
+    }
+
+    function playProgression(key, btnEl) {
+      stopPlayback();
+      if (btnEl) btnEl.classList.add("active");
+      const seq = PROGRESSIONS[key];
+      const stepSec = 0.95;
+      seq.forEach((item, i) => {
+        const t = setTimeout(() => {
+          playChord(item.midis, 0.9);
+          document.getElementById("noteReadout").innerHTML = `<strong>正在播放：${item.name}</strong><span>${key.toUpperCase()} 進行（${i + 1}/${seq.length}）</span>`;
+        }, i * stepSec * 1000);
+        activeTimers.push(t);
+      });
+      const endT = setTimeout(() => {
+        if (btnEl) btnEl.classList.remove("active");
+      }, seq.length * stepSec * 1000);
+      activeTimers.push(endT);
+    }
+
+    // ── Accompaniment Pattern Demos (F Chord: F3=53, C4=60, F4=65, G4=67, A4=69) ──
+    function playPattern(type) {
+      stopPlayback();
+      if (type === "block") {
+        playChord([53, 60, 65], 1.2, 0);
+        playChord([53, 60, 65], 1.2, 1.0);
+      } else if (type === "158") {
+        [53, 60, 65, 60, 53, 60, 65, 60].forEach((m, i) => playNote(m, 0.45, i * 0.25));
+      } else if (type === "arpeggio") {
+        [53, 60, 65, 67, 69, 67, 65, 60].forEach((m, i) => playNote(m, 0.5, i * 0.22));
+      } else if (type === "sync") {
+        playNote(53, 0.5, 0);
+        playChord([60, 65], 0.3, 0.35);
+        playChord([53, 60, 65], 0.55, 0.65);
+        playChord([60, 65], 0.3, 1.15);
+        playChord([60, 65], 0.3, 1.45);
+      }
+    }
+
+    // ── 12 Major Keys Diatonic Table ──
+    const MAJOR_SCALES = {
+      "C":  ["C","D","E","F","G","A","B"],
+      "G":  ["G","A","B","C","D","E","F♯"],
+      "D":  ["D","E","F♯","G","A","B","C♯"],
+      "A":  ["A","B","C♯","D","E","F♯","G♯"],
+      "E":  ["E","F♯","G♯","A","B","C♯","D♯"],
+      "B":  ["B","C♯","D♯","E","F♯","G♯","A♯"],
+      "F♯": ["F♯","G♯","A♯","B","C♯","D♯","E♯"],
+      "D♭": ["D♭","E♭","F","G♭","A♭","B♭","C"],
+      "A♭": ["A♭","B♭","C","D♭","E♭","F","G"],
+      "E♭": ["E♭","F","G","A♭","B♭","C","D"],
+      "B♭": ["B♭","C","D","E♭","F","G","A"],
+      "F":  ["F","G","A","B♭","C","D","E"]
+    };
+    const DEG_META = [
+      { roman: "Ⅰ", func: "主 (Tonic)", tri: "", sev: "maj7" },
+      { roman: "Ⅱm", func: "上主", tri: "m", sev: "m7" },
+      { roman: "Ⅲm", func: "中", tri: "m", sev: "m7" },
+      { roman: "Ⅳ", func: "下屬 (Subdominant)", tri: "", sev: "maj7" },
+      { roman: "Ⅴ", func: "屬 (Dominant)", tri: "", sev: "7" },
+      { roman: "Ⅵm", func: "關係小調", tri: "m", sev: "m7" },
+      { roman: "Ⅶ°", func: "導音", tri: "dim", sev: "m7♭5" }
+    ];
+    const PITCH_SEMI = { "C":0,"C♯":1,"D♭":1,"D":2,"D♯":3,"E♭":3,"E":4,"E♯":5,"F":5,"F♯":6,"G♭":6,"G":7,"G♯":8,"A♭":8,"A":9,"A♯":10,"B♭":10,"B":11 };
+
+    const keyPillsEl = document.getElementById("keyPills");
+    Object.keys(MAJOR_SCALES).forEach(k => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "key-pill" + (k === "C" ? " active" : "");
+      btn.textContent = k;
+      btn.addEventListener("click", () => selectKey(k, btn));
+      keyPillsEl.appendChild(btn);
+    });
+
+    function selectKey(key, btnEl) {
+      document.querySelectorAll(".key-pill").forEach(p => p.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      const scale = MAJOR_SCALES[key];
+      const tbody = document.getElementById("diatonicTableBody");
+      tbody.innerHTML = "";
+      DEG_META.forEach((d, idx) => {
+        const root = scale[idx];
+        const third = scale[(idx + 2) % 7];
+        const fifth = scale[(idx + 4) % 7];
+        const triName = root + d.tri;
+        const sevName = root + d.sev;
+        const rootMidi = 60 + (PITCH_SEMI[root] || 0);
+        const triIntervals = d.tri === "" ? [0, 4, 7] : d.tri === "m" ? [0, 3, 7] : [0, 3, 6];
+        const midis = triIntervals.map(iv => rootMidi + iv);
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${d.roman}</strong></td>
+          <td>${d.func}</td>
+          <td><code class="kbd">${triName}</code></td>
+          <td><code class="kbd">${sevName}</code></td>
+          <td>${root} – ${third} – ${fifth}</td>
+          <td><button class="prog-btn" style="min-height:44px;padding:0 12px;" onclick='playChord(${JSON.stringify(midis)}, 1.0)'>▶ 試聽</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+    selectKey("C", keyPillsEl.firstChild);
+
+    // ── Eunyu Ten Chords Chain ──
+    const EUNYU_CHORDS = [
+      { name: "C", midis: [60, 64, 67] },
+      { name: "E7", midis: [59, 64, 68, 62] },
+      { name: "Am7", midis: [57, 60, 64, 67] },
+      { name: "Gm7", midis: [58, 62, 65, 67] },
+      { name: "C7", midis: [58, 60, 64, 67] },
+      { name: "Fmaj7", midis: [57, 60, 64, 65] },
+      { name: "Em7", midis: [55, 59, 62, 64] },
+      { name: "A7", midis: [55, 57, 61, 64] },
+      { name: "Dm7", midis: [53, 57, 60, 62] },
+      { name: "G7", midis: [53, 55, 59, 62] }
+    ];
+    const eunyuEl = document.getElementById("eunyuChain");
+    EUNYU_CHORDS.forEach((ch, idx) => {
+      const span = document.createElement("button");
+      span.type = "button";
+      span.className = "eunyu-node";
+      span.textContent = ch.name;
+      span.onclick = () => playChord(ch.midis, 1.0);
+      eunyuEl.appendChild(span);
+      if (idx < EUNYU_CHORDS.length - 1) {
+        const arr = document.createElement("span");
+        arr.className = "eunyu-arrow";
+        arr.textContent = "→";
+        eunyuEl.appendChild(arr);
+      }
+    });
+  </script>
+</body>
+</html>
