@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>馬太10章_聖詩2_13</title>
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --surface: #ffffff;
+      --surface-alt: #f3efe6;
+      --text: #1f2937;
+      --text-muted: #5b6472;
+      --primary: #1e3a5f;
+      --primary-light: #2d5485;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --border: #e5dfd3;
+      --shadow: 0 4px 16px rgba(30, 58, 95, 0.07);
+      --verse-scale: 1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, #162c47 0%, #244773 100%);
+      color: #fff;
+      padding: 1.75rem 1.25rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem 1.25rem;
+      font-size: 0.95rem;
+      color: #dbeafe;
+    }
+
+    .meta-bar span strong {
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 244, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+    }
+
+    .toolbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-pills a:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-group {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .ctrl-btn {
+      border: none;
+      background: transparent;
+      padding: 0.3rem 0.6rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+
+    .ctrl-btn:hover { background: var(--surface-alt); }
+    .ctrl-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 1.5rem auto 0;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 4.5rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-scripture { background: #fef3c7; color: #92400e; }
+    .badge-hymn { background: #dbeafe; color: #1e40af; }
+    .badge-responsive { background: #dcfce7; color: #166534; }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    .role-tag {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .verse-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .verse-item {
+      background: var(--bg);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      padding: 0.75rem 1rem;
+    }
+
+    .verse-ref {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .verse-zh {
+      font-size: calc(1.06rem * var(--verse-scale));
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .verse-tw {
+      font-size: calc(1.02rem * var(--verse-scale));
+      color: #374151;
+      background: var(--surface-alt);
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .verse-lang-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.05rem 0.35rem;
+      border-radius: 4px;
+      margin-right: 0.35rem;
+      vertical-align: middle;
+    }
+
+    .tag-zh { background: #e0e7ff; color: #1e3a8a; }
+    .tag-tw { background: #fde68a; color: #78350f; }
+
+    body.mode-zh .verse-tw { display: none; }
+    body.mode-tw .verse-zh { display: none; }
+
+    .hymn-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 1.1rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .hymn-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .links-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .btn-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .btn-link:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .btn-link.primary-link {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-link.primary-link:hover {
+      background: var(--primary-light);
+      color: #fff;
+    }
+
+    .btn-sub {
+      font-size: 0.78rem;
+      opacity: 0.78;
+      font-weight: 500;
+    }
+
+    .yt-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .yt-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .vol-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-align: right;
+      margin-top: 0.3rem;
+    }
+
+    .btn-link {
+      cursor: pointer;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .btn-link.is-open {
+      border-color: var(--accent);
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .embed-panel {
+      display: none;
+      margin-top: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #111827;
+    }
+
+    .embed-panel.open {
+      display: block;
+    }
+
+    .embed-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.5rem 0.85rem;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 0.85rem;
+    }
+
+    .embed-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .embed-bar a,
+    .embed-bar button {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .embed-bar a:hover,
+    .embed-bar button:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .embed-frame {
+      width: 100%;
+      height: 500px;
+      border: 0;
+      display: block;
+      background: #fff;
+    }
+
+    @media (max-width: 768px) {
+      .embed-frame {
+        height: 360px;
+      }
+    }
+
+    footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--primary);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>馬太10章_聖詩2_13</h1>
+  <div class="meta-bar"></div>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <nav class="nav-pills" aria-label="禮拜程序快速導覽"><a href="#sec-0">聖經</a><a href="#sec-1">聖詩</a><a href="#sec-2">聖詩</a></nav>
+    <div class="controls">
+      <div class="ctrl-group" role="group" aria-label="經文語言切換">
+        <button class="ctrl-btn active" onclick="setLangMode('all', this)">漢羅對照</button>
+        <button class="ctrl-btn" onclick="setLangMode('zh', this)">和合本2010</button>
+        <button class="ctrl-btn" onclick="setLangMode('tw', this)">巴克禮台漢</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="字體大小">
+        <button class="ctrl-btn" onclick="setFontScale(0.95)">A-</button>
+        <button class="ctrl-btn" onclick="setFontScale(1)">A</button>
+        <button class="ctrl-btn" onclick="setFontScale(1.22)">A+</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+<section class="card" id="sec-0"><div class="card-header"><div class="card-title-wrap"><span class="badge badge-scripture">聖經</span><h2 class="card-title">太10:1-5</h2></div></div><div class="verse-list"><div class="verse-item"><div class="verse-ref">太10:1</div><div class="verse-zh"><span class="verse-lang-tag tag-zh">漢</span>耶穌揀選十二使徒（可 3:13-19;路 6:12-16） 耶穌叫了十二個門徒來，給他們權柄，能驅趕污靈和醫治各樣的疾病。</div><div class="verse-tw"><span class="verse-lang-tag tag-tw">羅</span>耶穌就叫伊十二個學生來，互𪜶有制壓邪神的權，來趕逐𪜶，續醫好逐樣的症頭逐樣的病疼。</div></div><div class="verse-item"><div class="verse-ref">太10:2</div><div class="verse-zh"><span class="verse-lang-tag tag-zh">漢</span>這十二使徒的名字如下：頭一個叫西門（又稱彼得），還有他弟弟安得烈，西庇太的兒子雅各和雅各的弟弟約翰，</div><div class="verse-tw"><span class="verse-lang-tag tag-tw">羅</span>十二使徒的名就是諸個：頭一個西門（叫做彼得），及伊的兄弟安得烈，西庇太的子雅各及伊的兄弟約翰，</div></div><div class="verse-item"><div class="verse-ref">太10:3</div><div class="verse-zh"><span class="verse-lang-tag tag-zh">漢</span>腓力和巴多羅買，多馬和稅吏馬太，亞勒腓的兒子雅各，和達太，</div><div class="verse-tw"><span class="verse-lang-tag tag-tw">羅</span>腓力及巴多羅買，多馬及抽餉的馬太，亞勒腓的子雅各，及達太，</div></div><div class="verse-item"><div class="verse-ref">太10:4</div><div class="verse-zh"><span class="verse-lang-tag tag-zh">漢</span>激進黨的西門，還有出賣耶穌的加略人猶大。</div><div class="verse-tw"><span class="verse-lang-tag tag-tw">羅</span>加拿尼的西門，及加略人猶大就是賣耶穌的。</div></div><div class="verse-item"><div class="verse-ref">太10:5</div><div class="verse-zh"><span class="verse-lang-tag tag-zh">漢</span>耶穌差遣十二使徒 （可 6:7-13;路 9:1-6） 耶穌差遣這十二個人出去，吩咐他們說：「外邦人的路，你們不要走；撒瑪利亞人的城，你們不要進；</div><div class="verse-tw"><span class="verse-lang-tag tag-tw">羅</span>耶穌差此十二人，續吩咐𪜶講：「外邦的路，莫得行；撒瑪利亞人的城，莫得入；</div></div></div></section>
+<section class="card" id="sec-1"><div class="card-header"><div class="card-title-wrap"><span class="badge badge-hymn">聖詩</span><h2 class="card-title">002 聖哉 聖哉 聖哉</h2></div></div>
+<div class="hymn-grid"><div class="links-col"><a class="btn-link primary-link" href="http://youtu.be/npH1c8TYL1M" target="_blank" rel="noopener"><span>🎬 歌曲伴奏影音 (YouTube)</span><span class="btn-sub">新分頁 ↗</span></a><button type="button" class="btn-link" onclick="toggleEmbed('panel-1',"https://docs.google.com/presentation/d/1ZhQwpPV1RxJ1-pQdSaxWWqRCUxF1R-ZRahorkuV0uKc/preview","https://docs.google.com/presentation/d/1ZhQwpPV1RxJ1-pQdSaxWWqRCUxF1R-ZRahorkuV0uKc/view","Google \u7c21\u5831\u6295\u5f71\u7247",this)"><span>📊 投影片 (Google 簡報)</span><span class="btn-sub">同視窗顯示 ▾</span></button><button type="button" class="btn-link" onclick="toggleEmbed('panel-1',"https://view.officeapps.live.com/op/embed.aspx?src=https%3A%2F%2Fwww.dropbox.com%2Fsh%2Fco16udpz9hj9db2%2FAADRpjKV_WRPUgDc2uEZEFFra%2F01-99%2F01-25%2F%2528%25E6%2596%25B0%2529%2520%25E8%2581%2596%25E8%25A9%25A9%2520002~8%2520%25E8%2581%2596%25E5%2593%2589%25E8%2581%2596%25E5%2593%2589%25E8%2581%2596%25E5%2593%2589.ppt%3Fraw%3D1","https://www.dropbox.com/sh/co16udpz9hj9db2/AADRpjKV_WRPUgDc2uEZEFFra/01-99/01-25/%28%E6%96%B0%29%20%E8%81%96%E8%A9%A9%20002~8%20%E8%81%96%E5%93%89%E8%81%96%E5%93%89%E8%81%96%E5%93%89.ppt?dl=0","Dropbox PPT \u6295\u5f71\u7247",this)"><span>📽️ 投影片 (Dropbox PPT)</span><span class="btn-sub">同視窗顯示 ▾</span></button></div><div><div class="yt-wrap"><iframe id="yt-1" class="yt-player" src="https://www.youtube.com/embed/npH1c8TYL1M?enablejsapi=1" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe></div><div class="vol-note">預設音量 15%</div></div></div>
+<div id="panel-1" class="embed-panel"><div class="embed-bar"><span class="embed-title">投影片預覽</span><div class="embed-bar-actions"><a class="embed-ext" href="#" target="_blank" rel="noopener">新分頁開啟 ↗</a><button type="button" onclick="closeEmbed('panel-1')">✕ 收合</button></div></div><iframe class="embed-frame" allowfullscreen></iframe></div></section>
+<section class="card" id="sec-2"><div class="card-header"><div class="card-title-wrap"><span class="badge badge-hymn">聖詩</span><h2 class="card-title">013 大太陽照彩虹</h2></div></div>
+<div class="hymn-grid"><div class="links-col"><a class="btn-link primary-link" href="http://youtu.be/O94yeCkzaZ0" target="_blank" rel="noopener"><span>🎬 歌曲伴奏影音 (YouTube)</span><span class="btn-sub">新分頁 ↗</span></a><button type="button" class="btn-link" onclick="toggleEmbed('panel-2',"https://docs.google.com/presentation/d/13rztyBcnetGFLzlgP4wb3IDR1mS5c5euwRX2X94IvSg/preview","https://docs.google.com/presentation/d/13rztyBcnetGFLzlgP4wb3IDR1mS5c5euwRX2X94IvSg/view","Google \u7c21\u5831\u6295\u5f71\u7247",this)"><span>📊 投影片 (Google 簡報)</span><span class="btn-sub">同視窗顯示 ▾</span></button><button type="button" class="btn-link" onclick="toggleEmbed('panel-2',"https://view.officeapps.live.com/op/embed.aspx?src=https%3A%2F%2Fwww.dropbox.com%2Fsh%2Fco16udpz9hj9db2%2FAADvoKEr2eW2u_1BBHkm_E0wa%2F01-99%2F01-25%2F%2528%25E6%2596%25B0%2529%2520%25E8%2581%2596%25E8%25A9%25A9%2520013%2520%25E5%25A4%25A7%25E5%25A4%25AA%25E9%2599%25BD%25E7%2585%25A7%25E5%25BD%25A9%25E8%2599%25B9.ppt%3Fraw%3D1","https://www.dropbox.com/sh/co16udpz9hj9db2/AADvoKEr2eW2u_1BBHkm_E0wa/01-99/01-25/%28%E6%96%B0%29%20%E8%81%96%E8%A9%A9%20013%20%E5%A4%A7%E5%A4%AA%E9%99%BD%E7%85%A7%E5%BD%A9%E8%99%B9.ppt?dl=0","Dropbox PPT \u6295\u5f71\u7247",this)"><span>📽️ 投影片 (Dropbox PPT)</span><span class="btn-sub">同視窗顯示 ▾</span></button></div><div><div class="yt-wrap"><iframe id="yt-2" class="yt-player" src="https://www.youtube.com/embed/O94yeCkzaZ0?enablejsapi=1" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe></div><div class="vol-note">預設音量 15%</div></div></div>
+<div id="panel-2" class="embed-panel"><div class="embed-bar"><span class="embed-title">投影片預覽</span><div class="embed-bar-actions"><a class="embed-ext" href="#" target="_blank" rel="noopener">新分頁開啟 ↗</a><button type="button" onclick="closeEmbed('panel-2')">✕ 收合</button></div></div><iframe class="embed-frame" allowfullscreen></iframe></div></section>
+</main>
+
+<footer>
+  <div>原詩歌啟應文查詢網頁：<a href="https://www.jktai123.com/%E6%9F%A5%E8%81%96%E8%A9%A9.html" target="_blank" rel="noopener">查詩歌啟應文 (jktai123.com)</a></div>
+  <div style="margin-top:0.3rem;">聖經經文來源：信望愛 (FHL) 聖經 API（和合本 2010 ／ 巴克禮台漢本）</div>
+</footer>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+  function setLangMode(mode, btn) {
+    document.body.classList.remove('mode-zh', 'mode-tw');
+    if (mode === 'zh') document.body.classList.add('mode-zh');
+    if (mode === 'tw') document.body.classList.add('mode-tw');
+    const group = btn.parentElement;
+    group.querySelectorAll('.ctrl-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function setFontScale(scale) {
+    document.documentElement.style.setProperty('--verse-scale', scale);
+  }
+
+  function toggleEmbed(panelId, embedUrl, extUrl, title, btn) {
+    const panel = document.getElementById(panelId);
+    const frame = panel.querySelector('.embed-frame');
+    const titleEl = panel.querySelector('.embed-title');
+    const extEl = panel.querySelector('.embed-ext');
+    const card = panel.closest('.card');
+    const wasOpenSame = panel.classList.contains('open') && btn.classList.contains('is-open');
+
+    card.querySelectorAll('.btn-link.is-open').forEach(b => b.classList.remove('is-open'));
+
+    if (wasOpenSame) {
+      closeEmbed(panelId);
+      return;
+    }
+
+    btn.classList.add('is-open');
+    titleEl.textContent = title;
+    extEl.href = extUrl;
+    if (frame.src !== embedUrl) {
+      frame.src = embedUrl;
+    }
+    panel.classList.add('open');
+  }
+
+  function closeEmbed(panelId) {
+    const panel = document.getElementById(panelId);
+    const card = panel.closest('.card');
+    panel.classList.remove('open');
+    card.querySelectorAll('.btn-link.is-open').forEach(b => b.classList.remove('is-open'));
+  }
+
+  function onYouTubeIframeAPIReady() {
+    document.querySelectorAll('.yt-player').forEach(el => {
+      new YT.Player(el.id, {
+        events: {
+          onReady: function(event) {
+            event.target.setVolume(15);
+          }
+        }
+      });
+    });
+  }
+</script>
+</body>
+</html>
