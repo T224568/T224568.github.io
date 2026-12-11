@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>平安希外帶餐廳指南｜2大3小晚餐提案</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-muted: #F3EFE6;
+      --ink: #1E1D1B;
+      --ink-secondary: #5A564E;
+      --ink-muted: #7A746A;
+      --accent: #C85A32;
+      --accent-hover: #AD4925;
+      --accent-soft: #F9ECE7;
+      --sage: #365B4A;
+      --sage-soft: #E9F0EC;
+      --amber: #9E681E;
+      --amber-soft: #FBF3E4;
+      --border: #E5DFD3;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 0;
+      transition: color 0.2s var(--ease);
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Hero Editorial Split */
+    .hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 900;
+      line-height: 1.24;
+      letter-spacing: -0.01em;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--ink-secondary);
+      margin: 0 0 28px;
+      max-width: 56ch;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-num {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Editorial Memo Box */
+    .memo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .memo-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+    }
+
+    .memo-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .memo-list li {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .memo-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .memo-list strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Filter Bar */
+    .filter-section {
+      padding: 28px 0 12px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 40px;
+      transition: all 0.2s var(--ease);
+    }
+
+    .pill-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .pill-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .result-count {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Restaurant Grid */
+    .cards-section {
+      padding: 16px 0 56px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #CFC6B6;
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+      line-height: 1.4;
+    }
+
+    .badge-sage {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .badge-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .card-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .card-address {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .card-address svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--ink-muted);
+    }
+
+    .card-note {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .menu-box {
+      background: var(--surface-muted);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+
+    .menu-box-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .menu-list li {
+      font-size: 13.5px;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      border-bottom: 1px dashed rgba(90, 86, 78, 0.16);
+      padding-bottom: 5px;
+    }
+
+    .menu-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .menu-who {
+      color: var(--ink-secondary);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .menu-dish {
+      text-align: right;
+      color: var(--ink);
+    }
+
+    .card-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price-label {
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .price-val {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink);
+      background: var(--surface-muted);
+    }
+
+    .btn-outline.copied {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage);
+    }
+
+    /* Map Section */
+    .map-section {
+      padding: 48px 0 64px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 14px;
+    }
+
+    .map-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: 440px;
+      width: 100%;
+      background: var(--surface-muted);
+    }
+
+    #map {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      .hero { padding: 36px 0 28px; }
+      .nav-links { display: none; }
+      .card { padding: 20px; }
+      .menu-list li {
+        flex-direction: column;
+        gap: 2px;
+      }
+      .menu-dish { text-align: left; }
+      .actions-row { grid-template-columns: 1fr; }
+      .map-wrap { height: 340px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+        </span>
+        平安希・晚餐外帶手札
+      </a>
+      <nav class="nav-links" aria-label="頁面導覽">
+        <a href="#restaurants">餐廳清單</a>
+        <a href="#map-section">區域地圖</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span>2大3小・文山區興順街生活圈</span>
+          </div>
+          <h1>接完平安希，直接外帶剛剛好的一桌晚餐</h1>
+          <p class="hero-desc">
+            依據《平安希的爹娘爺奶》群組點餐紀錄與小孩家周邊實測整理的 8 間外帶首選。涵蓋中正區出發順路帶、興隆市場與萬芳醫院旁好店，直接附上 2 大 3 小點餐配置與一鍵複製 LINE 清單。
+          </p>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-num">8 間</span>
+              <span class="stat-label">實證外帶餐廳</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">2大3小</span>
+              <span class="stat-label">爺奶＋平・安・希</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">$650–$1,300</span>
+              <span class="stat-label">預估一餐總價區間</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="memo-card" aria-label="外帶實戰提醒">
+          <h2 class="memo-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            接送日外帶實戰備忘
+          </h2>
+          <ul class="memo-list">
+            <li><strong>18:00 前早鳥取餐</strong>：週三、四先接希寶（16:20）時，興隆市場「鮮味先（18:00 關）」或「大興隆燒臘（鴨腿早賣完）」最順路。</li>
+            <li><strong>中正區跨區帶餐</strong>：買「哈燒小食堂」或「899 故鄉麵」搭公車／開車去興順街，湯麵務必請店家<strong>湯麵分離</strong>或點炒河粉、管麵。</li>
+            <li><strong>尖峰先打電話</strong>：18:00 用餐尖峰，「福鼎湯包」「WU PASTA」「吃飯去」建議提前 20 分鐘電話預訂。</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="filter-section" id="restaurants">
+      <div class="container filter-bar">
+        <div class="filter-pills" role="tablist" aria-label="篩選餐廳">
+          <button class="pill-btn active" data-filter="all" type="button">全部餐廳 (8)</button>
+          <button class="pill-btn" data-filter="verified" type="button">群組認證愛店 (3)</button>
+          <button class="pill-btn" data-filter="wenshan" type="button">興順街／興隆路周邊 (6)</button>
+          <button class="pill-btn" data-filter="early" type="button">18:00 前早鳥適合 (2)</button>
+          <button class="pill-btn" data-filter="budget" type="button">$850 內高 CP (3)</button>
+        </div>
+        <div class="result-count" id="resultCount">顯示 8 間餐廳</div>
+      </div>
+    </section>
+
+    <section class="cards-section">
+      <div class="container">
+        <div class="cards-grid" id="cardsGrid"></div>
+      </div>
+    </section>
+
+    <section class="map-section" id="map-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>餐廳與小孩家位置分佈</h2>
+            <p>預設載入台灣通用電子地圖（NLSC），可於右上角切換圖層，點擊標記查看店家與導航。</p>
+          </div>
+        </div>
+        <div class="map-wrap">
+          <div id="map"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>資料來源：《平安希的爹娘爺奶》LINE 紀錄與 2026 實查店家資訊</span>
+      <span>價格為參考區間，實際以現場公告為準</span>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const restaurants = [
+      {
+        id: "hashao",
+        num: "01",
+        name: "哈燒小食堂",
+        tags: ["verified"],
+        badges: [
+          { text: "群組認證愛店", cls: "badge-sage" },
+          { text: "中正區順路帶", cls: "badge-accent" }
+        ],
+        address: "臺北市中正區寧波西街 173-2 號",
+        hours: "午晚餐時段營業（建議出發前先電話訂餐）",
+        note: "三兄妹最捧場的白醬義大利麵，管麵口感佳、帶到小孩家不易糊爛。",
+        menu: [
+          { who: "平（10號餐）", dish: "炸雞腿塊・白醬管麵 $190" },
+          { who: "安 & 希（5號餐）", dish: "時蔬蛤蜊・白醬管麵加料 ×2 $360" },
+          { who: "大人 ×2", dish: "煙燻雞肉白醬 / 時蔬中卷清炒 ×2 約 $300–$380" }
+        ],
+        price: "$850 ~ $930",
+        mapUrl: "https://maps.app.goo.gl/4esZwFetp33DNreu5",
+        lat: 25.0263186,
+        lng: 121.5106690,
+        lineText: "【晚餐外帶｜哈燒小食堂】\n・平：10號餐 炸雞腿塊白醬管麵\n・安：5號餐 時蔬蛤蜊白醬管麵(加料)\n・希：5號餐 時蔬蛤蜊白醬管麵(加料)\n・大人×2：煙燻雞肉白醬 / 時蔬中卷清炒"
+      },
+      {
+        id: "guxiang",
+        num: "02",
+        name: "899 故鄉麵",
+        tags: ["verified", "budget"],
+        badges: [
+          { text: "群組認證愛店", cls: "badge-sage" },
+          { text: "$850 內高 CP", cls: "badge-amber" }
+        ],
+        address: "臺北市中正區牯嶺街 46 號",
+        hours: "午晚餐營業（跨區外帶建議湯麵分離）",
+        note: "河粉與湯麵選擇豐富，可另外單點乾煎魚與炒青菜，小孩營養最均衡。",
+        menu: [
+          { who: "平", dish: "肉絲炒河粉 $75" },
+          { who: "安 / 希", dish: "蛤蠣湯河粉 $75 ＋ 魚片湯河粉 $80" },
+          { who: "大人 ×2", dish: "魚片湯河粉 $80 ＋ 羊/牛肉炒河粉 $90–$95" },
+          { who: "加菜分享", dish: "乾煎魚 $160 ＋ 炒青菜 ×2 $100" }
+        ],
+        price: "$660 ~ $680",
+        mapUrl: "https://maps.app.goo.gl/5VgYSq9djh9yLHoW6",
+        lat: 25.0274300,
+        lng: 121.5183563,
+        lineText: "【晚餐外帶｜899 故鄉麵】\n・平：肉絲炒河粉 $75\n・安：蛤蠣湯河粉 $75\n・希：魚片湯河粉 $80\n・大人×2：魚片湯河粉＋牛/羊肉炒河粉\n・加菜：乾煎魚 $160＋炒青菜×2"
+      },
+      {
+        id: "xianweixian",
+        num: "03",
+        name: "鮮味先海鮮麵（18號攤）",
+        tags: ["verified", "wenshan", "early"],
+        badges: [
+          { text: "群組認證愛店", cls: "badge-sage" },
+          { text: "18:00 打烊早鳥", cls: "badge-amber" }
+        ],
+        address: "臺北市文山區興隆路二段 97 號（興隆市場 1F）",
+        hours: "約 11:00–18:00（週一視市場休市狀況）",
+        note: "距離興順街極近，適合 16:20 接完希寶後順手外帶；海鮮料多、烏龍麵小孩超愛。",
+        menu: [
+          { who: "平", dish: "豬肉鍋燒寬油麵 ×1" },
+          { who: "安 & 希", dish: "海鮮烏龍麵 ×2" },
+          { who: "大人 ×2", dish: "海鮮烏龍麵 / 番茄海鮮烏龍麵 ×2" }
+        ],
+        price: "$850 ~ $1,050",
+        mapUrl: "https://maps.app.goo.gl/ZMt5K4y9FB9BmHQw6",
+        lat: 25.0014577,
+        lng: 121.5501616,
+        lineText: "【晚餐外帶｜鮮味先海鮮麵】\n・平：豬肉鍋燒寬油麵\n・安：海鮮烏龍麵\n・希：海鮮烏龍麵\n・大人×2：番茄海鮮烏龍麵 / 海鮮烏龍麵"
+      },
+      {
+        id: "fuding",
+        num: "04",
+        name: "福鼎湯包店",
+        tags: ["wenshan", "budget"],
+        badges: [
+          { text: "興隆路三段", cls: "badge-accent" },
+          { text: "$850 內高 CP", cls: "badge-amber" }
+        ],
+        address: "臺北市文山區興隆路三段 112 巷 2 弄 13 號",
+        hours: "07:00–21:30（02-2931-7338，中間無休）",
+        note: "萬芳醫院站旁「平民版鼎泰豐」。湯包與蔥油餅好分食，小孩吃幾顆算幾顆不浪費。",
+        menu: [
+          { who: "湯包分享", dish: "小籠湯包 ×2 籠（$90–$120/籠）＋絲瓜蝦仁 ×1 籠" },
+          { who: "主食／餅", dish: "蔥油餅 ×1 ＋ 香菇肉燥麵/乾拌麵 ×2" },
+          { who: "配菜／甜品", dish: "蒸高麗菜 ＋ 蜆仔/酸辣湯 ×2 ＋ 豆沙鍋餅" }
+        ],
+        price: "$680 ~ $880",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E9%BC%8E%E6%B9%AF%E5%8C%85%E5%BA%97+%E5%8F%B0%E5%8C%97%E5%B8%82%E6%96%87%E5%B1%B1%E5%8D%80%E8%88%88%E9%9A%86%E8%B7%AF%E4%B8%89%E6%AE%B5112%E5%B7%B72%E5%BC%8413%E8%99%9F",
+        lat: 24.9981483,
+        lng: 121.5588495,
+        lineText: "【晚餐外帶｜福鼎湯包店】\n・小籠湯包×2籠、絲瓜蝦仁湯包×1籠\n・蔥油餅×1、香菇肉燥麵×2\n・蒸高麗菜、湯品×2、豆沙鍋餅×1"
+      },
+      {
+        id: "wupasta",
+        num: "05",
+        name: "MAG 麵革（WU PASTA）",
+        tags: ["wenshan"],
+        badges: [
+          { text: "興隆國小旁", cls: "badge-accent" },
+          { text: "親子義麵首選", cls: "badge-sage" }
+        ],
+        address: "臺北市文山區福興路 36 號",
+        hours: "午晚餐營業（外帶建議提前電話預約）",
+        note: "份量紮實的在地義麵名店，單點的「WU 炸雞」皮酥肉嫩，小朋友接受度極高。",
+        menu: [
+          { who: "平 / 安 / 希", dish: "奶油培根($255) ＋ 波隆納肉醬($280) ＋ 奶油嫩雞($280)" },
+          { who: "大人 ×2", dish: "蒜很多白酒蛤蜊($330) ＋ 蕃茄海鮮/蒜味嫩雞" },
+          { who: "加點分享", dish: "WU 炸雞 / 薯條 / 海鮮濃湯" }
+        ],
+        price: "$1,150 ~ $1,450",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=WU+PASTA+%E5%8F%B0%E5%8C%97%E5%B8%82%E6%96%87%E5%B1%B1%E5%8D%80%E7%A6%8F%E8%88%88%E8%B7%AF36%E8%99%9F",
+        lat: 25.0032502,
+        lng: 121.5506336,
+        lineText: "【晚餐外帶｜MAG 麵革 / WU PASTA】\n・小孩：奶油培根、波隆納肉醬、奶油嫩雞\n・大人×2：白酒蛤蜊、蕃茄海鮮/嫩雞\n・單點：WU 炸雞＋濃湯"
+      },
+      {
+        id: "chifanqu",
+        num: "06",
+        name: "吃飯去（質感家常餐盒）",
+        tags: ["wenshan"],
+        badges: [
+          { text: "興隆路二段", cls: "badge-accent" },
+          { text: "少油少鹽", cls: "badge-sage" }
+        ],
+        address: "臺北市文山區興隆路二段 220 巷 23 號",
+        hours: "11:15–14:00、17:00–20:00",
+        note: "菜色清爽有原型蔬菜與嫩肉，不想讓小孩吃太油膩時的最佳家常便當替代方案。",
+        menu: [
+          { who: "小孩（2份分食）", dish: "恰恰雞腿排 ＋ 阿嬤的獅子頭（加點白飯/全熟蛋）" },
+          { who: "大人 ×2", dish: "趙師傅三杯雞 ＋ 酥嫩竹筴魚或和風壽喜牛" },
+          { who: "湯品", dish: "每日湯品 ×2" }
+        ],
+        price: "$1,050 ~ $1,250",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%90%83%E9%A3%AF%E5%8E%BB+%E5%8F%B0%E5%8C%97%E5%B8%82%E6%96%87%E5%B1%B1%E5%8D%80%E8%88%88%E9%9A%86%E8%B7%AF%E4%BA%8C%E6%AE%B5220%E5%B7%B723%E8%99%9F",
+        lat: 25.0018577,
+        lng: 121.5513616,
+        lineText: "【晚餐外帶｜吃飯去】\n・小孩分食：恰恰雞腿排、阿嬤的獅子頭＋白飯\n・大人×2：趙師傅三杯雞、酥嫩竹筴魚\n・每日湯品×2"
+      },
+      {
+        id: "daxinglong",
+        num: "07",
+        name: "大興隆燒臘粵菜",
+        tags: ["wenshan", "early", "budget"],
+        badges: [
+          { text: "興隆路二段", cls: "badge-accent" },
+          { text: "$850 內高 CP", cls: "badge-amber" }
+        ],
+        address: "臺北市文山區興隆路二段 211 號",
+        hours: "午晚餐營業（鴨腿搶手，建議 17:30 前購買）",
+        note: "就在興隆市場斜對面，取餐速度極快，甜鹹蜜汁叉燒與油雞非常下飯。",
+        menu: [
+          { who: "小孩（2份分食）", dish: "蜜汁叉燒飯 / 叉燒油雞飯 ×2" },
+          { who: "大人 ×2", dish: "綜合燒臘飯 / 脆皮燒肉 / 鴨腿飯 ×2" },
+          { who: "加肉分享", dish: "單點切盤叉燒或油雞（約 $150–$200）" }
+        ],
+        price: "$650 ~ $800",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E8%88%88%E9%9A%86%E7%87%92%E8%87%98%E7%B2%B5%E8%8F%9C+%E5%8F%B0%E5%8C%97%E5%B8%82%E6%96%87%E5%B1%B1%E5%8D%80%E8%88%88%E9%9A%86%E8%B7%AF%E4%BA%8C%E6%AE%B5211%E8%99%9F",
+        lat: 25.0012577,
+        lng: 121.5511616,
+        lineText: "【晚餐外帶｜大興隆燒臘粵菜】\n・小孩分食：叉燒油雞飯×2\n・大人×2：綜合燒臘/脆皮燒肉/鴨腿飯×2\n・單點切盤叉燒或油雞×1"
+      },
+      {
+        id: "jitai",
+        num: "08",
+        name: "吉泰滇泰料理",
+        tags: ["wenshan"],
+        badges: [
+          { text: "興隆路二段", cls: "badge-accent" },
+          { text: "家有煮飯首選", cls: "badge-sage" }
+        ],
+        address: "臺北市文山區興隆路二段 72 號",
+        hours: "午晚餐營業（可做不辣口味）",
+        note: "若陳媽媽當天已煮好白飯，直接外帶 4~5 道現炒菜回去配最豐盛省事。",
+        menu: [
+          { who: "小孩必點", dish: "月亮蝦餅 ×1 ＋ 雲南椒麻雞（醬汁另包）×1" },
+          { who: "下飯配菜", dish: "打拋豬（做不辣）×1 ＋ 清炒高麗菜（不辣）×1" },
+          { who: "大人加菜", dish: "大薄片或鳳梨蝦球 ×1" }
+        ],
+        price: "$900 ~ $1,200",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%90%89%E6%B3%B0%E6%BB%87%E6%B3%B0%E6%96%99%E7%90%86+%E5%8F%B0%E5%8C%97%E5%B8%82%E6%96%87%E5%B1%B1%E5%8D%80%E8%88%88%E9%9A%86%E8%B7%AF%E4%BA%8C%E6%AE%B572%E8%99%9F",
+        lat: 25.0016577,
+        lng: 121.5495616,
+        lineText: "【晚餐外帶｜吉泰滇泰料理（全做不辣/醬另包）】\n・月亮蝦餅×1、雲南椒麻雞(醬另包)×1\n・打拋豬(不辣)×1、清炒高麗菜(不辣)×1\n・鳳梨蝦球或大薄片×1"
+      }
+    ];
+
+    const grid = document.getElementById('cardsGrid');
+    const resultCount = document.getElementById('resultCount');
+    const filterButtons = document.querySelectorAll('.pill-btn');
+
+    function renderCards(filterKey) {
+      const filtered = filterKey === 'all'
+        ? restaurants
+        : restaurants.filter(r => r.tags.includes(filterKey));
+
+      resultCount.textContent = `顯示 ${filtered.length} 間餐廳`;
+      grid.innerHTML = filtered.map(r => `
+        <article class="card" data-id="${r.id}">
+          <div class="card-top">
+            <div class="card-meta-row">
+              <span class="card-num">NO.${r.num}</span>
+              <div class="badges">
+                ${r.badges.map(b => `<span class="badge ${b.cls}">${b.text}</span>`).join('')}
+              </div>
+            </div>
+            <h3 class="card-title">${r.name}</h3>
+            <div class="card-address">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>${r.address}・${r.hours}</span>
+            </div>
+            <p class="card-note">${r.note}</p>
+
+            <div class="menu-box">
+              <div class="menu-box-title">
+                <span>2大3小建議點餐組合</span>
+              </div>
+              <ul class="menu-list">
+                ${r.menu.map(m => `
+                  <li>
+                    <span class="menu-who">${m.who}</span>
+                    <span class="menu-dish">${m.dish}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div class="card-bottom">
+            <div class="price-row">
+              <span class="price-label">預估一餐總價</span>
+              <span class="price-val">${r.price}</span>
+            </div>
+            <div class="actions-row">
+              <a class="btn btn-primary" href="${r.mapUrl}" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                Google Maps 導航
+              </a>
+              <button class="btn btn-outline copy-btn" type="button" data-copy="${encodeURIComponent(r.lineText)}">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>複製 LINE 點餐單</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      bindCopyButtons();
+    }
+
+    function bindCopyButtons() {
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const text = decodeURIComponent(btn.getAttribute('data-copy'));
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          const span = btn.querySelector('span');
+          const orig = span.textContent;
+          btn.classList.add('copied');
+          span.textContent = '已複製到剪貼簿';
+          setTimeout(() => {
+            btn.classList.remove('copied');
+            span.textContent = orig;
+          }, 1800);
+        });
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderCards(btn.getAttribute('data-filter'));
+      });
+    });
+
+    renderCards('all');
+
+    // Leaflet Map（四大圖資＋NLSC 預設）
+    const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap contributors'
+    });
+
+    const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Tiles &copy; Esri'
+    });
+
+    const nlscLayer = L.tileLayer('https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: '© 國土測繪圖資服務雲 (NLSC)'
+    });
+
+    const topoLayer = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+      maxZoom: 17,
+      attribution: 'Map data: &copy; OpenTopoMap'
+    });
+
+    const map = L.map('map', {
+      center: [25.008, 121.542],
+      zoom: 13,
+      layers: [nlscLayer]
+    });
+
+    const baseMaps = {
+      "🇹🇼 台灣通用電子地圖": nlscLayer,
+      "🗺️ OpenStreetMap": osmLayer,
+      "🛰️ 高解析衛星空拍圖": satelliteLayer,
+      "⛰️ 健行等高線地形圖": topoLayer
+    };
+
+    L.control.layers(baseMaps, null, { position: 'topright' }).addTo(map);
+
+    // 小孩家標記（興順街）
+    const homeMarker = L.circleMarker([25.0016401, 121.5460655], {
+      radius: 10,
+      color: '#FFFFFF',
+      weight: 2.5,
+      fillColor: '#365B4A',
+      fillOpacity: 1
+    }).addTo(map);
+    homeMarker.bindPopup('<strong>小孩家生活圈（文山區興順街）</strong><br>外帶目的地').openPopup();
+
+    // 餐廳標記
+    restaurants.forEach(r => {
+      const m = L.circleMarker([r.lat, r.lng], {
+        radius: 8,
+        color: '#FFFFFF',
+        weight: 2,
+        fillColor: '#C85A32',
+        fillOpacity: 0.95
+      }).addTo(map);
+      m.bindPopup(`
+        <strong>${r.num}. ${r.name}</strong><br>
+        ${r.address}<br>
+        預估：${r.price}<br>
+        <a href="${r.mapUrl}" target="_blank" rel="noopener noreferrer">開啟 Google Maps</a>
+      `);
+    });
+  </script>
+</body>
+</html>
