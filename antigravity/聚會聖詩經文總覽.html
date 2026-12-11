@@ -1,21 +1,103 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>聚會聖詩・經文總覽</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;display:flex;height:100vh;background:#faf8f4;color:#1f2937}
-aside{width:290px;flex:none;border-right:1px solid #e5dfd3;background:#fff;overflow:auto;display:flex;flex-direction:column}
-aside h1{font-size:1.05rem;margin:0;padding:1rem;background:#1e3a5f;color:#fff}
-.it{display:block;padding:.7rem 1rem;border-bottom:1px solid #eee;text-decoration:none;color:inherit}
-.it b{display:block;font-size:.93rem;color:#1e3a5f}.it small{color:#6b7280}
-.it:hover{background:#f3efe6}.it.on{background:#fef3c7;border-left:4px solid #b45309}
-main{flex:1;display:flex;flex-direction:column;min-width:0}
-.bar{padding:.4rem .8rem;background:#f3efe6;border-bottom:1px solid #e5dfd3;font-size:.85rem;text-align:right}.bar a{color:#1e3a5f;font-weight:600}
-iframe{flex:1;border:0;width:100%}
-@media(max-width:760px){body{flex-direction:column}aside{width:100%;max-height:34vh}}
-</style></head><body>
-<aside><h1>📚 聚會聖詩・經文總覽（2）</h1><a class="it" href="%E9%A6%AC%E5%A4%AA10%E7%AB%A0_%E8%81%96%E8%A9%A92_13_%E8%81%96%E8%A9%A9%E7%B6%93%E6%96%87.html" data-u="%E9%A6%AC%E5%A4%AA10%E7%AB%A0_%E8%81%96%E8%A9%A92_13_%E8%81%96%E8%A9%A9%E7%B6%93%E6%96%87.html"><b>馬太10章_聖詩2_13</b><small>更新 12/11 15:24</small></a><a class="it" href="%E4%B8%BB%E6%97%A5%E7%A6%AE%E6%8B%9C%E8%81%96%E8%A9%A9%E8%88%87%E7%B6%93%E6%96%87%E6%9F%A5%E8%A9%A2.html" data-u="%E4%B8%BB%E6%97%A5%E7%A6%AE%E6%8B%9C%E8%81%96%E8%A9%A9%E8%88%87%E7%B6%93%E6%96%87%E6%9F%A5%E8%A9%A2.html"><b>主日禮拜｜聖詩・啟應・經文整合一覽</b><small>更新 12/11 15:24</small></a></aside>
-<main><div class="bar"><a id="ext" href="#" target="_blank" rel="noopener">新分頁開啟 ↗</a></div><iframe id="f" title="內容"></iframe></main>
-<script>
-const its=[...document.querySelectorAll('.it')],f=document.getElementById('f'),ext=document.getElementById('ext');
-function go(a){its.forEach(x=>x.classList.toggle('on',x===a));f.src=a.dataset.u;ext.href=a.dataset.u;location.hash=a.dataset.u;}
-its.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a)}));
-const h=decodeURIComponent(location.hash.slice(1));go(its.find(a=>decodeURIComponent(a.dataset.u)===h)||its[0]);
-</script></body></html>
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📚 聚會聖詩・經文總覽</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body { background:#090d16; color:#f1f5f9; font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif; }
+    .glass { background:rgba(15,23,42,.8); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,.08); }
+    .glass-card { background:rgba(18,27,49,.7); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.08); transition:all .22s ease; }
+    .glass-card:hover { transform:translateY(-3px); border-color:rgba(251,191,36,.45); box-shadow:0 12px 28px -10px rgba(251,191,36,.2); }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+  <header class="sticky top-0 z-40 glass border-b border-slate-800/80 px-4 lg:px-8 py-3">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-sky-500 flex items-center justify-center text-white shadow-lg">
+          <i class="fa-solid fa-book-bible text-lg"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-white flex items-center gap-2">聚會聖詩・經文總覽
+            <span class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-amber-300 border border-slate-700">2 場</span>
+          </h1>
+          <p class="text-xs text-slate-400">點擊卡片同視窗全螢幕檢視，或按右上「新分頁 ↗」獨立開啟</p>
+        </div>
+      </div>
+      <div class="relative w-full sm:w-64">
+        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+        <input id="q" type="search" placeholder="搜尋聚會、經文或聖詩…" oninput="filterCards(this.value)"
+          class="w-full pl-8 pr-3 py-1.5 text-sm rounded-xl bg-slate-900/90 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400">
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 lg:px-8 mt-6">
+    <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <article class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 cursor-pointer" data-title="馬太10章_聖詩2_13" onclick="openModal('%E9%A6%AC%E5%A4%AA10%E7%AB%A0_%E8%81%96%E8%A9%A92_13_%E8%81%96%E8%A9%A9%E7%B6%93%E6%96%87.html', '馬太10章_聖詩2_13')">
+      <div>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <h2 class="text-base font-bold text-white leading-snug">馬太10章_聖詩2_13</h2>
+          <span class="shrink-0 text-xs px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">3 項</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3"><i class="fa-regular fa-clock mr-1"></i>更新 2026/12/11 15:24</p>
+        <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-300 text-xs border border-slate-700/70">聖經</span><span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-300 text-xs border border-slate-700/70">聖詩</span><span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-300 text-xs border border-slate-700/70">聖詩</span></div>
+      </div>
+      <div class="flex items-center justify-between pt-3 border-t border-slate-800/80 text-xs">
+        <span class="text-sky-400 font-semibold"><i class="fa-solid fa-eye mr-1"></i>同視窗檢視</span>
+        <a href="%E9%A6%AC%E5%A4%AA10%E7%AB%A0_%E8%81%96%E8%A9%A92_13_%E8%81%96%E8%A9%A9%E7%B6%93%E6%96%87.html" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">新分頁 ↗</a>
+      </div>
+    </article><article class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 cursor-pointer" data-title="主日禮拜｜聖詩・啟應・經文整合一覽" onclick="openModal('%E4%B8%BB%E6%97%A5%E7%A6%AE%E6%8B%9C%E8%81%96%E8%A9%A9%E8%88%87%E7%B6%93%E6%96%87%E6%9F%A5%E8%A9%A2.html', '主日禮拜｜聖詩・啟應・經文整合一覽')">
+      <div>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <h2 class="text-base font-bold text-white leading-snug">主日禮拜｜聖詩・啟應・經文整合一覽</h2>
+          <span class="shrink-0 text-xs px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">7 項</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3"><i class="fa-regular fa-clock mr-1"></i>更新 2026/12/11 15:24</p>
+        <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-300 text-xs border border-slate-700/70">宣召經文</span><span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-300 text-xs border border-slate-700/70">新聖詩 254</span><span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-300 text-xs border border-slate-700/70">啟應文 57</span><span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-300 text-xs border border-slate-700/70">讀經經文</span><span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-300 text-xs border border-slate-700/70">新聖詩 231</span><span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-300 text-xs border border-slate-700/70">平安禮｜新聖詩 527</span></div>
+      </div>
+      <div class="flex items-center justify-between pt-3 border-t border-slate-800/80 text-xs">
+        <span class="text-sky-400 font-semibold"><i class="fa-solid fa-eye mr-1"></i>同視窗檢視</span>
+        <a href="%E4%B8%BB%E6%97%A5%E7%A6%AE%E6%8B%9C%E8%81%96%E8%A9%A9%E8%88%87%E7%B6%93%E6%96%87%E6%9F%A5%E8%A9%A2.html" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">新分頁 ↗</a>
+      </div>
+    </article>
+    </div>
+  </main>
+
+  <div id="modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex flex-col">
+    <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-sm">
+      <span id="m-title" class="font-bold text-white truncate pr-3"></span>
+      <div class="flex items-center gap-2 shrink-0">
+        <a id="m-ext" href="#" target="_blank" rel="noopener" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs border border-slate-700">新分頁開啟 ↗</a>
+        <button onclick="closeModal()" class="px-3 py-1 rounded-lg bg-rose-600/90 hover:bg-rose-500 text-white text-xs font-semibold">✕ 關閉</button>
+      </div>
+    </div>
+    <iframe id="m-frame" class="flex-1 w-full border-0 bg-white"></iframe>
+  </div>
+
+  <script>
+    function filterCards(v) {
+      v = v.trim().toLowerCase();
+      document.querySelectorAll('#grid article').forEach(el => {
+        el.style.display = (!v || el.innerText.toLowerCase().includes(v)) ? '' : 'none';
+      });
+    }
+    function openModal(url, title) {
+      document.getElementById('m-title').textContent = title;
+      document.getElementById('m-ext').href = url;
+      document.getElementById('m-frame').src = url;
+      document.getElementById('modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      document.getElementById('modal').classList.add('hidden');
+      document.getElementById('m-frame').src = 'about:blank';
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>
