@@ -331,6 +331,79 @@
       margin-top: 0.3rem;
     }
 
+    .btn-link {
+      cursor: pointer;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .btn-link.is-open {
+      border-color: var(--accent);
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .embed-panel {
+      display: none;
+      margin-top: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #111827;
+    }
+
+    .embed-panel.open {
+      display: block;
+    }
+
+    .embed-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.5rem 0.85rem;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 0.85rem;
+    }
+
+    .embed-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .embed-bar a,
+    .embed-bar button {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .embed-bar a:hover,
+    .embed-bar button:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .embed-frame {
+      width: 100%;
+      height: 500px;
+      border: 0;
+      display: block;
+      background: #fff;
+    }
+
+    @media (max-width: 768px) {
+      .embed-frame {
+        height: 360px;
+      }
+    }
+
     footer {
       max-width: 960px;
       margin: 2rem auto 0;
@@ -428,20 +501,20 @@
       <div class="links-col">
         <a class="btn-link primary-link" href="http://youtu.be/Jje8MjSID5I" target="_blank" rel="noopener">
           <span>🎬 歌曲伴奏影音 (YouTube)</span>
-          <span class="btn-sub">開啟 ↗</span>
+          <span class="btn-sub">新分頁 ↗</span>
         </a>
-        <a class="btn-link" href="https://www.dropbox.com/sh/co16udpz9hj9db2/AACwVe6nObeNkaMdGxIDLGzIa/200-299/250-274/%28%E6%96%B0%29%20%E8%81%96%E8%A9%A9%20254%20%E5%9F%BA%E7%9D%A3%E5%81%9A%E5%92%B1%E5%A0%85%E5%9B%BA%E5%9C%B0%E5%9F%BA.ppt?dl=0" target="_blank" rel="noopener">
+        <button type="button" class="btn-link" onclick="toggleEmbed('panel-254', 'https://docs.google.com/presentation/d/1fa5W7wyhwZM9T3D5e9w_LvIc2Rd0k8AawCMAY8TayTg/preview', 'https://docs.google.com/presentation/d/1fa5W7wyhwZM9T3D5e9w_LvIc2Rd0k8AawCMAY8TayTg/view', '254 Google 簡報投影片', this)">
+          <span>📊 投影片 (Google 簡報)</span>
+          <span class="btn-sub">同視窗顯示 ▾</span>
+        </button>
+        <button type="button" class="btn-link" onclick="toggleEmbed('panel-254', 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent('https://www.dropbox.com/sh/co16udpz9hj9db2/AACwVe6nObeNkaMdGxIDLGzIa/200-299/250-274/%28%E6%96%B0%29%20%E8%81%96%E8%A9%A9%20254%20%E5%9F%BA%E7%9D%A3%E5%81%9A%E5%92%B1%E5%A0%85%E5%9B%BA%E5%9C%B0%E5%9F%BA.ppt?raw=1'), 'https://www.dropbox.com/sh/co16udpz9hj9db2/AACwVe6nObeNkaMdGxIDLGzIa/200-299/250-274/%28%E6%96%B0%29%20%E8%81%96%E8%A9%A9%20254%20%E5%9F%BA%E7%9D%A3%E5%81%9A%E5%92%B1%E5%A0%85%E5%9B%BA%E5%9C%B0%E5%9F%BA.ppt?dl=0', '254 Dropbox PPT 投影片', this)">
           <span>📽️ 投影片 (Dropbox PPT)</span>
-          <span class="btn-sub">下載／檢視 ↗</span>
-        </a>
-        <a class="btn-link" href="https://docs.google.com/presentation/d/1fa5W7wyhwZM9T3D5e9w_LvIc2Rd0k8AawCMAY8TayTg/view" target="_blank" rel="noopener">
-          <span>📊 投影片 (Google Drive 線上簡報)</span>
-          <span class="btn-sub">線上看 ↗</span>
-        </a>
-        <a class="btn-link" href="https://www.dropbox.com/sh/q6uxx8wsajjzt17/AADmhYlOUuRteOup-PAc66Xva/201-300/251-260/254.pdf" target="_blank" rel="noopener">
+          <span class="btn-sub">同視窗顯示 ▾</span>
+        </button>
+        <button type="button" class="btn-link" onclick="toggleEmbed('panel-254', 'https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent('https://www.dropbox.com/sh/q6uxx8wsajjzt17/AADmhYlOUuRteOup-PAc66Xva/201-300/251-260/254.pdf?raw=1'), 'https://www.dropbox.com/sh/q6uxx8wsajjzt17/AADmhYlOUuRteOup-PAc66Xva/201-300/251-260/254.pdf', '254 精簡樂譜 PDF', this)">
           <span>📄 精簡樂譜 (PDF)</span>
-          <span class="btn-sub">開啟 ↗</span>
-        </a>
+          <span class="btn-sub">同視窗顯示 ▾</span>
+        </button>
       </div>
       <div>
         <div class="yt-wrap">
@@ -449,6 +522,16 @@
         </div>
         <div class="vol-note">預設音量 15%</div>
       </div>
+    </div>
+    <div id="panel-254" class="embed-panel">
+      <div class="embed-bar">
+        <span class="embed-title">投影片預覽</span>
+        <div class="embed-bar-actions">
+          <a class="embed-ext" href="#" target="_blank" rel="noopener">新分頁開啟 ↗</a>
+          <button type="button" onclick="closeEmbed('panel-254')">✕ 收合</button>
+        </div>
+      </div>
+      <iframe class="embed-frame" title="254 預覽" allowfullscreen></iframe>
     </div>
   </section>
 
@@ -465,12 +548,12 @@
       <div class="links-col">
         <a class="btn-link primary-link" href="https://www.youtube.com/watch?v=KtX5L2iUPRI" target="_blank" rel="noopener">
           <span>🎬 歌曲伴奏影音 (YouTube)</span>
-          <span class="btn-sub">開啟 ↗</span>
+          <span class="btn-sub">新分頁 ↗</span>
         </a>
-        <a class="btn-link" href="https://www.dropbox.com/sh/8zmxs65lb0ui657/AAB9IxUEf_SB6Xg4sgeFgTola/%28%E6%96%B0%29%E8%81%96%E8%A9%A9%20%E5%95%9F%E6%87%89%E6%96%87%2057.ppt" target="_blank" rel="noopener">
+        <button type="button" class="btn-link" onclick="toggleEmbed('panel-resp57', 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent('https://www.dropbox.com/sh/8zmxs65lb0ui657/AAB9IxUEf_SB6Xg4sgeFgTola/%28%E6%96%B0%29%E8%81%96%E8%A9%A9%20%E5%95%9F%E6%87%89%E6%96%87%2057.ppt?raw=1'), 'https://www.dropbox.com/sh/8zmxs65lb0ui657/AAB9IxUEf_SB6Xg4sgeFgTola/%28%E6%96%B0%29%E8%81%96%E8%A9%A9%20%E5%95%9F%E6%87%89%E6%96%87%2057.ppt', '啟應文 57 Dropbox PPT 投影片', this)">
           <span>📽️ 投影片 (Dropbox PPT)</span>
-          <span class="btn-sub">下載／檢視 ↗</span>
-        </a>
+          <span class="btn-sub">同視窗顯示 ▾</span>
+        </button>
       </div>
       <div>
         <div class="yt-wrap">
@@ -478,6 +561,16 @@
         </div>
         <div class="vol-note">預設音量 15%</div>
       </div>
+    </div>
+    <div id="panel-resp57" class="embed-panel">
+      <div class="embed-bar">
+        <span class="embed-title">投影片預覽</span>
+        <div class="embed-bar-actions">
+          <a class="embed-ext" href="#" target="_blank" rel="noopener">新分頁開啟 ↗</a>
+          <button type="button" onclick="closeEmbed('panel-resp57')">✕ 收合</button>
+        </div>
+      </div>
+      <iframe class="embed-frame" title="啟應文 57 預覽" allowfullscreen></iframe>
     </div>
   </section>
 
@@ -532,20 +625,20 @@
       <div class="links-col">
         <a class="btn-link primary-link" href="http://youtu.be/DsI2rYEOcPI" target="_blank" rel="noopener">
           <span>🎬 歌曲伴奏影音 (YouTube)</span>
-          <span class="btn-sub">開啟 ↗</span>
+          <span class="btn-sub">新分頁 ↗</span>
         </a>
-        <a class="btn-link" href="https://www.dropbox.com/sh/co16udpz9hj9db2/AABtE6PRrPfvx_tJO4cPm7Hwa/200-299/225-249/%28%E6%96%B0%29%20%E8%81%96%E8%A9%A9%20231%20%E8%91%97%E5%90%91%E4%B8%8A%E5%B8%9D%E4%BE%86%E5%94%B1%E6%96%B0%E6%AD%8C.ppt?dl=0" target="_blank" rel="noopener">
+        <button type="button" class="btn-link" onclick="toggleEmbed('panel-231', 'https://docs.google.com/presentation/d/1vfbfu06lhzcnCzK2ikBP6_FgjfthU0HvuoZFP7LTDsg/preview', 'https://docs.google.com/presentation/d/1vfbfu06lhzcnCzK2ikBP6_FgjfthU0HvuoZFP7LTDsg/view', '231 Google 簡報投影片', this)">
+          <span>📊 投影片 (Google 簡報)</span>
+          <span class="btn-sub">同視窗顯示 ▾</span>
+        </button>
+        <button type="button" class="btn-link" onclick="toggleEmbed('panel-231', 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent('https://www.dropbox.com/sh/co16udpz9hj9db2/AABtE6PRrPfvx_tJO4cPm7Hwa/200-299/225-249/%28%E6%96%B0%29%20%E8%81%96%E8%A9%A9%20231%20%E8%91%97%E5%90%91%E4%B8%8A%E5%B8%9D%E4%BE%86%E5%94%B1%E6%96%B0%E6%AD%8C.ppt?raw=1'), 'https://www.dropbox.com/sh/co16udpz9hj9db2/AABtE6PRrPfvx_tJO4cPm7Hwa/200-299/225-249/%28%E6%96%B0%29%20%E8%81%96%E8%A9%A9%20231%20%E8%91%97%E5%90%91%E4%B8%8A%E5%B8%9D%E4%BE%86%E5%94%B1%E6%96%B0%E6%AD%8C.ppt?dl=0', '231 Dropbox PPT 投影片', this)">
           <span>📽️ 投影片 (Dropbox PPT)</span>
-          <span class="btn-sub">下載／檢視 ↗</span>
-        </a>
-        <a class="btn-link" href="https://docs.google.com/presentation/d/1vfbfu06lhzcnCzK2ikBP6_FgjfthU0HvuoZFP7LTDsg/view" target="_blank" rel="noopener">
-          <span>📊 投影片 (Google Drive 線上簡報)</span>
-          <span class="btn-sub">線上看 ↗</span>
-        </a>
-        <a class="btn-link" href="https://www.dropbox.com/sh/q6uxx8wsajjzt17/AAC2ZlBDMitmTN9mum0FX9dHa/201-300/231-240/231.pdf" target="_blank" rel="noopener">
+          <span class="btn-sub">同視窗顯示 ▾</span>
+        </button>
+        <button type="button" class="btn-link" onclick="toggleEmbed('panel-231', 'https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent('https://www.dropbox.com/sh/q6uxx8wsajjzt17/AAC2ZlBDMitmTN9mum0FX9dHa/201-300/231-240/231.pdf?raw=1'), 'https://www.dropbox.com/sh/q6uxx8wsajjzt17/AAC2ZlBDMitmTN9mum0FX9dHa/201-300/231-240/231.pdf', '231 精簡樂譜 PDF', this)">
           <span>📄 精簡樂譜 (PDF)</span>
-          <span class="btn-sub">開啟 ↗</span>
-        </a>
+          <span class="btn-sub">同視窗顯示 ▾</span>
+        </button>
       </div>
       <div>
         <div class="yt-wrap">
@@ -553,6 +646,16 @@
         </div>
         <div class="vol-note">預設音量 15%</div>
       </div>
+    </div>
+    <div id="panel-231" class="embed-panel">
+      <div class="embed-bar">
+        <span class="embed-title">投影片預覽</span>
+        <div class="embed-bar-actions">
+          <a class="embed-ext" href="#" target="_blank" rel="noopener">新分頁開啟 ↗</a>
+          <button type="button" onclick="closeEmbed('panel-231')">✕ 收合</button>
+        </div>
+      </div>
+      <iframe class="embed-frame" title="231 預覽" allowfullscreen></iframe>
     </div>
   </section>
 
@@ -569,20 +672,20 @@
       <div class="links-col">
         <a class="btn-link primary-link" href="http://youtu.be/k8U1qfeQTio" target="_blank" rel="noopener">
           <span>🎬 歌曲伴奏影音 (YouTube)</span>
-          <span class="btn-sub">開啟 ↗</span>
+          <span class="btn-sub">新分頁 ↗</span>
         </a>
-        <a class="btn-link" href="https://www.dropbox.com/sh/co16udpz9hj9db2/AAC74Lj-vMIGSMhB1GCMU814a/500-599/525-549/%28%E6%96%B0%29%20%E8%81%96%E8%A9%A9%20527%20%E5%92%B1%E6%94%8F%E6%88%90%E5%81%9A%E4%B8%80%E5%AE%B6%E4%BA%BA.ppt?dl=0" target="_blank" rel="noopener">
+        <button type="button" class="btn-link" onclick="toggleEmbed('panel-527', 'https://docs.google.com/presentation/d/1FgtVTnSw5WjsID-ImOl56z-sdBxUQY5e4dR3ywJp2NM/preview', 'https://docs.google.com/presentation/d/1FgtVTnSw5WjsID-ImOl56z-sdBxUQY5e4dR3ywJp2NM/view', '527 Google 簡報投影片', this)">
+          <span>📊 投影片 (Google 簡報)</span>
+          <span class="btn-sub">同視窗顯示 ▾</span>
+        </button>
+        <button type="button" class="btn-link" onclick="toggleEmbed('panel-527', 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent('https://www.dropbox.com/sh/co16udpz9hj9db2/AAC74Lj-vMIGSMhB1GCMU814a/500-599/525-549/%28%E6%96%B0%29%20%E8%81%96%E8%A9%A9%20527%20%E5%92%B1%E6%94%8F%E6%88%90%E5%81%9A%E4%B8%80%E5%AE%B6%E4%BA%BA.ppt?raw=1'), 'https://www.dropbox.com/sh/co16udpz9hj9db2/AAC74Lj-vMIGSMhB1GCMU814a/500-599/525-549/%28%E6%96%B0%29%20%E8%81%96%E8%A9%A9%20527%20%E5%92%B1%E6%94%8F%E6%88%90%E5%81%9A%E4%B8%80%E5%AE%B6%E4%BA%BA.ppt?dl=0', '527 Dropbox PPT 投影片', this)">
           <span>📽️ 投影片 (Dropbox PPT)</span>
-          <span class="btn-sub">下載／檢視 ↗</span>
-        </a>
-        <a class="btn-link" href="https://docs.google.com/presentation/d/1FgtVTnSw5WjsID-ImOl56z-sdBxUQY5e4dR3ywJp2NM/view" target="_blank" rel="noopener">
-          <span>📊 投影片 (Google Drive 線上簡報)</span>
-          <span class="btn-sub">線上看 ↗</span>
-        </a>
-        <a class="btn-link" href="https://www.dropbox.com/sh/q6uxx8wsajjzt17/AABMPTGPCoMj2kCPPtmKvAOza/501-600/521-530/527.pdf" target="_blank" rel="noopener">
+          <span class="btn-sub">同視窗顯示 ▾</span>
+        </button>
+        <button type="button" class="btn-link" onclick="toggleEmbed('panel-527', 'https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent('https://www.dropbox.com/sh/q6uxx8wsajjzt17/AABMPTGPCoMj2kCPPtmKvAOza/501-600/521-530/527.pdf?raw=1'), 'https://www.dropbox.com/sh/q6uxx8wsajjzt17/AABMPTGPCoMj2kCPPtmKvAOza/501-600/521-530/527.pdf', '527 精簡樂譜 PDF', this)">
           <span>📄 精簡樂譜 (PDF)</span>
-          <span class="btn-sub">開啟 ↗</span>
-        </a>
+          <span class="btn-sub">同視窗顯示 ▾</span>
+        </button>
       </div>
       <div>
         <div class="yt-wrap">
@@ -590,6 +693,16 @@
         </div>
         <div class="vol-note">預設音量 15%</div>
       </div>
+    </div>
+    <div id="panel-527" class="embed-panel">
+      <div class="embed-bar">
+        <span class="embed-title">投影片預覽</span>
+        <div class="embed-bar-actions">
+          <a class="embed-ext" href="#" target="_blank" rel="noopener">新分頁開啟 ↗</a>
+          <button type="button" onclick="closeEmbed('panel-527')">✕ 收合</button>
+        </div>
+      </div>
+      <iframe class="embed-frame" title="527 預覽" allowfullscreen></iframe>
     </div>
   </section>
 
@@ -606,20 +719,20 @@
       <div class="links-col">
         <a class="btn-link primary-link" href="http://youtu.be/7riXGxD1P6c" target="_blank" rel="noopener">
           <span>🎬 歌曲伴奏影音 (YouTube)</span>
-          <span class="btn-sub">開啟 ↗</span>
+          <span class="btn-sub">新分頁 ↗</span>
         </a>
-        <a class="btn-link" href="https://www.dropbox.com/sh/co16udpz9hj9db2/AACNpIDTbzNICkcXQhwG3fRCa/300-399/375-399/%28%E6%96%B0%29%20%E8%81%96%E8%A9%A9%20396%20%E4%BB%8A%E6%AC%B2%E6%95%A3%E6%9C%83%20%E6%B1%82%E4%B8%BB%E8%B3%9C%E7%A6%8F.ppt?dl=0" target="_blank" rel="noopener">
+        <button type="button" class="btn-link" onclick="toggleEmbed('panel-396', 'https://docs.google.com/presentation/d/1eFTJkBsEDLWTazSqTArREaknz5ohawltCA8BGfdE85U/preview', 'https://docs.google.com/presentation/d/1eFTJkBsEDLWTazSqTArREaknz5ohawltCA8BGfdE85U/view', '396 Google 簡報投影片', this)">
+          <span>📊 投影片 (Google 簡報)</span>
+          <span class="btn-sub">同視窗顯示 ▾</span>
+        </button>
+        <button type="button" class="btn-link" onclick="toggleEmbed('panel-396', 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent('https://www.dropbox.com/sh/co16udpz9hj9db2/AACNpIDTbzNICkcXQhwG3fRCa/300-399/375-399/%28%E6%96%B0%29%20%E8%81%96%E8%A9%A9%20396%20%E4%BB%8A%E6%AC%B2%E6%95%A3%E6%9C%83%20%E6%B1%82%E4%B8%BB%E8%B3%9C%E7%A6%8F.ppt?raw=1'), 'https://www.dropbox.com/sh/co16udpz9hj9db2/AACNpIDTbzNICkcXQhwG3fRCa/300-399/375-399/%28%E6%96%B0%29%20%E8%81%96%E8%A9%A9%20396%20%E4%BB%8A%E6%AC%B2%E6%95%A3%E6%9C%83%20%E6%B1%82%E4%B8%BB%E8%B3%9C%E7%A6%8F.ppt?dl=0', '396 Dropbox PPT 投影片', this)">
           <span>📽️ 投影片 (Dropbox PPT)</span>
-          <span class="btn-sub">下載／檢視 ↗</span>
-        </a>
-        <a class="btn-link" href="https://docs.google.com/presentation/d/1eFTJkBsEDLWTazSqTArREaknz5ohawltCA8BGfdE85U/view" target="_blank" rel="noopener">
-          <span>📊 投影片 (Google Drive 線上簡報)</span>
-          <span class="btn-sub">線上看 ↗</span>
-        </a>
-        <a class="btn-link" href="https://www.dropbox.com/sh/q6uxx8wsajjzt17/AABsWyBBvu1U-UJheqtr2vlwa/301-400/391-400/396.pdf" target="_blank" rel="noopener">
+          <span class="btn-sub">同視窗顯示 ▾</span>
+        </button>
+        <button type="button" class="btn-link" onclick="toggleEmbed('panel-396', 'https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent('https://www.dropbox.com/sh/q6uxx8wsajjzt17/AABsWyBBvu1U-UJheqtr2vlwa/301-400/391-400/396.pdf?raw=1'), 'https://www.dropbox.com/sh/q6uxx8wsajjzt17/AABsWyBBvu1U-UJheqtr2vlwa/301-400/391-400/396.pdf', '396 精簡樂譜 PDF', this)">
           <span>📄 精簡樂譜 (PDF)</span>
-          <span class="btn-sub">開啟 ↗</span>
-        </a>
+          <span class="btn-sub">同視窗顯示 ▾</span>
+        </button>
       </div>
       <div>
         <div class="yt-wrap">
@@ -627,6 +740,16 @@
         </div>
         <div class="vol-note">預設音量 15%</div>
       </div>
+    </div>
+    <div id="panel-396" class="embed-panel">
+      <div class="embed-bar">
+        <span class="embed-title">投影片預覽</span>
+        <div class="embed-bar-actions">
+          <a class="embed-ext" href="#" target="_blank" rel="noopener">新分頁開啟 ↗</a>
+          <button type="button" onclick="closeEmbed('panel-396')">✕ 收合</button>
+        </div>
+      </div>
+      <iframe class="embed-frame" title="396 預覽" allowfullscreen></iframe>
     </div>
   </section>
 
@@ -650,6 +773,37 @@
 
   function setFontScale(scale) {
     document.documentElement.style.setProperty('--verse-scale', scale);
+  }
+
+  function toggleEmbed(panelId, embedUrl, extUrl, title, btn) {
+    const panel = document.getElementById(panelId);
+    const frame = panel.querySelector('.embed-frame');
+    const titleEl = panel.querySelector('.embed-title');
+    const extEl = panel.querySelector('.embed-ext');
+    const card = panel.closest('.card');
+    const wasOpenSame = panel.classList.contains('open') && btn.classList.contains('is-open');
+
+    card.querySelectorAll('.btn-link.is-open').forEach(b => b.classList.remove('is-open'));
+
+    if (wasOpenSame) {
+      closeEmbed(panelId);
+      return;
+    }
+
+    btn.classList.add('is-open');
+    titleEl.textContent = title;
+    extEl.href = extUrl;
+    if (frame.src !== embedUrl) {
+      frame.src = embedUrl;
+    }
+    panel.classList.add('open');
+  }
+
+  function closeEmbed(panelId) {
+    const panel = document.getElementById(panelId);
+    const card = panel.closest('.card');
+    panel.classList.remove('open');
+    card.querySelectorAll('.btn-link.is-open').forEach(b => b.classList.remove('is-open'));
   }
 
   function onYouTubeIframeAPIReady() {
