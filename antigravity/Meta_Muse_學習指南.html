@@ -415,6 +415,114 @@
       color: #cbd5e1;
     }
 
+
+    .acc-list {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    details.case-acc {
+      background: rgba(15, 23, 42, 0.58);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+
+    details.case-acc[open] {
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    details.case-acc summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.78rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      user-select: none;
+    }
+
+    details.case-acc summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.case-acc summary::after {
+      content: "▾";
+      margin-left: auto;
+      color: var(--text-muted);
+      transition: transform 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    details.case-acc[open] summary::after {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    .case-badge {
+      font-size: 0.72rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .case-num {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      flex-shrink: 0;
+    }
+
+    .case-title {
+      color: #f8fafc;
+    }
+
+    .case-body {
+      padding: 0 1rem 1rem;
+      border-top: 1px solid rgba(51, 65, 85, 0.55);
+    }
+
+    .case-desc {
+      margin: 0.75rem 0 0.5rem;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .case-more {
+      margin: 0.5rem 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .sec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.7rem;
+      margin-top: 0.7rem;
+    }
+
+    .sec-item {
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(248, 113, 113, 0.32);
+      font-size: 0.9rem;
+    }
+
+    .sec-item strong {
+      color: #fca5a5;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
     .case-chip span {
       color: var(--accent);
       font-size: 0.75rem;
@@ -452,7 +560,7 @@
       <div class="badge-row">
         <span class="badge">Prompt Alchemist × Meta Muse</span>
         <span class="badge badge-new">2026-12-10 台灣正式上架版</span>
-        <span class="badge">最後更新：2026-12-11 11:45 (UTC+8)</span>
+        <span class="badge">最後更新：2026-12-12 05:21 (UTC+8)</span>
       </div>
       <h1>Meta Muse 上手學習指南（台灣實戰版）</h1>
       <p class="subtitle">
@@ -463,6 +571,7 @@
     <nav class="toc">
       <a href="#summary">重點摘要</a>
       <a href="#invite">🎁 邀請碼 10 億代幣</a>
+      <a href="#security-warning">🚨 資安警語</a>
       <a href="#diff">介面與差異</a>
       <a href="#setup">安裝與隱私設定</a>
       <a href="#soul">Soul 7 條規則</a>
@@ -534,6 +643,39 @@
             </tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <section id="security-warning" class="card" style="border-color: rgba(248, 113, 113, 0.55); background: linear-gradient(135deg, rgba(248, 113, 113, 0.1), rgba(30, 41, 59, 0.92));">
+      <h2>🚨 Muse 資安提醒與防雷警語（AI 很方便，但資安永遠優先）</h2>
+      <p style="margin: 0.2rem 0 0.6rem; color: #fecaca; font-size: 0.92rem;">
+        Muse 擁有雲端電腦與瀏覽器操作權限，開始交辦任務前，請務必守住以下 6 條資安底線：
+      </p>
+      <div class="sec-grid">
+        <div class="sec-item">
+          <strong>1. 用獨立信箱註冊</strong>
+          避免直接用主力 Meta（FB / IG）帳號登入，降低主帳號連動風險。
+        </div>
+        <div class="sec-item">
+          <strong>2. 權限最小化</strong>
+          不必要的連接器（Connectors）先不開，用到哪個才開哪個。
+        </div>
+        <div class="sec-item">
+          <strong>3. 敏感工具別輕易授權</strong>
+          Gmail、行事曆、支付工具先保持「只讀」或不授權，確認必要再串接。
+        </div>
+        <div class="sec-item">
+          <strong>4. 重大操作別開「一律允許」</strong>
+          付款、寄信、對外發文與刪除資料，務必維持手動授權核准。
+        </div>
+        <div class="sec-item">
+          <strong>5. 定期撤銷閒置授權</strong>
+          已授權但沒在用的服務或連接器，記得進設定頁面撤銷權限。
+        </div>
+        <div class="sec-item">
+          <strong>6. 開啟雙重驗證與 Passkey</strong>
+          為帳號加上 2FA 雙重驗證或 Passkey，防止未授權存取。
+        </div>
       </div>
     </section>
 
@@ -763,108 +905,436 @@
     </section>
 
     <section id="community-cases" class="card">
-      <h2>📚 7. 台灣社群實戰案例庫精選（源自 muse.tcsky.cc，共 27 則）</h2>
+      <h2>📚 7. 台灣社群實戰案例庫（27 則完整可展開）</h2>
       <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 0;">
-        整理自台灣社群站點 <a href="https://muse.tcsky.cc/cases" target="_blank" rel="noopener" style="color: var(--accent);">muse.tcsky.cc/cases</a> 的 27 則實戰案例（含 10 則完整實測原句與 17 則網友情境），可依分類篩選：
+        完整收錄 <a href="https://muse.tcsky.cc/cases" target="_blank" rel="noopener" style="color: var(--accent);">muse.tcsky.cc/cases</a> 的 27 則實戰案例。點擊任一標題即可展開查看原句提示詞與實測結果，或使用下方按鈕一鍵全部展開：
       </p>
 
       <div class="filter-bar">
-        <button class="filter-btn active" onclick="filterCases('all', this)">全部 (6大類)</button>
-        <button class="filter-btn" onclick="filterCases('效率', this)">行程與效率</button>
-        <button class="filter-btn" onclick="filterCases('生活', this)">生活與理財</button>
-        <button class="filter-btn" onclick="filterCases('社群', this)">內容與社群</button>
-        <button class="filter-btn" onclick="filterCases('廣告', this)">廣告與數據</button>
-        <button class="filter-btn" onclick="filterCases('工作', this)">工作與生意</button>
-        <button class="filter-btn" onclick="filterCases('網站', this)">網站與工具</button>
+        <button class="filter-btn active" onclick="filterCases('all', this)">全部 (27)</button>
+        <button class="filter-btn" onclick="filterCases('效率', this)">行程與效率 (5)</button>
+        <button class="filter-btn" onclick="filterCases('生活', this)">生活與理財 (10)</button>
+        <button class="filter-btn" onclick="filterCases('社群', this)">內容與社群 (5)</button>
+        <button class="filter-btn" onclick="filterCases('廣告', this)">廣告與數據 (3)</button>
+        <button class="filter-btn" onclick="filterCases('工作', this)">工作與生意 (2)</button>
+        <button class="filter-btn" onclick="filterCases('網站', this)">網站與工具 (2)</button>
+        <button class="filter-btn" style="margin-left: auto; border-color: rgba(52, 211, 153, 0.45); color: var(--success);" onclick="toggleAllCases(this)">全部展開 ▾</button>
       </div>
 
-      <div class="play-grid" id="case-prompts">
-        <div class="play-card case-item" data-cat="生活">
-          <h3>🍽️ 找聚餐餐廳比較（實測原句 · 含不直接訂位護欄）</h3>
-          <div class="code-wrap">
-            <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
-            <pre>幫我找＿＿區＿＿月＿＿日（＿）晚上＿＿點、＿＿個人吃飯的餐廳，每人預算＿＿元以內。挑 3 家給我比較：價位、評價、能不能線上訂位，附連結。先不要幫我訂。</pre>
+      <div class="acc-list" id="case-acc-list">
+        <details class="case-acc case-item" data-cat="效率">
+          <summary>
+            <span class="case-badge">行程與效率</span>
+            <span class="case-num">#01</span>
+            <span class="case-title">早上起床，先看今天行程</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">接好 Google 行事曆，跟 LUNA 說一句話，早上七點行程就自己送上門，連提醒都幫你排好。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>每天早上 7 點，傳給我今天的行程。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>設定一次就好：先讓 Muse 連上你的 Google 行事曆，再下這句指令。隔天早上七點，它會把當天行程整理成一則訊息傳給你，開會前還會再提醒一次。從此不用每天早上自己打開行事曆翻。</p>
           </div>
-        </div>
-
-        <div class="play-card case-item" data-cat="生活">
-          <h3>🏷️ 每日盯商品價格（實測原句 · 降價才通知）</h3>
-          <div class="code-wrap">
-            <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
-            <pre>幫我盯＿＿上＿＿的價格，每天看一次。降到＿＿元以下再通知我，附商品連結；沒降就不要吵我。今天先查一次現在多少錢。</pre>
+        </details>
+        <details class="case-acc case-item" data-cat="效率">
+          <summary>
+            <span class="case-badge">行程與效率</span>
+            <span class="case-num">#02</span>
+            <span class="case-title">信件直接變行程，不用自己輸入</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">收到演講邀約、行程確認信，不用複製貼上。直接轉寄給 LUNA，它就幫你加進行事曆，到時間還會提醒你。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>幫我把這封信的行程加進 Google 行事曆，時間到了提醒我。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>把邀請信轉寄到 andyliuonline@muse.ai，再補一句話，Muse 會自己抓出日期、時間、地點建好行程。實測下來，中文邀約信抓得滿準的；如果信裡有兩個以上的時間選項，它會先問你要哪一個，不會自己亂猜。</p>
           </div>
-        </div>
-
-        <div class="play-card case-item" data-cat="生活">
-          <h3>🎪 每週五晚推薦免費展覽／親子活動（實測原句）</h3>
-          <div class="code-wrap">
-            <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
-            <pre>每週五晚上 6 點，推薦我＿＿這個週末 3 個免費的展覽或親子活動，每個寫地點、時間、要不要預約，附官方連結。今天先做一次給我看。</pre>
+        </details>
+        <details class="case-acc case-item" data-cat="社群">
+          <summary>
+            <span class="case-badge">內容與社群</span>
+            <span class="case-num">#03</span>
+            <span class="case-title">瑣事丟給 Muse，專心做重要的事</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">把目標跟待辦交給 LUNA，它幫你寫貼文、整理信件、找資料，做完再跟你回報。你的時間，留給真正需要你腦袋的事。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>幫我把這件事處理好，做完跟我說。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>關鍵是把目標講清楚再交出去，而不是丟一句模糊的話。我通常會先說「我的目標是……」，再列出要做的事，Muse 做完會一項一項回報。第一次用，建議先從一件小事試起，確認它的回報方式合你的意，再慢慢放大。</p>
           </div>
-        </div>
-
-        <div class="play-card case-item" data-cat="效率">
-          <h3>📅 轉寄信件直接變 Google 行事曆（實測原句）</h3>
-          <div class="code-wrap">
-            <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
-            <pre>這封信裡有行程，幫我加進 Google 行事曆，順便把地點也寫進去，時間到了提醒我。</pre>
+        </details>
+        <details class="case-acc case-item" data-cat="廣告">
+          <summary>
+            <span class="case-badge">廣告與數據</span>
+            <span class="case-num">#04</span>
+            <span class="case-title">請 Muse 幫我檢查廣告成效</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">早上剛投了一則廣告，我不想憑感覺判斷，直接請 Muse 讀數據，告訴我有沒有可以優化的地方。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>我剛剛有投放一則廣告，請幫我檢查確認你可以讀到，並且有沒有可以優化的空間。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>它真的讀得到：廣告才跑約 1 小時，花了 9 元、1,185 次曝光、2 次點擊。它給的結論很實在，數據太少還不能判斷，建議先不要動設定、不要加預算，等跑久一點再說。比我自己盯著數字瞎猜有用多了。</p>
           </div>
-        </div>
-
-        <div class="play-card case-item" data-cat="廣告">
-          <h3>📊 檢查剛投的廣告成效與優化建議（實測原句）</h3>
-          <div class="code-wrap">
-            <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
-            <pre>我剛剛有投放一則廣告，請幫我檢查確認你可以讀到，並且有沒有可以優化的空間。（若要更進階：請先看舊廣告的數據，再幫我想策略跟素材方向。）</pre>
+        </details>
+        <details class="case-acc case-item" data-cat="廣告">
+          <summary>
+            <span class="case-badge">廣告與數據</span>
+            <span class="case-num">#05</span>
+            <span class="case-title">請 Muse 幫我想廣告策略</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">我辦了一場收費講座要售票，但報名效果一直不好。我請 Muse 先看舊廣告的數據，再幫我想策略跟素材方向。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>我辦了一場收費講座要售票，但報名效果一直不好。請先看舊廣告的數據，再幫我想策略跟素材方向。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>它先看了舊廣告的數據，診斷出問題：舊廣告只追點擊不追報名，文案也沒講清楚為什麼值得來。接著給出方向：先修好追蹤、再分眾投放，還提出三個創意方向讓我挑。策略想清楚了，廣告才不用燒冤枉錢。</p>
           </div>
-        </div>
-
-        <div class="play-card case-item" data-cat="網站">
-          <h3>🌐 討論架站與雲端主機設定（實測原句）</h3>
-          <div class="code-wrap">
-            <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
-            <pre>幫我在 Cloudways 新增一個應用程式，要做 Muse 案例與教學。（從開應用程式、接網域、處理 SSL 到上線全程協作）</pre>
+        </details>
+        <details class="case-acc case-item" data-cat="社群">
+          <summary>
+            <span class="case-badge">內容與社群</span>
+            <span class="case-num">#06</span>
+            <span class="case-title">請 Muse 幫我寫社團歡迎文</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">開了訂閱者社團，第一篇貼文跟社團介紹要寫得親切、有趣一點，不要像公告。我請 Muse 幫我寫，改了幾版才定稿。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>幫我寫社團介紹跟第一篇貼文，要親切、有趣一點，不要太制式。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>第一版寫得太制式，我請它改親切一點；第二版又太像在推銷 Muse，我請它改成以 AI 技巧、簡報技巧為主。來回改了幾次，最後定稿發到社團，成為第一篇歡迎文。寫文案這件事，跟它來回討論比一次到位更重要。</p>
           </div>
-        </div>
-      </div>
-
-      <h3 style="margin-top: 1.2rem;">📋 27 則完整案例主題一覽</h3>
-      <div class="case-tags" id="case-chips">
-        <div class="case-chip case-item" data-cat="效率"><span>行程與效率</span>早上 7 點看今天行程</div>
-        <div class="case-chip case-item" data-cat="效率"><span>行程與效率</span>信件直接變行程</div>
-        <div class="case-chip case-item" data-cat="效率"><span>行程與效率</span>信件直接填好表單</div>
-        <div class="case-chip case-item" data-cat="效率"><span>行程與效率</span>舊信箱一次清乾淨</div>
-        <div class="case-chip case-item" data-cat="效率"><span>行程與效率</span>一句話排好幾場活動</div>
-        <div class="case-chip case-item" data-cat="生活"><span>生活與理財</span>找聚餐餐廳比較</div>
-        <div class="case-chip case-item" data-cat="生活"><span>生活與理財</span>盯商品價格降價通知</div>
-        <div class="case-chip case-item" data-cat="生活"><span>生活與理財</span>每週推薦免費親子活動</div>
-        <div class="case-chip case-item" data-cat="生活"><span>生活與理財</span>算三個月花了多少錢</div>
-        <div class="case-chip case-item" data-cat="生活"><span>生活與理財</span>好市多優惠一頁會員皮夾</div>
-        <div class="case-chip case-item" data-cat="生活"><span>生活與理財</span>收藏餐廳變週末出遊清單</div>
-        <div class="case-chip case-item" data-cat="生活"><span>生活與理財</span>買筆電先比價找現貨</div>
-        <div class="case-chip case-item" data-cat="生活"><span>生活與理財</span>查訂閱扣款找出沒在用的</div>
-        <div class="case-chip case-item" data-cat="生活"><span>生活與理財</span>排 10 公里路跑訓練計畫</div>
-        <div class="case-chip case-item" data-cat="社群"><span>內容與社群</span>瑣事丟給 Muse 專心重要事</div>
-        <div class="case-chip case-item" data-cat="社群"><span>內容與社群</span>寫社團親切歡迎文</div>
-        <div class="case-chip case-item" data-cat="社群"><span>內容與社群</span>收藏貼文變清單</div>
-        <div class="case-chip case-item" data-cat="社群"><span>內容與社群</span>免費做影片不燒付費服務</div>
-        <div class="case-chip case-item" data-cat="社群"><span>內容與社群</span>食譜 Reels 變食材購物清單</div>
-        <div class="case-chip case-item" data-cat="廣告"><span>廣告與數據</span>檢查廣告成效與優化</div>
-        <div class="case-chip case-item" data-cat="廣告"><span>廣告與數據</span>看舊數據想廣告策略</div>
-        <div class="case-chip case-item" data-cat="廣告"><span>廣告與數據</span>拿它協助管理 FB 廣告</div>
-        <div class="case-chip case-item" data-cat="工作"><span>工作與生意</span>翻舊信挖出沒成交的生意</div>
-        <div class="case-chip case-item" data-cat="工作"><span>工作與生意</span>客戶的信一到就通知我</div>
-        <div class="case-chip case-item" data-cat="網站"><span>網站與工具</span>協助在 Cloudways 架站</div>
-        <div class="case-chip case-item" data-cat="網站"><span>網站與工具</span>一個對話管一件事</div>
+        </details>
+        <details class="case-acc case-item" data-cat="網站">
+          <summary>
+            <span class="case-badge">網站與工具</span>
+            <span class="case-num">#07</span>
+            <span class="case-title">請 Muse 幫我架這個網站</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">你現在看的這個網站，就是我請 Muse 一步一步幫我架起來的。從開應用程式、接網域、處理 SSL，到首頁上線，全程都是跟它討論著做的。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>幫我在 Cloudways 新增一個應用程式，要做 Muse 案例與教學。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>它先問我要用什麼名字、什麼架構、放哪台主機，確認後帶我走完整個流程。遇到 Cloudflare 驗證卡住、SSL 還沒下來，它也直接告訴我問題在哪、該怎麼處理。這個網站本身，就是最好的案例。</p>
+          </div>
+        </details>
+        <details class="case-acc case-item" data-cat="生活">
+          <summary>
+            <span class="case-badge">生活與理財</span>
+            <span class="case-num">#08</span>
+            <span class="case-title">Muse AI 代理人實測：請它幫我找餐廳</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">Muse 是 Meta 做的 AI 助理，2026 年 12 月 9 日在台灣 App Store 上架，免費下載。它不是你問一句、它答一句的聊天機器人，而是有自己雲端電腦的「AI 代理人」：你把一件事交給它，App 關掉它還在做，做完或卡住才回來找你。這支片我用台灣帳號實際操作，從取名開始，交辦 3 件實用的差事，第一件就是找餐廳。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>幫我找＿＿區＿＿月＿＿日（＿）晚上＿＿點、＿＿個人吃飯的餐廳，每人預算＿＿元以內。挑 3 家給我比較：價位、評價、能不能線上訂位，附連結。先不要幫我訂。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>實測環境：2026 年 12 月 10 日，台灣帳號，電腦版 muse.ai。沒有接 Gmail 和行事曆，也沒有加付款方式；訂位只走到填資料那一頁、寄信只到草稿，都沒有送出。到 2026 年 12 月 10 日，Meta 還沒發台灣的正式公告，方案、額度和畫面之後可能會變，以官方說明為準。交代差事有四個零件：要什麼結果、條件、要附什麼、做到哪裡停。影片章節：0:00 開場、1:31 跟聊天機器人差在哪、3:21 開始用：取名、認識畫面、4:44 交代差事這樣講、7:51 哪些事不能放手、12:04 它記得你多少。最重要的一點：送出、付錢、寄信，一定要它先問你。寫信也要先給我看：「用你的信箱寫一封信給＿＿，＿＿＿＿，語氣輕鬆。寄出之前先給我看、等我同意。」它會長期記住你，訓練開關預設是開的，不想被記得要自己關，或直接叫它忘掉：「請把＿＿那件事從你的記憶裡忘掉，不用記。」</p>
+          </div>
+        </details>
+        <details class="case-acc case-item" data-cat="生活">
+          <summary>
+            <span class="case-badge">生活與理財</span>
+            <span class="case-num">#09</span>
+            <span class="case-title">Muse AI 代理人實測：請它幫我盯價格</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">同一支實測影片的第二件差事。想買的東西先不急著下手，交給 Muse 每天看一次，降到我要的價錢再通知我，附商品連結；沒降就不要吵我。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>幫我盯＿＿上＿＿的價格，每天看一次。降到＿＿元以下再通知我，附商品連結；沒降就不要吵我。今天先查一次現在多少錢。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>它給的數字要自己核對：點進商品連結看現在的價格、看是哪個賣場、有沒有含運費，降價通知只是提醒，買之前再確認一次。實測環境跟同一支影片一樣：2026 年 12 月 10 日，台灣帳號，電腦版 muse.ai，沒有加付款方式。</p>
+          </div>
+        </details>
+        <details class="case-acc case-item" data-cat="生活">
+          <summary>
+            <span class="case-badge">生活與理財</span>
+            <span class="case-num">#10</span>
+            <span class="case-title">Muse AI 代理人實測：每週推薦免費活動</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">同一支實測影片的第三件差事。每個週末要帶小孩去哪、要看什麼展覽，不用自己一個一個查，交給 Muse 每週五晚上 6 點推薦 3 個免費的展覽或親子活動。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>每週五晚上 6 點，推薦我＿＿這個週末 3 個免費的展覽或親子活動，每個寫地點、時間、要不要預約，附官方連結。今天先做一次給我看。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>記得請它附官方連結，活動時間、地點、要不要預約都要點進官方頁面再確認一次，免費活動也可能額滿或改期。實測環境跟同一支影片一樣：2026 年 12 月 10 日，台灣帳號，電腦版 muse.ai。</p>
+          </div>
+        </details>
+        <details class="case-acc case-item" data-cat="社群">
+          <summary>
+            <span class="case-badge">內容與社群</span>
+            <span class="case-num">#11</span>
+            <span class="case-title">把收藏的貼文變成清單</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">滑到喜歡的食譜、咖啡店，先存起來再說，結果越存越多、從來不看。有人分享給 Muse，直接變成一份待辦清單。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>幫我把這篇貼文裡提到的店家整理成一份清單，附上地址跟營業時間。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>把存下來的貼文連結或截圖傳給 Muse，請它抓出裡面的店名、地點，整理成清單。重點是請它附上地址和營業時間，這樣週末要出門時直接照著走，不用再一篇一篇翻收藏夾。</p>
+          </div>
+        </details>
+        <details class="case-acc case-item" data-cat="效率">
+          <summary>
+            <span class="case-badge">行程與效率</span>
+            <span class="case-num">#12</span>
+            <span class="case-title">信件直接幫我填好表單</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">學校寄來的同意書，欄位一個一個填很花時間。把信轉給 Muse，欄位自動填好，檢查完再送出。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>幫我讀這封信，把學校同意書的欄位填好，填完先給我檢查再送出。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>Muse 會先讀信裡的資訊，對應到表單欄位，填好後先給你看過一遍再送出。記得提醒它「先給我檢查」，重要文件不要讓它直接送出。</p>
+          </div>
+        </details>
+        <details class="case-acc case-item" data-cat="生活">
+          <summary>
+            <span class="case-badge">生活與理財</span>
+            <span class="case-num">#13</span>
+            <span class="case-title">三個月花了多少，叫 Muse 算給我看</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">記帳記了三個月，卻從來沒有回頭看。把花費紀錄丟給 Muse，請它分析錢都花去哪了。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>幫我分析過去三個月的花費，告訴我哪幾項花最多、有沒有可以省的地方。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>把三個月的支出紀錄整理好傳給 Muse，它會分類加總，指出花最多的前三項，再給幾個省錢建議。數字攤開來看，比憑感覺記帳實在多了。</p>
+          </div>
+        </details>
+        <details class="case-acc case-item" data-cat="工作">
+          <summary>
+            <span class="case-badge">工作與生意</span>
+            <span class="case-num">#14</span>
+            <span class="case-title">翻舊信，挖出沒成交的生意</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">信箱裡躺著上千封舊信，有些是當年談到一半就沒下文的合作。有人讓 Muse 翻一遍，挖出好幾筆新機會。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>幫我翻過去的信件，找出曾經談過但沒有成交的合作機會，整理成一份清單。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>請 Muse 掃描舊信，找出有合作意向、但後來沒有下文的往來，整理成清單，附上對方是誰、當時談到哪、最後一次聯絡是什麼時候。再從清單裡挑值得重新聯絡的對象。</p>
+          </div>
+        </details>
+        <details class="case-acc case-item" data-cat="生活">
+          <summary>
+            <span class="case-badge">生活與理財</span>
+            <span class="case-num">#15</span>
+            <span class="case-title">好市多優惠做成一頁會員皮夾</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">每期好市多優惠落落長，哪些是自己常買的、哪些真的有便宜，要翻半天。有人請 Muse 整理成一頁，標出常買的東西有沒有特價。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>幫我把這期好市多的優惠整理成一頁，標出我常買的東西有沒有特價。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>把當期優惠資訊傳給 Muse，請它對照你常買的品項，整理成一頁清單，有特價的標出來。去賣場前看一眼就好，不用現場慢慢比。</p>
+          </div>
+        </details>
+        <details class="case-acc case-item" data-cat="社群">
+          <summary>
+            <span class="case-badge">內容與社群</span>
+            <span class="case-num">#16</span>
+            <span class="case-title">免費做影片，不用燒付費服務</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">有網友分享，免費版在對話裡就能直接做影片，單支大約 10 秒、720p，還會配聲音。想做短劇、MV 的墊檔畫面、或是普通的小影片，不用另外燒 Kling、SeedDance、Wan 這類付費服務。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>幫我做一段約 10 秒的影片：＿＿（畫面內容），風格＿＿，要配聲音。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>單支影片上限大約 10 秒、720p，想做長一點就分段生成、再自己拼接起來。影片會扣每週的用量額度，額度用完要等下一週，先從一支試試手感就好。</p>
+          </div>
+        </details>
+        <details class="case-acc case-item" data-cat="社群">
+          <summary>
+            <span class="case-badge">內容與社群</span>
+            <span class="case-num">#17</span>
+            <span class="case-title">食譜 Reels 變食材購物清單</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">收藏的食譜 Reels 越存越多，要煮的時候還要回去重看一遍、自己抄食材。有人把 Instagram 連結給 Muse，請它直接整理成一份食材購物清單。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>幫我把這支食譜 Reels 整理成食材購物清單，份量照 ＿＿ 人份算。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>要先把 Instagram 連結好；把想煮的 Reels 連結或截圖傳給它。份量下單或出門買之前，再核對一次有沒有算錯。</p>
+          </div>
+        </details>
+        <details class="case-acc case-item" data-cat="生活">
+          <summary>
+            <span class="case-badge">生活與理財</span>
+            <span class="case-num">#18</span>
+            <span class="case-title">收藏的餐廳變週末出遊清單</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">滑到喜歡的餐廳、咖啡廳就先收藏，結果收藏夾滿了、週末還是不知道去哪。有人請 Muse 把收藏的貼文整理成地點清單，週末出遊直接照著走。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>幫我把收藏的餐廳跟咖啡廳整理成週末出遊清單，附上地址跟營業時間。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>出發前再確認一次營業時間；清單只是參考，店家資訊以店家自己的公告為準。</p>
+          </div>
+        </details>
+        <details class="case-acc case-item" data-cat="效率">
+          <summary>
+            <span class="case-badge">行程與效率</span>
+            <span class="case-num">#19</span>
+            <span class="case-title">舊信箱一次清乾淨</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">用了好幾年的舊信箱，舊促銷信、電子報堆了上千封。有人請 Muse 一次整理出來，刪之前先給清單看過，刪了哪些也有紀錄可以查。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>幫我把信箱裡 ＿＿ 年以前的促銷信跟電子報列出來，刪之前先給我看清單、我確認再刪。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>刪之前先看一次清單；重要的信先自己備份起來。權限只給讀信就好，不用給它寄信的權限。</p>
+          </div>
+        </details>
+        <details class="case-acc case-item" data-cat="工作">
+          <summary>
+            <span class="case-badge">工作與生意</span>
+            <span class="case-num">#20</span>
+            <span class="case-title">客戶的信一到就通知我</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">在外面開會、跑行程，最怕錯過客戶來信，又不想整天一直滑信箱。有人交代 Muse，客戶的信一到就通知，主旨跟重點先摘要給他看。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>＿＿（客戶／廠商）寄信來就馬上通知我，主旨跟重點先幫我摘要。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>通知只是提醒，重要的信還是要自己看過再回。</p>
+          </div>
+        </details>
+        <details class="case-acc case-item" data-cat="效率">
+          <summary>
+            <span class="case-badge">行程與效率</span>
+            <span class="case-num">#21</span>
+            <span class="case-title">一句話排好幾場活動</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">一週有好幾場活動要排，一場一場加進行事曆很花時間。有人一句話交代，幾場活動一次排好，順便查每一場離家多遠，車程多留 15 分鐘。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>幫我把這幾場活動排進行事曆：＿＿，順便查每一場離我家多遠，車程多留 15 分鐘。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>排好之後自己看一次時間有沒有衝突；車程只是估算，出門還是抓寬一點。同一招也可以用在每天提醒，像是出門前看天氣提醒帶傘、或是「禮拜天提醒我」。</p>
+          </div>
+        </details>
+        <details class="case-acc case-item" data-cat="生活">
+          <summary>
+            <span class="case-badge">生活與理財</span>
+            <span class="case-num">#22</span>
+            <span class="case-title">買筆電先比價、找現貨</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">想買筆電，最怕比價比半天、結果下單才發現沒貨。有人叫 Muse 先比價，順便找哪裡還有現貨，有貨才下手。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>我想買 ＿＿（筆電型號／規格），幫我比價，順便找哪裡還有現貨。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>價格跟現貨要自己再點進去確認一次，現貨變動很快。合作通路的解說詳見教學文章。下單之前，它會先問你。</p>
+          </div>
+        </details>
+        <details class="case-acc case-item" data-cat="生活">
+          <summary>
+            <span class="case-badge">生活與理財</span>
+            <span class="case-num">#23</span>
+            <span class="case-title">想買的東西設好，降價通知我</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">有東西想買、但還不急，整天自己去看價格很累。有人請 Muse 先記著，降到目標價以下才來通知。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>幫我盯著 ＿＿（商品），降到 ＿＿ 元以下就通知我。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>先設好目標價；降價通知只是提醒，下單還是自己決定。</p>
+          </div>
+        </details>
+        <details class="case-acc case-item" data-cat="生活">
+          <summary>
+            <span class="case-badge">生活與理財</span>
+            <span class="case-num">#24</span>
+            <span class="case-title">查訂閱扣款，找出沒在用的</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">每個月扣款通知一封一封來，卻不知道總共花了多少、哪些根本沒在用。有人請 Muse 查一次訂閱扣款，沒在用的先標出來。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>幫我查一下每個月有哪些訂閱在扣款，列出來，沒在用的先標出來、取消前先問我。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>取消之前一定先問你；有些訂閱是綁約的，取消前先看合約。</p>
+          </div>
+        </details>
+        <details class="case-acc case-item" data-cat="廣告">
+          <summary>
+            <span class="case-badge">廣告與數據</span>
+            <span class="case-num">#25</span>
+            <span class="case-title">拿它管 FB 廣告</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">有人拿 Muse 管 FB 廣告，因為它連得到 IG 跟 FB 帳號。叫它先看一週的成效，整理花費、觸及跟轉換，成效差的先列出來，不要自己動。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>幫我看一下 ＿＿（粉專／廣告帳號）這週的廣告成效，整理花費、觸及跟轉換，成效差的先列出來、不要自己動。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>它只能看數據、給建議；要改預算或開關廣告，叫它先問你。帳號要先連結好。</p>
+          </div>
+        </details>
+        <details class="case-acc case-item" data-cat="生活">
+          <summary>
+            <span class="case-badge">生活與理財</span>
+            <span class="case-num">#26</span>
+            <span class="case-title">跑 10 公里，叫它排訓練計畫</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">想跑 10 公里，卻不知道從哪開始練。有人請 Muse 排一份訓練計畫，每週跟進一次，跑完回報狀況再幫他調整。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>我想在 ＿＿（時間）內跑完 10 公里，幫我排一份訓練計畫，每週跟進一次。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>計畫只是參考，身體不舒服就休息，必要時問專業教練。要回報進度，它才會跟著調整。</p>
+          </div>
+        </details>
+        <details class="case-acc case-item" data-cat="網站">
+          <summary>
+            <span class="case-badge">網站與工具</span>
+            <span class="case-num">#27</span>
+            <span class="case-title">一個對話管一件事</span>
+          </summary>
+          <div class="case-body">
+            <p class="case-desc">事情一多，一個對話裡什麼都聊，很容易亂掉。有人另外開了好幾個對話視窗，一個視窗管一件事；記憶是共用的，話題丟錯對話，它會自己轉到對的那個。</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+              <pre>開一個新對話，專門管 ＿＿（這件事），以後有關它的事都在這裡講。</pre>
+            </div>
+            <p class="case-more"><strong>過程與結果：</strong>一個對話管一件事；記憶是共用的，話題丟錯對話，它會自己轉到對的那個。對話太多時，請它幫你整理一份清單。</p>
+          </div>
+        </details>
       </div>
 
       <p style="margin: 1rem 0 0;">
         <a href="https://muse.tcsky.cc/cases" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.45rem 0.95rem; border-radius: 8px; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); color: var(--accent); text-decoration: none; font-size: 0.88rem; font-weight: 600;">
-          前往 muse.tcsky.cc 查看完整 27 則原句、過程與踩雷回饋 ↗
+          前往 muse.tcsky.cc 查看原文與投票互動 ↗
         </a>
       </p>
     </section>
-
     <section id="split" class="card">
       <h2>🤝 8. Meta Muse 與 Antigravity 的最佳分工</h2>
       <ul>
@@ -961,6 +1431,16 @@
           btn.classList.remove('copied');
         }, 1600);
       });
+    }
+
+
+    let allExpanded = false;
+    function toggleAllCases(btn) {
+      allExpanded = !allExpanded;
+      document.querySelectorAll('details.case-acc').forEach(d => {
+        if (d.style.display !== 'none') d.open = allExpanded;
+      });
+      btn.innerText = allExpanded ? '全部收合 ▴' : '全部展開 ▾';
     }
 
     function filterCases(cat, btn) {
