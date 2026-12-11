@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>主日禮拜｜聖詩・啟應・經文整合一覽</title>
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --surface: #ffffff;
+      --surface-alt: #f3efe6;
+      --text: #1f2937;
+      --text-muted: #5b6472;
+      --primary: #1e3a5f;
+      --primary-light: #2d5485;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --border: #e5dfd3;
+      --shadow: 0 4px 16px rgba(30, 58, 95, 0.07);
+      --verse-scale: 1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, #162c47 0%, #244773 100%);
+      color: #fff;
+      padding: 1.75rem 1.25rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem 1.25rem;
+      font-size: 0.95rem;
+      color: #dbeafe;
+    }
+
+    .meta-bar span strong {
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 244, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+    }
+
+    .toolbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-pills a:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-group {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .ctrl-btn {
+      border: none;
+      background: transparent;
+      padding: 0.3rem 0.6rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+
+    .ctrl-btn:hover { background: var(--surface-alt); }
+    .ctrl-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 1.5rem auto 0;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 4.5rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-scripture { background: #fef3c7; color: #92400e; }
+    .badge-hymn { background: #dbeafe; color: #1e40af; }
+    .badge-responsive { background: #dcfce7; color: #166534; }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    .role-tag {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .verse-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .verse-item {
+      background: var(--bg);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      padding: 0.75rem 1rem;
+    }
+
+    .verse-ref {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .verse-zh {
+      font-size: calc(1.06rem * var(--verse-scale));
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .verse-tw {
+      font-size: calc(1.02rem * var(--verse-scale));
+      color: #374151;
+      background: var(--surface-alt);
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .verse-lang-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.05rem 0.35rem;
+      border-radius: 4px;
+      margin-right: 0.35rem;
+      vertical-align: middle;
+    }
+
+    .tag-zh { background: #e0e7ff; color: #1e3a8a; }
+    .tag-tw { background: #fde68a; color: #78350f; }
+
+    body.mode-zh .verse-tw { display: none; }
+    body.mode-tw .verse-zh { display: none; }
+
+    .hymn-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 1.1rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .hymn-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .links-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .btn-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .btn-link:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .btn-link.primary-link {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-link.primary-link:hover {
+      background: var(--primary-light);
+      color: #fff;
+    }
+
+    .btn-sub {
+      font-size: 0.78rem;
+      opacity: 0.78;
+      font-weight: 500;
+    }
+
+    .yt-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .yt-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .vol-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-align: right;
+      margin-top: 0.3rem;
+    }
+
+    footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--primary);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>主日禮拜｜聖詩・啟應・經文整合一覽</h1>
+  <div class="meta-bar">
+    <span><strong>主禮：</strong>杜崇信牧師</span>
+    <span><strong>司禮：</strong>倪振亞長老</span>
+    <span><strong>司琴：</strong>蔡忻語姐妹</span>
+    <span><strong>講道：</strong>太初有道</span>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <nav class="nav-pills" aria-label="禮拜程序快速導覽">
+      <a href="#sec-call">宣召 賽40</a>
+      <a href="#sec-254">聖詩 254</a>
+      <a href="#sec-resp57">啟應 57</a>
+      <a href="#sec-john1">聖經 約1</a>
+      <a href="#sec-231">聖詩 231</a>
+      <a href="#sec-527">平安禮 527</a>
+      <a href="#sec-396">聖詩 396</a>
+    </nav>
+    <div class="controls">
+      <div class="ctrl-group" role="group" aria-label="經文語言切換">
+        <button class="ctrl-btn active" onclick="setLangMode('all', this)">漢羅對照</button>
+        <button class="ctrl-btn" onclick="setLangMode('zh', this)">和合本2010</button>
+        <button class="ctrl-btn" onclick="setLangMode('tw', this)">巴克禮台漢</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="字體大小">
+        <button class="ctrl-btn" onclick="setFontScale(0.95)">A-</button>
+        <button class="ctrl-btn" onclick="setFontScale(1)">A</button>
+        <button class="ctrl-btn" onclick="setFontScale(1.22)">A+</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- 1. 宣召：以賽亞書 40:29-31 -->
+  <section class="card" id="sec-call">
+    <div class="card-header">
+      <div class="card-title-wrap">
+        <span class="badge badge-scripture">宣召經文</span>
+        <h2 class="card-title">以賽亞書 40:29-31</h2>
+      </div>
+      <span class="role-tag">主理／司禮</span>
+    </div>
+    <div class="verse-list">
+      <div class="verse-item">
+        <div class="verse-ref">賽 40:29</div>
+        <div class="verse-zh"><span class="verse-lang-tag tag-zh">漢</span>疲乏的，他賜能力；軟弱的，他加力量。</div>
+        <div class="verse-tw"><span class="verse-lang-tag tag-tw">羅</span>厭倦者，伊互伊能力；軟茈(nńg-chiáⁿ)者，伊加添伊的氣力。</div>
+      </div>
+      <div class="verse-item">
+        <div class="verse-ref">賽 40:30</div>
+        <div class="verse-zh"><span class="verse-lang-tag tag-zh">漢</span>就是年輕人也要疲乏困倦，強壯的也必全然跌倒。</div>
+        <div class="verse-tw"><span class="verse-lang-tag tag-tw">羅</span>少年人亦會厭會倦；勇壯的人亦會跋倒。</div>
+      </div>
+      <div class="verse-item">
+        <div class="verse-ref">賽 40:31</div>
+        <div class="verse-zh"><span class="verse-lang-tag tag-zh">漢</span>但那等候耶和華的必重新得力。他們必如鷹展翅上騰；他們奔跑卻不困倦，行走卻不疲乏。</div>
+        <div class="verse-tw"><span class="verse-lang-tag tag-tw">羅</span>獨獨倚靠耶和華者欲得著新的氣力。𪜶欲親像鷹鳥展翅飛高；𪜶走亦無厭，行亦無倦。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 聖詩 254 -->
+  <section class="card" id="sec-254">
+    <div class="card-header">
+      <div class="card-title-wrap">
+        <span class="badge badge-hymn">新聖詩 254</span>
+        <h2 class="card-title">254 基督做咱堅固地基</h2>
+      </div>
+      <span class="role-tag">會眾</span>
+    </div>
+    <div class="hymn-grid">
+      <div class="links-col">
+        <a class="btn-link primary-link" href="http://youtu.be/Jje8MjSID5I" target="_blank" rel="noopener">
+          <span>🎬 歌曲伴奏影音 (YouTube)</span>
+          <span class="btn-sub">開啟 ↗</span>
+        </a>
+        <a class="btn-link" href="https://www.dropbox.com/sh/co16udpz9hj9db2/AACwVe6nObeNkaMdGxIDLGzIa/200-299/250-274/%28%E6%96%B0%29%20%E8%81%96%E8%A9%A9%20254%20%E5%9F%BA%E7%9D%A3%E5%81%9A%E5%92%B1%E5%A0%85%E5%9B%BA%E5%9C%B0%E5%9F%BA.ppt?dl=0" target="_blank" rel="noopener">
+          <span>📽️ 投影片 (Dropbox PPT)</span>
+          <span class="btn-sub">下載／檢視 ↗</span>
+        </a>
+        <a class="btn-link" href="https://docs.google.com/presentation/d/1fa5W7wyhwZM9T3D5e9w_LvIc2Rd0k8AawCMAY8TayTg/view" target="_blank" rel="noopener">
+          <span>📊 投影片 (Google Drive 線上簡報)</span>
+          <span class="btn-sub">線上看 ↗</span>
+        </a>
+        <a class="btn-link" href="https://www.dropbox.com/sh/q6uxx8wsajjzt17/AADmhYlOUuRteOup-PAc66Xva/201-300/251-260/254.pdf" target="_blank" rel="noopener">
+          <span>📄 精簡樂譜 (PDF)</span>
+          <span class="btn-sub">開啟 ↗</span>
+        </a>
+      </div>
+      <div>
+        <div class="yt-wrap">
+          <iframe id="yt-254" class="yt-player" src="https://www.youtube.com/embed/Jje8MjSID5I?enablejsapi=1" title="新聖詩 254 基督做咱堅固地基" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="vol-note">預設音量 15%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 啟應文 57 -->
+  <section class="card" id="sec-resp57">
+    <div class="card-header">
+      <div class="card-title-wrap">
+        <span class="badge badge-responsive">啟應文 57</span>
+        <h2 class="card-title">啟應文 57 篇（約翰 15）</h2>
+      </div>
+      <span class="role-tag">會眾</span>
+    </div>
+    <div class="hymn-grid">
+      <div class="links-col">
+        <a class="btn-link primary-link" href="https://www.youtube.com/watch?v=KtX5L2iUPRI" target="_blank" rel="noopener">
+          <span>🎬 歌曲伴奏影音 (YouTube)</span>
+          <span class="btn-sub">開啟 ↗</span>
+        </a>
+        <a class="btn-link" href="https://www.dropbox.com/sh/8zmxs65lb0ui657/AAB9IxUEf_SB6Xg4sgeFgTola/%28%E6%96%B0%29%E8%81%96%E8%A9%A9%20%E5%95%9F%E6%87%89%E6%96%87%2057.ppt" target="_blank" rel="noopener">
+          <span>📽️ 投影片 (Dropbox PPT)</span>
+          <span class="btn-sub">下載／檢視 ↗</span>
+        </a>
+      </div>
+      <div>
+        <div class="yt-wrap">
+          <iframe id="yt-resp57" class="yt-player" src="https://www.youtube.com/embed/KtX5L2iUPRI?enablejsapi=1" title="啟應文 57 約翰 15" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="vol-note">預設音量 15%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 聖經：約翰福音 1:1-5 -->
+  <section class="card" id="sec-john1">
+    <div class="card-header">
+      <div class="card-title-wrap">
+        <span class="badge badge-scripture">讀經經文</span>
+        <h2 class="card-title">約翰福音 1:1-5</h2>
+      </div>
+      <span class="role-tag">司禮</span>
+    </div>
+    <div class="verse-list">
+      <div class="verse-item">
+        <div class="verse-ref">約 1:1</div>
+        <div class="verse-zh"><span class="verse-lang-tag tag-zh">漢</span>太初有道，道與上帝同在，道就是上帝。</div>
+        <div class="verse-tw"><span class="verse-lang-tag tag-tw">羅</span>佇起頭有道，道及上帝相及佇啲，道就是上帝。</div>
+      </div>
+      <div class="verse-item">
+        <div class="verse-ref">約 1:2</div>
+        <div class="verse-zh"><span class="verse-lang-tag tag-zh">漢</span>這道太初與上帝同在。</div>
+        <div class="verse-tw"><span class="verse-lang-tag tag-tw">羅</span>此個道佇起頭及上帝相及佇啲。</div>
+      </div>
+      <div class="verse-item">
+        <div class="verse-ref">約 1:3</div>
+        <div class="verse-zh"><span class="verse-lang-tag tag-zh">漢</span>萬物都是藉着他造的，沒有一樣不是藉着他造的。凡被造的，</div>
+        <div class="verse-tw"><span class="verse-lang-tag tag-tw">羅</span>萬物對道來創造；見若受創造的，無一項呣是對伊來創造。</div>
+      </div>
+      <div class="verse-item">
+        <div class="verse-ref">約 1:4</div>
+        <div class="verse-zh"><span class="verse-lang-tag tag-zh">漢</span>在他裏面有生命，這生命就是人的光。</div>
+        <div class="verse-tw"><span class="verse-lang-tag tag-tw">羅</span>活命佇伊的內面，此個活命是人的光。</div>
+      </div>
+      <div class="verse-item">
+        <div class="verse-ref">約 1:5</div>
+        <div class="verse-zh"><span class="verse-lang-tag tag-zh">漢</span>光照在黑暗裏，黑暗卻沒有勝過光。</div>
+        <div class="verse-tw"><span class="verse-lang-tag tag-tw">羅</span>光照佇黑暗，黑暗無接納伊。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 聖詩 231 -->
+  <section class="card" id="sec-231">
+    <div class="card-header">
+      <div class="card-title-wrap">
+        <span class="badge badge-hymn">新聖詩 231</span>
+        <h2 class="card-title">231 著向上帝來唱新歌</h2>
+      </div>
+      <span class="role-tag">會眾</span>
+    </div>
+    <div class="hymn-grid">
+      <div class="links-col">
+        <a class="btn-link primary-link" href="http://youtu.be/DsI2rYEOcPI" target="_blank" rel="noopener">
+          <span>🎬 歌曲伴奏影音 (YouTube)</span>
+          <span class="btn-sub">開啟 ↗</span>
+        </a>
+        <a class="btn-link" href="https://www.dropbox.com/sh/co16udpz9hj9db2/AABtE6PRrPfvx_tJO4cPm7Hwa/200-299/225-249/%28%E6%96%B0%29%20%E8%81%96%E8%A9%A9%20231%20%E8%91%97%E5%90%91%E4%B8%8A%E5%B8%9D%E4%BE%86%E5%94%B1%E6%96%B0%E6%AD%8C.ppt?dl=0" target="_blank" rel="noopener">
+          <span>📽️ 投影片 (Dropbox PPT)</span>
+          <span class="btn-sub">下載／檢視 ↗</span>
+        </a>
+        <a class="btn-link" href="https://docs.google.com/presentation/d/1vfbfu06lhzcnCzK2ikBP6_FgjfthU0HvuoZFP7LTDsg/view" target="_blank" rel="noopener">
+          <span>📊 投影片 (Google Drive 線上簡報)</span>
+          <span class="btn-sub">線上看 ↗</span>
+        </a>
+        <a class="btn-link" href="https://www.dropbox.com/sh/q6uxx8wsajjzt17/AAC2ZlBDMitmTN9mum0FX9dHa/201-300/231-240/231.pdf" target="_blank" rel="noopener">
+          <span>📄 精簡樂譜 (PDF)</span>
+          <span class="btn-sub">開啟 ↗</span>
+        </a>
+      </div>
+      <div>
+        <div class="yt-wrap">
+          <iframe id="yt-231" class="yt-player" src="https://www.youtube.com/embed/DsI2rYEOcPI?enablejsapi=1" title="新聖詩 231 著向上帝來唱新歌" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="vol-note">預設音量 15%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 平安禮：聖詩 527 -->
+  <section class="card" id="sec-527">
+    <div class="card-header">
+      <div class="card-title-wrap">
+        <span class="badge badge-hymn">平安禮｜新聖詩 527</span>
+        <h2 class="card-title">527 咱攏成做一家人</h2>
+      </div>
+      <span class="role-tag">會眾</span>
+    </div>
+    <div class="hymn-grid">
+      <div class="links-col">
+        <a class="btn-link primary-link" href="http://youtu.be/k8U1qfeQTio" target="_blank" rel="noopener">
+          <span>🎬 歌曲伴奏影音 (YouTube)</span>
+          <span class="btn-sub">開啟 ↗</span>
+        </a>
+        <a class="btn-link" href="https://www.dropbox.com/sh/co16udpz9hj9db2/AAC74Lj-vMIGSMhB1GCMU814a/500-599/525-549/%28%E6%96%B0%29%20%E8%81%96%E8%A9%A9%20527%20%E5%92%B1%E6%94%8F%E6%88%90%E5%81%9A%E4%B8%80%E5%AE%B6%E4%BA%BA.ppt?dl=0" target="_blank" rel="noopener">
+          <span>📽️ 投影片 (Dropbox PPT)</span>
+          <span class="btn-sub">下載／檢視 ↗</span>
+        </a>
+        <a class="btn-link" href="https://docs.google.com/presentation/d/1FgtVTnSw5WjsID-ImOl56z-sdBxUQY5e4dR3ywJp2NM/view" target="_blank" rel="noopener">
+          <span>📊 投影片 (Google Drive 線上簡報)</span>
+          <span class="btn-sub">線上看 ↗</span>
+        </a>
+        <a class="btn-link" href="https://www.dropbox.com/sh/q6uxx8wsajjzt17/AABMPTGPCoMj2kCPPtmKvAOza/501-600/521-530/527.pdf" target="_blank" rel="noopener">
+          <span>📄 精簡樂譜 (PDF)</span>
+          <span class="btn-sub">開啟 ↗</span>
+        </a>
+      </div>
+      <div>
+        <div class="yt-wrap">
+          <iframe id="yt-527" class="yt-player" src="https://www.youtube.com/embed/k8U1qfeQTio?enablejsapi=1" title="新聖詩 527 咱攏成做一家人" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="vol-note">預設音量 15%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 聖詩 396 -->
+  <section class="card" id="sec-396">
+    <div class="card-header">
+      <div class="card-title-wrap">
+        <span class="badge badge-hymn">新聖詩 396</span>
+        <h2 class="card-title">396 今欲散會 求主賜福</h2>
+      </div>
+      <span class="role-tag">會眾</span>
+    </div>
+    <div class="hymn-grid">
+      <div class="links-col">
+        <a class="btn-link primary-link" href="http://youtu.be/7riXGxD1P6c" target="_blank" rel="noopener">
+          <span>🎬 歌曲伴奏影音 (YouTube)</span>
+          <span class="btn-sub">開啟 ↗</span>
+        </a>
+        <a class="btn-link" href="https://www.dropbox.com/sh/co16udpz9hj9db2/AACNpIDTbzNICkcXQhwG3fRCa/300-399/375-399/%28%E6%96%B0%29%20%E8%81%96%E8%A9%A9%20396%20%E4%BB%8A%E6%AC%B2%E6%95%A3%E6%9C%83%20%E6%B1%82%E4%B8%BB%E8%B3%9C%E7%A6%8F.ppt?dl=0" target="_blank" rel="noopener">
+          <span>📽️ 投影片 (Dropbox PPT)</span>
+          <span class="btn-sub">下載／檢視 ↗</span>
+        </a>
+        <a class="btn-link" href="https://docs.google.com/presentation/d/1eFTJkBsEDLWTazSqTArREaknz5ohawltCA8BGfdE85U/view" target="_blank" rel="noopener">
+          <span>📊 投影片 (Google Drive 線上簡報)</span>
+          <span class="btn-sub">線上看 ↗</span>
+        </a>
+        <a class="btn-link" href="https://www.dropbox.com/sh/q6uxx8wsajjzt17/AABsWyBBvu1U-UJheqtr2vlwa/301-400/391-400/396.pdf" target="_blank" rel="noopener">
+          <span>📄 精簡樂譜 (PDF)</span>
+          <span class="btn-sub">開啟 ↗</span>
+        </a>
+      </div>
+      <div>
+        <div class="yt-wrap">
+          <iframe id="yt-396" class="yt-player" src="https://www.youtube.com/embed/7riXGxD1P6c?enablejsapi=1" title="新聖詩 396 今欲散會 求主賜福" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="vol-note">預設音量 15%</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div>原詩歌啟應文查詢網頁：<a href="https://www.jktai123.com/%E6%9F%A5%E8%81%96%E8%A9%A9.html" target="_blank" rel="noopener">查詩歌啟應文 (jktai123.com)</a></div>
+  <div style="margin-top:0.3rem;">聖經經文來源：信望愛 (FHL) 聖經 API（和合本 2010 ／ 巴克禮台漢本）</div>
+</footer>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+  function setLangMode(mode, btn) {
+    document.body.classList.remove('mode-zh', 'mode-tw');
+    if (mode === 'zh') document.body.classList.add('mode-zh');
+    if (mode === 'tw') document.body.classList.add('mode-tw');
+    const group = btn.parentElement;
+    group.querySelectorAll('.ctrl-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function setFontScale(scale) {
+    document.documentElement.style.setProperty('--verse-scale', scale);
+  }
+
+  function onYouTubeIframeAPIReady() {
+    document.querySelectorAll('.yt-player').forEach(el => {
+      new YT.Player(el.id, {
+        events: {
+          onReady: function(event) {
+            event.target.setVolume(15);
+          }
+        }
+      });
+    });
+  }
+</script>
+</body>
+</html>
