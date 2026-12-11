@@ -374,6 +374,53 @@
       word-break: break-all;
     }
 
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.7rem 0 1rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .case-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.9rem;
+    }
+
+    .case-chip {
+      font-size: 0.82rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+
+    .case-chip span {
+      color: var(--accent);
+      font-size: 0.75rem;
+      margin-right: 0.3rem;
+    }
+
     footer {
       text-align: center;
       margin-top: 40px;
@@ -405,7 +452,7 @@
       <div class="badge-row">
         <span class="badge">Prompt Alchemist × Meta Muse</span>
         <span class="badge badge-new">2026-12-10 台灣正式上架版</span>
-        <span class="badge">最後更新：2026-12-11 09:35 (UTC+8)</span>
+        <span class="badge">最後更新：2026-12-11 11:45 (UTC+8)</span>
       </div>
       <h1>Meta Muse 上手學習指南（台灣實戰版）</h1>
       <p class="subtitle">
@@ -423,6 +470,7 @@
       <a href="#formula">下指令公式與驗收</a>
       <a href="#plays">4 大進階實測玩法</a>
       <a href="#seven-uses">7 個回不去的用法</a>
+      <a href="#community-cases">社群案例庫 (27則)</a>
       <a href="#split">與 Antigravity 分工</a>
       <a href="#links">參考連結</a>
     </nav>
@@ -714,8 +762,111 @@
       </div>
     </section>
 
+    <section id="community-cases" class="card">
+      <h2>📚 7. 台灣社群實戰案例庫精選（源自 muse.tcsky.cc，共 27 則）</h2>
+      <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 0;">
+        整理自台灣社群站點 <a href="https://muse.tcsky.cc/cases" target="_blank" rel="noopener" style="color: var(--accent);">muse.tcsky.cc/cases</a> 的 27 則實戰案例（含 10 則完整實測原句與 17 則網友情境），可依分類篩選：
+      </p>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterCases('all', this)">全部 (6大類)</button>
+        <button class="filter-btn" onclick="filterCases('效率', this)">行程與效率</button>
+        <button class="filter-btn" onclick="filterCases('生活', this)">生活與理財</button>
+        <button class="filter-btn" onclick="filterCases('社群', this)">內容與社群</button>
+        <button class="filter-btn" onclick="filterCases('廣告', this)">廣告與數據</button>
+        <button class="filter-btn" onclick="filterCases('工作', this)">工作與生意</button>
+        <button class="filter-btn" onclick="filterCases('網站', this)">網站與工具</button>
+      </div>
+
+      <div class="play-grid" id="case-prompts">
+        <div class="play-card case-item" data-cat="生活">
+          <h3>🍽️ 找聚餐餐廳比較（實測原句 · 含不直接訂位護欄）</h3>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+            <pre>幫我找＿＿區＿＿月＿＿日（＿）晚上＿＿點、＿＿個人吃飯的餐廳，每人預算＿＿元以內。挑 3 家給我比較：價位、評價、能不能線上訂位，附連結。先不要幫我訂。</pre>
+          </div>
+        </div>
+
+        <div class="play-card case-item" data-cat="生活">
+          <h3>🏷️ 每日盯商品價格（實測原句 · 降價才通知）</h3>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+            <pre>幫我盯＿＿上＿＿的價格，每天看一次。降到＿＿元以下再通知我，附商品連結；沒降就不要吵我。今天先查一次現在多少錢。</pre>
+          </div>
+        </div>
+
+        <div class="play-card case-item" data-cat="生活">
+          <h3>🎪 每週五晚推薦免費展覽／親子活動（實測原句）</h3>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+            <pre>每週五晚上 6 點，推薦我＿＿這個週末 3 個免費的展覽或親子活動，每個寫地點、時間、要不要預約，附官方連結。今天先做一次給我看。</pre>
+          </div>
+        </div>
+
+        <div class="play-card case-item" data-cat="效率">
+          <h3>📅 轉寄信件直接變 Google 行事曆（實測原句）</h3>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+            <pre>這封信裡有行程，幫我加進 Google 行事曆，順便把地點也寫進去，時間到了提醒我。</pre>
+          </div>
+        </div>
+
+        <div class="play-card case-item" data-cat="廣告">
+          <h3>📊 檢查剛投的廣告成效與優化建議（實測原句）</h3>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+            <pre>我剛剛有投放一則廣告，請幫我檢查確認你可以讀到，並且有沒有可以優化的空間。（若要更進階：請先看舊廣告的數據，再幫我想策略跟素材方向。）</pre>
+          </div>
+        </div>
+
+        <div class="play-card case-item" data-cat="網站">
+          <h3>🌐 討論架站與雲端主機設定（實測原句）</h3>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">複製原句</button>
+            <pre>幫我在 Cloudways 新增一個應用程式，要做 Muse 案例與教學。（從開應用程式、接網域、處理 SSL 到上線全程協作）</pre>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 1.2rem;">📋 27 則完整案例主題一覽</h3>
+      <div class="case-tags" id="case-chips">
+        <div class="case-chip case-item" data-cat="效率"><span>行程與效率</span>早上 7 點看今天行程</div>
+        <div class="case-chip case-item" data-cat="效率"><span>行程與效率</span>信件直接變行程</div>
+        <div class="case-chip case-item" data-cat="效率"><span>行程與效率</span>信件直接填好表單</div>
+        <div class="case-chip case-item" data-cat="效率"><span>行程與效率</span>舊信箱一次清乾淨</div>
+        <div class="case-chip case-item" data-cat="效率"><span>行程與效率</span>一句話排好幾場活動</div>
+        <div class="case-chip case-item" data-cat="生活"><span>生活與理財</span>找聚餐餐廳比較</div>
+        <div class="case-chip case-item" data-cat="生活"><span>生活與理財</span>盯商品價格降價通知</div>
+        <div class="case-chip case-item" data-cat="生活"><span>生活與理財</span>每週推薦免費親子活動</div>
+        <div class="case-chip case-item" data-cat="生活"><span>生活與理財</span>算三個月花了多少錢</div>
+        <div class="case-chip case-item" data-cat="生活"><span>生活與理財</span>好市多優惠一頁會員皮夾</div>
+        <div class="case-chip case-item" data-cat="生活"><span>生活與理財</span>收藏餐廳變週末出遊清單</div>
+        <div class="case-chip case-item" data-cat="生活"><span>生活與理財</span>買筆電先比價找現貨</div>
+        <div class="case-chip case-item" data-cat="生活"><span>生活與理財</span>查訂閱扣款找出沒在用的</div>
+        <div class="case-chip case-item" data-cat="生活"><span>生活與理財</span>排 10 公里路跑訓練計畫</div>
+        <div class="case-chip case-item" data-cat="社群"><span>內容與社群</span>瑣事丟給 Muse 專心重要事</div>
+        <div class="case-chip case-item" data-cat="社群"><span>內容與社群</span>寫社團親切歡迎文</div>
+        <div class="case-chip case-item" data-cat="社群"><span>內容與社群</span>收藏貼文變清單</div>
+        <div class="case-chip case-item" data-cat="社群"><span>內容與社群</span>免費做影片不燒付費服務</div>
+        <div class="case-chip case-item" data-cat="社群"><span>內容與社群</span>食譜 Reels 變食材購物清單</div>
+        <div class="case-chip case-item" data-cat="廣告"><span>廣告與數據</span>檢查廣告成效與優化</div>
+        <div class="case-chip case-item" data-cat="廣告"><span>廣告與數據</span>看舊數據想廣告策略</div>
+        <div class="case-chip case-item" data-cat="廣告"><span>廣告與數據</span>拿它協助管理 FB 廣告</div>
+        <div class="case-chip case-item" data-cat="工作"><span>工作與生意</span>翻舊信挖出沒成交的生意</div>
+        <div class="case-chip case-item" data-cat="工作"><span>工作與生意</span>客戶的信一到就通知我</div>
+        <div class="case-chip case-item" data-cat="網站"><span>網站與工具</span>協助在 Cloudways 架站</div>
+        <div class="case-chip case-item" data-cat="網站"><span>網站與工具</span>一個對話管一件事</div>
+      </div>
+
+      <p style="margin: 1rem 0 0;">
+        <a href="https://muse.tcsky.cc/cases" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.45rem 0.95rem; border-radius: 8px; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); color: var(--accent); text-decoration: none; font-size: 0.88rem; font-weight: 600;">
+          前往 muse.tcsky.cc 查看完整 27 則原句、過程與踩雷回饋 ↗
+        </a>
+      </p>
+    </section>
+
     <section id="split" class="card">
-      <h2>🤝 7. Meta Muse 與 Antigravity 的最佳分工</h2>
+      <h2>🤝 8. Meta Muse 與 Antigravity 的最佳分工</h2>
       <ul>
         <li><strong>交給 Meta Muse</strong>：日常購物比價與盯降價、IG/FB 社群收藏整理、手機端臨時生活雜務與輕量晨報。</li>
         <li><strong>留在 Antigravity</strong>：本機專案程式碼開發、教會／工作自動化腳本、批次產出 HTML/PDF 報告與固定複雜排程。</li>
@@ -723,8 +874,13 @@
     </section>
 
     <section id="links" class="card">
-      <h2>🔗 8. 官方資源與實測參考連結</h2>
+      <h2>🔗 9. 官方資源與實測參考連結</h2>
       <div class="links-grid">
+        <a class="link-item" href="https://muse.tcsky.cc/cases" target="_blank" rel="noopener">
+          <span class="link-tag">台灣案例庫</span>
+          <span class="link-title">Muse 案例與教學（27 則中文實戰案例）</span>
+          <span class="link-url">https://muse.tcsky.cc/cases</span>
+        </a>
         <a class="link-item" href="https://muse.ai/s/mei-gu-yu-tai-gu-guan-jian-xin-wen-ou7dxlcf0xu5xi/xokpQvR8h7sNDDFuD7n1oCOKGDJzPBZRrus-06oBby4" target="_blank" rel="noopener">
           <span class="link-tag">生成案例</span>
           <span class="link-title">美股與台股關鍵新聞（Muse 實測產出）</span>
@@ -804,6 +960,14 @@
           btn.innerText = orig;
           btn.classList.remove('copied');
         }, 1600);
+      });
+    }
+
+    function filterCases(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.case-item').forEach(el => {
+        el.style.display = (cat === 'all' || el.dataset.cat === cat) ? '' : 'none';
       });
     }
   </script>
