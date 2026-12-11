@@ -48,7 +48,10 @@
       </div>
       <div class="flex items-center justify-between pt-3 border-t border-slate-800/80 text-xs">
         <span class="text-sky-400 font-semibold"><i class="fa-solid fa-eye mr-1"></i>同視窗檢視</span>
-        <a href="%E9%A6%AC%E5%A4%AA10%E7%AB%A0_%E8%81%96%E8%A9%A92_13_%E8%81%96%E8%A9%A9%E7%B6%93%E6%96%87.html" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">新分頁 ↗</a>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="event.stopPropagation();shareItem('%E9%A6%AC%E5%A4%AA10%E7%AB%A0_%E8%81%96%E8%A9%A92_13_%E8%81%96%E8%A9%A9%E7%B6%93%E6%96%87.html','馬太10章_聖詩2_13',this)" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-500/40 font-semibold">🔗 轉發</button>
+          <a href="%E9%A6%AC%E5%A4%AA10%E7%AB%A0_%E8%81%96%E8%A9%A92_13_%E8%81%96%E8%A9%A9%E7%B6%93%E6%96%87.html" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">新分頁 ↗</a>
+        </div>
       </div>
     </article><article class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 cursor-pointer" data-title="主日禮拜｜聖詩・啟應・經文整合一覽" onclick="openModal('%E4%B8%BB%E6%97%A5%E7%A6%AE%E6%8B%9C%E8%81%96%E8%A9%A9%E8%88%87%E7%B6%93%E6%96%87%E6%9F%A5%E8%A9%A2.html', '主日禮拜｜聖詩・啟應・經文整合一覽')">
       <div>
@@ -61,7 +64,10 @@
       </div>
       <div class="flex items-center justify-between pt-3 border-t border-slate-800/80 text-xs">
         <span class="text-sky-400 font-semibold"><i class="fa-solid fa-eye mr-1"></i>同視窗檢視</span>
-        <a href="%E4%B8%BB%E6%97%A5%E7%A6%AE%E6%8B%9C%E8%81%96%E8%A9%A9%E8%88%87%E7%B6%93%E6%96%87%E6%9F%A5%E8%A9%A2.html" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">新分頁 ↗</a>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="event.stopPropagation();shareItem('%E4%B8%BB%E6%97%A5%E7%A6%AE%E6%8B%9C%E8%81%96%E8%A9%A9%E8%88%87%E7%B6%93%E6%96%87%E6%9F%A5%E8%A9%A2.html','主日禮拜｜聖詩・啟應・經文整合一覽',this)" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-500/40 font-semibold">🔗 轉發</button>
+          <a href="%E4%B8%BB%E6%97%A5%E7%A6%AE%E6%8B%9C%E8%81%96%E8%A9%A9%E8%88%87%E7%B6%93%E6%96%87%E6%9F%A5%E8%A9%A2.html" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">新分頁 ↗</a>
+        </div>
       </div>
     </article>
     </div>
@@ -78,7 +84,35 @@
     <iframe id="m-frame" class="flex-1 w-full border-0 bg-white"></iframe>
   </div>
 
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold shadow-xl"></div>
+
   <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(t._tid);
+      t._tid = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+    async function shareItem(relUrl, title, btn) {
+      const orig = btn.textContent;
+      btn.textContent = '⏳ 縮網址…';
+      const fullUrl = new URL(relUrl, location.href).href;
+      let finalUrl = fullUrl;
+      try {
+        const r = await fetch('https://is.gd/create.php?format=json&url=' + encodeURIComponent(fullUrl));
+        const d = await r.json();
+        if (d.shorturl) finalUrl = d.shorturl;
+      } catch (_) {}
+      const text = finalUrl + ' ' + title;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('✅ 已複製轉發內容：' + text);
+      } catch (_) {
+        prompt('請手動複製以下轉發內容：', text);
+      }
+      btn.textContent = orig;
+    }
     function filterCards(v) {
       v = v.trim().toLowerCase();
       document.querySelectorAll('#grid article').forEach(el => {
