@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JK 新蒐集網頁</title>
+<!-- Remark: 新蒐集網頁導覽牆（參考 JK_Collect_link_P.html），Firestore 跨裝置同步 + localStorage 備援 -->
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap");
+:root{--bg:#F7F5EE;--tile:#EFECC8;--tile-h:#E6E1A8;--line:#C8B97E;--ink:#1E293B;--mute:#5b6472;--acc:#7a5c12;--ok:#2f7d4f;--bad:#b3402a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding:16px 16px 64px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:1280px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:16px}
+h1{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:700;letter-spacing:.02em}
+h1 small{display:block;font-size:.8rem;font-weight:400;color:var(--mute)}
+.sync{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;padding:4px 12px;border:1px solid var(--line);border-radius:99px;background:#fff;min-height:32px}
+.dot{width:8px;height:8px;border-radius:50%;background:#aaa}
+.sync.ok .dot{background:var(--ok)}.sync.off .dot{background:var(--bad)}
+.sp{flex:1}
+.btn{border:1px solid var(--line);background:#fff;padding:8px 16px;border-radius:8px;min-height:44px;font-size:.9rem;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--tile)}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.pri:hover{background:#334155}
+.btn.on{background:var(--tile);border-color:var(--acc)}
+.btn.danger{color:var(--bad)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.bar input[type=search]{flex:1 1 260px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:transparent;padding:4px 16px;border-radius:99px;font-size:.85rem;min-height:36px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.tile{position:relative;background:var(--tile);border:1px solid transparent;border-radius:6px;min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 16px;font-size:1.05rem;font-weight:500;line-height:1.35;transition:background .15s,border-color .15s;word-break:break-word}
+.tile:hover{background:var(--tile-h);border-color:var(--line)}
+.tile img{position:absolute;left:6px;top:6px;width:16px;height:16px}
+.tile .pin{position:absolute;right:6px;top:2px;font-size:.8rem;color:var(--acc)}
+.tile[data-comm]:hover::after{content:attr(data-comm);position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:.78rem;font-weight:400;padding:4px 8px;border-radius:6px;white-space:pre-wrap;width:max-content;max-width:240px;z-index:5;pointer-events:none}
+.links.list{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.links.list .tile{flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;padding:16px 16px 16px 40px;font-size:1rem;gap:4px;background:#fff;border-color:#e2dcc0}
+.links.list .tile img{left:16px;top:20px;width:16px;height:16px}
+.links.list .tile .dom{font-size:.78rem;color:var(--mute);font-weight:400}
+.links.list .tile .cm{font-size:.85rem;color:var(--ink);font-weight:400}
+.links.list .tile .cat{font-size:.72rem;background:var(--tile);padding:0 8px;border-radius:99px;color:var(--acc)}
+.tile .dom,.tile .cm,.tile .cat{display:none}
+.links.list .tile .dom,.links.list .tile .cm,.links.list .tile .cat{display:block}
+.links.list .tile[data-comm]:hover::after{display:none}
+.adm{display:none;position:absolute;right:4px;bottom:4px;gap:4px}
+body.manage .adm{display:flex}
+.adm button{border:1px solid var(--line);background:#fff;border-radius:6px;min-width:32px;min-height:32px;font-size:.75rem;padding:0 8px}
+.empty{padding:48px 16px;text-align:center;color:var(--mute)}
+#pv{display:none;margin-bottom:16px;border:1px solid var(--line);border-radius:8px;background:#fff}
+#pv.show{display:block}
+#pv .hd{display:flex;gap:8px;align-items:center;padding:8px 16px;font-size:.85rem;border-bottom:1px solid var(--line)}
+#pv iframe{width:100%;height:55vh;border:0}
+dialog{border:1px solid var(--line);border-radius:12px;padding:24px;width:min(560px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(30,41,59,.45)}
+dialog h2{font-size:1.15rem;margin-bottom:16px}
+label{display:block;font-size:.82rem;color:var(--mute);margin:12px 0 4px}
+input[type=text],input[type=url],textarea,select{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:160px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.row .btn{flex:0 0 auto}
+.acts{display:flex;justify-content:flex-end;gap:8px;margin-top:24px;flex-wrap:wrap}
+.hint{font-size:.78rem;color:var(--mute);margin-top:4px}
+.tools{display:grid;gap:8px}
+.bm{display:inline-block;padding:8px 16px;background:var(--tile);border:1px dashed var(--acc);border-radius:8px;font-size:.9rem}
+@media (max-width:600px){body{padding:12px 12px 64px}.links{grid-template-columns:repeat(2,1fr)}.sp{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>JK 新蒐集網頁<small>跨裝置同步連結牆・參考 JK_Collect_link_P</small></h1>
+  <button class="sync" id="sync" title="點擊重新同步"><span class="dot"></span><span id="syncTxt">載入中…</span></button>
+  <span class="sp"></span>
+  <a class="btn" href="https://www.jktai123.com/youtube/JK_Collect_link_P.html" target="_blank" rel="noopener">原版 JK_Collect</a>
+  <a class="btn" href="https://fun.jktai123.com/all_html.html" target="_blank" rel="noopener">all_html</a>
+</header>
+
+<div class="bar">
+  <button class="btn pri" id="bAdd">＋ 新增網頁</button>
+  <button class="btn" id="bBatch">批次匯入</button>
+  <input type="search" id="q" placeholder="搜尋名稱、網址、分類、備註（按 / 聚焦）" autocomplete="off">
+  <button class="btn" id="bView">檢視：磚塊</button>
+  <button class="btn" id="bOpen">開啟：新分頁</button>
+  <button class="btn" id="bManage">管理：關</button>
+  <button class="btn" id="bTools">工具箱</button>
+</div>
+<div class="chips" id="chips"></div>
+
+<div id="pv"><div class="hd"><b id="pvT">預覽</b><span class="sp"></span><span style="color:var(--mute)">若空白表示對方網站禁止內嵌</span><a class="btn" id="pvA" target="_blank" rel="noopener">新分頁開啟</a><button class="btn" id="pvX">關閉</button></div><iframe id="pvF" title="預覽"></iframe></div>
+
+<div class="links" id="links"></div>
+<div class="empty" id="empty" hidden>沒有符合的連結</div>
+</div>
+
+<!-- 新增/編輯 -->
+<dialog id="dEdit"><form method="dialog" id="fEdit">
+  <h2 id="dEditT">新增網頁</h2>
+  <label>網址</label>
+  <div class="row"><input type="text" id="fUrl" placeholder="https://…" inputmode="url"><button type="button" class="btn" id="bPaste">貼上</button></div>
+  <label>顯示名稱</label><input type="text" id="fTitle" placeholder="例如：聖詩查詢">
+  <label>分類</label><input type="text" id="fCat" list="catList" placeholder="選擇或直接輸入新分類"><datalist id="catList"></datalist>
+  <label>備註（滑過顯示）</label><input type="text" id="fComm">
+  <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="fPin"> 置頂</label>
+  <div class="acts"><button type="button" class="btn" id="bEditX">取消</button><button type="submit" class="btn pri">儲存</button></div>
+</form></dialog>
+
+<!-- 批次匯入 -->
+<dialog id="dBatch"><h2>批次匯入</h2>
+  <textarea id="bTxt" placeholder="每行一筆，支援：&#10;名稱 | 網址 | 分類 | 備註&#10;[名稱](網址)&#10;<a href=&quot;網址&quot; comm=&quot;備註&quot;>名稱</a>&#10;https://純網址"></textarea>
+  <p class="hint">可直接貼上原版 JK_Collect_link_P.html 的 &lt;li&gt;&lt;a&gt; 片段。重複網址會略過。</p>
+  <div class="acts"><button class="btn" id="bBatchX">取消</button><button class="btn pri" id="bBatchGo">匯入</button></div>
+</dialog>
+
+<!-- 工具箱 -->
+<dialog id="dTools"><h2>工具箱</h2><div class="tools">
+  <div><div class="hint" style="margin:0 0 4px">書籤小工具：拖到瀏覽器書籤列，瀏覽任何網頁時點一下即可收錄</div><a class="bm" id="bm" href="#">＋收錄至 JK_Collect</a></div>
+  <button class="btn" id="tHtml">複製為原版 &lt;li&gt;&lt;a&gt; HTML</button>
+  <button class="btn" id="tJson">匯出 JSON 備份</button>
+  <button class="btn" id="tImp">匯入 JSON 還原</button><input type="file" id="tFile" accept=".json" hidden>
+  <button class="btn" id="tQr">顯示本頁 QR Code</button>
+  <img id="qr" alt="QR" style="display:none;width:200px;height:200px;margin:0 auto">
+</div><div class="acts"><button class="btn" id="tX">關閉</button></div></dialog>
+
+<script>
+(function(){
+const FS='https://firestore.googleapis.com/v1/projects/jktai-teacher2/databases/(default)/documents';
+const COL='jk_collect_new_links', LS='jk_collect_new_links_v1', LSV='jk_collect_new_prefs';
+const $=s=>document.querySelector(s);
+const SEED=[
+ ['seed_1','原版 JK_Collect','https://www.jktai123.com/youtube/JK_Collect_link_P.html','常用入口','原版總導覽頁'],
+ ['seed_2','Antigravity 網頁總覽','https://fun.jktai123.com/all_html.html','常用入口','所有新產出 HTML 總覽'],
+ ['seed_3','MP4 影音作品館','https://fun.jktai123.com/antigravity/mp4_list.html','影音學習','卡拉OK與白板動畫清單'],
+ ['seed_4','主日聖詩經文查詢','https://fun.jktai123.com/antigravity/%E4%B8%BB%E6%97%A5%E7%A6%AE%E6%8B%9C%E8%81%96%E8%A9%A9%E8%88%87%E7%B6%93%E6%96%87%E6%9F%A5%E8%A9%A2.html','信仰教會','台漢本對照與伴奏簡報'],
+ ['seed_5','通用查表 Link','https://T224568.github.io/youtube/通用查表_link.html','常用入口','Google Sheet 連結查表']
+];
+const DEFCATS=['AI工具','信仰教會','生活實用','財經投資','影音學習','健行旅遊','常用入口','其他'];
+let items=[], editId=null, cat='全部', view='tile', openMode='blank', manage=false, online=false;
+try{const p=JSON.parse(localStorage.getItem(LSV)||'{}');view=p.view||view;openMode=p.openMode||openMode}catch(e){}
+const savePrefs=()=>localStorage.setItem(LSV,JSON.stringify({view,openMode}));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+const normUrl=u=>{u=(u||'').trim();if(!u)return'';return /^[a-z][a-z0-9+.-]*:/i.test(u)?u:'https://'+u};
+const safeHref=u=>/^https?:/i.test(u)?u:'#';
+const newId=()=>'l_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+
+// ---- storage ----
+function toFs(it){return{fields:{title:{stringValue:it.title},url:{stringValue:it.url},category:{stringValue:it.category||'其他'},comm:{stringValue:it.comm||''},pinned:{booleanValue:!!it.pinned},created_at:{stringValue:it.created_at}}}}
+function fromFs(d){const f=d.fields||{},g=k=>f[k]&&(f[k].stringValue!=null?f[k].stringValue:f[k].booleanValue);return{id:d.name.split('/').pop(),title:g('title')||'',url:g('url')||'',category:g('category')||'其他',comm:g('comm')||'',pinned:!!g('pinned'),created_at:g('created_at')||''}}
+const cache=()=>localStorage.setItem(LS,JSON.stringify(items));
+function setSync(ok,msg){online=ok;const s=$('#sync');s.className='sync '+(ok?'ok':'off');$('#syncTxt').textContent=msg}
+async function fsPut(it){const r=await fetch(`${FS}/${COL}/${it.id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(toFs(it))});if(!r.ok)throw new Error(r.status)}
+async function fsDel(id){const r=await fetch(`${FS}/${COL}/${id}`,{method:'DELETE'});if(!r.ok)throw new Error(r.status)}
+async function push(fn){try{await fn();setSync(true,'雲端已同步')}catch(e){setSync(false,'離線・僅存本機')}}
+async function load(){
+  try{items=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){items=[]}
+  render();
+  try{
+    const m=await fetch(`${FS}/${COL}/_meta`);
+    if(m.status===404){
+      const now=new Date().toISOString();
+      for(const s of SEED){await fsPut({id:s[0],title:s[1],url:s[2],category:s[3],comm:s[4],pinned:false,created_at:now})}
+      await fetch(`${FS}/${COL}/_meta`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{initialized:{booleanValue:true}}})});
+    }else if(!m.ok)throw new Error(m.status);
+    let all=[],tok='';
+    do{const r=await fetch(`${FS}/${COL}?pageSize=300${tok?'&pageToken='+tok:''}`);if(!r.ok)throw new Error(r.status);const j=await r.json();all=all.concat(j.documents||[]);tok=j.nextPageToken||''}while(tok);
+    items=all.filter(d=>!d.name.endsWith('/_meta')).map(fromFs);
+    cache();setSync(true,'雲端已同步');
+  }catch(e){setSync(false,'離線・使用本機快取')}
+  render();
+  handleAddParam();
+}
+
+// ---- render ----
+function sorted(){return items.slice().sort((a,b)=>(b.pinned-a.pinned)||String(b.created_at).localeCompare(String(a.created_at)))}
+function render(){
+  const q=$('#q').value.trim().toLowerCase();
+  const cats=[...new Set(items.map(i=>i.category))];
+  const cnt=c=>items.filter(i=>i.category===c).length;
+  $('#chips').innerHTML=[['全部',items.length],['★ 置頂',items.filter(i=>i.pinned).length],...cats.map(c=>[c,cnt(c)])].map(([c,n])=>`<button class="chip ${c===cat?'on':''}" data-c="${esc(c)}">${esc(c)} (${n})</button>`).join('');
+  $('#catList').innerHTML=[...new Set([...DEFCATS,...cats])].map(c=>`<option value="${esc(c)}">`).join('');
+  const list=sorted().filter(i=>(cat==='全部'||(cat==='★ 置頂'?i.pinned:i.category===cat))&&(!q||[i.title,i.url,i.category,i.comm].join('\n').toLowerCase().includes(q)));
+  const L=$('#links');L.className='links'+(view==='list'?' list':'');
+  L.innerHTML=list.map(i=>{const d=dom(i.url);return`<a class="tile" href="${esc(safeHref(i.url))}" data-id="${esc(i.id)}" ${i.comm?`data-comm="${esc(i.comm)}"`:''} ${openMode==='blank'?'target="_blank" rel="noopener"':''}>
+   ${d?`<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&sz=32" alt="" loading="lazy" onerror="this.style.display='none'">`:''}
+   ${i.pinned?'<span class="pin">★</span>':''}<span>${esc(i.title)}</span><span class="dom">${esc(d)}</span><span class="cat">${esc(i.category)}</span>${i.comm?`<span class="cm">${esc(i.comm)}</span>`:''}
+   <span class="adm"><button data-a="pin" title="置頂">${i.pinned?'★':'☆'}</button><button data-a="edit">編輯</button><button data-a="del" class="danger">刪</button></span></a>`}).join('');
+  $('#empty').hidden=list.length>0;
+  $('#bView').textContent='檢視：'+(view==='tile'?'磚塊':'清單');
+  $('#bOpen').textContent='開啟：'+(openMode==='blank'?'新分頁':'頁內預覽');
+  $('#bManage').textContent='管理：'+(manage?'開':'關');
+  $('#bManage').classList.toggle('on',manage);document.body.classList.toggle('manage',manage);
+}
+
+// ---- events ----
+$('#links').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-a]');const t=e.target.closest('.tile');if(!t)return;
+  const it=items.find(i=>i.id===t.dataset.id);if(!it)return;
+  if(b){e.preventDefault();e.stopPropagation();
+    if(b.dataset.a==='edit')openEdit(it);
+    else if(b.dataset.a==='pin'){it.pinned=!it.pinned;cache();render();push(()=>fsPut(it))}
+    else if(b.dataset.a==='del'&&confirm(`刪除「${it.title}」？`)){items=items.filter(i=>i.id!==it.id);cache();render();push(()=>fsDel(it.id))}
+    return}
+  if(openMode==='frame'){e.preventDefault();$('#pv').classList.add('show');$('#pvT').textContent=it.title;$('#pvA').href=safeHref(it.url);$('#pvF').src=safeHref(it.url);$('#pv').scrollIntoView({behavior:'smooth'})}
+});
+$('#chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){cat=c.dataset.c;render()}});
+$('#q').addEventListener('input',render);
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('#q').focus()}});
+$('#sync').onclick=load;
+$('#bView').onclick=()=>{view=view==='tile'?'list':'tile';savePrefs();render()};
+$('#bOpen').onclick=()=>{openMode=openMode==='blank'?'frame':'blank';savePrefs();if(openMode==='blank')$('#pv').classList.remove('show');render()};
+$('#bManage').onclick=()=>{manage=!manage;render()};
+$('#pvX').onclick=()=>{$('#pv').classList.remove('show');$('#pvF').src='about:blank'};
+
+function openEdit(it,pre){
+  editId=it?it.id:null;$('#dEditT').textContent=it?'編輯網頁':'新增網頁';
+  const v=it||pre||{};
+  $('#fUrl').value=v.url||'';$('#fTitle').value=v.title||'';$('#fCat').value=v.category||(cat!=='全部'&&cat!=='★ 置頂'?cat:'');$('#fComm').value=v.comm||'';$('#fPin').checked=!!v.pinned;
+  $('#dEdit').showModal();
+}
+$('#bAdd').onclick=()=>openEdit(null);
+$('#bEditX').onclick=()=>$('#dEdit').close();
+$('#bPaste').onclick=async()=>{try{const t=await navigator.clipboard.readText();$('#fUrl').value=t.trim();autoTitle()}catch(e){alert('瀏覽器未授權讀取剪貼簿，請手動貼上')}};
+async function autoTitle(){
+  const u=normUrl($('#fUrl').value);if(!u||$('#fTitle').value.trim())return;
+  try{if(/youtu\.?be/.test(u)){const r=await fetch('https://noembed.com/embed?url='+encodeURIComponent(u));const j=await r.json();if(j.title){$('#fTitle').value=j.title;return}}}catch(e){}
+  $('#fTitle').value=dom(u);
+}
+$('#fUrl').addEventListener('change',autoTitle);
+$('#fEdit').addEventListener('submit',e=>{
+  const url=normUrl($('#fUrl').value),title=$('#fTitle').value.trim()||dom(url);
+  if(!url||!/^https?:/i.test(url)){e.preventDefault();alert('請輸入有效的 http(s) 網址');return}
+  const data={title,url,category:$('#fCat').value.trim()||'其他',comm:$('#fComm').value.trim(),pinned:$('#fPin').checked};
+  let it;
+  if(editId){it=items.find(i=>i.id===editId);Object.assign(it,data)}
+  else{it=Object.assign({id:newId(),created_at:new Date().toISOString()},data);items.push(it)}
+  cache();render();push(()=>fsPut(it));
+});
+
+// batch
+function parseBatch(t){
+  const out=[];
+  t.split(/\r?\n/).forEach(line=>{
+    line=line.trim();if(!line)return;let m;
+    if((m=line.match(/<a\b[^>]*>/i))){
+      const h=(line.match(/href\s*=\s*["']([^"']+)["']/i)||[])[1],c=(line.match(/comm\s*=\s*["']([^"']*)["']/i)||[])[1]||'';
+      const n=line.replace(/<[^>]+>/g,'').trim();if(h)out.push({title:n||dom(h),url:h,category:'其他',comm:c});return}
+    if((m=line.match(/\[([^\]]+)\]\((https?:[^)\s]+)\)/))){out.push({title:m[1],url:m[2],category:'其他',comm:''});return}
+    if(line.includes('|')||line.includes('\t')){const p=line.split(/\s*[|\t]\s*/);if(p.length>=2){out.push({title:p[0],url:p[1],category:p[2]||'其他',comm:p[3]||''});return}}
+    if(/^https?:\/\/\S+$/i.test(line))out.push({title:dom(line),url:line,category:'其他',comm:''});
+  });
+  return out;
+}
+$('#bBatch').onclick=()=>{$('#bTxt').value='';$('#dBatch').showModal()};
+$('#bBatchX').onclick=()=>$('#dBatch').close();
+$('#bBatchGo').onclick=async()=>{
+  const list=parseBatch($('#bTxt').value);const have=new Set(items.map(i=>i.url));const added=[];
+  list.forEach(o=>{o.url=normUrl(o.url);if(!/^https?:/i.test(o.url)||have.has(o.url))return;have.add(o.url);added.push(Object.assign({id:newId(),pinned:false,created_at:new Date().toISOString()},o))});
+  items.push(...added);cache();render();$('#dBatch').close();
+  if(added.length)push(async()=>{for(const a of added)await fsPut(a)});
+  alert(`匯入 ${added.length} 筆（解析 ${list.length} 筆，重複/無效略過）`);
+};
+
+// tools
+function bmHref(){const base=location.href.split('?')[0].split('#')[0];return`javascript:(function(){location.href='${base}?add='+encodeURIComponent(location.href)+'&title='+encodeURIComponent(document.title)})()`}
+$('#bTools').onclick=()=>{$('#bm').setAttribute('href',bmHref());$('#qr').style.display='none';$('#dTools').showModal()};
+$('#bm').onclick=e=>e.preventDefault();
+$('#tX').onclick=()=>$('#dTools').close();
+$('#tHtml').onclick=async()=>{const h=sorted().map(i=>`<li class="item1"><a href="${esc(i.url)}"${i.comm?` comm="${esc(i.comm)}"`:''}>${esc(i.title)}</a></li>`).join('\n');try{await navigator.clipboard.writeText(h);alert('已複製 '+items.length+' 筆')}catch(e){prompt('請複製：',h)}};
+$('#tJson').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:'application/json'}));a.download='JK_Collect_New_backup_'+new Date().toISOString().slice(0,10)+'.json';a.click()};
+$('#tImp').onclick=()=>$('#tFile').click();
+$('#tFile').onchange=async e=>{
+  try{const arr=JSON.parse(await e.target.files[0].text());const have=new Set(items.map(i=>i.url));const added=[];
+    arr.forEach(o=>{if(!o||!/^https?:/i.test(o.url||'')||have.has(o.url))return;have.add(o.url);added.push({id:newId(),title:o.title||dom(o.url),url:o.url,category:o.category||'其他',comm:o.comm||'',pinned:!!o.pinned,created_at:o.created_at||new Date().toISOString()})});
+    items.push(...added);cache();render();push(async()=>{for(const a of added)await fsPut(a)});alert('還原 '+added.length+' 筆')}
+  catch(err){alert('JSON 格式錯誤')}e.target.value='';
+};
+$('#tQr').onclick=()=>{const i=$('#qr');i.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(location.href.split('#')[0]);i.style.display='block'};
+
+function handleAddParam(){
+  const p=new URLSearchParams(location.search);const u=p.get('add');if(!u)return;
+  history.replaceState(null,'',location.pathname);
+  openEdit(null,{url:u,title:p.get('title')||'',category:p.get('cat')||'',comm:p.get('comm')||''});
+}
+load();
+})();
+</script>
+</body>
+</html>
