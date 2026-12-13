@@ -1039,7 +1039,7 @@
         </div>
         <div class="control-selects">
           <select id="sortSelect" class="select-box">
-            <option value="mtime_desc">最新優先 (剛建最新 → ⭐星號 → 一般)</option>
+            <option value="mtime_desc">最新優先 (4小時內新增 → ⭐星號 → 一般)</option>
             <option value="mtime_only">純最新時間 (新 → 舊，不分星號)</option>
             <option value="mtime_asc">最早更新時間 (舊 → 新)</option>
             <option value="title_asc">標題 / 檔名 (A → Z)</option>
@@ -10493,8 +10493,8 @@
     "color": "#14b8a6"
   }
 ];
-    const BUILD_TS = 1797204176.235664;
-    const RECENT_WINDOW_SEC = 24 * 3600;
+    const BUILD_TS = 1797204990.069407;
+    const RECENT_WINDOW_SEC = 4 * 3600;
 
     function isRecentItem(item) {
       const refNowSec = Math.max(BUILD_TS, Date.now() / 1000);
@@ -10659,7 +10659,7 @@
         }
 
         if (currentSort === 'mtime_desc') {
-          // 1. 剛建／24 小時內最新項目排在最前面（比 ⭐ 星號還前面）
+          // 1. 4 小時內新增／最新項目排在最前面（比 ⭐ 星號還前面）
           const aRecent = isRecentItem(a) ? 1 : 0;
           const bRecent = isRecentItem(b) ? 1 : 0;
           if (aRecent !== bRecent) {
@@ -10789,8 +10789,8 @@
           const isBrandNew = isNewlyCreatedItem(item);
           const isRecent = isRecentItem(item);
           const recencyBadge = isBrandNew
-            ? '<span class="badge-new">🆕 剛建立</span>'
-            : (isRecent ? '<span class="badge-recent">⚡ 今日最新</span>' : '');
+            ? '<span class="badge-new">🆕 4小時內新增</span>'
+            : (isRecent ? '<span class="badge-recent">⚡ 4小時內更新</span>' : '');
           return `
             <div class="card ${isArch ? 'is-archived' : ''}" style="--cat-color: ${item.color}">
               <button onclick="toggleFavorite(event, '${escapeJs(item.rel)}', '${escapeJs(item.title)}')" class="card-fav-btn ${isFav ? 'active' : ''}" title="${isFav ? '自我的最愛移除' : '加入我的最愛'}">
@@ -10847,8 +10847,8 @@
           const isBrandNew = isNewlyCreatedItem(item);
           const isRecent = isRecentItem(item);
           const recencyBadge = isBrandNew
-            ? '<span class="badge-new">🆕 剛建立</span>'
-            : (isRecent ? '<span class="badge-recent">⚡ 今日最新</span>' : '');
+            ? '<span class="badge-new">🆕 4小時內新增</span>'
+            : (isRecent ? '<span class="badge-recent">⚡ 4小時內更新</span>' : '');
           return `
             <tr class="${isArch ? 'is-archived' : ''}">
               <td style="font-size: 1.3rem; white-space:nowrap;">
