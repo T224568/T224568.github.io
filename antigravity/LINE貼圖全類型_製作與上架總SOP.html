@@ -75,7 +75,7 @@
   <div class="wrap">
     <header>
       <h1>LINE 貼圖／表情貼｜全類型製作與上架總 SOP</h1>
-      <p>涵蓋 Q版 IP 貼圖、複合梗圖貼紙（<code>collage_meme</code>）、無字貼圖、多人團體、日系繪本風與 LINE 表情貼</p>
+      <p>涵蓋 Q版 IP 貼圖、複合梗圖貼紙（<code>collage_meme</code>）、無字貼圖、多人團體、表情貼、動態靜幀、長輩早安圖、手繪塗鴉與大字報共 9 大常用類型</p>
     </header>
 
     <section>
@@ -132,6 +132,27 @@
             <td>依底色選 <code>white / black</code></td>
             <td><code>320×270</code> PNG<br>8 / 16 / 24 張</td>
             <td>需另轉 APNG（每張 ≤ 300KB、5–20 幀、循環 1–4 秒）。</td>
+          </tr>
+          <tr>
+            <td><strong>7. 長輩早安／祝賀風</strong><br><span class="pill p-amber">--style 長輩早安圖</span></td>
+            <td>家族群組早安、節慶祝賀、平安順心</td>
+            <td>純白底 → <code>white</code><br>（補 5px 粗白邊）</td>
+            <td><code>370×320</code> PNG<br>8 / 16 / 24 張</td>
+            <td>金色／喜慶紅漸層超大立體字＋陽光、花卉裝飾，長輩滑手機一眼看清。</td>
+          </tr>
+          <tr>
+            <td><strong>8. 極簡手繪塗鴉風</strong><br><span class="pill p-green">--style 手繪塗鴉</span></td>
+            <td>日常厭世、情侶互虧、文青療癒（LINE 熱銷榜常勝軍）</td>
+            <td>純白底 → <code>white</code><br>（補 4px 粗白邊防吃線）</td>
+            <td><code>370×320</code> PNG<br>16 / 32 / 40 張</td>
+            <td>粗黑馬克筆手繪線條＋局部粉嫩腮紅撞色，表情越崩壞越有共鳴。</td>
+          </tr>
+          <tr>
+            <td><strong>9. 超巨大大字報風</strong><br><span class="pill p-purple">--style 大字報</span></td>
+            <td>群組搶眼洗版、超快速秒回訊息</td>
+            <td>純白底 → <code>white</code><br>（或 <code>black</code>）</td>
+            <td><code>370×320</code> PNG<br>8 / 16 / 24 張</td>
+            <td><strong>文字佔版面 60% 以上</strong>為主角，Q版角色縮在字旁探頭或抱字互動。</td>
           </tr>
         </tbody>
       </table>
@@ -199,7 +220,15 @@ uv run --with pillow python /Volumes/1T_HDD_2/Antigravity/20260623_ep05_5level/s
 
 # D. 已有 Nano Banana 拼圖，直接切格去背打包
 uv run --with pillow python /Volumes/1T_HDD_2/Antigravity/20260623_ep05_5level/scripts/line_sticker_gen.py \
-  --photo 照片.jpg --skip-gen 拼圖.jpg --bg-mode black --count 16</code></pre>
+  --photo 照片.jpg --skip-gen 拼圖.jpg --bg-mode black --count 16
+
+# E. 新增 3 類常用風格（長輩早安圖 / 手繪塗鴉 / 大字報）
+uv run --with pillow python /Volumes/1T_HDD_2/Antigravity/20260623_ep05_5level/scripts/line_sticker_gen.py \
+  --photo 照片.jpg --style 長輩早安圖 --count 16
+uv run --with pillow python /Volumes/1T_HDD_2/Antigravity/20260623_ep05_5level/scripts/line_sticker_gen.py \
+  --photo 照片.jpg --style 手繪塗鴉 --count 16
+uv run --with pillow python /Volumes/1T_HDD_2/Antigravity/20260623_ep05_5level/scripts/line_sticker_gen.py \
+  --photo 照片.jpg --style 大字報 --count 16</code></pre>
 
       <h3>Step 3｜產出物驗收</h3>
       <ul>
