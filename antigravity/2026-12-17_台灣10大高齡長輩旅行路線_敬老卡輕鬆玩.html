@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣10大高齡長輩免開車旅行路線｜一張敬老卡輕鬆玩遍全台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>
+    :root {
+      --bg-page: #faf7f2;
+      --bg-card: #ffffff;
+      --bg-soft: #f2ece1;
+      --bg-warn: #fff5eb;
+      --bg-tip: #edf6f2;
+      --primary: #1b4d3e;
+      --primary-light: #2b6e59;
+      --accent: #d96b27;
+      --accent-hover: #be581a;
+      --text-main: #222624;
+      --text-muted: #545d59;
+      --border: #e3dacb;
+      --shadow: 0 6px 20px rgba(27, 77, 62, 0.08);
+      --radius: 16px;
+      --base-size: 18px;
+    }
+
+    body.font-lg { --base-size: 21px; }
+    body.font-xl { --base-size: 24px; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: var(--base-size);
+      line-height: 1.75;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+    }
+
+    /* 頂部樂齡友善導覽列 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(27, 77, 62, 0.96);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 3px solid var(--accent);
+      padding: 10px 16px;
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      font-weight: 900;
+      font-size: 1.05em;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav-links a {
+      color: #eef5f2;
+      text-decoration: none;
+      font-size: 0.85em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      transition: background 0.2s;
+    }
+    .nav-links a:hover { background: var(--accent); color: #fff; }
+
+    .a11y-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .a11y-btn {
+      border: 1.5px solid rgba(255,255,255,0.45);
+      background: transparent;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.8em;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .a11y-btn.active, .a11y-btn:hover {
+      background: #fff;
+      color: var(--primary);
+      border-color: #fff;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    /* Hero 區 */
+    .hero {
+      background: linear-gradient(135deg, #1b4d3e 0%, #2b6e59 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 30px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 22px 18px; }
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78em;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.65em;
+      line-height: 1.32;
+      font-weight: 900;
+    }
+    .hero-quote {
+      background: rgba(255, 255, 255, 0.12);
+      border-left: 4px solid #ffd28a;
+      padding: 12px 14px;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.92em;
+      margin: 14px 0;
+    }
+    .hero-meta {
+      font-size: 0.82em;
+      color: #d7e8e2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* 播放器容器 */
+    .player-box {
+      background: #102a22;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+    .player-aspect {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+    }
+    .player-aspect iframe,
+    .player-aspect #yt-player {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .player-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      font-size: 0.78em;
+      background: #14362c;
+      color: #dcebe6;
+    }
+    .player-status { color: #ffd28a; font-weight: 700; }
+
+    /* 區塊標題 */
+    .section-title {
+      font-size: 1.38em;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 36px 0 16px;
+      padding-left: 14px;
+      border-left: 6px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* yt-steal-skill 三段式精華卡片 */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 900px) {
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+    .summary-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .summary-card h3 {
+      margin: 0 0 10px;
+      color: var(--primary);
+      font-size: 1.08em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .summary-card ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .summary-card li { margin-bottom: 8px; }
+
+    /* 地圖區塊 */
+    .map-wrapper {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    #map {
+      width: 100%;
+      height: 460px;
+      border-radius: 12px;
+      z-index: 1;
+    }
+    @media (max-width: 600px) {
+      #map { height: 360px; }
+    }
+    .map-hint {
+      font-size: 0.84em;
+      color: var(--text-muted);
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .custom-marker-pin {
+      background: var(--accent);
+      color: #fff;
+      border: 2.5px solid #fff;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.35);
+    }
+
+    /* 篩選與搜尋列 */
+    .filter-bar {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-btn {
+      font-family: inherit;
+      font-size: 0.88em;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .pill-btn.active, .pill-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .search-input {
+      font-family: inherit;
+      font-size: 0.9em;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      min-width: 230px;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    /* 路線卡片 */
+    .routes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 860px) {
+      .routes-grid { grid-template-columns: 1fr; }
+    }
+    .route-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+    .route-card:hover {
+      border-color: var(--primary-light);
+      transform: translateY(-2px);
+    }
+    .route-card.highlight {
+      border: 2.5px solid var(--accent);
+      box-shadow: 0 0 0 4px rgba(217, 107, 39, 0.18);
+    }
+    .route-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .route-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.95em;
+      margin-right: 8px;
+    }
+    .route-title-wrap { flex: 1; }
+    .route-title {
+      margin: 0;
+      font-size: 1.18em;
+      font-weight: 900;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .region-tag {
+      display: inline-block;
+      font-size: 0.76em;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--primary);
+      margin-top: 4px;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 0.82em;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: var(--bg-soft); }
+    .btn-play {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-play:hover { background: var(--accent-hover); }
+    .btn-fav.saved {
+      background: #fff3cd;
+      border-color: #e0a800;
+      color: #856404;
+    }
+
+    .info-block {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.92em;
+    }
+    .info-transit { background: var(--bg-tip); border-left: 4px solid var(--primary); }
+    .info-money { background: var(--bg-soft); border-left: 4px solid #6b7f5a; }
+    .info-warn { background: var(--bg-warn); border-left: 4px solid var(--accent); }
+    .info-label {
+      font-weight: 900;
+      display: block;
+      margin-bottom: 3px;
+      color: var(--primary);
+    }
+    .info-warn .info-label { color: #b54d0e; }
+
+    /* 四大守則 */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 780px) {
+      .rules-grid { grid-template-columns: 1fr; }
+    }
+    .rule-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .rule-card h4 {
+      margin: 0 0 8px;
+      font-size: 1.08em;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* 來源與頁尾 */
+    .sources-box {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-top: 28px;
+      font-size: 0.88em;
+    }
+    .sources-box a { color: var(--primary); font-weight: 700; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9em;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 2000;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media print {
+      .topbar, .filter-bar, .player-box, .card-actions { display: none !important; }
+      body { background: #fff; font-size: 14pt; }
+      .hero { background: #fff; color: #000; border: 2px solid #000; }
+      .route-card, .summary-card, .rule-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">🚆 台灣10大銀髮免開車路線</div>
+      <nav class="nav-links">
+        <a href="#summary">三段精華</a>
+        <a href="#map-section">全台地圖</a>
+        <a href="#routes">10大路線</a>
+        <a href="#rules">4大守則</a>
+      </nav>
+      <div class="a11y-controls" aria-label="閱讀輔助">
+        <button class="a11y-btn active" onclick="setFontSize('normal', this)">標準字</button>
+        <button class="a11y-btn" onclick="setFontSize('lg', this)">大字</button>
+        <button class="a11y-btn" onclick="setFontSize('xl', this)">特大字</button>
+        <button class="a11y-btn" onclick="window.print()">🖨️ 列印</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero + 嵌入式播放器 -->
+    <section class="hero" id="top">
+      <div>
+        <span class="hero-badge">健康大家談 × 599坐火車慢遊台灣</span>
+        <h1>台灣10大適合高齡長輩的旅行路線！免開車、超省錢，一張敬老卡玩遍全台</h1>
+        <div class="hero-quote">
+          「只要讓自己脫離固定的生活，不管到哪個地方，都是一趟旅行。你的雙腿真的等不及你的孩子。」—— 劉昭輝大哥
+        </div>
+        <div class="hero-meta">
+          <span>🎬 原片長度：22:05</span>
+          <span>👤 講者：張宏志</span>
+          <span>🔊 播放器預設音量：15%</span>
+        </div>
+      </div>
+
+      <div class="player-box">
+        <div class="player-aspect">
+          <div id="yt-player"></div>
+        </div>
+        <div class="player-bar">
+          <span id="player-status" class="player-status">▶ 點擊下方任何時間戳即可跳轉播放</span>
+          <a href="https://www.youtube.com/watch?v=EE3qLa26nyM" target="_blank" rel="noopener" style="color:#fff;">YouTube 原片 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- yt-steal-skill 三段式精華筆記 -->
+    <h2 class="section-title" id="summary">📌 重點整理（三段式精華筆記）</h2>
+    <section class="summary-grid">
+      <article class="summary-card">
+        <h3>1️⃣ 一句話重點</h3>
+        <p>不用等兒女放假開車，長輩只要帶齊<strong>身分證、健保卡、敬老卡</strong>，善用捷運、台鐵區間車、台灣好行與低底盤輕軌，就能花小錢走遍北中南東 10 條平坦好走、廁所充足的無痛慢旅路線。</p>
+      </article>
+      <article class="summary-card">
+        <h3>2️⃣ 可以照著做的步驟</h3>
+        <ul>
+          <li><strong>證件分流 (<a href="#rules" onclick="seekToTime(1122);return false;">18:42</a>)</strong>：捷運/輕軌/區間車刷敬老卡扣點；買對號列車或景點半票出示身分證。</li>
+          <li><strong>離峰出行 (<a href="#rules" onclick="seekToTime(1170);return false;">19:30</a>)</strong>：挑週一至週四出發，9 點吃早餐後出門、一天 1–2 景點、16:00 前返程。</li>
+          <li><strong>前一天查班次 (<a href="#rules" onclick="seekToTime(1163);return false;">19:23</a>)</strong>：花 2 分鐘確認時刻表、潮汐或末班車時間。</li>
+        </ul>
+      </article>
+      <article class="summary-card">
+        <h3>3️⃣ 我可以拿來用在哪裡</h3>
+        <ul>
+          <li><strong>銀髮夫妻／獨旅微旅行</strong>：週末想出門時直接從口袋清單挑一條出發。</li>
+          <li><strong>孝親半日／一日陪遊</strong>：帶父母走平坦無階梯路線（北投、淡水、高雄輕軌）。</li>
+          <li><strong>教會樂活班／長青團契</strong>：免包車，用敬老卡與台灣好行輕鬆辦團體郊遊。</li>
+          <li><strong>老同學敘舊約會</strong>：靠 LINE 一鍵分享路線文案直接約時間。</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 互動地圖 -->
+    <h2 class="section-title" id="map-section">🗺️ 全台 10 大路線互動地圖（點擊編號看亮點）</h2>
+    <section class="map-wrapper">
+      <div id="map"></div>
+      <div class="map-hint">
+        <span>預設圖資：🇹🇼 台灣通用電子地圖 (NLSC)｜右上角可切換 OpenStreetMap、衛星圖、等高線地形圖</span>
+        <button class="btn" onclick="resetMapView()">🔄 顯示全台全覽</button>
+      </div>
+    </section>
+
+    <!-- 10 大路線清單 -->
+    <h2 class="section-title" id="routes">
+      <span>🚆 台灣 10 大銀髮神仙路線詳解</span>
+      <span id="route-count" style="font-size:0.7em; color:var(--text-muted); font-weight:700;">顯示 10 / 10 條路線</span>
+    </h2>
+
+    <div class="filter-bar">
+      <div class="filter-pills" id="filter-pills">
+        <button class="pill-btn active" data-region="all">全部 (10)</button>
+        <button class="pill-btn" data-region="北台灣">北台灣 (4)</button>
+        <button class="pill-btn" data-region="中台灣">中台灣 (2)</button>
+        <button class="pill-btn" data-region="南台灣">南台灣 (2)</button>
+        <button class="pill-btn" data-region="東台灣">東台灣 (2)</button>
+        <button class="pill-btn" data-region="favorites">⭐ 我的想去清單 (<span id="fav-count">0</span>)</button>
+      </div>
+      <input type="search" id="search-box" class="search-input" placeholder="搜尋景點、公車或關鍵字（如：溫泉、輕軌）..." />
+    </div>
+
+    <section class="routes-grid" id="routes-grid"></section>
+
+    <!-- 4 大保命鐵規矩 -->
+    <h2 class="section-title" id="rules">🛡️ 銀髮族免開車旅遊「4 大保命鐵規矩」</h2>
+    <section class="rules-grid">
+      <article class="rule-card">
+        <h4>1. 搞懂隨身三證件 <button class="btn btn-play" onclick="seekToTime(1122)">▶ 18:42</button></h4>
+        <p>身分證、健保卡、敬老卡放好拿的拉鍊口袋。刷大眾運輸（捷運、輕軌、台鐵區間車）用敬老卡扣社福點數；買台鐵對號列車或景點半票需出示身分證。公車、輕軌養成「上下車／進出站皆刷卡」習慣避免鎖卡。出發前一天花 2 分鐘確認最新時刻表。</p>
+      </article>
+      <article class="rule-card">
+        <h4>2. 善用退休族離峰時間 <button class="btn btn-play" onclick="seekToTime(1170)">▶ 19:30</button></h4>
+        <p>盡量週一到週四出門，避開通勤族與假日人潮（平日住宿費常只要週末一半）。行程別排滿：9 點吃早餐後慢慢出發，每天只去 1–2 個主要景點，下午 4 點前搭車回家或回飯店休息，絕不摸黑旅行。</p>
+      </article>
+      <article class="rule-card">
+        <h4>3. 背包必帶三寶 <button class="btn btn-play" onclick="seekToTime(1203)">▶ 20:03</button></h4>
+        <p>① 手寫緊急聯絡卡（姓名、緊急聯絡人電話、藥物過敏史與高血壓/糖尿病資訊）放錢包外側；② 隨身攜帶兩份平常吃的慢性病藥；③ 100% 充飽的手機加上輕便行動電源。</p>
+      </article>
+      <article class="rule-card">
+        <h4>4. 把錢花在刀口上（改變心態） <button class="btn btn-play" onclick="seekToTime(1234)">▶ 20:34</button></h4>
+        <p>省錢不是讓自己受苦！若下午膝蓋痠或烈日下需走 15 分鐘，請直接叫計程車（花百元保護膝蓋非常值得）。口渴就進超商花 30 元買水、吹 20 分鐘冷氣並上廁所。「我們是去放鬆享受的，不是去打仗的。」</p>
+      </article>
+    </section>
+
+    <!-- 官方資料來源 -->
+    <section class="sources-box">
+      <strong>📚 影片資訊欄官方查詢連結：</strong>
+      <ul style="margin:8px 0 0; padding-left:20px;">
+        <li><a href="https://www.taiwantrip.com.tw/" target="_blank" rel="noopener">交通部觀光署「台灣好行」</a>（501大溪快線、6670日月潭線、冬山河線、99安平台江線班次與半票）</li>
+        <li><a href="https://www.railway.gov.tw/" target="_blank" rel="noopener">國營臺灣鐵路股份有限公司</a>（65 歲以上 5 折票、敬老卡搭乘區間車規定）</li>
+        <li><a href="https://www.krtc.com.tw/" target="_blank" rel="noopener">高雄捷運與環狀輕軌</a>（全線成圓低地板與旗津渡輪敬老優惠）</li>
+        <li><a href="https://www.traffic.taichung.gov.tw/" target="_blank" rel="noopener">臺中市政府交通局</a>（309 高美濕地觀光公車與中彰投苗敬老卡資訊）</li>
+        <li><a href="https://www.twtainan.net/" target="_blank" rel="noopener">臺南市政府觀光旅遊網</a>（安平旅遊及四草綠色隧道 80 歲以上 30 元黑琵票規定）</li>
+        <li><a href="https://www.taiwan.net.tw/" target="_blank" rel="noopener">Taiwan PASS 台灣旅遊套票專區</a>（台鐵版長者優惠方案）</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">已複製到剪貼簿</div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    // 10 大路線完整資料（嚴格依據逐字稿與關鍵畫面整理）
+    const ROUTES = [
+      {
+        id: 1,
+        title: "北投溫泉文化慢遊",
+        city: "台北市",
+        region: "北台灣",
+        timeLabel: "01:52",
+        timeSec: 112,
+        lat: 25.1371,
+        lng: 121.5030,
+        transit: "台北捷運紅線至北投站 ➔ 轉乘彩繪車廂「新北投支線」1 站即達，出口無陡坡。",
+        money: "雙北敬老卡每月扣社福點數，來回交通幾乎零現金；北投溫泉博物館、復興公園泡腳池免費；捷運站旁排骨麵＋古早味紅茶總花費不到 200 元。",
+        highlight: "北投公園寬闊平坦綠蔭步道 ➔ 北投圖書館木造綠建築 ➔ 步行 3 分鐘至溫泉博物館（涼爽空調與乾淨洗手間）➔ 步行 5 分鐘復興公園純正硫磺溫泉泡腳。",
+        warning: "帶小毛巾、穿可拉到膝蓋以上的寬鬆褲（勿穿緊身褲）；每次泡腳 15 分鐘起身休息，飯後勿立刻下水；起身扶石台慢慢移動，防姿勢性低血壓與頭暈。"
+      },
+      {
+        id: 2,
+        title: "淡水金色水岸 ＋ 八里左岸渡輪",
+        city: "新北市",
+        region: "北台灣",
+        timeLabel: "03:27",
+        timeSec: 207,
+        lat: 25.1680,
+        lng: 121.4440,
+        transit: "台北捷運紅線直達終點站「淡水」（免轉乘、不怕坐過站）➔ 淡水渡輪碼頭搭 10 分鐘渡輪橫渡淡水河至八里。",
+        money: "捷運刷敬老卡扣點；淡水到八里渡輪長者半票約 10 元；八里老街雙胞胎、孔雀蛤配自備烏龍茶，平價又享受。",
+        highlight: "出淡水站右轉金色水岸，整條河岸步道平坦無階梯（輪椅與手杖皆可通行），每隔幾十公尺就有長椅可吹江風、看觀音山；八里左岸木棧道平坦好逛。",
+        warning: "切勿週六、週日下午來人擠人！平日上午 9:30–10:00 抵達最舒服；河口風大，晴天也要帶輕便防風外套護脖子；上下渡輪跨跳板握緊扶手，船停妥再起身。"
+      },
+      {
+        id: 3,
+        title: "平溪支線慢火車 ＋ 十分瀑布",
+        city: "新北市",
+        region: "北台灣",
+        timeLabel: "04:50",
+        timeSec: 290,
+        lat: 25.0423,
+        lng: 121.7755,
+        transit: "台北車站搭台鐵區間車至「瑞芳站」➔ 轉乘平溪支線慢火車至「十分站」。",
+        money: "65 歲以上搭台鐵各級列車享 5 折；北北桃竹敬老卡綁定台鐵可直接刷卡進出區間車扣點。加上老街花生捲冰淇淋，全程花費不到 300 元。",
+        highlight: "沿基隆河谷看蒼翠山景；十分瀑布觀景步道已整修得相當平坦友善，沿木棧道悠閒走 15 分鐘即可近距離欣賞雪白瀑布與豐富負離子。",
+        warning: "平溪線約 1 小時一班，下車第一件事用手機拍下月台回程時刻表；鐵軌旁碎石不平整，務必穿防滑厚底球鞋；拍照聽見汽笛聲立即退到黃色安全線外。"
+      },
+      {
+        id: 4,
+        title: "礁溪溫泉 ＋ 宜蘭傳藝中心",
+        city: "宜蘭縣",
+        region: "東台灣",
+        timeLabel: "06:33",
+        timeSec: 393,
+        lat: 24.8286,
+        lng: 121.7707,
+        transit: "台北／市府轉運站搭國道客運經雪隧 50 分鐘直達礁溪轉運站（或搭台鐵區間車）➔ 轉「台灣好行冬山河線」直達傳藝中心。",
+        money: "國道客運長者半票約 50 元，比開車省下過路費與油錢；湯圍溝泡腳池與傳藝中心廟埕歌仔戲皆免費。",
+        highlight: "出礁溪轉運站平路走 10 分鐘到湯圍溝泡腳配蔥油餅；傳藝中心全區平坦無障礙、紅磚老街遮陽避雨，還能搭安靜的冬山河電動船遊河。",
+        warning: "務必選週一至週四出發（週五下午至週日晚雪隧大塞車，老人家在車上憋尿很辛苦）；溫泉周邊潮濕易有青苔，切勿穿鞋底磨損的涼鞋或拖鞋。"
+      },
+      {
+        id: 5,
+        title: "大溪和平老街 ＋ 慈湖",
+        city: "桃園市",
+        region: "北台灣",
+        timeLabel: "08:03",
+        timeSec: 483,
+        lat: 24.8806,
+        lng: 121.2877,
+        transit: "從桃園高鐵站直搭「台灣好行 501 大溪快線」，直達大溪老街與慈湖入口，全程免轉車。",
+        money: "65 歲以上憑身分證購買台灣好行 501 半票，省時又省錢；老街手工豆花與熱豆干銅板價超滿足。",
+        highlight: "大溪和平老街有完整巴洛克牌樓與寬闊「亭仔腳（騎樓）」，遇午後雷陣雨也能在騎樓下從街頭走到街尾；下午同班車進慈湖，湖畔步道綠樹濃蔭看黑天鵝。",
+        warning: "公車站牌到大溪老街有幾個緩坡，請慢慢走、盡量走騎樓內側；501 快線平日與週末班次不同，進慈湖前先查好回程末班車時間。"
+      },
+      {
+        id: 6,
+        title: "台中綠空鐵道 ＋ 309 高美濕地",
+        city: "台中市",
+        region: "中台灣",
+        timeLabel: "09:32",
+        timeSec: 572,
+        lat: 24.3122,
+        lng: 120.5495,
+        transit: "搭台鐵到台中站（步行 5 分鐘上綠空鐵道）➔ 下午約 2:30 回台中車站搭「309 號高美濕地觀光公車」直達 18 號風車。",
+        money: "中彰投苗敬老卡刷卡扣台中市公車社福點數，外縣市享法定半票；第二市場滷肉飯＋蘿蔔糕＋水波蛋百元出頭。",
+        highlight: "舊鐵路改建的高架綠空鐵道有電梯直達、平坦綠意且完全無機車，可散步到帝國糖廠湖濱公園；黃昏走高美濕地寬闊木棧道賞雲霞與招潮蟹。",
+        warning: "高美濕地木棧道滿潮時會封閉，出發前必查當日潮汐開放時間；海風強勁，帽子要有防風帶、外套拉鍊拉到脖子；看完夕陽提早 10 分鐘到公車站。"
+      },
+      {
+        id: 7,
+        title: "日月潭水陸慢遊",
+        city: "南投縣",
+        region: "中台灣",
+        timeLabel: "11:16",
+        timeSec: 676,
+        lat: 23.8647,
+        lng: 120.9096,
+        transit: "台中火車站（幹城站）或台中高鐵站搭「台灣好行 6670 日月潭線」冷氣直達水社遊客中心（部分班次直達向山）。",
+        money: "65 歲以上搭台灣好行享半票；若玩三天兩夜可搭配觀光署「Taiwan PASS（台鐵版）」長者優惠套票。",
+        highlight: "不傷膝蓋聰明玩法：不騎環湖單車，直接在水社碼頭搭遊艇串聯水社、玄光寺、伊達邵三碼頭；向山遊客中心旁平緩湖畔木棧道散步 20 分鐘喝台茶 18 號紅玉紅茶。",
+        warning: "玄光寺碼頭往石碑與買阿嬤茶葉蛋有陡峭長階梯，膝蓋開過刀或易腰痠背痛者請在碼頭平地休息，請同行親友代買；搭遊艇選船艙中間座位，上船前半小時少喝水。"
+      },
+      {
+        id: 8,
+        title: "台南安平老街 ＋ 四草綠色隧道",
+        city: "台南市",
+        region: "南台灣",
+        timeLabel: "12:56",
+        timeSec: 776,
+        lat: 23.0199,
+        lng: 120.1364,
+        transit: "搭台鐵到台南站 ➔ 轉乘大台南公車 2 號或台灣好行 99 安平台江線直達安平與四草。",
+        money: "公車享敬老優惠；⚠️ 注意：四草綠色隧道僅「80 歲以上」可買 30 元黑琵敬老票，65–79 歲仍需買 200 元全票（請攜帶身分證查驗）。",
+        highlight: "安平地形完全平坦，逛老榕樹擁抱的安平樹屋、喝牛肉湯配安平豆花；四草綠色隧道全程免走路，坐觀光竹筏小凳子進紅樹林水上隧道聽專業解說約半小時。",
+        warning: "廟方會提供免費斗笠遮陽；竹筏進入樹林時部分樹枝垂得很低且船身會晃動，拍照時務必坐穩，不要興奮站起來以免撞到頭或失去平衡。"
+      },
+      {
+        id: 9,
+        title: "高雄成圓輕軌 ＋ 駁二 ＋ 旗津渡輪",
+        city: "高雄市",
+        region: "南台灣",
+        timeLabel: "14:37",
+        timeSec: 877,
+        lat: 22.6198,
+        lng: 120.2816,
+        transit: "高雄環狀輕軌全線成圓（低底盤、月台與車廂同高無階梯）➔ 鼓山輪渡站搭 5 分鐘渡輪直達旗津。",
+        money: "設籍高雄敬老卡搭輕軌完全免費不扣點，外縣市享法定折扣；旗津渡輪一般行人 30 元，外縣市敬老半票 15 元（高雄卡折扣更大）；旗津炒蛤蜊百元出頭。",
+        highlight: "吹冷氣搭輕軌穿過美術館「龍貓隧道」➔ 逛平坦的駁二舊倉庫園區 ➔ 看白色大港橋每日下午 3 點水平旋轉 ➔ 旗津吃薑汁番茄切片、看大貨輪進出高雄港。",
+        warning: "高雄輕軌進出月台都要刷卡，只刷一次易鎖卡或扣錯錢；南台灣中午太陽大，11:30–14:00 躲進駁二有冷氣的倉庫展館或餐廳休息，下午 3 點後海風最舒服。"
+      },
+      {
+        id: 10,
+        title: "台東池上電動蓬車慢遊 ＋ 大坡池",
+        city: "台東縣",
+        region: "東台灣",
+        timeLabel: "16:21",
+        timeSec: 981,
+        lat: 23.1246,
+        lng: 121.2194,
+        transit: "從西部搭台鐵自強號或普悠瑪號直達池上站（太魯閣修復期間最安全、平坦的東部首選）。",
+        money: "65 歲以上搭台鐵自強號/普悠瑪號享 5 折優惠直接省一半；池上木片便當約 100 元。",
+        highlight: "池上小鎮平坦如大砧板，車站旁租「有遮陽棚的四輪電動協力車」（免騎兩輪腳踏車），夫妻或親友同乘輕鬆滑行伯朗大道與天堂路，再逛如鏡面般的大坡池湖畔步道。",
+        warning: "台鐵對號列車無法直接刷敬老卡進站，務必帶身分證提前在車站窗口、超商買半票或請家人網路訂票，並先買好回程車票；騎電動四輪車前請老闆教煞車轉彎，鄉間小路無護欄勿超車。"
+      }
+    ];
+
+    // 1. 字體大小控制
+    function setFontSize(size, btn) {
+      document.body.classList.remove("font-lg", "font-xl");
+      if (size === "lg") document.body.classList.add("font-lg");
+      if (size === "xl") document.body.classList.add("font-xl");
+      document.querySelectorAll(".a11y-controls .a11y-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    // 2. Toast 提示
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    // 3. YouTube IFrame API (強制預設音量 15%)
+    let ytPlayer = null;
+    let pendingSeek = null;
+
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player("yt-player", {
+        videoId: "EE3qLa26nyM",
+        playerVars: {
+          rel: 0,
+          modestbranding: 1,
+          enablejsapi: 1
+        },
+        events: {
+          onReady: function (event) {
+            event.target.setVolume(15);
+            if (pendingSeek !== null) {
+              event.target.seekTo(pendingSeek, true);
+              event.target.playVideo();
+              pendingSeek = null;
+            }
+          }
+        }
+      });
+    }
+
+    function seekToTime(seconds) {
+      const mins = String(Math.floor(seconds / 60)).padStart(2, "0");
+      const secs = String(seconds % 60).padStart(2, "0");
+      document.getElementById("player-status").textContent = `▶ 已跳轉至 ${mins}:${secs} 段落（音量 15%）`;
+      document.getElementById("top").scrollIntoView({ behavior: "smooth", block: "start" });
+      if (ytPlayer && typeof ytPlayer.seekTo === "function") {
+        ytPlayer.setVolume(15);
+        ytPlayer.seekTo(seconds, true);
+        ytPlayer.playVideo();
+      } else {
+        pendingSeek = seconds;
+      }
+    }
+
+    // 4. Leaflet 四大圖資 + NLSC 預設
+    const nlscLayer = L.tileLayer("https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}", {
+      maxZoom: 19,
+      attribution: "© 國土測繪圖資服務雲 (NLSC)"
+    });
+    const osmLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "© OpenStreetMap"
+    });
+    const satelliteLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 19,
+      attribution: "Tiles © Esri"
+    });
+    const topoLayer = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
+      maxZoom: 17,
+      attribution: "© OpenTopoMap"
+    });
+
+    const map = L.map("map", {
+      center: [23.85, 121.0],
+      zoom: 7,
+      layers: [nlscLayer]
+    });
+
+    const baseMaps = {
+      "🇹🇼 台灣通用電子地圖": nlscLayer,
+      "🗺️ OpenStreetMap": osmLayer,
+      "🛰️ 高解析衛星空拍圖": satelliteLayer,
+      "⛰️ 健行等高線地形圖": topoLayer
+    };
+    L.control.layers(baseMaps, null, { position: "topright" }).addTo(map);
+
+    const markers = {};
+    ROUTES.forEach(r => {
+      const icon = L.divIcon({
+        className: "",
+        html: `<div class="custom-marker-pin">${r.id}</div>`,
+        iconSize: [32, 32],
+        iconAnchor: [16, 16],
+        popupAnchor: [0, -16]
+      });
+      const marker = L.marker([r.lat, r.lng], { icon }).addTo(map);
+      marker.bindPopup(`
+        <div style="font-family:'Noto Sans TC',sans-serif; min-width:210px; line-height:1.5;">
+          <div style="font-weight:900; color:#1b4d3e; font-size:15px;">${r.id}. ${r.title}</div>
+          <div style="font-size:12px; color:#545d59; margin:4px 0 8px;">${r.city}｜${r.region}</div>
+          <div style="font-size:13px; margin-bottom:8px;">${r.transit}</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button onclick="focusCard(${r.id})" style="cursor:pointer; border:1px solid #1b4d3e; background:#1b4d3e; color:#fff; border-radius:6px; padding:4px 8px; font-size:12px;">看詳細卡片</button>
+            <button onclick="seekToTime(${r.timeSec})" style="cursor:pointer; border:1px solid #d96b27; background:#d96b27; color:#fff; border-radius:6px; padding:4px 8px; font-size:12px;">▶ 影片 ${r.timeLabel}</button>
+          </div>
+        </div>
+      `);
+      markers[r.id] = marker;
+    });
+
+    function resetMapView() {
+      map.flyTo([23.85, 121.0], 7, { duration: 0.8 });
+    }
+
+    function locateRoute(id) {
+      const r = ROUTES.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById("map-section").scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(() => {
+        map.flyTo([r.lat, r.lng], 13, { duration: 0.9 });
+        markers[id].openPopup();
+      }, 350);
+    }
+
+    function focusCard(id) {
+      const card = document.getElementById(`route-card-${id}`);
+      if (!card) return;
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.add("highlight");
+      setTimeout(() => card.classList.remove("highlight"), 2200);
+    }
+
+    // 5. 收藏清單 (localStorage) 與篩選渲染
+    const FAV_KEY = "elder_travel_favs_EE3qLa26nyM";
+    let favIds = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]"));
+    let currentRegion = "all";
+    let currentKeyword = "";
+
+    function updateFavBadge() {
+      document.getElementById("fav-count").textContent = favIds.size;
+    }
+
+    function toggleFav(id) {
+      if (favIds.has(id)) {
+        favIds.delete(id);
+        showToast("已從想去清單移除");
+      } else {
+        favIds.add(id);
+        showToast("⭐ 已加入想去清單！");
+      }
+      localStorage.setItem(FAV_KEY, JSON.stringify([...favIds]));
+      updateFavBadge();
+      renderRoutes();
+    }
+
+    function copyRouteLine(id) {
+      const r = ROUTES.find(x => x.id === id);
+      if (!r) return;
+      const text = [
+        `🚆【銀髮免開車推薦】${r.id}. ${r.title}（${r.city}）`,
+        `🚌 怎麼搭：${r.transit}`,
+        `💳 敬老省錢：${r.money}`,
+        `✨ 輕鬆亮點：${r.highlight}`,
+        `⚠️ 小提醒：${r.warning}`,
+        `🎬 影片分段：https://www.youtube.com/watch?v=EE3qLa26nyM&t=${r.timeSec}s`
+      ].join("\n");
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("📋 已複製 LINE 分享文案！");
+      }).catch(() => {
+        showToast("複製失敗，請手動選取文字");
+      });
+    }
+
+    function renderRoutes() {
+      const kw = currentKeyword.trim().toLowerCase();
+      const filtered = ROUTES.filter(r => {
+        const matchRegion =
+          currentRegion === "all" ||
+          (currentRegion === "favorites" ? favIds.has(r.id) : r.region === currentRegion);
+        const blob = `${r.title} ${r.city} ${r.region} ${r.transit} ${r.money} ${r.highlight} ${r.warning}`.toLowerCase();
+        const matchKw = !kw || blob.includes(kw);
+        return matchRegion && matchKw;
+      });
+
+      document.getElementById("route-count").textContent = `顯示 ${filtered.length} / ${ROUTES.length} 條路線`;
+      const grid = document.getElementById("routes-grid");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="summary-card" style="grid-column:1/-1; text-align:center;">目前沒有符合條件的路線，請切換區域或清除搜尋關鍵字。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(r => {
+        const isFav = favIds.has(r.id);
+        return `
+          <article class="route-card" id="route-card-${r.id}">
+            <div class="route-header">
+              <div class="route-title-wrap">
+                <h3 class="route-title">
+                  <span class="route-num">${r.id}</span>
+                  <span>${r.title}</span>
+                </h3>
+                <span class="region-tag">${r.region}・${r.city}</span>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <button class="btn btn-play" onclick="seekToTime(${r.timeSec})">▶ 跳轉影片 ${r.timeLabel}</button>
+              <button class="btn" onclick="locateRoute(${r.id})">📍 地圖定位</button>
+              <button class="btn btn-fav ${isFav ? "saved" : ""}" onclick="toggleFav(${r.id})">${isFav ? "★ 已收藏" : "☆ 想去"}</button>
+              <button class="btn" onclick="copyRouteLine(${r.id})">📋 複製 LINE 分享</button>
+            </div>
+
+            <div class="info-block info-transit">
+              <span class="info-label">🚆 免開車怎麼搭</span>
+              ${r.transit}
+            </div>
+            <div class="info-block info-money">
+              <span class="info-label">💳 敬老卡與省錢重點</span>
+              ${r.money}
+            </div>
+            <div class="info-block" style="background:#f8f9fa; border-left:4px solid #8ea69b;">
+              <span class="info-label">✨ 平坦慢遊亮點</span>
+              ${r.highlight}
+            </div>
+            <div class="info-block info-warn">
+              <span class="info-label">⚠️ 避坑與安全提醒</span>
+              ${r.warning}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("filter-pills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill-btn");
+      if (!btn) return;
+      document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentRegion = btn.dataset.region;
+      renderRoutes();
+    });
+
+    document.getElementById("search-box").addEventListener("input", (e) => {
+      currentKeyword = e.target.value;
+      renderRoutes();
+    });
+
+    updateFavBadge();
+    renderRoutes();
+  </script>
+</body>
+</html>
