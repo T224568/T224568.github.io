@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📰 9107 雜誌封面人物｜AI 互動創作工具</title>
+  <meta name="description" content="歷屆精選・時尚雜誌封面人物設計" />
+  <link rel="stylesheet" href="ai_tools_assets/shared_styles.css" />
+</head>
+<body>
+  <header class="standalone-topbar">
+    <div class="standalone-topbar-inner">
+      <div>
+        <h1 class="standalone-title">📰 9107 雜誌封面人物</h1>
+        <div class="standalone-sub">歷屆精選・時尚雜誌封面人物設計</div>
+      </div>
+      <nav class="standalone-nav">
+        <a href="2026-12-17_AI互動創作工具總目錄.html" class="primary-pill">⬅ 工具總目錄</a>
+        <a href="2026-12-17_萬用HTML簡報Prompt產生器.html">⚡ HTML 簡報產生器</a>
+        <a href="班級互動照片牆.html">🖼️ 原版照片牆</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="standalone-wrap">
+    <div id="view-9107" class="view-section active-view container" style="max-width: 960px;">
+    <button class="back-btn" onclick="switchView('view-upload')" style="margin-bottom: 20px;">回首頁</button>
+    <div style="clear: both;"></div>
+
+    <div style="background: linear-gradient(135deg, #0f172a, #1e293b, #475569); color: #fff; border-radius: 18px; padding: 22px; margin-bottom: 18px; box-shadow: 0 8px 22px rgba(15,23,42,0.3); text-align: left;">
+        <div style="font-size: 13px; font-weight: bold; color: #fbbf24; margin-bottom: 6px;">課程代碼：9107</div>
+        <h2 style="margin: 0 0 8px 0; font-size: 24px; color: #fff;">📰 今天我是雜誌封面人物！</h2>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.6; opacity: 0.95;">上傳一張清晰的個人照片，挑選國際知名雜誌版型與主題標題，AI 立刻為您打造猶如攝影棚拍攝的大師級雜誌封面！</p>
+        <button type="button" onclick="randomize9107()" style="margin-top: 12px; padding: 9px 18px; border-radius: 999px; border: none; background: #fbbf24; color: #0f172a; font-weight: 900; font-size: 14px; cursor: pointer;">🎲 隨機換雜誌造型</button>
+    </div>
+
+    <div style="background: #fff; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px; margin-bottom: 18px; text-align: left; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px;">
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #0f172a; margin-bottom: 4px;">1. 雜誌刊頭類型：</label>
+                <select id="c9107-mag" onchange="update9107Prompt()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #64748b; font-weight: bold; background: #f8fafc; color: #1e293b;">
+                    <option value="《VOGUE》國際時尚雜誌封面，高雅大氣的襯線字體刊頭">👠 《VOGUE》時尚雜誌</option>
+                    <option value="《TIME 時代雜誌》經典紅框年度風雲人物封面">🔴 《TIME》年度風雲人物</option>
+                    <option value="《National Geographic 國家地理》經典黃框探索人物封面">🟨 《國家地理》探索人物</option>
+                    <option value="《Forbes 富比士》商業領袖專訪封面，沉穩質感">💼 《Forbes》商業領袖</option>
+                    <option value="《康健・樂活人生》陽光健康生活封面，溫暖清新">🌿 《樂活人生》健康雜誌</option>
+                </select>
+            </div>
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #0f172a; margin-bottom: 4px;">2. 服裝與場景：</label>
+                <select id="c9107-outfit" onchange="update9107Prompt()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #64748b; font-weight: bold; background: #f8fafc; color: #1e293b;">
+                    <option value="身穿剪裁俐落的時尚西裝外套與絲質襯衫，站在高級攝影棚柔光背景前，自信微笑">🧥 時尚攝影棚俐落造型</option>
+                    <option value="身穿優雅質感風衣與圍巾，漫步在秋日歐風大道咖啡座旁，自然街拍感">🍂 歐風街拍優雅風衣</option>
+                    <option value="身穿戶外機能探索服與遮陽帽，背景為壯麗山嵐與日出雲海，神采奕奕">⛰️ 戶外山林探索家</option>
+                    <option value="身穿溫暖針織毛衣在陽光灑落的書房窗邊，手捧咖啡，知性從容">☕ 知性書房暖陽穿搭</option>
+                </select>
+            </div>
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #0f172a; margin-bottom: 4px;">3. 封面主標題（繁體中文）：</label>
+                <input type="text" id="c9107-headline" value="活出精彩：AI 時代的樂齡生活家" oninput="update9107Prompt()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #64748b; font-weight: bold; box-sizing: border-box;">
+            </div>
+        </div>
+
+        <h3 style="margin: 8px 0; color: #0f172a; font-size: 16px;">💡 雜誌封面人物生成指令（請先在 Gemini 上傳您的正面照再貼上）：</h3>
+        <div class="prompt-text" id="prompt-9107" style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 14px; font-size: 15px; line-height: 1.7; color: #1e293b; white-space: pre-wrap; margin-bottom: 12px;"></div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-9107')" style="background: #0f172a; flex: 1; min-width: 180px; padding: 13px; font-size: 15px; border-radius: 10px; border: none; color: #fff; font-weight: bold; cursor: pointer;">📋 複製 雜誌封面指令</button>
+            <a href="https://gemini.google.com/" target="_blank" rel="noopener" style="background: #2563eb; color: #fff; padding: 13px 20px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 15px; display: inline-flex; align-items: center; justify-content: center;">✨ 開啟 Gemini 上傳照片</a>
+        </div>
+    </div>
+</div>
+  </main>
+
+  <script>
+    window.STANDALONE_VIEW_ID = "view-9107";
+  </script>
+  <script src="ai_tools_assets/shared_engine.js"></script>
+</body>
+</html>

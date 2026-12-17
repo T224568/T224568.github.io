@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🐾 AI 萌寵變身｜AI 互動創作工具</title>
+  <meta name="description" content="歷屆精選・毛小孩跨風格變身抽籤機" />
+  <link rel="stylesheet" href="ai_tools_assets/shared_styles.css" />
+</head>
+<body>
+  <header class="standalone-topbar">
+    <div class="standalone-topbar-inner">
+      <div>
+        <h1 class="standalone-title">🐾 AI 萌寵變身</h1>
+        <div class="standalone-sub">歷屆精選・毛小孩跨風格變身抽籤機</div>
+      </div>
+      <nav class="standalone-nav">
+        <a href="2026-12-17_AI互動創作工具總目錄.html" class="primary-pill">⬅ 工具總目錄</a>
+        <a href="2026-12-17_萬用HTML簡報Prompt產生器.html">⚡ HTML 簡報產生器</a>
+        <a href="班級互動照片牆.html">🖼️ 原版照片牆</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="standalone-wrap">
+    <div id="view-9202" class="view-section active-view container">
+    <button class="back-btn" onclick="switchView('view-upload')">回首頁</button>
+    <h2 style="margin-top:30px; color:#ff9800;">🎰 AI 萌寵變裝抽籤機</h2>
+    
+    <div class="slot-machine">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+            <div style="color: gold; font-size: 18px; font-weight: bold; min-width: 65px; text-align: left;">🐾 動物</div>
+            <div class="slot-reel" id="slot-1" style="margin: 0; flex: 1;">❓ 準備抽籤</div>
+            <select class="slot-select-dropdown" id="sel-9202-1" onchange="onManualSelectSlot('9202', 1, this.value)" style="border-color:#ffb74d;"></select>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+            <div style="color: gold; font-size: 18px; font-weight: bold; min-width: 65px; text-align: left;">📍 地點</div>
+            <div class="slot-reel" id="slot-2" style="margin: 0; flex: 1;">❓ 準備抽籤</div>
+            <select class="slot-select-dropdown" id="sel-9202-2" onchange="onManualSelectSlot('9202', 2, this.value)" style="border-color:#ffb74d;"></select>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+            <div style="color: gold; font-size: 18px; font-weight: bold; min-width: 65px; text-align: left;">🎒 物品</div>
+            <div class="slot-reel" id="slot-3" style="margin: 0; flex: 1;">❓ 準備抽籤</div>
+            <select class="slot-select-dropdown" id="sel-9202-3" onchange="onManualSelectSlot('9202', 3, this.value)" style="border-color:#ffb74d;"></select>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 15px;">
+            <div style="color: gold; font-size: 18px; font-weight: bold; min-width: 65px; text-align: left;">🎨 畫風</div>
+            <div class="slot-reel" id="slot-4" style="margin: 0; flex: 1;">❓ 準備抽籤</div>
+            <select class="slot-select-dropdown" id="sel-9202-4" onchange="onManualSelectSlot('9202', 4, this.value)" style="border-color:#ffb74d;"></select>
+        </div>
+        <button onclick="spinSlot()" style="background:#4CAF50; width:100%; font-size:22px; padding:15px; margin-top:5px; border-radius:10px;">點我開始抽籤</button>
+    </div>
+
+    <!-- 動態紅字指令區 -->
+    <div class="story-generator-container instruction-block" style="margin-top: 15px; border-color: #ff9800;">
+        <h3 style="color:#ff9800; margin-top:0; font-size: 18px; border: none;">💡 複製專屬指令：</h3>
+        <div class="prompt-text" id="prompt-9202" style="line-height: 1.8; font-size: 16px;">請幫我畫一張 <span id="p9202-style" style="color:#e65100; font-weight:bold;">{畫風}</span> 的圖片，畫面中有一隻 <span id="p9202-animal" style="color:#e65100; font-weight:bold;">{動物}</span> 帶著 <span id="p9202-item" style="color:#e65100; font-weight:bold;">{物品}</span> 在 <span id="p9202-location" style="color:#e65100; font-weight:bold;">{地點}</span>。</div>
+        <button class="copy-btn" style="background:#ff9800; width:100%; padding:12px; font-size:16px; margin-top:5px;" data-clipboard-target="#prompt-9202">點我複製公版指令</button>
+    </div>
+
+    <div style="background:#e3f2fd; padding:15px; border-radius:10px; text-align:left; border: 2px solid #2196F3; margin-top:20px;">
+        <h3 style="margin-top:0; color:#1565C0;">📥 專屬上傳區：AI 寵物作品</h3>
+        <input type="text" id="petStudentName" placeholder="輸入姓名 (系統會自動記憶)">
+        <input type="file" id="petPhotoInput" accept="image/*">
+        <button id="petSubmitBtn" class="blue-btn" onclick="uploadPhoto(true, 'petStudentName', 'petPhotoInput', 'petSubmitBtn')">確認上傳寵物</button>
+    </div>
+</div>
+  </main>
+
+  <script>
+    window.STANDALONE_VIEW_ID = "view-9202";
+  </script>
+  <script src="ai_tools_assets/shared_engine.js"></script>
+</body>
+</html>

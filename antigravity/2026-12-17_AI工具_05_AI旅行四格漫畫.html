@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🗺️ AI 旅行四格漫畫｜AI 互動創作工具</title>
+  <meta name="description" content="旅遊回憶變身四格彩色漫畫抽籤機" />
+  <link rel="stylesheet" href="ai_tools_assets/shared_styles.css" />
+</head>
+<body>
+  <header class="standalone-topbar">
+    <div class="standalone-topbar-inner">
+      <div>
+        <h1 class="standalone-title">🗺️ AI 旅行四格漫畫</h1>
+        <div class="standalone-sub">旅遊回憶變身四格彩色漫畫抽籤機</div>
+      </div>
+      <nav class="standalone-nav">
+        <a href="2026-12-17_AI互動創作工具總目錄.html" class="primary-pill">⬅ 工具總目錄</a>
+        <a href="2026-12-17_萬用HTML簡報Prompt產生器.html">⚡ HTML 簡報產生器</a>
+        <a href="班級互動照片牆.html">🖼️ 原版照片牆</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="standalone-wrap">
+    <div id="view-travel-comic" class="view-section active-view container travel-shell">
+    <button class="back-btn" onclick="switchView('view-upload')">回首頁</button>
+    <div style="clear:both;"></div>
+
+    <div class="travel-hero">
+        <h1>🌍 AI 帶你去旅行！</h1>
+        <p>抽出地點、旅伴、事件，讓你成為爆笑旅行主角！</p>
+    </div>
+
+    <div class="travel-draw-box">
+        <div class="travel-results">
+            <div class="travel-card" style="display:flex; flex-direction:column; justify-content:space-between; padding:10px 8px;">
+                <div class="travel-card-label">📍 旅行目的地</div>
+                <div class="travel-card-value" id="travel-location-result">準備抽籤</div>
+                <select class="slot-select-dropdown" id="sel-travel-location" onchange="onManualSelectTravel('location', this.value)" style="width:100%; max-width:none; border-color:#00897b; margin-top:6px !important;"></select>
+            </div>
+            <div class="travel-card" style="display:flex; flex-direction:column; justify-content:space-between; padding:10px 8px;">
+                <div class="travel-card-label">🎭 你的旅行夥伴</div>
+                <div class="travel-card-value" id="travel-character-result">準備抽籤</div>
+                <select class="slot-select-dropdown" id="sel-travel-character" onchange="onManualSelectTravel('character', this.value)" style="width:100%; max-width:none; border-color:#00897b; margin-top:6px !important;"></select>
+            </div>
+            <div class="travel-card" style="display:flex; flex-direction:column; justify-content:space-between; padding:10px 8px;">
+                <div class="travel-card-label">🤣 你們正在做</div>
+                <div class="travel-card-value" id="travel-event-result">準備抽籤</div>
+                <select class="slot-select-dropdown" id="sel-travel-event" onchange="onManualSelectTravel('event', this.value)" style="width:100%; max-width:none; border-color:#00897b; margin-top:6px !important;"></select>
+            </div>
+        </div>
+        <button id="travel-main-draw-btn" class="travel-main-draw" type="button" onclick="spinTravelComic()">一鍵抽出爆笑旅行！</button>
+    </div>
+
+    <div class="travel-prompt-panel">
+        <h3>你的 Gemini 漫畫生成指令</h3>
+        <div style="background:#fff8e1; border-left:4px solid #ffb300; padding:10px 12px; border-radius:8px; margin:0 0 8px; color:#6d4c41; font-weight:800; text-align:center; font-size:15px;">
+            複製指令 → Gemini → 上傳照片 → 貼上 → 送出
+        </div>
+        <p style="margin:0 0 8px; color:#607d8b; line-height:1.5; text-align:center; font-size:13px;">完成後 → 回來上傳作品</p>
+        <details id="travel-prompt-details">
+            <summary>查看完整提示詞</summary>
+            <pre id="travel-prompt-preview" class="travel-prompt-preview">請先按「一鍵抽出爆笑旅行！」</pre>
+        </details>
+        <button id="travel-copy-btn" class="travel-copy-btn" type="button" onclick="copyTravelPrompt()" disabled>複製 Gemini 提示詞</button>
+        <div id="travel-copy-status" class="travel-copy-status"></div>
+    </div>
+
+    <div class="travel-upload-box">
+        <h3>專屬上傳區：AI 旅行四格漫畫</h3>
+        <p style="margin:0 0 8px; color:#546e7a; line-height:1.5;">漫畫完成 → 回來上傳</p>
+        <input type="text" id="travelStudentName" placeholder="輸入姓名 (系統會自動記憶)">
+        <input type="file" id="travelPhotoInput" accept="image/*">
+        <button id="travelSubmitBtn" style="background:#00897b; color:white; border:none; cursor:pointer; font-weight:bold; margin:10px 0; padding:10px; font-size:16px; border-radius:5px; width:100%;" onclick="uploadPhoto(true, 'travelStudentName', 'travelPhotoInput', 'travelSubmitBtn')">確認上傳旅行漫畫</button>
+    </div>
+</div>
+  </main>
+
+  <script>
+    window.STANDALONE_VIEW_ID = "view-travel-comic";
+  </script>
+  <script src="ai_tools_assets/shared_engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📷 9201 讓照片說故事｜AI 互動創作工具</title>
+  <meta name="description" content="歷屆精選・老照片與生活照延伸故事" />
+  <link rel="stylesheet" href="ai_tools_assets/shared_styles.css" />
+</head>
+<body>
+  <header class="standalone-topbar">
+    <div class="standalone-topbar-inner">
+      <div>
+        <h1 class="standalone-title">📷 9201 讓照片說故事</h1>
+        <div class="standalone-sub">歷屆精選・老照片與生活照延伸故事</div>
+      </div>
+      <nav class="standalone-nav">
+        <a href="2026-12-17_AI互動創作工具總目錄.html" class="primary-pill">⬅ 工具總目錄</a>
+        <a href="2026-12-17_萬用HTML簡報Prompt產生器.html">⚡ HTML 簡報產生器</a>
+        <a href="班級互動照片牆.html">🖼️ 原版照片牆</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="standalone-wrap">
+    <div id="view-9201" class="view-section active-view container" style="max-width: 960px;">
+    <button class="back-btn" onclick="switchView('view-upload')" style="margin-bottom: 20px;">回首頁</button>
+    <div style="clear: both;"></div>
+
+    <div class="story-generator-container">
+        <h1>AI人生故事生成器</h1>
+        <div class="section-description">
+            <p>您可以將指令複製下來，直接貼到AI對話框中。</p>
+            <p>以下有兩大類型的指令：</p>
+            <ul>
+                <li>第一部分：故事與圖像生成：讓AI根據您的需求，創造出精彩的故事圖片。</li>
+                <li>第二部分：AI訪問記者：讓AI扮演記者，引導您分享人生故事，並整理成不同形式的文字。</li>
+            </ul>
+        </div>
+        
+        <h2>第一部分：故事與圖像生成指令</h2>
+        <div class="instruction-block">
+            <h3>1. 繪本封面故事</h3>
+            <div class="prompt-text" id="prompt1_2">請根據剛剛的50字故事。設計一張溫暖的人生故事插畫。主角保持與原照片人物相同。畫面要呈現故事中最重要的瞬間。溫暖感人。高品質插畫風格。自然光線。細膩表情。像繪本封面。圖片中文字限制不可比30字多。</div>
+            <button class="copy-btn" data-clipboard-target="#prompt1_2">複製 圖片指令</button>
+        </div>
+        <div class="instruction-block">
+            <h3>2. 感人故事電影海報</h3>
+            <div class="prompt-text" id="prompt2_2">請根據剛剛的感人故事。製作一張電影海報。主角為原照片人物。畫面呈現人生中最重要的時刻。感動、希望、回憶的氛圍。專業電影海報構圖。電影級光影。真實攝影風格。圖片中文字限制不可比30字多。</div>
+            <button class="copy-btn" data-clipboard-target="#prompt2_2">複製 圖片指令</button>
+        </div>
+        <div class="instruction-block">
+            <h3>3. 幽默故事搞笑漫畫</h3>
+            <div class="prompt-text" id="prompt3_2">請根據剛剛的幽默故事。製作一張搞笑漫畫封面。主角保留原照片人物特色。誇張表情。歡樂氣氛。卡通漫畫風格。色彩鮮豔。充滿笑點。像報紙四格漫畫的封面。圖片中文字限制不可比30字多。</div>
+            <button class="copy-btn" data-clipboard-target="#prompt3_2">複製 圖片指令</button>
+        </div>
+        <div class="instruction-block">
+            <h3>4. 電影旁白史詩劇照</h3>
+            <div class="prompt-text" id="prompt4_2">請根據剛剛的電影旁白內容。製作一張史詩級電影劇照。主角保留原照片人物特徵。電影感構圖。戲劇化光影。情緒豐富。充滿故事感。像奧斯卡電影劇照。超高質感。圖片中文字限制不可比30字多。</div>
+            <button class="copy-btn" data-clipboard-target="#prompt4_2">複製 圖片指令</button>
+        </div>
+        <div class="instruction-block">
+            <h3>5. 第一人稱回憶懷舊照片</h3>
+            <div class="prompt-text" id="prompt5_2">請根據剛剛的第一人稱回憶內容。製作一張懷舊時光照片。保留原人物特色。畫面呈現當時年代背景。充滿回憶感。溫暖色調。細緻寫實風格。像珍藏在相簿中的經典照片。圖片中文字限制不可比30字多。</div>
+            <button class="copy-btn" data-clipboard-target="#prompt5_2">複製 圖片指令</button>
+        </div>
+        
+        <hr>
+        <h2>第二部分：AI訪問記者指令</h2>
+        <div class="instruction-block">
+            <h3>選單A：我最快樂的一天</h3>
+            <div class="prompt-text" id="interview_A"><span class="ai-role">請扮演一位溫暖的採訪記者。</span>
+我要分享「我最快樂的一天」。請一次只問我一個問題。問題要簡單好回答。
+依照以下順序訪問我：
+1. 這張照片是什麼時候拍的？
+2. 當天發生了什麼事？
+3. 為什麼這一天特別快樂？
+4. 當時有哪些人在身邊？
+5. 如果能回到那一天，你最想再做什麼？
+6. 為什麼這一天值得永遠記住？
+全部訪問完後，請整理成：1. 50字故事 2. 感人故事 3. 電影旁白</div>
+            <button class="copy-btn" data-clipboard-target="#interview_A">複製 AI 記者指令</button>
+        </div>
+        <div class="instruction-block">
+            <h3>選單B：我最懷念的人</h3>
+            <div class="prompt-text" id="interview_B"><span class="ai-role">請扮演一位人生故事採訪員。</span>
+我要分享「我最懷念的人」。請一次只問我一個問題。
+依序訪問：
+1. 這個人是誰？
+2. 你們怎麼認識的？
+3. 他最特別的地方是什麼？
+4. 他做過什麼讓你印象深刻的事？
+5. 你們最難忘的回憶是什麼？
+6. 如果他現在就在你面前，你最想說什麼？
+最後整理成：1. 感人故事 2. 一封思念的信 3. 電影旁白</div>
+            <button class="copy-btn" data-clipboard-target="#interview_B">複製 AI 記者指令</button>
+        </div>
+        <div class="instruction-block">
+            <h3>選單C：我最勇敢的一次</h3>
+            <div class="prompt-text" id="interview_C"><span class="ai-role">請扮演熱血紀錄片導演。</span>
+我要分享「我最勇敢的一次」。請一次只問我一個問題。
+依序訪問：
+1. 當時發生什麼事？
+2. 為什麼會遇到這個挑戰？
+3. 最困難的是什麼？
+4. 你怎麼克服困難？
+5. 最後結果如何？
+6. 這件事讓你學到什麼？
+最後整理成：1. 熱血故事 2. 勵志故事 3. 電影預告旁白</div>
+            <button class="copy-btn" data-clipboard-target="#interview_C">複製 AI 記者指令</button>
+        </div>
+        <div class="instruction-block">
+            <h3>選單D：我人生的重要轉折</h3>
+            <div class="prompt-text" id="interview_D"><span class="ai-role">請扮演人物專訪記者。</span>
+我要分享「我人生的重要轉折」。請一次只問我一個問題。
+依序訪問：
+1. 這張照片是什麼時候拍的？
+2. 當時的人生狀況如何？
+3. 發生了什麼重要事件？
+4. 這件事改變了什麼？
+5. 當時最大的擔心是什麼？
+6. 當時最大的期待是什麼？
+7. 後來發展如何？
+最後整理成：1. 人生故事 2. 電影旁白 3. 回憶錄文章</div>
+            <button class="copy-btn" data-clipboard-target="#interview_D">複製 AI 記者指令</button>
+        </div>
+        <div class="instruction-block">
+            <h3>選單E：我最難忘的工作</h3>
+            <div class="prompt-text" id="interview_E"><span class="ai-role">請扮演職場人生採訪員。</span>
+我要分享「我最難忘的工作」。請一次只問我一個問題。
+依序訪問：
+1. 第一份工作是什麼？
+2. 為什麼會做這份工作？
+3. 最辛苦的是什麼？
+4. 最有成就感的是什麼？
+5. 最難忘的人是誰？
+6. 這份工作對你有什麼影響？
+7. 如果重新選擇，還會做這份工作嗎？
+最後整理成：1. 人生職場故事 2. 勵志故事 3. 電影旁白</div>
+            <button class="copy-btn" data-clipboard-target="#interview_E">複製 AI 記者指令</button>
+        </div>
+        <div class="instruction-block">
+            <h3>選單F：我最想回到的時光</h3>
+            <div class="prompt-text" id="interview_F"><span class="ai-role">請扮演時光旅行採訪員。</span>
+我要分享「我最想回到的時光」。請一次只問我一個問題。
+依序訪問：
+1. 你最想回到幾歲？
+2. 那時候正在做什麼？
+3. 身邊有哪些重要的人？
+4. 每天最快樂的事情是什麼？
+5. 最捨不得的是什麼？
+6. 為什麼這段時光如此珍貴？
+最後整理成：1. 第一人稱回憶錄 2. 感人故事 3. 電影旁白</div>
+            <button class="copy-btn" data-clipboard-target="#interview_F">複製 AI 記者指令</button>
+        </div>
+        <div class="instruction-block">
+            <h3>Bonus：AI胡說八道大賽</h3>
+            <div class="prompt-text" id="prompt_crazy_poster">請把這個故事做成八點檔連續劇海報。戲劇衝突強烈。人物表情誇張。充滿狗血劇情。高解析度。圖片中文字限制不可比30字多。</div>
+            <button class="copy-btn" data-clipboard-target="#prompt_crazy_poster">複製 海報指令</button>
+        </div>
+    </div>
+</div>
+  </main>
+
+  <script>
+    window.STANDALONE_VIEW_ID = "view-9201";
+  </script>
+  <script src="ai_tools_assets/shared_engine.js"></script>
+</body>
+</html>

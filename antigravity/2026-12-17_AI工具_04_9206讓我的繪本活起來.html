@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎬 9206 讓我的繪本活起來｜AI 互動創作工具</title>
+  <meta name="description" content="歷屆精選・繪本轉動態影片指令" />
+  <link rel="stylesheet" href="ai_tools_assets/shared_styles.css" />
+</head>
+<body>
+  <header class="standalone-topbar">
+    <div class="standalone-topbar-inner">
+      <div>
+        <h1 class="standalone-title">🎬 9206 讓我的繪本活起來</h1>
+        <div class="standalone-sub">歷屆精選・繪本轉動態影片指令</div>
+      </div>
+      <nav class="standalone-nav">
+        <a href="2026-12-17_AI互動創作工具總目錄.html" class="primary-pill">⬅ 工具總目錄</a>
+        <a href="2026-12-17_萬用HTML簡報Prompt產生器.html">⚡ HTML 簡報產生器</a>
+        <a href="班級互動照片牆.html">🖼️ 原版照片牆</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="standalone-wrap">
+    <div id="view-9206" class="view-section active-view container" style="max-width: 960px;">
+    <button class="back-btn" onclick="switchView('view-upload')" style="margin-bottom: 20px;">回首頁</button>
+    <div style="clear: both;"></div>
+
+    <div style="background: linear-gradient(135deg, #d97706, #f59e0b, #ea580c); color: #fff; border-radius: 18px; padding: 22px; margin-bottom: 18px; box-shadow: 0 8px 22px rgba(217,119,6,0.3); text-align: left;">
+        <div style="font-size: 13px; font-weight: bold; color: #fef3c7; margin-bottom: 6px;">課程代碼：9206</div>
+        <h2 style="margin: 0 0 8px 0; font-size: 24px; color: #fff;">🎬 讓我的繪本活起來（圖生影片 × 說書配樂）</h2>
+        <p style="margin: 0 0 12px 0; font-size: 14.5px; line-height: 1.6; opacity: 0.95;">把靜態的繪本插畫變成會動、會說話的有聲動畫繪本！依照下方 3 個步驟，就能在 Google Flow / Gemini / CapCut 完成專屬微電影。</p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" onclick="openExternalView('view-google-flow')" style="padding: 8px 14px; border-radius: 999px; border: none; background: #1e3a8a; color: #fff; font-weight: bold; font-size: 13px; cursor: pointer;">🎬 開啟 Google Flow 影片教學</button>
+            <button type="button" onclick="openExternalView('view-google-flow-music')" style="padding: 8px 14px; border-radius: 999px; border: none; background: #9f1239; color: #fff; font-weight: bold; font-size: 13px; cursor: pointer;">🎵 開啟 Google Flow 配樂工作站</button>
+        </div>
+    </div>
+
+    <div style="background: #fff; border: 1.5px solid #fde68a; border-radius: 16px; padding: 18px; margin-bottom: 16px; text-align: left;">
+        <h3 style="margin: 0 0 8px 0; color: #b45309; font-size: 18px;">1️⃣ 圖生影片動態運鏡指令（上傳繪本插畫到 Google Flow / Grok / Kling）</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 10px;">
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #92400e; margin-bottom: 4px;">動作效果：</label>
+                <select id="c9206-motion" onchange="update9206Prompt()" style="width:100%; padding: 8px; border-radius: 8px; border: 2px solid #fbbf24; font-weight: bold; background: #fffbeb;">
+                    <option value="主角開心地眨眼微笑、輕輕揮手，衣服與頭髮隨著微風輕拂">😊 角色微笑揮手＋微風</option>
+                    <option value="主角邁開腳步向前走去，背景樹葉緩緩飄落、陽光閃爍">🚶 角色散步＋落葉飄動</option>
+                    <option value="繪本頁面如魔法般發光，花朵緩緩綻放、蝴蝶繞著主角飛舞">✨ 魔法花開＋蝴蝶飛舞</option>
+                    <option value="溫馨的營火或燭光輕輕搖曳，角色開懷大笑點頭">🔥 溫暖光影搖曳＋角色互動</option>
+                </select>
+            </div>
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #92400e; margin-bottom: 4px;">鏡頭移動：</label>
+                <select id="c9206-camera" onchange="update9206Prompt()" style="width:100%; padding: 8px; border-radius: 8px; border: 2px solid #fbbf24; font-weight: bold; background: #fffbeb;">
+                    <option value="鏡頭緩慢向前推進（Slow Push-in），營造沉浸故事感">🔍 緩慢推進（特寫聚焦）</option>
+                    <option value="鏡頭由左向右平穩平移（Slow Pan），展現繪本寬闊風景">↔️ 橫向平移（展現風景）</option>
+                    <option value="鏡頭輕柔拉遠（Slow Pull-back），呈現完整童話場景">🔭 緩慢拉遠（全景收尾）</option>
+                </select>
+            </div>
+        </div>
+        <div class="prompt-text" id="prompt-9206-video" style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 12px; font-size: 14.5px; line-height: 1.6; white-space: pre-wrap; margin-bottom: 10px;"></div>
+        <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-9206-video')" style="background: #d97706; color: #fff; border: none; padding: 11px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%;">📋 複製 繪本圖生影片指令</button>
+    </div>
+
+    <div style="background: #fff; border: 1.5px solid #fde68a; border-radius: 16px; padding: 18px; text-align: left;">
+        <h3 style="margin: 0 0 8px 0; color: #b45309; font-size: 18px;">2️⃣ 繪本說書旁白＋配音稿生成指令（貼給 Gemini）</h3>
+        <div class="prompt-text" id="prompt-9206-voice" style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 12px; font-size: 14.5px; line-height: 1.6; white-space: pre-wrap; margin-bottom: 10px;">請幫我把這張繪本插畫變成「有聲繪本旁白」：
+1. 用溫暖親切、像阿公阿嬤說床邊故事的口吻，寫一段約 40～60 字的繁體中文旁白（適合唸出來約 10～15 秒）。
+2. 標註建議的停頓點與語氣提示（例如：輕聲、微笑、驚喜）。
+3. 推薦一種適合搭配這頁的背景音樂情緒（如：溫柔鋼琴、輕快木吉他）。</div>
+        <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-9206-voice')" style="background: #ea580c; color: #fff; border: none; padding: 11px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%;">📋 複製 說書旁白生成指令</button>
+    </div>
+</div>
+  </main>
+
+  <script>
+    window.STANDALONE_VIEW_ID = "view-9206";
+  </script>
+  <script src="ai_tools_assets/shared_engine.js"></script>
+</body>
+</html>

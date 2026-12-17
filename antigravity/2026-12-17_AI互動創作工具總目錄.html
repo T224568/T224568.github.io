@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 互動創作工具總目錄（22 組獨立工具頁）</title>
+  <meta name="description" content="將班級互動照片牆內 21 組 AI 創作工具與萬用 HTML 簡報 Prompt 產生器拆解為獨立單頁，即點即用。" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: #f6f7f9;
+      color: #111827;
+      line-height: 1.6;
+    }
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 20px 18px;
+      border-bottom: 4px solid #1d4ed8;
+    }
+    .h-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .h-inner h1 { margin: 0; font-size: 1.4rem; }
+    .h-sub { font-size: 0.88rem; color: #cbd5e1; margin-top: 4px; }
+    .h-btn {
+      text-decoration: none;
+      color: #fff;
+      background: #1d4ed8;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    main { max-width: 1200px; margin: 22px auto 60px; padding: 0 16px; }
+    .toolbar {
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+    .pill.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .search {
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      min-width: 220px;
+      flex: 1;
+      max-width: 320px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+      transition: transform 0.15s, border-color 0.15s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #1d4ed8; }
+    .cat {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      margin-bottom: 6px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 1.04rem; color: #0f172a; }
+    .card p { margin: 0; font-size: 0.85rem; color: #4b5563; }
+    .go { font-size: 0.82rem; font-weight: 800; color: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="h-inner">
+      <div>
+        <h1>🧰 AI 互動創作工具總目錄（22 組獨立單頁）</h1>
+        <div class="h-sub">獨立拆分自「班級互動照片牆」，每項工具皆可單獨開啟、分享給學員或嵌入簡報</div>
+      </div>
+      <a class="h-btn" href="班級互動照片牆.html">🖼️ 回到原版照片牆 ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <div class="pills" id="pills">
+        <button class="pill active" onclick="setCat('all', this)">全部 (22)</button>
+        <button class="pill" onclick="setCat('知識效率', this)">📊 知識效率</button>
+        <button class="pill" onclick="setCat('影像創作', this)">✨ 影像創作</button>
+        <button class="pill" onclick="setCat('貼圖影音', this)">🎬 貼圖影音</button>
+        <button class="pill" onclick="setCat('繪本故事', this)">📖 繪本故事</button>
+        <button class="pill" onclick="setCat('漫畫公仔', this)">🧸 漫畫公仔</button>
+        <button class="pill" onclick="setCat('旅遊生活', this)">✈️ 旅遊生活</button>
+        <button class="pill" onclick="setCat('節慶圖卡', this)">🧧 節慶圖卡</button>
+      </div>
+      <input type="search" class="search" placeholder="搜尋工具名稱或功能..." oninput="setKw(this.value)" />
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <script>
+    const ITEMS = [{ fname: "2026-12-17_AI工具_01_9101節慶祝福圖.html", title: "🧧 9101 節慶祝福圖", desc: "歷屆精選・節慶賀卡與祝福圖指令", cat: "節慶圖卡" },{ fname: "2026-12-17_AI工具_02_9107雜誌封面人物.html", title: "📰 9107 雜誌封面人物", desc: "歷屆精選・時尚雜誌封面人物設計", cat: "影像創作" },{ fname: "2026-12-17_AI工具_03_9205我的繪本故事下.html", title: "📖 9205 我的繪本故事-下", desc: "歷屆精選・繪本分鏡與角色一致性延伸", cat: "繪本故事" },{ fname: "2026-12-17_AI工具_04_9206讓我的繪本活起來.html", title: "🎬 9206 讓我的繪本活起來", desc: "歷屆精選・繪本轉動態影片指令", cat: "繪本故事" },{ fname: "2026-12-17_AI工具_05_AI旅行四格漫畫.html", title: "🗺️ AI 旅行四格漫畫", desc: "旅遊回憶變身四格彩色漫畫抽籤機", cat: "漫畫公仔" },{ fname: "2026-12-17_AI工具_06_AI公仔系列.html", title: "🧸 AI 公仔系列", desc: "專屬 3D 盲盒公仔與故事場景指令", cat: "漫畫公仔" },{ fname: "2026-12-17_AI工具_07_AI貼圖影片指令.html", title: "🎞️ AI 貼圖影片指令", desc: "動態貼圖與短影音分鏡提示詞產生器", cat: "貼圖影音" },{ fname: "2026-12-17_AI工具_08_AI專業相片修圖大師.html", title: "✨ AI 專業相片修圖大師", desc: "老照片修復、去背換景、人像精修指令", cat: "影像創作" },{ fname: "2026-12-17_AI工具_09_9104藝術風格實驗.html", title: "🎨 9104 藝術風格實驗", desc: "歷屆精選・水彩/油畫/浮世繪風格實驗", cat: "影像創作" },{ fname: "2026-12-17_AI工具_10_AI商業廣告.html", title: "📣 AI 商業廣告", desc: "歷屆精選・產品海報與商業廣告視覺指令", cat: "影像創作" },{ fname: "2026-12-17_AI工具_11_9201讓照片說故事.html", title: "📷 9201 讓照片說故事", desc: "歷屆精選・老照片與生活照延伸故事", cat: "繪本故事" },{ fname: "2026-12-17_AI工具_12_AI萌寵變身.html", title: "🐾 AI 萌寵變身", desc: "歷屆精選・毛小孩跨風格變身抽籤機", cat: "漫畫公仔" },{ fname: "2026-12-17_AI工具_13_AI旅行規劃師5大單元.html", title: "✈️ AI 旅行規劃師（5大實作單元）", desc: "行程規劃、美食地圖、預算與旅遊攻略", cat: "旅遊生活" },{ fname: "2026-12-17_AI工具_14_AI繪本故事創作器.html", title: "📚 AI 繪本故事創作器", desc: "8 步驟精靈：主角、畫風、衝突到完整繪本", cat: "繪本故事" },{ fname: "2026-12-17_AI工具_15_AI專屬LINE貼圖製作大師.html", title: "🎨 AI 專屬 LINE 貼圖製作大師", desc: "3 大風格・拍貼去背與上架規格", cat: "貼圖影音" },{ fname: "2026-12-17_AI工具_16_24小時世界新聞精準指令產生器.html", title: "📰 24小時世界新聞精準指令產生器", desc: "NewsOps 懶人直達・即時新聞與數據摘要", cat: "知識效率" },{ fname: "2026-12-17_AI工具_17_19組視覺學習神級代碼.html", title: "📊 19 組視覺學習神級代碼", desc: "50+ 主題 × 19 種視覺圖表拆解器", cat: "知識效率" },{ fname: "2026-12-17_AI工具_18_Gemini影像創意旗艦館.html", title: "✨ Gemini 影像創意旗艦館", desc: "20款爆款手冊・Nano Banana 18大實測・風格庫", cat: "影像創作" },{ fname: "2026-12-17_AI工具_19_Google_Flow_AI影片教學.html", title: "🎬 Google Flow 第一次做 AI 影片", desc: "Veo 3.1 基礎教學與電影運鏡提示詞實戰", cat: "貼圖影音" },{ fname: "2026-12-17_AI工具_20_Google_Flow_Music音樂工作站.html", title: "🎵 Google Flow Music 音樂工作站", desc: "Lyria 3 作曲・AI 製作人微調・分軌與片頭配樂", cat: "貼圖影音" },{ fname: "2026-12-17_AI工具_21_Google_Gemini專屬技能庫75款.html", title: "⚡ Google Gemini 專屬技能庫（75款）", desc: "Custom Skills & Gems 實戰指令・一鍵複製直達", cat: "知識效率" },{ fname: "2026-12-17_萬用HTML簡報Prompt產生器.html", title: "⚡ 萬用 HTML 簡報 Prompt 產生器", desc: "12 組範例 ＋ 14 份雲端模擬 CSV／DOCX 附檔 ＋ 免上傳直測", cat: "知識效率" }];
+    let curCat = "all";
+    let curKw = "";
+
+    function setCat(c, btn) {
+      curCat = c;
+      document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+    function setKw(v) { curKw = v.trim().toLowerCase(); render(); }
+
+    function render() {
+      const list = ITEMS.filter(x =>
+        (curCat === "all" || x.cat === curCat) &&
+        (!curKw || (x.title + x.desc + x.cat).toLowerCase().includes(curKw))
+      );
+      document.getElementById("grid").innerHTML = list.map(x => `
+        <a class="card" href="${encodeURI(x.fname)}">
+          <div>
+            <span class="cat">${x.cat}</span>
+            <h3>${x.title}</h3>
+            <p>${x.desc}</p>
+          </div>
+          <div class="go">開啟獨立工具頁 ➔</div>
+        </a>
+      `).join("");
+    }
+    render();
+  </script>
+</body>
+</html>

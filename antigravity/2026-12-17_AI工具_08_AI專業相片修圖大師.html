@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✨ AI 專業相片修圖大師｜AI 互動創作工具</title>
+  <meta name="description" content="老照片修復、去背換景、人像精修指令" />
+  <link rel="stylesheet" href="ai_tools_assets/shared_styles.css" />
+</head>
+<body>
+  <header class="standalone-topbar">
+    <div class="standalone-topbar-inner">
+      <div>
+        <h1 class="standalone-title">✨ AI 專業相片修圖大師</h1>
+        <div class="standalone-sub">老照片修復、去背換景、人像精修指令</div>
+      </div>
+      <nav class="standalone-nav">
+        <a href="2026-12-17_AI互動創作工具總目錄.html" class="primary-pill">⬅ 工具總目錄</a>
+        <a href="2026-12-17_萬用HTML簡報Prompt產生器.html">⚡ HTML 簡報產生器</a>
+        <a href="班級互動照片牆.html">🖼️ 原版照片牆</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="standalone-wrap">
+    <div id="view-photo-retouch" class="view-section active-view container travel-shell" style="max-width: 960px;">
+    <button class="back-btn" onclick="switchView('view-upload')">回首頁</button>
+    <div style="clear: both;"></div>
+
+    <!-- 🌟 旗艦館四合一 Tab 導覽列 -->
+    <div class="flagship-image-subnav" style="display:flex; gap:8px; justify-content:center; margin-top:15px; margin-bottom:18px; flex-wrap:wrap; background:#f1f5f9; padding:8px; border-radius:16px;">
+        <button type="button" onclick="switchView('view-gemini-prompts')" style="flex:1; min-width:130px; padding:11px 12px; font-size:14px; font-weight:900; border-radius:12px; border:none; background:#ffffff; color:#475569; cursor:pointer; box-shadow:none; transition:all 0.15s;">
+            🔥 20款爆款影像指令
+        </button>
+        <button type="button" onclick="switchView('view-nano-banana')" style="flex:1; min-width:130px; padding:11px 12px; font-size:14px; font-weight:900; border-radius:12px; border:none; background:#ffffff; color:#475569; cursor:pointer; box-shadow:none; transition:all 0.15s;">
+            🍌 Nano Banana 18大實測
+        </button>
+        <button type="button" onclick="switchView('view-styles')" style="flex:1; min-width:130px; padding:11px 12px; font-size:14px; font-weight:900; border-radius:12px; border:none; background:#ffffff; color:#475569; cursor:pointer; box-shadow:none; transition:all 0.15s;">
+            🎨 經典熱門畫風庫
+        </button>
+        <button type="button" onclick="switchView('view-photo-retouch')" style="flex:1; min-width:130px; padding:11px 12px; font-size:14px; font-weight:900; border-radius:12px; border:none; background:#9c27b0; color:#ffffff; cursor:pointer; box-shadow:0 3px 8px rgba(156,39,176,0.3); transition:all 0.15s;">
+            🛠️ 照片編輯修復神技
+        </button>
+    </div>
+    
+    <div class="retouch-hero-card" style="background: linear-gradient(135deg, #1f1035 0%, #4a148c 50%, #9c27b0 100%); border-radius: 18px; padding: 22px 18px; color: #fff; text-align: center; margin-top: 5px; box-shadow: 0 10px 25px rgba(74, 20, 140, 0.35);">
+        <h2 style="margin: 0 0 6px 0; font-size: 26px; font-weight: 900; letter-spacing: 1px;">🛠️ AI 照片編輯修復大師</h2>
+        <p style="margin: 0; font-size: 14.5px; opacity: 0.95; line-height: 1.5;">老照片畫質修復(2K/4K超解析度)・臉部曝光與自然膚色・直轉橫/橫換直・換背景(第二張)・去雜物閒人・去水印・黑白彩色互轉</p>
+    </div>
+
+    <!-- 💡 AI 修圖心法叮嚀 -->
+    <div style="background: #fff8e1; border-left: 5px solid #ffb300; padding: 12px 16px; border-radius: 10px; margin: 15px 0; font-size: 13.5px; color: #6d4c41; line-height: 1.6; box-shadow: 0 2px 6px rgba(0,0,0,0.06);">
+        <strong>💡 AI 修圖 3 步驟必勝法：</strong><br>
+        1. 點擊下方 <b>「開啟 Gemini」</b> 或 <b>「開啟 ChatGPT」</b>，點 <b>➕ 附圖上傳</b> 您的原始照片。<br>
+        2. 在本頁選擇修圖情境（可隨機抽籤或自訂內容），點 <b>「📋 複製修圖指令」</b>。<br>
+        3. 貼到對話框直接送出！指令已加入「鎖定五官身分、寫實皮膚紋理、拒絕 AI 假磨皮」等專業約束。
+    </div>
+
+    <!-- 輪盤與模式選擇 -->
+    <div style="background: #ffffff; border-radius: 16px; padding: 18px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin-bottom: 18px; border: 1px solid #f0e6f6;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+            <div style="font-weight: 900; font-size: 17px; color: #4a148c; display: flex; align-items: center; gap: 6px;">
+                <span>🎯 選擇修圖功能模式</span>
+            </div>
+            <button onclick="randomizeRetouch()" style="background: linear-gradient(135deg, #e91e63, #9c27b0); color: white; border: none; border-radius: 20px; padding: 7px 18px; font-size: 14px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 8px rgba(156,39,176,0.3); transition: transform 0.1s;">
+                🎲 懶人隨機抽籤
+            </button>
+        </div>
+
+        <!-- 4 大分類 Tab -->
+        <div id="retouch-tabs" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 14px;">
+            <button class="retouch-tab active" onclick="switchRetouchCategory('fix', this)">🛠️ 畫質與修復</button>
+            <button class="retouch-tab" onclick="switchRetouchCategory('crop_ratio', this)">📐 構圖比例轉換</button>
+            <button class="retouch-tab" onclick="switchRetouchCategory('scene', this)">🌍 換背景/穿搭</button>
+            <button class="retouch-tab" onclick="switchRetouchCategory('portrait', this)">🌟 攝影人像風格</button>
+            <button class="retouch-tab" onclick="switchRetouchCategory('lock', this)">🛡️ 防翻車鎖臉</button>
+        </div>
+
+        <!-- 模式下拉選擇 -->
+        <div style="margin-bottom: 10px;">
+            <label style="display: block; font-size: 13px; font-weight: bold; color: #555; margin-bottom: 5px;">選擇情境項目：</label>
+            <select id="retouch-item-select" onchange="onRetouchItemChange(this.value)" style="width: 100%; padding: 10px 12px; font-size: 15px; font-weight: bold; color: #333; border: 2px solid #ab47bc; border-radius: 10px; background: #faf5fc; outline: none;"></select>
+        </div>
+
+        <!-- 模式描述與來源 -->
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;">
+            <div id="retouch-item-desc" style="font-size: 13px; color: #666; line-height: 1.4; background: #fdf7ff; padding: 8px 12px; border-radius: 8px; border-left: 3px solid #ab47bc; flex: 1;"></div>
+            <span id="retouch-source-badge" style="font-size: 11px; background: #ede7f6; color: #512da8; padding: 4px 10px; border-radius: 12px; font-weight: bold; white-space: nowrap;"></span>
+        </div>
+
+        <!-- ✏️ 自由自訂微調輸入框（動態顯示/隱藏） -->
+        <div id="retouch-custom-section" style="margin-bottom: 16px; display: none; background: #fff5f8; padding: 12px; border-radius: 10px; border: 1px dashed #f06292;">
+            <label id="retouch-custom-label" style="display: block; font-size: 13.5px; font-weight: bold; color: #c2185b; margin-bottom: 6px;">✏️ 自訂修改內容：</label>
+            <input type="text" id="retouch-custom-input" oninput="onRetouchCustomInput(this.value)" placeholder="" style="width: 100%; box-sizing: border-box; padding: 10px 12px; font-size: 15px; border: 2px solid #ec407a; border-radius: 8px; outline: none; background: #ffffff;">
+            <div style="font-size: 12px; color: #888; margin-top: 5px;">💡 輸入或修改自訂文字，下方提示詞將即時自動連動更新！</div>
+        </div>
+
+        <!-- 完整指令卡片 -->
+        <div style="margin-top: 14px;">
+            <label style="display: block; font-size: 14px; font-weight: bold; color: #333; margin-bottom: 6px;">📜 完整修圖提示詞 (點擊下方按鈕一鍵複製)：</label>
+            <textarea id="retouch-prompt-output" rows="6" style="width: 100%; box-sizing: border-box; padding: 12px; font-size: 14.5px; line-height: 1.6; color: #222; border: 2px solid #7e57c2; border-radius: 12px; background: #fbf9fe; resize: vertical; outline: none; font-family: inherit;"></textarea>
+        </div>
+
+        <!-- 動作按鈕 -->
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 14px;">
+            <button id="retouch-copy-btn" onclick="copyRetouchPrompt()" style="background: linear-gradient(135deg, #e91e63, #9c27b0); color: white; border: none; border-radius: 12px; padding: 13px; font-size: 17px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 12px rgba(233,30,99,0.3); transition: transform 0.1s;">
+                📋 複製修圖指令
+            </button>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <button onclick="window.open('https://gemini.google.com/app', '_blank')" style="background: linear-gradient(135deg, #1a73e8, #4285f4); color: white; border: none; border-radius: 10px; padding: 11px; font-size: 15px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 3px 8px rgba(26,115,232,0.25);">
+                    ✨ 開啟 Gemini
+                </button>
+                <button onclick="window.open('https://chatgpt.com/', '_blank')" style="background: linear-gradient(135deg, #10a37f, #0d8a6a); color: white; border: none; border-radius: 10px; padding: 11px; font-size: 15px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 3px 8px rgba(16,163,127,0.25);">
+                    🤖 開啟 ChatGPT
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4 大 IG 原文素材出處卡片 -->
+    <div style="background: #fdfbff; border-radius: 16px; padding: 16px; border: 1px solid #ebdcf5; margin-bottom: 20px;">
+        <h4 style="margin: 0 0 10px 0; color: #4a148c; font-size: 15px;">📚 本功能整合之 4 大 IG 熱門修圖教學源：</h4>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; font-size: 12.5px;">
+            <div style="background: white; padding: 10px; border-radius: 8px; border: 1px solid #e0d0f0;">
+                <b style="color: #c2185b;">📌 貼文 1 (ChatGPT 10大指令)</b><br>
+                別再叫ChatGPT幫我修圖，改用這10個專業指令（人像、背景、畫質、換裝）。
+            </div>
+            <div style="background: white; padding: 10px; border-radius: 8px; border: 1px solid #e0d0f0;">
+                <b style="color: #7b1fa2;">📌 貼文 2 (ChatGPT 提示詞)</b><br>
+                別再只會說「幫我修圖」，10個提示詞讓照片直接變專業攝影作品。
+            </div>
+            <div style="background: white; padding: 10px; border-radius: 8px; border: 1px solid #e0d0f0;">
+                <b style="color: #1565c0;">📌 貼文 3 (ChatGPT 5大防翻車)</b><br>
+                修圖總是把臉改掉？/identitylock、/cleanup、/poseonly 鎖臉技巧。
+            </div>
+            <div style="background: white; padding: 10px; border-radius: 8px; border: 1px solid #e0d0f0;">
+                <b style="color: #2e7d32;">📌 貼文 4 (GEMINI 攝影師 6組)</b><br>
+                像專業攝影師一樣！專業單眼、電影形象、高端IG照、老照片修復。
+            </div>
+        </div>
+    </div>
+</div>
+  </main>
+
+  <script>
+    window.STANDALONE_VIEW_ID = "view-photo-retouch";
+  </script>
+  <script src="ai_tools_assets/shared_engine.js"></script>
+</body>
+</html>

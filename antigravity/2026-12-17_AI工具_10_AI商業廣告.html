@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📣 AI 商業廣告｜AI 互動創作工具</title>
+  <meta name="description" content="歷屆精選・產品海報與商業廣告視覺指令" />
+  <link rel="stylesheet" href="ai_tools_assets/shared_styles.css" />
+</head>
+<body>
+  <header class="standalone-topbar">
+    <div class="standalone-topbar-inner">
+      <div>
+        <h1 class="standalone-title">📣 AI 商業廣告</h1>
+        <div class="standalone-sub">歷屆精選・產品海報與商業廣告視覺指令</div>
+      </div>
+      <nav class="standalone-nav">
+        <a href="2026-12-17_AI互動創作工具總目錄.html" class="primary-pill">⬅ 工具總目錄</a>
+        <a href="2026-12-17_萬用HTML簡報Prompt產生器.html">⚡ HTML 簡報產生器</a>
+        <a href="班級互動照片牆.html">🖼️ 原版照片牆</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="standalone-wrap">
+    <div id="view-9106" class="view-section active-view container">
+    <button class="back-btn" onclick="switchView('view-upload')">回首頁</button>
+    <h2 style="margin-top:30px; color:#e91e63;">📺 AI 商業廣告抽籤機</h2>
+    
+    <div class="slot-machine" style="border-color: #e91e63;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+            <div style="color: gold; font-size: 18px; font-weight: bold; min-width: 65px; text-align: left;">🏢 行業</div>
+            <div class="slot-reel" id="slot-9106-1" style="margin: 0; flex: 1;">❓ 準備抽籤</div>
+            <select class="slot-select-dropdown" id="sel-9106-1" onchange="onManualSelectSlot('9106', 1, this.value)" style="border-color:#f06292;"></select>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+            <div style="color: gold; font-size: 18px; font-weight: bold; min-width: 65px; text-align: left;">📦 產品</div>
+            <div class="slot-reel" id="slot-9106-2" style="margin: 0; flex: 1;">❓ 準備抽籤</div>
+            <select class="slot-select-dropdown" id="sel-9106-2" onchange="onManualSelectSlot('9106', 2, this.value)" style="border-color:#f06292;"></select>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+            <div style="color: gold; font-size: 18px; font-weight: bold; min-width: 65px; text-align: left;">👤 人物</div>
+            <div class="slot-reel" id="slot-9106-3" style="margin: 0; flex: 1;">❓ 準備抽籤</div>
+            <select class="slot-select-dropdown" id="sel-9106-3" onchange="onManualSelectSlot('9106', 3, this.value)" style="border-color:#f06292;"></select>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 15px;">
+            <div style="color: gold; font-size: 18px; font-weight: bold; min-width: 65px; text-align: left;">🎨 風格</div>
+            <div class="slot-reel" id="slot-9106-4" style="margin: 0; flex: 1;">❓ 準備抽籤</div>
+            <select class="slot-select-dropdown" id="sel-9106-4" onchange="onManualSelectSlot('9106', 4, this.value)" style="border-color:#f06292;"></select>
+        </div>
+        <button onclick="spinSlot9106()" style="background:#e91e63; width:100%; font-size:22px; padding:15px; margin-top:5px; border-radius:10px;">點我開始抽籤</button>
+    </div>
+
+    <!-- 動態紅字指令區 -->
+    <div class="story-generator-container instruction-block" style="margin-top: 15px; border-color: #e91e63;">
+        <h3 style="color:#e91e63; margin-top:0; font-size: 18px; border: none;">💡 複製專屬指令：</h3>
+        <div class="prompt-text" id="prompt-9106" style="line-height: 1.8; font-size: 16px;">這是一個 <span id="p9106-industry" style="color:#ff5722; font-weight:bold;">{行業}</span> 的廣告，主要產品是 <span id="p9106-product" style="color:#ff5722; font-weight:bold;">{產品}</span>。畫面中有一位 <span id="p9106-person" style="color:#ff5722; font-weight:bold;">{人物}</span> 正在使用它，請用 <span id="p9106-style" style="color:#ff5722; font-weight:bold;">{風格}</span> 的設計。</div>
+        <button class="copy-btn" style="background:#e91e63; width:100%; padding:12px; font-size:16px; margin-top:5px;" data-clipboard-target="#prompt-9106">點我複製公版指令</button>
+    </div>
+
+    <div style="background:#fce4ec; padding:15px; border-radius:10px; text-align:left; border: 2px solid #e91e63; margin-top:20px;">
+        <h3 style="margin-top:0; color:#880e4f;">📥 專屬上傳區：AI 廣告作品</h3>
+        <input type="text" id="adStudentName" placeholder="輸入姓名 (系統會自動記憶)">
+        <input type="file" id="adPhotoInput" accept="image/*">
+        <button id="adSubmitBtn" style="background:#e91e63; color:white; border:none; cursor:pointer; font-weight:bold; transition:background 0.3s; margin:10px 0; padding:10px; font-size:16px; border-radius:5px; width:100%;" onclick="uploadPhoto(true, 'adStudentName', 'adPhotoInput', 'adSubmitBtn')">確認上傳廣告作品</button>
+    </div>
+</div>
+  </main>
+
+  <script>
+    window.STANDALONE_VIEW_ID = "view-9106";
+  </script>
+  <script src="ai_tools_assets/shared_engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎞️ AI 貼圖影片指令｜AI 互動創作工具</title>
+  <meta name="description" content="動態貼圖與短影音分鏡提示詞產生器" />
+  <link rel="stylesheet" href="ai_tools_assets/shared_styles.css" />
+</head>
+<body>
+  <header class="standalone-topbar">
+    <div class="standalone-topbar-inner">
+      <div>
+        <h1 class="standalone-title">🎞️ AI 貼圖影片指令</h1>
+        <div class="standalone-sub">動態貼圖與短影音分鏡提示詞產生器</div>
+      </div>
+      <nav class="standalone-nav">
+        <a href="2026-12-17_AI互動創作工具總目錄.html" class="primary-pill">⬅ 工具總目錄</a>
+        <a href="2026-12-17_萬用HTML簡報Prompt產生器.html">⚡ HTML 簡報產生器</a>
+        <a href="班級互動照片牆.html">🖼️ 原版照片牆</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="standalone-wrap">
+    <div id="view-sticker-video" class="view-section active-view container travel-shell">
+    <button class="back-btn" onclick="switchView('view-upload')">回首頁</button>
+    <div style="clear:both;"></div>
+
+    <div class="sticker-video-hero">
+        <h2>AI 四格貼圖魔法抽籤機</h2>
+        <p>上傳一張四格貼圖，讓四個角色真的動起來、互動起來。</p>
+    </div>
+
+    <div class="sticker-video-box">
+        <div class="sticker-video-results">
+            <div class="sticker-video-card">
+                <div class="sticker-video-card-label">第一籤｜四格互動動作</div>
+                <div class="sticker-video-card-value" id="sticker-action-result">尚未抽籤</div>
+                <select class="slot-select-dropdown" id="sel-sticker-action" onchange="onManualSelectSticker('action', this.value)" style="width:100%; max-width:none; border-color:#e65100; margin-bottom:5px !important; font-size:12px;"></select>
+                <button class="sticker-video-reroll" type="button" onclick="rerollStickerVideo('action')">🎲 隨機重抽</button>
+            </div>
+
+            <div class="sticker-video-card">
+                <div class="sticker-video-card-label">第二籤｜影片背景場景</div>
+                <div class="sticker-video-card-value" id="sticker-scene-result">尚未抽籤</div>
+                <select class="slot-select-dropdown" id="sel-sticker-scene" onchange="onManualSelectSticker('scene', this.value)" style="width:100%; max-width:none; border-color:#e65100; margin-bottom:5px !important; font-size:12px;"></select>
+                <button class="sticker-video-reroll" type="button" onclick="rerollStickerVideo('scene')">🎲 隨機重抽</button>
+            </div>
+
+            <div class="sticker-video-card">
+                <div class="sticker-video-card-label">第三籤｜音樂與氣氛</div>
+                <div class="sticker-video-card-value" id="sticker-mood-result">尚未抽籤</div>
+                <select class="slot-select-dropdown" id="sel-sticker-mood" onchange="onManualSelectSticker('mood', this.value)" style="width:100%; max-width:none; border-color:#e65100; margin-bottom:5px !important; font-size:12px;"></select>
+                <button class="sticker-video-reroll" type="button" onclick="rerollStickerVideo('mood')">🎲 隨機重抽</button>
+            </div>
+        </div>
+
+        <button id="sticker-video-main-btn" class="sticker-video-main" type="button" onclick="spinStickerVideoAll()">一次抽三張籤</button>
+    </div>
+
+    <div class="sticker-video-prompt">
+        <h3>你的影片指令</h3>
+        <div class="sticker-video-flow">抽三張籤 → 複製指令 → 上傳四格貼圖 → 貼上 → 生成影片</div>
+
+        <details>
+            <summary>查看完整影片指令</summary>
+            <pre id="sticker-video-prompt-preview">請先完成三張抽籤。</pre>
+        </details>
+
+        <button id="sticker-video-copy-btn" class="sticker-video-copy" type="button" onclick="copyStickerVideoPrompt()" disabled>複製影片指令</button>
+        <div id="sticker-video-copy-status" class="sticker-video-status"></div>
+    </div>
+</div>
+  </main>
+
+  <script>
+    window.STANDALONE_VIEW_ID = "view-sticker-video";
+  </script>
+  <script src="ai_tools_assets/shared_engine.js"></script>
+</body>
+</html>
