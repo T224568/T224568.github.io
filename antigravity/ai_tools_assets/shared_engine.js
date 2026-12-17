@@ -1,5 +1,4 @@
 
-// Firebase 輕量防呆（獨立工具頁不強制連線照片牆資料庫）
 if (typeof window.firebase === "undefined") {
   window.firebase = {
     apps: [],
@@ -10278,14 +10277,14 @@ window.addEventListener('pageshow', (event) => {
 
 
 
-// === 獨立工具頁安全橋接器 ===
+// === 獨立工具頁安全橋接器 + 圖1統一行動列 + 清除上傳/觀摩區 ===
 (function() {
   const INDEX_PAGE = "2026-12-17_AI互動創作工具總目錄.html";
   const RETOUCH_PAGE = "2026-12-17_AI工具_08_AI專業相片修圖大師.html";
 
   const _origSwitchView = typeof switchView === "function" ? switchView : null;
   window.switchView = function(viewId) {
-    if (viewId === "view-upload") {
+    if (viewId === "view-upload" || viewId === "view-wall" || viewId === "view-history") {
       window.location.href = INDEX_PAGE;
       return;
     }
@@ -10299,6 +10298,117 @@ window.addEventListener('pageshow', (event) => {
   window.openExternalView = function(viewId) {
     window.switchView(viewId);
   };
+
+  function showUaToast(msg) {
+    let t = document.getElementById("ua-toast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "ua-toast";
+      t.className = "ua-toast";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.opacity = "1";
+    clearTimeout(window.__uaTimer);
+    window.__uaTimer = setTimeout(() => { t.style.opacity = "0"; }, 2200);
+  }
+
+  // 智慧擷取目前頁面可見之 Prompt / 指令文字
+  window.getActivePagePromptText = function() {
+    const scope = document.querySelector(".view-section.active-view") || document.querySelector(".standalone-wrap") || document.body;
+    const isVisible = (el) => el && el.offsetParent !== null && getComputedStyle(el).display !== "none";
+
+    // 1. 優先尋找可見的 textarea（排除姓名/心得輸入）
+    const textareas = Array.from(scope.querySelectorAll("textarea")).filter(isVisible);
+    for (const ta of textareas) {
+      const val = (ta.value || "").trim();
+      if (val.length >= 12) return val;
+    }
+    // 2. 尋找 prompt 顯示容器
+    const selectors = [
+      "pre", ".prompt-text", ".book-generated-prompt",
+      '[id*="prompt" i]', '[id*="Prompt"]', '[id*="output" i]', '[id*="result" i]'
+    ];
+    for (const sel of selectors) {
+      const els = Array.from(scope.querySelectorAll(sel)).filter(isVisible);
+      for (const el of els) {
+        const txt = (el.value !== undefined ? el.value : el.innerText || "").trim();
+        if (txt.length >= 15 && !txt.includes("複製 Prompt")) return txt;
+      }
+    }
+    // 3. 退而求其次：若為無 textarea 的抽籤機/文字塊，擷取主要結果文字
+    const fallback = (scope.innerText || "").trim();
+    return fallback.slice(0, 3000);
+  };
+
+  window.uaCopyPrompt = function() {
+    const txt = window.getActivePagePromptText();
+    if (!txt) {
+      showUaToast("⚠️ 目前尚未產生指令內容");
+      return;
+    }
+    navigator.clipboard.writeText(txt).then(() => {
+      showUaToast("📋 已複製 Prompt 到剪貼簿！");
+    }).catch(() => {
+      showUaToast("⚠️ 複製失敗，請手動選取");
+    });
+  };
+
+  window.uaDownloadTxt = function() {
+    const txt = window.getActivePagePromptText();
+    if (!txt) {
+      showUaToast("⚠️ 目前沒有可下載的內容");
+      return;
+    }
+    const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    const title = (document.querySelector(".standalone-title")?.textContent || "AI_Prompt").replace(/[\\/:*?"<>|\s]+/g, "_");
+    a.download = `${title}_Prompt.txt`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showUaToast("💾 已下載 .txt 檔案");
+  };
+
+  window.uaResetPage = function() {
+    window.location.reload();
+  };
+
+  // 移除所有圖片上傳／觀摩／照片牆相關 DOM
+  function stripUploadAndGalleryUI() {
+    const root = document.querySelector(".standalone-wrap") || document.body;
+
+    // 1. 移除所有呼叫 uploadPhoto 的按鈕所屬的上傳外框卡片
+    root.querySelectorAll('button[onclick*="uploadPhoto"], input[type="file"]').forEach(el => {
+      const box = el.closest("div");
+      if (box && !box.classList.contains("view-section") && !box.classList.contains("standalone-wrap")) {
+        // 若外層是更完整的上傳專屬卡片（含 h3 專屬上傳區），一併移除
+        const outer = box.parentElement;
+        if (outer && outer.tagName === "DIV" && !outer.classList.contains("view-section") && !outer.classList.contains("standalone-wrap") && /專屬上傳區|上傳/.test(outer.innerText || "")) {
+          outer.remove();
+        } else {
+          box.remove();
+        }
+      }
+    });
+
+    // 2. 移除「前往上傳作品／班級照片牆／觀看照片牆」按鈕與提示
+    root.querySelectorAll("button, a, p, div, h3").forEach(el => {
+      if (el.classList.contains("view-section") || el.classList.contains("standalone-wrap") || el.classList.contains("universal-action-card")) return;
+      const txt = (el.innerText || "").trim();
+      const onclick = el.getAttribute("onclick") || "";
+      if (
+        /view-wall|view-upload|view-history|pasteFromClipboard/.test(onclick) ||
+        /^📥\s*專屬上傳區|^📷\s*前往上傳作品|^🍌\s*專屬上傳區|^📸\s*專屬上傳區|^完成後\s*→\s*回來上傳作品/.test(txt)
+      ) {
+        if (el.tagName === "H3" && el.parentElement && !el.parentElement.classList.contains("view-section")) {
+          el.parentElement.remove();
+        } else {
+          el.remove();
+        }
+      }
+    });
+  }
 
   document.addEventListener("DOMContentLoaded", function() {
     if (!window.STANDALONE_VIEW_ID) return;
@@ -10314,5 +10424,6 @@ window.addEventListener('pageshow', (event) => {
     } catch (e) {
       console.warn("Init view warning:", e);
     }
+    stripUploadAndGalleryUI();
   });
 })();

@@ -1248,7 +1248,7 @@ button:disabled { background: #ccc; cursor: not-allowed; }
 
 
 
-/* === 獨立工具頁頂部導覽列（比照 2026-12-17_萬用HTML簡報Prompt產生器.html） === */
+/* === 獨立工具頁頂部導覽列 & 底部統一操作卡 === */
 body {
   background: #f6f7f9 !important;
   padding: 0 !important;
@@ -1292,28 +1292,107 @@ body {
 }
 .standalone-nav a {
   text-decoration: none;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  padding: 6px 12px;
+  padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.28);
-  background: rgba(255,255,255,0.1);
-  color: #f8fafc;
+  border: 1px solid #60a5fa;
+  background: #1d4ed8;
+  color: #ffffff;
 }
 .standalone-nav a:hover {
-  background: #1d4ed8;
-  border-color: #60a5fa;
-}
-.standalone-nav a.primary-pill {
-  background: #1d4ed8;
-  border-color: #60a5fa;
+  background: #1e40af;
 }
 .standalone-wrap {
   max-width: 1040px;
   margin: 18px auto 48px;
   padding: 0 12px;
 }
-/* 隱藏原 SPA 的回首頁按鈕，改用頂部導覽列 */
 .standalone-wrap .back-btn {
   display: none !important;
+}
+
+/* 圖 1 統一行動列卡片 */
+.universal-action-card {
+  max-width: 960px;
+  margin: 20px auto 0;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  text-align: left;
+}
+.ua-row-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed #d1d5db;
+}
+.ua-btn {
+  width: auto !important;
+  margin: 0 !important;
+  font-family: inherit;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  padding: 9px 16px !important;
+  border-radius: 10px !important;
+  border: 1.5px solid #d1d5db !important;
+  background: #ffffff !important;
+  color: #111827 !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+.ua-btn-primary {
+  background: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+  color: #ffffff !important;
+}
+.ua-btn-primary:hover { background: #1e40af !important; }
+.ua-btn-teal {
+  background: #0f766e !important;
+  border-color: #0f766e !important;
+  color: #ffffff !important;
+}
+.ua-btn-teal:hover { background: #115e59 !important; }
+.ua-row-ai {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+@media (max-width: 560px) {
+  .ua-row-ai { grid-template-columns: 1fr; }
+}
+.ua-ai-btn {
+  width: 100% !important;
+  justify-content: center;
+  border: none !important;
+  color: #ffffff !important;
+  padding: 10px 10px !important;
+}
+.ua-claude { background: linear-gradient(135deg, #d97706, #b45309) !important; }
+.ua-gemini { background: linear-gradient(135deg, #1a73e8, #4285f4) !important; }
+.ua-chatgpt { background: linear-gradient(135deg, #10a37f, #0d8a6a) !important; }
+
+.ua-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0f172a;
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 9999;
 }
