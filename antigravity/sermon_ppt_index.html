@@ -7066,8 +7066,17 @@
 
             try {
                 const accountId = 'd2a61c50138d359f094a04fdc896ac71';
-                const accessKeyId = '97811d887ca675a09e309d192a262e23';
-                const secretAccessKey = 'a776d70b4f50803c7f8e7ac209a1b5ca88be96d0e7215fffe26880e6691d10f7';
+                let accessKeyId = localStorage.getItem('r2_access_key_id') || '';
+                let secretAccessKey = localStorage.getItem('r2_secret_access_key') || '';
+                if (!accessKeyId || !secretAccessKey) {
+                    accessKeyId = (prompt('請輸入 Cloudflare R2 Access Key ID（僅存於本機瀏覽器）：', accessKeyId) || '').trim();
+                    secretAccessKey = (prompt('請輸入 Cloudflare R2 Secret Access Key（僅存於本機瀏覽器）：') || '').trim();
+                    if (!accessKeyId || !secretAccessKey) {
+                        throw new Error('已取消上傳：尚未設定 R2 金鑰');
+                    }
+                    localStorage.setItem('r2_access_key_id', accessKeyId);
+                    localStorage.setItem('r2_secret_access_key', secretAccessKey);
+                }
                 const bucket = 'obs-media';
                 const endpointHost = `${accountId}.r2.cloudflarestorage.com`;
                 const targetKey = cfg.name;
