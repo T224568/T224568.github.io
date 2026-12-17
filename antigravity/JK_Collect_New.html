@@ -70,6 +70,8 @@ textarea{min-height:160px}
 .bm{display:inline-block;padding:8px 16px;background:var(--tile);border:1px dashed var(--acc);border-radius:8px;font-size:.9rem}
 @media (max-width:600px){body{padding:12px 12px 64px}.links{grid-template-columns:repeat(2,1fr)}.sp{display:none}}
 </style>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -77,6 +79,7 @@ textarea{min-height:160px}
   <h1>JK 新蒐集網頁<small>跨裝置同步連結牆・參考 JK_Collect_link_P</small></h1>
   <button class="sync" id="sync" title="點擊重新同步"><span class="dot"></span><span id="syncTxt">載入中…</span></button>
   <span class="sp"></span>
+  <button class="btn" id="bAuth" title="登入 Google 以啟用雲端寫入">🔒 登入 Google</button>
   <a class="btn" href="https://www.jktai123.com/youtube/JK_Collect_link_P.html" target="_blank" rel="noopener">原版 JK_Collect</a>
   <a class="btn" href="https://fun.jktai123.com/all_html.html" target="_blank" rel="noopener">all_html</a>
 </header>
@@ -129,6 +132,16 @@ textarea{min-height:160px}
 
 <script>
 (function(){
+const FIREBASE_CFG={
+  apiKey:"AIzaSyDjOXHZeuUYiBRHaQfuKFWhVm9_EobXrgs",
+  authDomain:"jktai-teacher2.firebaseapp.com",
+  projectId:"jktai-teacher2",
+  storageBucket:"jktai-teacher2.firebasestorage.app",
+  messagingSenderId:"788202475323",
+  appId:"1:788202475323:web:1e9497d5e4dc944c4c311e"
+};
+const ADMIN_EMAILS=['jktai123@gmail.com'];
+if(typeof firebase!=='undefined'&&!firebase.apps.length){firebase.initializeApp(FIREBASE_CFG);}
 const FS='https://firestore.googleapis.com/v1/projects/jktai-teacher2/databases/(default)/documents';
 const COL='jk_collect_new_links', LS='jk_collect_new_links_v1', LSV='jk_collect_new_prefs';
 const $=s=>document.querySelector(s);
@@ -154,9 +167,47 @@ function toFs(it){return{fields:{title:{stringValue:it.title},url:{stringValue:i
 function fromFs(d){const f=d.fields||{},g=k=>f[k]&&(f[k].stringValue!=null?f[k].stringValue:f[k].booleanValue);return{id:d.name.split('/').pop(),title:g('title')||'',url:g('url')||'',category:g('category')||'其他',comm:g('comm')||'',pinned:!!g('pinned'),created_at:g('created_at')||''}}
 const cache=()=>localStorage.setItem(LS,JSON.stringify(items));
 function setSync(ok,msg){online=ok;const s=$('#sync');s.className='sync '+(ok?'ok':'off');$('#syncTxt').textContent=msg}
-async function fsPut(it){const r=await fetch(`${FS}/${COL}/${it.id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(toFs(it))});if(!r.ok)throw new Error(r.status)}
-async function fsDel(id){const r=await fetch(`${FS}/${COL}/${id}`,{method:'DELETE'});if(!r.ok)throw new Error(r.status)}
-async function push(fn){try{await fn();setSync(true,'雲端已同步')}catch(e){setSync(false,'離線・僅存本機')}}
+async function authHeaders(extra){
+  const h=Object.assign({},extra||{});
+  if(typeof firebase!=='undefined'&&firebase.apps.length){
+    const u=firebase.auth().currentUser;
+    if(u){h['Authorization']='Bearer '+await u.getIdToken();}
+  }
+  return h;
+}
+if(typeof firebase!=='undefined'&&firebase.apps.length){
+  firebase.auth().onAuthStateChanged(u=>{
+    const b=$('#bAuth');if(!b)return;
+    if(u){
+      const prefix=(u.email||'').split('@')[0]||'已登入';
+      b.textContent='👤 '+prefix+' 登出';
+      b.title='已登入：'+(u.email||'')+'（點擊登出）';
+    }else{
+      b.textContent='🔒 登入 Google';
+      b.title='登入 Google 以啟用雲端寫入';
+    }
+  });
+  $('#bAuth').onclick=async()=>{
+    const auth=firebase.auth();
+    if(auth.currentUser){
+      if(confirm('確定登出 Google？'))await auth.signOut();
+      return;
+    }
+    try{
+      const res=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+      const email=(res.user&&res.user.email||'').toLowerCase();
+      if(!ADMIN_EMAILS.includes(email)){
+        await auth.signOut();
+        alert('此帳號無寫入權限：'+email);
+      }
+    }catch(e){
+      alert('Google 登入失敗：'+(e&&e.message?e.message:e)+'（若顯示網域未授權，請確認 Firebase Auth 已加入目前網域）');
+    }
+  };
+}
+async function fsPut(it){const r=await fetch(`${FS}/${COL}/${it.id}`,{method:'PATCH',headers:await authHeaders({'Content-Type':'application/json'}),body:JSON.stringify(toFs(it))});if(!r.ok)throw new Error(r.status)}
+async function fsDel(id){const r=await fetch(`${FS}/${COL}/${id}`,{method:'DELETE',headers:await authHeaders()});if(!r.ok)throw new Error(r.status)}
+async function push(fn){try{await fn();setSync(true,'雲端已同步')}catch(e){if(e&&(e.message==='401'||e.message==='403')){setSync(false,'請先登入 Google 才能雲端同步');alert('雲端寫入未授權，請先點右上角「🔒 登入 Google」');}else{setSync(false,'離線・僅存本機');}}}
 async function load(){
   try{items=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){items=[]}
   render();
@@ -165,7 +216,7 @@ async function load(){
     if(m.status===404){
       const now=new Date().toISOString();
       for(const s of SEED){await fsPut({id:s[0],title:s[1],url:s[2],category:s[3],comm:s[4],pinned:false,created_at:now})}
-      await fetch(`${FS}/${COL}/_meta`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{initialized:{booleanValue:true}}})});
+      await fetch(`${FS}/${COL}/_meta`,{method:'PATCH',headers:await authHeaders({'Content-Type':'application/json'}),body:JSON.stringify({fields:{initialized:{booleanValue:true}}})});
     }else if(!m.ok)throw new Error(m.status);
     let all=[],tok='';
     do{const r=await fetch(`${FS}/${COL}?pageSize=300${tok?'&pageToken='+tok:''}`);if(!r.ok)throw new Error(r.status);const j=await r.json();all=all.concat(j.documents||[]);tok=j.nextPageToken||''}while(tok);

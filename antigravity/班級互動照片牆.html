@@ -1255,6 +1255,8 @@ button:disabled { background: #ccc; cursor: not-allowed; }
 }
 
 </style>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 </head>
 <body>
 <div id="first-paint-status" style="position:fixed; left:50%; top:10px; transform:translateX(-50%); z-index:3000; background:rgba(255,255,255,.94); color:#555; border:1px solid #ddd; border-radius:999px; padding:6px 12px; font-size:12px; font-weight:700; box-shadow:0 2px 8px rgba(0,0,0,.12); pointer-events:none;">網站開啟中…</div>
@@ -1273,9 +1275,10 @@ button:disabled { background: #ccc; cursor: not-allowed; }
 </div>
 
 <div id="admin-login-modal" class="container" style="display:none; position:fixed; top:20%; left:50%; transform:translate(-50%, 0); z-index:1001; background:white; padding:30px; box-shadow: 0 5px 25px rgba(0,0,0,0.3); width: 85%; max-width: 400px;">
-    <h3 style="margin-top:0;">🔒 請輸入老師密碼</h3>
-    <input type="password" id="adminPwdInput" placeholder="請輸入老師密碼 (預設: 8888)" onkeydown="if(event.key==='Enter')submitAdminLogin()">
-    <button onclick="submitAdminLogin()" class="blue-btn" style="width:100%;">確認登入</button>
+    <h3 style="margin-top:0;">🔒 老師管理員登入（Google 驗證）</h3>
+    <p id="adminAuthStatus" style="font-size:13px; color:#64748b; margin:8px 0;">請使用授權的老師 Google 帳號登入後管理班級照片。</p>
+    <button onclick="submitAdminLogin()" class="blue-btn" style="width:100%;">🔐 使用 Google 帳號登入</button>
+    <button id="adminLogoutBtn" onclick="logoutAdminAuth()" class="back-btn" style="display:none; float:none; width:100%; margin-top:10px; background:#fee2e2; color:#b91c1c;">登出目前帳號</button>
     <button onclick="closeAdminLogin()" class="back-btn" style="float:none; width:100%; margin-top:10px;">取消</button>
 </div>
 
@@ -7388,7 +7391,33 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
     const currentFS = FIRESTORE_CONFIG[CLASSROOM] || FIRESTORE_CONFIG.teacher1;
     const FIRESTORE_BASE = `https://firestore.googleapis.com/v1/projects/${currentFS.project}/databases/${currentFS.database}/documents`;
     const GDRIVE_UPLOAD_API = "https://script.google.com/macros/s/AKfycbwhjTAwi2CpX4YRhMUM6IbQ2DEpjKL-m0vfRXIo4d4fjzgI6_LUJkRzCc2X3lRgXzzfrw/exec";
-    const VALID_PASSWORDS = ["8888", "1234", "0000", "pctnm", "admin"];
+    const FIREBASE_CFG = {
+        apiKey: "AIzaSyDjOXHZeuUYiBRHaQfuKFWhVm9_EobXrgs",
+        authDomain: "jktai-teacher2.firebaseapp.com",
+        projectId: "jktai-teacher2",
+        storageBucket: "jktai-teacher2.firebasestorage.app",
+        messagingSenderId: "788202475323",
+        appId: "1:788202475323:web:1e9497d5e4dc944c4c311e"
+    };
+    const ADMIN_EMAILS = ['jktai123@gmail.com'];
+    if (typeof firebase !== 'undefined' && !firebase.apps.length) {
+        firebase.initializeApp(FIREBASE_CFG);
+    }
+    function isTeacherAuthed() {
+        if (typeof firebase === 'undefined' || !firebase.apps.length) return false;
+        const u = firebase.auth().currentUser;
+        return !!(u && ADMIN_EMAILS.includes((u.email || '').toLowerCase()));
+    }
+    async function fsAuthHeaders(extra = {}) {
+        const h = Object.assign({}, extra);
+        if (typeof firebase !== 'undefined' && firebase.apps.length) {
+            const u = firebase.auth().currentUser;
+            if (u) {
+                h['Authorization'] = 'Bearer ' + await u.getIdToken();
+            }
+        }
+        return h;
+    }
     window.__PHOTO_DATA_MAP = window.__PHOTO_DATA_MAP || {};
 
     const CHURCH_AND_COMMUNITY_LOCATIONS = [
@@ -7642,7 +7671,7 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
         };
         await nativeFetch(`${FIRESTORE_BASE}/class_photo_wall/state_${classroom}`, {
             method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
+            headers: await fsAuthHeaders({ 'Content-Type': 'application/json' }),
             body: JSON.stringify(body)
         });
         merged.aiAwardsJson = safeAiAwardsJson;
@@ -7750,7 +7779,7 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
         };
         const r = await nativeFetch(`${FIRESTORE_BASE}/class_photo_wall_photos/${docId}`, {
             method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
+            headers: await fsAuthHeaders({ 'Content-Type': 'application/json' }),
             body: JSON.stringify(body)
         });
         if (!r.ok) {
@@ -7769,7 +7798,7 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
     }
 
     function checkPwd(pwd) {
-        return VALID_PASSWORDS.includes(String(pwd || '').trim());
+        return isTeacherAuthed();
     }
 
     function computeAIAwardsForPhotos(photos) {
@@ -7844,7 +7873,7 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
                 if (checkPwd(bodyObj.password)) {
                     return jsonResponse({ success: true });
                 }
-                return jsonResponse({ success: false, message: '密碼錯誤（預設密碼：8888）' });
+                return jsonResponse({ success: false, message: '請先使用老師 Google 帳號登入' });
             }
 
             // 3. 讀取單張照片 Blob (供 JSZip 打包或直接顯示)
@@ -7931,7 +7960,8 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
                 }
                 const photoId = bodyObj.photoId;
                 await nativeFetch(`${FIRESTORE_BASE}/class_photo_wall_photos/photo_${photoId}`, {
-                    method: 'DELETE'
+                    method: 'DELETE',
+                    headers: await fsAuthHeaders()
                 });
                 delete window.__PHOTO_DATA_MAP[photoId];
                 return jsonResponse({ success: true });
@@ -8071,7 +8101,7 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
                 };
                 await nativeFetch(`${FIRESTORE_BASE}/class_photo_wall_courses/course_${courseId}`, {
                     method: 'PATCH',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: await fsAuthHeaders({ 'Content-Type': 'application/json' }),
                     body: JSON.stringify(courseDocBody)
                 });
 
@@ -8106,7 +8136,8 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
                 for (const p of photos) {
                     if (!p.is_class_photo) {
                         await nativeFetch(`${FIRESTORE_BASE}/class_photo_wall_photos/photo_${p.id}`, {
-                            method: 'DELETE'
+                            method: 'DELETE',
+                            headers: await fsAuthHeaders()
                         });
                         delete window.__PHOTO_DATA_MAP[p.id];
                         deletedCount++;
@@ -14973,17 +15004,38 @@ ${stickerVideoState.mood.full}
     }
 
     function promptAdmin() {
+        if (typeof firebase !== 'undefined' && firebase.apps.length) {
+            const u = firebase.auth().currentUser;
+            if (u && ['jktai123@gmail.com'].includes((u.email || '').toLowerCase())) {
+                adminKey = 'google-auth';
+                switchView('view-admin');
+                loadAdminPhotos();
+                return;
+            }
+            const statusEl = document.getElementById('adminAuthStatus');
+            const logoutBtn = document.getElementById('adminLogoutBtn');
+            if (statusEl) statusEl.textContent = u ? `目前登入：${u.email}（非老師帳號）` : '請使用授權的老師 Google 帳號登入後管理班級照片。';
+            if (logoutBtn) logoutBtn.style.display = u ? 'block' : 'none';
+        }
         document.getElementById('modal-overlay').style.display = 'block';
         document.getElementById('admin-login-modal').style.display = 'block';
-        document.getElementById('adminPwdInput').focus();
     }
 
     function closeAdminLogin() {
         document.getElementById('admin-login-modal').style.display = 'none';
-        document.getElementById('adminPwdInput').value = '';
+        const pwdEl = document.getElementById('adminPwdInput');
+        if (pwdEl) pwdEl.value = '';
         if (document.getElementById('app-download-modal').style.display === 'none') {
             document.getElementById('modal-overlay').style.display = 'none';
         }
+    }
+
+    async function logoutAdminAuth() {
+        if (typeof firebase !== 'undefined' && firebase.apps.length) {
+            await firebase.auth().signOut();
+        }
+        adminKey = '';
+        closeAdminLogin();
     }
 
     function openAppModal(appName) {
@@ -15020,14 +15072,24 @@ ${stickerVideoState.mood.full}
     }
 
     async function submitAdminLogin() {
-        const pwd = document.getElementById('adminPwdInput').value;
-        if(!pwd) return alert('請輸入密碼');
-        const res = await apiFetch('/api/login', {
-            method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({password: pwd})
-        });
-        const data = await res.json();
-        if(data.success) { adminKey = pwd; closeAdminLogin(); switchView('view-admin'); loadAdminPhotos(); } 
-        else { alert(data.message); }
+        if (typeof firebase === 'undefined' || !firebase.apps.length) {
+            return alert('Firebase SDK 尚未載入，請重新整理頁面');
+        }
+        try {
+            const auth = firebase.auth();
+            const res = await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+            const email = (res.user && res.user.email || '').toLowerCase();
+            if (!['jktai123@gmail.com'].includes(email)) {
+                await auth.signOut();
+                return alert('此帳號無老師管理權限：' + email);
+            }
+            adminKey = 'google-auth';
+            closeAdminLogin();
+            switchView('view-admin');
+            loadAdminPhotos();
+        } catch (e) {
+            alert('Google 登入失敗：' + (e && e.message ? e.message : e));
+        }
     }
 
     function loadImageFromSelectedFile(file) {
