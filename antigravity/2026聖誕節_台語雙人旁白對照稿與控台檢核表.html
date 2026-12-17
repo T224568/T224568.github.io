@@ -320,10 +320,44 @@
     cursor: pointer;
   }
   .chk-item input {
+    flex: 0 0 auto;
     width: 18px;
     height: 18px;
     margin-top: 3px;
     accent-color: #1E40AF;
+  }
+  .chk-item span {
+    flex: 1;
+    min-width: 0;
+  }
+  .av-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .av-card {
+    background: #FFFFFF;
+    border: 1.5px solid #93C5FD;
+    border-radius: 8px;
+    padding: 12px 14px;
+    break-inside: avoid;
+  }
+  .av-card h3 {
+    margin: 0 0 8px 0;
+    font-size: 13pt;
+    color: #1E3A8A;
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 4px;
+  }
+  .av-card ol {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 11.5pt;
+    color: #1E293B;
+  }
+  .av-card li {
+    margin-bottom: 6px;
   }
   @page {
     size: A4 portrait;
@@ -364,6 +398,7 @@
       <button class="btn" onclick="filterRole('2', this)">高亮旁白 2</button>
     </div>
     <div class="toolbar-group">
+      <button class="btn" onclick="copyAvNotice()">📋 複製音控 LINE 注意事項</button>
       <button class="btn btn-print" onclick="window.print()">🖨️ 列印紙本 / 存成 PDF</button>
     </div>
   </div>
@@ -410,27 +445,40 @@
   </section>
 
   <section class="checklist-block">
+    <h2>📢 兩位音控同工配合注意事項（2026-12-20 聖誕讚美）</h2>
+    <p style="margin:0 0 8px 0;font-size:11.5pt;color:#334155;"><strong>使用檔案：</strong><code>2026-12-20聖歌隊歌詞-4.pptx</code>（共 196 頁）｜ <strong>朗誦同工：</strong>旁白 1（賴銘恩）／ 旁白 2（謝雅媖）</p>
+    <div class="av-grid">
+      <div class="av-card">
+        <h3>🎥 一、直播音控同工（畫面切換）</h3>
+        <ol>
+          <li><strong>A. 進場 #1～#7（P進場 1/6～6/6）：</strong>聖歌隊進場時，直播只出「<strong>全畫面 PPT</strong>」，不疊現場影像。</li>
+          <li><strong>B. 開頭 #8～#22（P0-1/15～15/15）起至 #196：</strong>就定位、音樂開始後，切回「<strong>現場影像 ＋ 下方兩行字幕</strong>」。</li>
+          <li><strong>字幕框免重調：</strong>60 頁旁白已鎖定原始兩行字幕絕對位置，上方的「旁白 1／旁白 2」提示色塊在裁切框外，直播畫面只會顯示乾淨兩行字幕，不會切到色塊。</li>
+        </ol>
+      </div>
+      <div class="av-card">
+        <h3>🖥️ 二、現場 PPT 控台同工（切頁節奏）</h3>
+        <ol>
+          <li><strong>單一控台主導：</strong>旁白 1、旁白 2 不拿簡報器，完全跟著現場 PPT 同工切頁。</li>
+          <li><strong>單螢幕鏡像・預切半拍：</strong>台下投影與前方提示螢幕為同步鏡像（無下一頁預告窗），請配對照稿預判下一句，旁白念到每頁「<strong>最後 1～2 字</strong>」即可預切半拍。</li>
+          <li><strong>角色色塊與停頓點辨識：</strong>深藍「旁白 1」／酒紅「旁白 2」＝起音或換人；淡底「旁白 1 續」／「旁白 2 續」＝同一人繼續念；頁碼尾端有「<strong>●</strong>」＝該段末頁，念完停頓半拍再切下一首歌（#041 <code>P2-7/27 ●</code> → 第 2 首、#071 <code>P3-10/25 ●</code> → 第 3 首、#121 <code>P6-16/27 ●</code> → 第 6 首、#149 <code>P7-17/30 ●</code> → 第 7 首、#172 <code>P8-10/34 ●</code> → 第 8 首）。</li>
+          <li><strong>中場分隔頁：</strong><code>#087</code> 為「分上半場／下半場（不用）」分隔頁，上半場停在 <code>#086</code>，下半場從 <code>#088</code>（第 5 首）開始。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="checklist-block">
     <h2>✅ 單螢幕控台彩排操作檢核表（2026-12-20 崇拜前必測）</h2>
     <div class="chk-group">
-      <h3>一、投影色偏與開燈實測</h3>
-      <label class="chk-item"><input type="checkbox"> 教堂大燈全開狀態下實測投影布幕，確認「旁白 1（#1E40AF 深靛藍）」與「旁白 2（#9F1239 深酒紅）」色塊高對比不糊成同色。</label>
-      <label class="chk-item"><input type="checkbox"> 確認延續頁 20% 透明底膠囊（「旁白 1 續」「旁白 2 續」）在米白花卉底圖上文字清晰可辨，不吃字。</label>
-      <label class="chk-item"><input type="checkbox"> 確認主台詞 48pt 深墨藍（#1E293B）無任何一行溢位折成 3 行，且不與底部「P2-x/27 ●」頁碼重疊。</label>
+      <h3>一、預切半拍彩排節奏</h3>
+      <label class="chk-item"><input type="checkbox"><span>實測 5 段共 60 頁旁白：當旁白念到每頁最後 1～2 字（黃底提醒字）時按 <code>→</code> 預切半拍，換頁順暢無卡頓。</span></label>
+      <label class="chk-item"><input type="checkbox"><span>實測 5 個段落末頁（#041 <code>P2-7/27 ●</code>、#071 <code>P3-10/25 ●</code>、#121 <code>P6-16/27 ●</code>、#149 <code>P7-17/30 ●</code>、#172 <code>P8-10/34 ●</code>）看到「●」停頓半拍再切入下一首標題頁。</span></label>
     </div>
     <div class="chk-group">
-      <h3>二、單螢幕鏡像與縮圖列配置</h3>
-      <label class="chk-item"><input type="checkbox"> 確認控台螢幕與會眾投影為同步鏡像，PowerPoint 播放前已將縮圖列或紙本對照稿置於控台視線正前方，可預判下一頁是否「⇄ 換人」。</label>
-      <label class="chk-item"><input type="checkbox"> 確認前方提示螢幕無強反光死角，旁白 1、旁白 2 站位皆可清楚看到膠囊色塊（且手邊已備妥本紙本雙色對照稿）。</label>
-    </div>
-    <div class="chk-group">
-      <h3>三、預切半拍彩排節奏</h3>
-      <label class="chk-item"><input type="checkbox"> 實測 5 段共 60 頁旁白：當旁白念到每頁最後 1～2 字（黃底提醒字）時按 <code>→</code> 預切半拍，換頁順暢無卡頓。</label>
-      <label class="chk-item"><input type="checkbox"> 實測 5 個段落末頁（#041 <code>P2-7/27 ●</code>、#071 <code>P3-10/25 ●</code>、#121 <code>P6-16/27 ●</code>、#149 <code>P7-17/30 ●</code>、#172 <code>P8-10/34 ●</code>）看到「●」停頓半拍再切入下一首標題頁。</label>
-    </div>
-    <div class="chk-group">
-      <h3>四、斷線與備援準備</h3>
-      <label class="chk-item"><input type="checkbox"> 筆電已接上電源（關閉螢幕保護程式與自動休眠），並於桌面備妥純 PDF 版（<a href="https://drive.google.com/file/d/15blv5qSLFOEh7gL_jpfa4yCRx6iob6i9/view?usp=drivesdk" target="_blank" rel="noopener" style="color:#1E40AF;font-weight:700;"><code>2026-12-20聖歌隊歌詞-4.pdf</code></a>）與紙本對照稿 3 份（控台、旁白 1、旁白 2）。</label>
-      <label class="chk-item"><input type="checkbox"> 熟記單螢幕救場鍵：輸入「實際投影片編號 + Enter」可直跳該頁；按 <code>B</code> 鍵可暫時黑幕。</label>
+      <h3>二、斷線與備援準備</h3>
+      <label class="chk-item"><input type="checkbox"><span>筆電已接上電源（關閉螢幕保護程式與自動休眠），並於桌面備妥純 PDF 版（<a href="https://drive.google.com/file/d/15blv5qSLFOEh7gL_jpfa4yCRx6iob6i9/view?usp=drivesdk" target="_blank" rel="noopener" style="color:#1E40AF;font-weight:700;"><code>2026-12-20聖歌隊歌詞-4.pdf</code></a>）與紙本對照稿 3 份（控台、旁白 1、旁白 2）。</span></label>
+      <label class="chk-item"><input type="checkbox"><span>熟記單螢幕救場鍵：輸入「實際投影片編號 + Enter」可直跳該頁；按 <code>B</code> 鍵可暫時黑幕。</span></label>
     </div>
   </section>
 </div>
@@ -454,6 +502,50 @@
         tr.classList.add('dimmed');
       }
     });
+  }
+  function copyAvNotice() {
+    const txt = `📢【12/20 聖誕讚美《往伯利恆的路》音控同工配合注意事項】
+使用檔案：2026-12-20聖歌隊歌詞-4.pptx（共 196 頁）
+朗誦同工：旁白 1 賴銘恩 ／ 旁白 2 謝雅媖
+
+━━━━━━━━━━━━━━━
+🎥 一、直播音控同工（畫面切換）
+━━━━━━━━━━━━━━━
+1. 【A. 進場 #1～#7（P進場 1/6～6/6）】
+   👉 聖歌隊進場時，直播只出「全畫面 PPT」，不疊現場影像。
+2. 【B. 開頭 #8～#22（P0-1/15～15/15）起至 #196】
+   👉 就定位、音樂開始後，切回「現場影像 ＋ 下方兩行字幕」。
+3. 【字幕框免重調】
+   👉 60 頁旁白已鎖定原始兩行字幕絕對位置，上方的「旁白 1／旁白 2」提示色塊在裁切框外，直播畫面只會顯示乾淨兩行字幕，不會切到色塊。
+
+━━━━━━━━━━━━━━━
+🖥️ 二、現場 PPT 控台同工（切頁節奏）
+━━━━━━━━━━━━━━━
+1. 【單一控台主導】
+   👉 旁白 1、旁白 2 不拿簡報器，完全跟著現場 PPT 同工切頁。
+2. 【單螢幕鏡像・預切半拍】
+   👉 台下投影與前方提示螢幕為同步鏡像（無下一頁預告窗），請配對照稿預判下一句，旁白念到每頁「最後 1～2 字」即可預切半拍。
+3. 【角色色塊與停頓點辨識】
+   ・🔵 深藍「旁白 1」／🔴 酒紅「旁白 2」＝ 起音或換人
+   ・淡底「旁白 1 續」／「旁白 2 續」＝ 同一人繼續念
+   ・頁碼尾端有「●」＝ 該段旁白最後一頁，念完停頓半拍再切下一首歌：
+     #41 (P2-7/27 ●) → 接第 2 首
+     #71 (P3-10/25 ●) → 接第 3 首
+     #121 (P6-16/27 ●) → 接第 6 首
+     #149 (P7-17/30 ●) → 接第 7 首
+     #172 (P8-10/34 ●) → 接第 8 首
+4. 【中場分隔頁】
+   👉 #87 為「分上半場／下半場（不用）」分隔頁，上半場停在 #86，下半場從 #88（第 5 首）開始。
+
+📋 線上雙色對照稿＆彩排檢核表（可手機看或印紙本）：
+https://is.gd/s4nwR8
+
+辛苦兩位音控同工，彩排時我們再一起對一次節奏！🙏`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => alert('已複製音控 LINE 注意事項！'));
+    } else {
+      prompt('請複製以下內容：', txt);
+    }
   }
 </script>
 
