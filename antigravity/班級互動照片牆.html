@@ -7399,7 +7399,7 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
         messagingSenderId: "788202475323",
         appId: "1:788202475323:web:1e9497d5e4dc944c4c311e"
     };
-    const ADMIN_EMAILS = ['jktai123@gmail.com'];
+    const ADMIN_EMAILS = ['jktai123@gmail.com', 'mtnjksvn@gmail.com'];
     if (typeof firebase !== 'undefined' && !firebase.apps.length) {
         firebase.initializeApp(FIREBASE_CFG);
     }
@@ -15006,7 +15006,7 @@ ${stickerVideoState.mood.full}
     function promptAdmin() {
         if (typeof firebase !== 'undefined' && firebase.apps.length) {
             const u = firebase.auth().currentUser;
-            if (u && ['jktai123@gmail.com'].includes((u.email || '').toLowerCase())) {
+            if (u && ['jktai123@gmail.com', 'mtnjksvn@gmail.com'].includes((u.email || '').toLowerCase())) {
                 adminKey = 'google-auth';
                 switchView('view-admin');
                 loadAdminPhotos();
@@ -15079,7 +15079,7 @@ ${stickerVideoState.mood.full}
             const auth = firebase.auth();
             const res = await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
             const email = (res.user && res.user.email || '').toLowerCase();
-            if (!['jktai123@gmail.com'].includes(email)) {
+            if (!['jktai123@gmail.com', 'mtnjksvn@gmail.com'].includes(email)) {
                 await auth.signOut();
                 return alert('此帳號無老師管理權限：' + email);
             }
