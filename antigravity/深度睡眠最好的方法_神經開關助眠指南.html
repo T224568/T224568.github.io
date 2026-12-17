@@ -55,6 +55,32 @@
     .meta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 14px; color: var(--muted); }
     .meta a { color: var(--teal); text-decoration: none; border-bottom: 1px dashed rgba(94, 234, 212, 0.45); }
 
+    /* Background Music Bar */
+    .bgm-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(129, 140, 248, 0.14), rgba(22, 31, 56, 0.96));
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      margin-bottom: 18px;
+    }
+    .bgm-info { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; }
+    .bgm-controls { display: flex; align-items: center; gap: 10px; }
+    .bgm-mini-frame {
+      width: 64px;
+      height: 36px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      background: #060913;
+      flex-shrink: 0;
+    }
+    .bgm-mini-frame iframe, .bgm-mini-frame #bgm-player { width: 100%; height: 100%; border: 0; }
+
     /* Top Grid: YT Player + Quick Tools */
     .top-grid {
       display: grid;
@@ -279,6 +305,20 @@
       </div>
     </header>
 
+    <section class="bgm-bar">
+      <div class="bgm-info">
+        <div class="bgm-mini-frame"><div id="bgm-player"></div></div>
+        <div>
+          <strong>🎵 背景音樂（閱讀時可同步播放）</strong>
+          <div id="bgm-status" style="font-size:12px; color:var(--muted);">預設音量 15% · 點擊右側開始背景播放</div>
+        </div>
+      </div>
+      <div class="bgm-controls">
+        <button class="btn" id="bgmToggle" type="button">▶ 播放背景音樂</button>
+        <a class="btn-play" href="https://www.youtube.com/watch?v=z7YTNogVahw" target="_blank" rel="noopener" style="text-decoration:none;">原曲連結</a>
+      </div>
+    </section>
+
     <div class="top-grid">
       <section class="card player-card">
         <div class="player-aspect">
@@ -412,8 +452,10 @@
   </div>
 
   <script>
-    // 1. YouTube IFrame API (預設音量 15%)
+    // 1. YouTube IFrame API (主影片＋背景音樂，皆預設音量 15%)
     let ytPlayer = null;
+    let bgmPlayer = null;
+    let bgmPlaying = false;
     let pendingSeek = null;
     let syncTimer = null;
 
@@ -444,7 +486,41 @@
           }
         }
       });
+
+      bgmPlayer = new YT.Player("bgm-player", {
+        videoId: "z7YTNogVahw",
+        playerVars: { rel: 0, modestbranding: 1, enablejsapi: 1, loop: 1, playlist: "z7YTNogVahw" },
+        events: {
+          onReady: function (event) {
+            event.target.setVolume(15);
+          },
+          onStateChange: function (event) {
+            const btn = document.getElementById("bgmToggle");
+            const st = document.getElementById("bgm-status");
+            if (event.data === YT.PlayerState.PLAYING) {
+              bgmPlaying = true;
+              event.target.setVolume(15);
+              btn.textContent = "⏸ 暫停背景音樂";
+              st.textContent = "🎵 背景播放中（音量 15%・單曲循環）";
+            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+              bgmPlaying = false;
+              btn.textContent = "▶ 播放背景音樂";
+              st.textContent = "已暫停（預設音量 15%）";
+            }
+          }
+        }
+      });
     }
+
+    document.getElementById("bgmToggle").addEventListener("click", function () {
+      if (!bgmPlayer || typeof bgmPlayer.playVideo !== "function") return;
+      bgmPlayer.setVolume(15);
+      if (bgmPlaying) {
+        bgmPlayer.pauseVideo();
+      } else {
+        bgmPlayer.playVideo();
+      }
+    });
 
     function seekToTime(seconds) {
       const mins = String(Math.floor(seconds / 60)).padStart(2, "0");
