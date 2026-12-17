@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>深度睡眠最好的方法｜神經開關與呼吸引導指南</title>
+  <title>深度睡眠最好的方法｜神經開關與呼吸引導指南（YT同步播放版）</title>
   <style>
     :root {
       --bg: #0b1020;
@@ -26,27 +26,19 @@
                   var(--bg);
       color: var(--text);
       line-height: 1.72;
-      padding: 28px 16px 64px;
+      padding: 24px 16px 64px;
     }
-    .wrap {
-      max-width: 860px;
-      margin: 0 auto;
-    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+
     header.hero {
       background: linear-gradient(145deg, rgba(22, 31, 56, 0.96), rgba(17, 24, 45, 0.92));
       border: 1px solid var(--card-border);
       border-radius: 22px;
-      padding: 28px 26px;
-      margin-bottom: 22px;
+      padding: 24px 24px;
+      margin-bottom: 20px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-      font-size: 13px;
-    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 13px; }
     .badge {
       padding: 4px 11px;
       border-radius: 999px;
@@ -59,98 +51,125 @@
       border-color: rgba(232, 184, 109, 0.32);
       color: var(--amber);
     }
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.5rem, 3.2vw, 2.05rem);
-      letter-spacing: 0.01em;
-      line-height: 1.3;
-    }
-    .meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .meta a {
-      color: var(--teal);
-      text-decoration: none;
-      border-bottom: 1px dashed rgba(94, 234, 212, 0.45);
-    }
-    .meta a:hover { border-bottom-style: solid; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.3; }
+    .meta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 14px; color: var(--muted); }
+    .meta a { color: var(--teal); text-decoration: none; border-bottom: 1px dashed rgba(94, 234, 212, 0.45); }
 
-    .one-liner {
-      background: linear-gradient(135deg, rgba(232, 184, 109, 0.12), rgba(94, 234, 212, 0.07));
-      border: 1px solid rgba(232, 184, 109, 0.32);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      margin-bottom: 22px;
-    }
-    .section-label {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--amber);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .one-liner p {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 500;
-    }
-    .one-liner strong { color: var(--amber); }
-
-    .grid-2 {
+    /* Top Grid: YT Player + Quick Tools */
+    .top-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
+      grid-template-columns: minmax(260px, 320px) 1fr;
+      gap: 18px;
+      margin-bottom: 22px;
+      align-items: start;
+    }
+    @media (max-width: 760px) {
+      .top-grid { grid-template-columns: 1fr; }
     }
     .card {
       background: var(--card);
       border: 1px solid var(--card-border);
       border-radius: var(--radius);
-      padding: 20px 22px;
+      padding: 18px 20px;
     }
+    .player-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .player-aspect {
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 9 / 16;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #060913;
+      border: 1px solid var(--card-border);
+    }
+    .player-aspect iframe,
+    .player-aspect #yt-player {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    #player-status {
+      font-size: 13px;
+      color: var(--teal);
+      text-align: center;
+      min-height: 20px;
+    }
+
+    .right-stack { display: flex; flex-direction: column; gap: 16px; }
+    .one-liner {
+      background: linear-gradient(135deg, rgba(232, 184, 109, 0.12), rgba(94, 234, 212, 0.07));
+      border: 1px solid rgba(232, 184, 109, 0.32);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .section-label {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .one-liner p { margin: 0; font-size: 1.04rem; }
+    .one-liner strong { color: var(--amber); }
+
     h2 {
       margin: 0 0 14px;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       display: flex;
       align-items: center;
       gap: 8px;
       color: #f1f5f9;
     }
 
-    /* Interactive Breath Pacer */
+    /* Buttons */
+    .btn-play {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(94, 234, 212, 0.14);
+      color: var(--teal);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-play:hover { background: rgba(94, 234, 212, 0.26); }
+    .btn-play:active { transform: scale(0.96); }
+
+    /* Breath Pacer + Checklist */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
     .pacer-box {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 14px;
-      padding: 10px 0 4px;
+      gap: 12px;
     }
-    .orb-wrap {
-      position: relative;
-      width: 148px;
-      height: 148px;
-      display: grid;
-      place-items: center;
-    }
+    .orb-wrap { position: relative; width: 132px; height: 132px; display: grid; place-items: center; }
     .orb {
-      width: 84px;
-      height: 84px;
+      width: 74px;
+      height: 74px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 35%, rgba(94, 234, 212, 0.85), rgba(99, 102, 241, 0.45));
-      box-shadow: 0 0 36px rgba(94, 234, 212, 0.25);
-      transition: transform 0.3s ease;
+      box-shadow: 0 0 32px rgba(94, 234, 212, 0.25);
     }
     .orb-label {
       position: absolute;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14px;
       color: #fff;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
       pointer-events: none;
@@ -160,93 +179,46 @@
       border: 1px solid rgba(94, 234, 212, 0.4);
       background: rgba(94, 234, 212, 0.12);
       color: var(--teal);
-      padding: 8px 18px;
+      padding: 7px 16px;
       border-radius: 999px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
-      transition: background 0.2s, transform 0.15s;
     }
     .btn:hover { background: rgba(94, 234, 212, 0.22); }
-    .btn:active { transform: scale(0.97); }
-    .pacer-hint { font-size: 13px; color: var(--muted); margin: 0; }
+    .pacer-hint { font-size: 12px; color: var(--muted); margin: 0; }
 
-    /* Checklist */
-    .checklist {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .checklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
     .checklist li label {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 9px;
       cursor: pointer;
-      padding: 8px 10px;
-      border-radius: 10px;
+      padding: 6px 8px;
+      border-radius: 9px;
       background: rgba(255, 255, 255, 0.03);
-      border: 1px solid transparent;
-      transition: border-color 0.2s, background 0.2s;
+      font-size: 14px;
     }
-    .checklist li label:hover {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: rgba(148, 163, 184, 0.2);
-    }
-    .checklist input[type="checkbox"] {
-      margin-top: 4px;
-      accent-color: var(--teal);
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-    .checklist input:checked + span {
-      color: var(--muted);
-      text-decoration: line-through;
-    }
+    .checklist input[type="checkbox"] { margin-top: 4px; accent-color: var(--teal); width: 15px; height: 15px; flex-shrink: 0; }
+    .checklist input:checked + span { color: var(--muted); text-decoration: line-through; }
 
     /* Steps */
-    .steps {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 24px;
-    }
+    .steps { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
     .step {
       background: var(--card);
       border: 1px solid var(--card-border);
       border-left: 4px solid var(--indigo);
       border-radius: var(--radius);
-      padding: 18px 20px;
+      padding: 16px 20px;
+      transition: border-color 0.25s, background 0.25s;
     }
-    .step-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
+    .step.active-step {
+      border-left-color: var(--teal);
+      background: rgba(22, 35, 62, 0.98);
+      box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.25);
     }
-    .step-title {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: #f8fafc;
-    }
-    .ts {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: rgba(94, 234, 212, 0.12);
-      color: var(--teal);
-      border: 1px solid rgba(94, 234, 212, 0.26);
-    }
-    .step ul {
-      margin: 0;
-      padding-left: 20px;
-      color: #d6def0;
-    }
+    .step-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .step-title { font-weight: 700; font-size: 1.03rem; color: #f8fafc; }
+    .step ul { margin: 0; padding-left: 20px; color: #d6def0; }
     .step li + li { margin-top: 4px; }
     .quote {
       display: inline-block;
@@ -259,161 +231,142 @@
     }
 
     /* Use cases */
-    .use-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-    .use-item {
-      background: var(--bg-soft);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 15px 16px;
-    }
-    .use-item h3 {
-      margin: 0 0 6px;
-      font-size: 15px;
-      color: var(--teal);
-    }
-    .use-item p {
-      margin: 0;
-      font-size: 14px;
-      color: #cbd5e1;
-    }
+    .use-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .use-item { background: var(--bg-soft); border: 1px solid var(--card-border); border-radius: 14px; padding: 14px 16px; }
+    .use-item h3 { margin: 0 0 6px; font-size: 15px; color: var(--teal); }
+    .use-item p { margin: 0; font-size: 14px; color: #cbd5e1; }
 
-    /* Transcript accordion */
-    details.transcript {
+    /* Synced Transcript */
+    .transcript-card {
       background: var(--card);
       border: 1px solid var(--card-border);
       border-radius: var(--radius);
-      padding: 14px 18px;
+      padding: 18px 20px;
     }
-    details.transcript summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: #cbd5e1;
-      list-style: none;
-    }
-    details.transcript summary::-webkit-details-marker { display: none; }
-    .t-list {
-      margin-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 14px;
-      color: #cbd5e1;
-      border-top: 1px solid var(--card-border);
-      padding-top: 14px;
-    }
+    .t-list { display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #cbd5e1; }
     .t-row {
       display: grid;
-      grid-template-columns: 74px 1fr;
+      grid-template-columns: 82px 1fr;
       gap: 10px;
       align-items: start;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
     }
-    .t-time {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--amber);
-      font-size: 12px;
-      padding-top: 3px;
+    .t-row:hover { background: rgba(255, 255, 255, 0.04); }
+    .t-row.active-line {
+      background: rgba(94, 234, 212, 0.12);
+      border: 1px solid rgba(94, 234, 212, 0.28);
+      color: #f8fafc;
     }
-    @media (max-width: 560px) {
-      .t-row { grid-template-columns: 1fr; gap: 2px; }
-    }
+    @media (max-width: 560px) { .t-row { grid-template-columns: 1fr; gap: 4px; } }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="wrap" id="top">
     <header class="hero">
       <div class="badge-row">
         <span class="badge amber">🌙 助眠實戰筆記</span>
-        <span class="badge">YouTube Shorts · 02:29</span>
+        <span class="badge">YouTube 同步播放 · 02:29</span>
+        <span class="badge">預設音量 15%</span>
         <span class="badge">睡眠管理師娟莉</span>
       </div>
       <h1>深度睡眠最好的方法：關掉神經系統開關</h1>
       <div class="meta">
-        <span>整理自影片重點與時間軸逐字稿</span>
-        <a href="https://youtube.com/shorts/-V3W9UziX7g?si=n7IgRqNoTYxtzU7v" target="_blank" rel="noopener">▶ 開啟原 YouTube 影片</a>
+        <span>點擊任意時間按鈕，立即跳轉原始影片同步播放與高亮逐字稿</span>
+        <a href="https://youtube.com/shorts/-V3W9UziX7g?si=n7IgRqNoTYxtzU7v" target="_blank" rel="noopener">▶ 在 YouTube 開啟原片</a>
       </div>
     </header>
 
-    <section class="one-liner">
-      <div class="section-label">1. 一句話重點</div>
-      <p>睡不著不是你不夠累，而是<strong>神經系統一整天還沒「下班」</strong>；透過「神經卸載＋慢吐氣呼吸」關掉神經開關，比強迫入睡、喝溫牛奶或各種偏方更有效 <span class="ts">00:14–00:42</span>。</p>
-    </section>
-
-    <div class="grid-2">
-      <section class="card">
-        <h2>🌬️ 4-6 慢吐氣呼吸引導</h2>
-        <div class="pacer-box">
-          <div class="orb-wrap">
-            <div class="orb" id="breathOrb"></div>
-            <div class="orb-label" id="breathLabel">準備</div>
-          </div>
-          <button class="btn" id="breathToggle" type="button">開始 4 秒吸 / 6 秒吐</button>
-          <p class="pacer-hint">無聲純視覺引導：吸氣不急、吐氣放慢，半夜醒來也能用。</p>
+    <div class="top-grid">
+      <section class="card player-card">
+        <div class="player-aspect">
+          <div id="yt-player"></div>
         </div>
+        <div id="player-status">▶ 點擊任意「▶ MM:SS」即可同步跳轉（音量 15%）</div>
       </section>
 
-      <section class="card">
-        <h2>✅ 睡前 3 分鐘關機儀式</h2>
-        <ul class="checklist">
-          <li><label><input type="checkbox" /><span>躺下、關燈、把手機放遠不滑</span></label></li>
-          <li><label><input type="checkbox" /><span>輕閉雙眼，默念：「我現在不需要處理任何事」</span></label></li>
-          <li><label><input type="checkbox" /><span>感受肩膀與胸膛慢慢鬆下來</span></label></li>
-          <li><label><input type="checkbox" /><span>注意力移到腹部，自然吸氣、放慢吐氣</span></label></li>
-          <li><label><input type="checkbox" /><span>出現雜念不對抗，允許自己只是躺著休息</span></label></li>
-        </ul>
-      </section>
+      <div class="right-stack">
+        <section class="one-liner">
+          <div class="section-label">1. 一句話重點</div>
+          <p>睡不著不是你不夠累，而是<strong>神經系統一整天還沒「下班」</strong>；透過「神經卸載＋慢吐氣呼吸」關掉神經開關，比強迫入睡、喝溫牛奶或各種偏方更有效
+            <button class="btn-play" type="button" onclick="seekToTime(14)">▶ 00:14</button>
+          </p>
+        </section>
+
+        <div class="tools-grid">
+          <section class="card">
+            <h2>🌬️ 4-6 慢吐氣呼吸引導</h2>
+            <div class="pacer-box">
+              <div class="orb-wrap">
+                <div class="orb" id="breathOrb"></div>
+                <div class="orb-label" id="breathLabel">準備</div>
+              </div>
+              <button class="btn" id="breathToggle" type="button">開始 4 秒吸 / 6 秒吐</button>
+              <p class="pacer-hint">無聲純視覺引導：吸氣不急、吐氣放慢。</p>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>✅ 睡前 3 分鐘關機儀式</h2>
+            <ul class="checklist">
+              <li><label><input type="checkbox" /><span>躺下、關燈、手機放遠不滑</span></label></li>
+              <li><label><input type="checkbox" /><span>閉眼默念：「我現在不需要處理任何事」</span></label></li>
+              <li><label><input type="checkbox" /><span>感受肩膀與胸膛慢慢放鬆</span></label></li>
+              <li><label><input type="checkbox" /><span>注意力移到腹部，自然吸氣、放慢吐氣</span></label></li>
+              <li><label><input type="checkbox" /><span>雜念浮現不對抗，允許自己純粹休息</span></label></li>
+            </ul>
+          </section>
+        </div>
+      </div>
     </div>
 
-    <h2>2. 可以照著做的步驟</h2>
+    <h2>2. 可以照著做的步驟（點時間按鈕同步看影片）</h2>
     <section class="steps">
-      <article class="step">
+      <article class="step" data-start="0" data-end="43">
         <div class="step-head">
           <span class="step-title">步驟一｜認清原理：不是強迫自己睡，而是讓神經下班</span>
-          <span class="ts">00:00–00:42</span>
+          <button class="btn-play" type="button" onclick="seekToTime(0)">▶ 00:00</button>
         </div>
         <ul>
-          <li>深度睡眠靠的不是在床上翻來覆去、硬逼自己睡、溫牛奶或民俗偏方。</li>
-          <li>睡眠有自己的自然節奏，關鍵開關在<strong>神經系統</strong>——多數人睡不好是因為神經系統整天處於待命狀態。</li>
+          <li>深度睡眠靠的不是在床上翻來覆去、硬逼自己睡、溫牛奶或民俗偏方 <button class="btn-play" type="button" onclick="seekToTime(0)">▶ 00:00</button>。</li>
+          <li>睡眠自然節奏的開關在<strong>神經系統</strong>——睡不好多半是因為神經系統整天沒停下來 <button class="btn-play" type="button" onclick="seekToTime(23)">▶ 00:23</button>。</li>
         </ul>
       </article>
 
-      <article class="step">
+      <article class="step" data-start="43" data-end="65">
         <div class="step-head">
           <span class="step-title">步驟二｜神經卸載：給大腦明確的下班口令</span>
-          <span class="ts">00:43–01:04</span>
+          <button class="btn-play" type="button" onclick="seekToTime(43)">▶ 00:43</button>
         </div>
         <ul>
           <li>躺下、關燈、不滑手機、輕輕閉上雙眼。</li>
-          <li>在心裡對自己說一句收工口令，幫肩膀和胸膛釋放緊繃：</li>
+          <li>在心裡對自己說一句收工口令，肩膀與胸膛會隨之鬆開 <button class="btn-play" type="button" onclick="seekToTime(58)">▶ 00:58</button>：</li>
         </ul>
         <div class="quote">「我現在不需要處理任何事。」</div>
       </article>
 
-      <article class="step">
+      <article class="step" data-start="65" data-end="93">
         <div class="step-head">
           <span class="step-title">步驟三｜呼吸引導：腹部覺察＋慢吐氣</span>
-          <span class="ts">01:05–01:32</span>
+          <button class="btn-play" type="button" onclick="seekToTime(65)">▶ 01:05</button>
         </div>
         <ul>
-          <li>把注意力輕輕集中在<strong>腹部</strong>，不要強迫呼吸，只感受空氣自然進出。</li>
-          <li><strong>吸氣不要急，吐氣放慢一點</strong>，一點一點釋放白天累積的緊張，心靈雜音會逐漸消退。</li>
-          <li>半夜突然醒來睡不著時，一樣可直接從這一步開始。</li>
+          <li>把注意力輕輕集中在<strong>腹部</strong>，不強迫呼吸，感受空氣自然進出 <button class="btn-play" type="button" onclick="seekToTime(71)">▶ 01:11</button>。</li>
+          <li><strong>吸氣不要急，吐氣放慢一點</strong>，一點一點釋放白天累積的緊張，半夜醒來也適用 <button class="btn-play" type="button" onclick="seekToTime(80)">▶ 01:20</button>。</li>
         </ul>
       </article>
 
-      <article class="step">
+      <article class="step" data-start="93" data-end="150">
         <div class="step-head">
           <span class="step-title">步驟四｜心理卸載：不把休息當成要打贏的仗</span>
-          <span class="ts">01:33–02:18</span>
+          <button class="btn-play" type="button" onclick="seekToTime(93)">▶ 01:33</button>
         </div>
         <ul>
-          <li>過程中冒出任何念頭都是正常的，代表你太久沒真正停下來，不是做錯了。</li>
-          <li><strong>休息不是一場需要去打贏的仗</strong>，而是一種允許自己放手感受的狀態。</li>
-          <li>若思緒依然狂飆，可搭配單調低刺激的助眠引導音檔輔助入睡（原片留言區置頂有 60 分鐘音檔）。</li>
+          <li>過程中冒出任何念頭都是正常的，只是因為太久沒真正停下來 <button class="btn-play" type="button" onclick="seekToTime(93)">▶ 01:33</button>。</li>
+          <li><strong>休息不是一場需要去打贏的仗</strong>，而是允許自己放手感受的狀態 <button class="btn-play" type="button" onclick="seekToTime(104)">▶ 01:44</button>。</li>
+          <li>若思緒仍狂飆，可搭配作者置頂留言的 60 分鐘助眠音檔輔助入睡 <button class="btn-play" type="button" onclick="seekToTime(116)">▶ 01:56</button>。</li>
         </ul>
       </article>
     </section>
@@ -438,55 +391,131 @@
       </div>
     </section>
 
-    <details class="transcript">
-      <summary>📝 展開完整時間軸逐字稿（點此展開 / 收合）</summary>
-      <div class="t-list">
-        <div class="t-row"><span class="t-time">00:00</span><span>什麼是深度、優質睡眠的祕訣？絕對不是強迫自己睡覺、翻來覆去，或依賴溫牛奶、音樂與民俗療法。</span></div>
-        <div class="t-row"><span class="t-time">00:14</span><span>睡眠有自己的自然節奏，不在鼻子裡，而在你的神經系統中。</span></div>
-        <div class="t-row"><span class="t-time">00:23</span><span>睡不好不是因為你不累，而是神經系統一整天都沒有停下來。找到神經系統的開關，深層睡眠就會自然到來。</span></div>
-        <div class="t-row"><span class="t-time">00:43</span><span>第一個方法「神經卸載」：躺下、關燈、不滑手機、閉眼，對自己說：「我現在不需要處理任何事。」</span></div>
-        <div class="t-row"><span class="t-time">00:58</span><span>光是這一步，就能讓肩膀與胸膛慢慢放鬆，因為神經系統終於要下班了。</span></div>
-        <div class="t-row"><span class="t-time">01:05</span><span>第二個方法「呼吸引導」（半夜醒來也可使用）：將注意力輕輕集中在腹部，不強迫呼吸，感受空氣自然進出。</span></div>
-        <div class="t-row"><span class="t-time">01:20</span><span>吸氣不要急，吐氣放慢一點，一點一點釋放白天累積的緊張，心靈雜音會漸漸消退。</span></div>
-        <div class="t-row"><span class="t-time">01:33</span><span>關鍵是「心理卸載」：浮現任何想法都是正常的，休息不是一場要打贏的仗，而是允許自己去感受的狀態。</span></div>
-        <div class="t-row"><span class="t-time">01:56</span><span>若躺下思緒仍不斷湧現，可搭配留言區置頂的 60 分鐘深層助眠音檔平息思緒、進入深層睡眠。</span></div>
+    <h2>4. 時間軸同步逐字稿（播放自動高亮・點擊可跳轉）</h2>
+    <section class="transcript-card">
+      <div class="t-list" id="transcriptList">
+        <div class="t-row" data-time="0" onclick="seekToTime(0)"><button class="btn-play" type="button">▶ 00:00</button><span>什麼是深度、優質睡眠的祕訣？絕對不是強迫自己睡覺、翻來覆去，或依賴溫牛奶、音樂與民俗療法。</span></div>
+        <div class="t-row" data-time="14" onclick="seekToTime(14)"><button class="btn-play" type="button">▶ 00:14</button><span>睡眠有自己的自然節奏，不在鼻子裡，而在你的神經系統中。</span></div>
+        <div class="t-row" data-time="23" onclick="seekToTime(23)"><button class="btn-play" type="button">▶ 00:23</button><span>睡不好不是因為你不累，而是神經系統一整天都沒有停下來。找到神經系統的開關，深層睡眠就會自然到來。</span></div>
+        <div class="t-row" data-time="43" onclick="seekToTime(43)"><button class="btn-play" type="button">▶ 00:43</button><span>第一個方法「神經卸載」：躺下、關燈、不滑手機、閉眼，對自己說：「我現在不需要處理任何事。」</span></div>
+        <div class="t-row" data-time="58" onclick="seekToTime(58)"><button class="btn-play" type="button">▶ 00:58</button><span>光是這一步，就能讓肩膀與胸膛慢慢放鬆，因為神經系統終於要下班了。</span></div>
+        <div class="t-row" data-time="65" onclick="seekToTime(65)"><button class="btn-play" type="button">▶ 01:05</button><span>第二個方法「呼吸引導」（半夜醒來也可使用）。</span></div>
+        <div class="t-row" data-time="71" onclick="seekToTime(71)"><button class="btn-play" type="button">▶ 01:11</button><span>醒著或睡不著時，將注意力輕輕集中在腹部，不要強迫呼吸，只感受空氣自然進出。</span></div>
+        <div class="t-row" data-time="80" onclick="seekToTime(80)"><button class="btn-play" type="button">▶ 01:20</button><span>吸氣不要急，吐氣放慢一點——就像一點一點釋放白天累積的緊張。</span></div>
+        <div class="t-row" data-time="88" onclick="seekToTime(88)"><button class="btn-play" type="button">▶ 01:28</button><span>你會注意到心靈的雜音漸漸消退，身體隨之進入自己的休息節奏。</span></div>
+        <div class="t-row" data-time="93" onclick="seekToTime(93)"><button class="btn-play" type="button">▶ 01:33</button><span>關鍵「心理卸載」：過程中浮現任何想法都是正常的，只是因為你已經很久沒有真正停下來了。</span></div>
+        <div class="t-row" data-time="104" onclick="seekToTime(104)"><button class="btn-play" type="button">▶ 01:44</button><span>休息不是一場需要去打贏的仗，而是一種允許自己去感受的狀態。</span></div>
+        <div class="t-row" data-time="116" onclick="seekToTime(116)"><button class="btn-play" type="button">▶ 01:56</button><span>若躺下思緒仍不斷湧現，可搭配留言區置頂的 60 分鐘深層助眠音檔平息思緒。</span></div>
+        <div class="t-row" data-time="131" onclick="seekToTime(131)"><button class="btn-play" type="button">▶ 02:11</button><span>在留言區打下「今晚好眠」，給大腦正向暗示；從今晚開始好好睡覺，晚安。</span></div>
       </div>
-    </details>
+    </section>
   </div>
 
   <script>
+    // 1. YouTube IFrame API (預設音量 15%)
+    let ytPlayer = null;
+    let pendingSeek = null;
+    let syncTimer = null;
+
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player("yt-player", {
+        videoId: "-V3W9UziX7g",
+        playerVars: { rel: 0, modestbranding: 1, enablejsapi: 1 },
+        events: {
+          onReady: function (event) {
+            event.target.setVolume(15);
+            if (pendingSeek !== null) {
+              event.target.seekTo(pendingSeek, true);
+              event.target.playVideo();
+              pendingSeek = null;
+            }
+          },
+          onStateChange: function (event) {
+            if (event.data === YT.PlayerState.PLAYING) {
+              if (!syncTimer) syncTimer = setInterval(syncByCurrentTime, 400);
+            } else if (syncTimer) {
+              clearInterval(syncTimer);
+              syncTimer = null;
+            }
+          }
+        }
+      });
+    }
+
+    function seekToTime(seconds) {
+      const mins = String(Math.floor(seconds / 60)).padStart(2, "0");
+      const secs = String(seconds % 60).padStart(2, "0");
+      document.getElementById("player-status").textContent = `▶ 已跳轉至 ${mins}:${secs}（音量 15%）`;
+      document.getElementById("top").scrollIntoView({ behavior: "smooth", block: "start" });
+      highlightAt(seconds);
+      if (ytPlayer && typeof ytPlayer.seekTo === "function") {
+        ytPlayer.setVolume(15);
+        ytPlayer.seekTo(seconds, true);
+        ytPlayer.playVideo();
+      } else {
+        pendingSeek = seconds;
+      }
+    }
+
+    function syncByCurrentTime() {
+      if (!ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+      highlightAt(ytPlayer.getCurrentTime());
+    }
+
+    function highlightAt(sec) {
+      const rows = document.querySelectorAll("#transcriptList .t-row");
+      let activeRow = null;
+      rows.forEach((row) => {
+        const t = Number(row.dataset.time || 0);
+        if (sec >= t) activeRow = row;
+        row.classList.remove("active-line");
+      });
+      if (activeRow) activeRow.classList.add("active-line");
+
+      document.querySelectorAll(".step").forEach((step) => {
+        const s = Number(step.dataset.start || 0);
+        const e = Number(step.dataset.end || 999);
+        step.classList.toggle("active-step", sec >= s && sec < e);
+      });
+    }
+
+    // 2. 4-6 慢吐氣視覺引導
     (function () {
-      const orb = document.getElementById('breathOrb');
-      const label = document.getElementById('breathLabel');
-      const btn = document.getElementById('breathToggle');
+      const orb = document.getElementById("breathOrb");
+      const label = document.getElementById("breathLabel");
+      const btn = document.getElementById("breathToggle");
       let running = false;
       let timer = null;
 
       function runCycle() {
         if (!running) return;
-        label.textContent = '吸氣 (4秒)';
-        orb.style.transition = 'transform 4s ease-in-out';
-        orb.style.transform = 'scale(1.55)';
+        label.textContent = "吸氣 (4秒)";
+        orb.style.transition = "transform 4s ease-in-out";
+        orb.style.transform = "scale(1.5)";
         timer = setTimeout(() => {
           if (!running) return;
-          label.textContent = '慢吐 (6秒)';
-          orb.style.transition = 'transform 6s ease-in-out';
-          orb.style.transform = 'scale(0.95)';
+          label.textContent = "慢吐 (6秒)";
+          orb.style.transition = "transform 6s ease-in-out";
+          orb.style.transform = "scale(0.95)";
           timer = setTimeout(runCycle, 6000);
         }, 4000);
       }
 
-      btn.addEventListener('click', () => {
+      btn.addEventListener("click", () => {
         running = !running;
         if (running) {
-          btn.textContent = '暫停引導';
+          btn.textContent = "暫停引導";
           runCycle();
         } else {
           clearTimeout(timer);
-          btn.textContent = '開始 4 秒吸 / 6 秒吐';
-          label.textContent = '準備';
-          orb.style.transition = 'transform 0.4s ease';
-          orb.style.transform = 'scale(1)';
+          btn.textContent = "開始 4 秒吸 / 6 秒吐";
+          label.textContent = "準備";
+          orb.style.transition = "transform 0.4s ease";
+          orb.style.transform = "scale(1)";
         }
       });
     })();
