@@ -85,7 +85,6 @@
       gap: 8px;
     }
 
-    /* 精選參考例子快選區（比照 19 組視覺代碼設計） */
     .examples-box {
       background: #f0f9ff;
       border: 1.5px solid #bae6fd;
@@ -101,10 +100,7 @@
       gap: 8px;
       margin-bottom: 10px;
     }
-    .examples-head strong {
-      font-size: 0.94rem;
-      color: #0c4a6e;
-    }
+    .examples-head strong { font-size: 0.94rem; color: #0c4a6e; }
     .random-btn {
       background: linear-gradient(135deg, #0284c7, #2563eb);
       color: #fff;
@@ -117,14 +113,8 @@
       box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25);
       font-family: inherit;
     }
-    .random-btn:hover { filter: brightness(1.06); }
 
-    .cat-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
+    .cat-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .cat-pill {
       font-family: inherit;
       font-size: 0.78rem;
@@ -136,11 +126,7 @@
       color: #334155;
       cursor: pointer;
     }
-    .cat-pill.active {
-      background: #0284c7;
-      color: #fff;
-      border-color: #0284c7;
-    }
+    .cat-pill.active { background: #0284c7; color: #fff; border-color: #0284c7; }
     .examples-grid {
       display: flex;
       flex-wrap: wrap;
@@ -159,18 +145,40 @@
       background: #fff;
       color: #1e293b;
       cursor: pointer;
-      transition: all 0.15s;
       text-align: left;
     }
-    .ex-chip:hover {
-      border-color: #0284c7;
+    .ex-chip:hover { border-color: #0284c7; background: #e0f2fe; }
+    .ex-chip.active { border-color: var(--primary); background: #dbeafe; color: var(--primary); }
+
+    /* 雲端模擬附檔下載列 */
+    .sample-files-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1px dashed #38bdf8;
+      border-radius: 10px;
+    }
+    .sample-files-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #0369a1;
+      margin-bottom: 6px;
+    }
+    .sample-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sample-dl-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0f172a;
       background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      padding: 4px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
-    .ex-chip.active {
-      border-color: var(--primary);
-      background: #dbeafe;
-      color: var(--primary);
-    }
+    .sample-dl-btn:hover { background: #bae6fd; }
 
     .scenario-grid {
       display: grid;
@@ -187,7 +195,6 @@
       background: var(--soft);
       color: var(--text);
       cursor: pointer;
-      transition: all 0.15s;
     }
     .sc-btn strong { display: block; font-size: 0.88rem; }
     .sc-btn span { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
@@ -199,12 +206,7 @@
     .sc-btn.active strong { color: var(--primary); }
 
     .field { margin-bottom: 14px; }
-    .field label {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
+    .field label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 6px; }
     input[type="text"], textarea, select {
       width: 100%;
       font-family: inherit;
@@ -217,11 +219,7 @@
     }
     textarea { min-height: 76px; resize: vertical; }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 560px) { .row-2 { grid-template-columns: 1fr; } }
 
     .check-list {
@@ -232,14 +230,22 @@
       padding: 12px;
       border-radius: 10px;
     }
-    .check-item {
+    .check-item { display: flex; align-items: flex-start; gap: 8px; font-size: 0.86rem; cursor: pointer; }
+    .check-item input { margin-top: 4px; accent-color: var(--primary); }
+
+    .embed-toggle {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
+      gap: 10px;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      padding: 11px 13px;
+      border-radius: 12px;
+      margin-bottom: 14px;
       font-size: 0.86rem;
       cursor: pointer;
     }
-    .check-item input { margin-top: 4px; accent-color: var(--primary); }
+    .embed-toggle input { margin-top: 4px; width: 18px; height: 18px; accent-color: #059669; }
 
     .pro-toggle {
       display: flex;
@@ -259,23 +265,18 @@
     .output-sticky { position: sticky; top: 18px; }
     .prompt-box {
       width: 100%;
-      min-height: 390px;
+      min-height: 410px;
       background: var(--code-bg);
       color: var(--code-text);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.86rem;
-      line-height: 1.65;
+      font-size: 0.84rem;
+      line-height: 1.6;
       padding: 16px;
       border-radius: 12px;
       border: 1px solid #334155;
       resize: vertical;
     }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .btn {
       font-family: inherit;
       font-size: 0.88rem;
@@ -291,17 +292,9 @@
       gap: 6px;
       text-decoration: none;
     }
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
-    .btn-teal {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
+    .btn-teal { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     .ai-launch-grid {
       display: grid;
@@ -312,18 +305,10 @@
       border-top: 1px dashed var(--border);
     }
     @media (max-width: 500px) { .ai-launch-grid { grid-template-columns: 1fr; } }
-    .ai-btn {
-      text-align: center;
-      justify-content: center;
-      color: #fff;
-      border: none;
-      font-size: 0.84rem;
-      padding: 10px 8px;
-    }
+    .ai-btn { text-align: center; justify-content: center; color: #fff; border: none; font-size: 0.84rem; padding: 10px 8px; }
     .ai-claude { background: linear-gradient(135deg, #d97706, #b45309); }
     .ai-gemini { background: linear-gradient(135deg, #1a73e8, #4285f4); }
     .ai-chatgpt { background: linear-gradient(135deg, #10a37f, #0d8a6a); }
-
     .char-stat { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
 
     .toast {
@@ -349,16 +334,14 @@
     <div class="header-inner">
       <div>
         <h1>⚡ 萬用 HTML 簡報 Prompt 產生器</h1>
-        <div class="header-sub">把 Word / Excel / 規定 / 產品照直接轉成 16:9 單檔互動簡報（Claude / Gemini 皆適用）</div>
+        <div class="header-sub">內建 12 組範例 ＋ 14 份雲端模擬 CSV／DOCX 附檔 ＋ 免上傳一鍵實測模式</div>
       </div>
-      <span class="badge">單檔 1920×1080・12 組範例一鍵帶入</span>
+      <span class="badge">單檔 1920×1080・附模擬附檔</span>
     </div>
   </header>
 
   <main class="container">
-    <!-- 左側：設定區 -->
     <section class="panel">
-      <!-- 🎯 精選參考例子一鍵帶入（12 組） -->
       <div class="examples-box">
         <div class="examples-head">
           <strong>🎯 精選參考例子一鍵帶入（12 組跨領域範例）</strong>
@@ -372,31 +355,40 @@
           <button class="cat-pill" onclick="filterExamples('教學', this)">📚 教學與分享</button>
         </div>
         <div class="examples-grid" id="examples-grid"></div>
+
+        <!-- 雲端模擬附檔下載區 -->
+        <div class="sample-files-box" id="sample-files-box">
+          <div class="sample-files-title">📎 對應雲端模擬附檔（下載後可上傳至 Claude / Gemini / ChatGPT 實測）：</div>
+          <div class="sample-links" id="sample-links"></div>
+        </div>
       </div>
 
       <h2 class="panel-title">1. 選擇簡報情境模板</h2>
       <div class="scenario-grid" id="scenario-grid">
         <button class="sc-btn active" data-sc="gantt" onclick="pickScenario('gantt', this)">
-          <strong>📅 互動甘特圖</strong>
-          <span>會議紀錄／工作時程</span>
+          <strong>📅 互動甘特圖</strong><span>會議紀錄／工作時程</span>
         </button>
         <button class="sc-btn" data-sc="kpi" onclick="pickScenario('kpi', this)">
-          <strong>📊 KPI 長條圖</strong>
-          <span>Excel 績效／預算對比</span>
+          <strong>📊 KPI 長條圖</strong><span>Excel 績效／預算對比</span>
         </button>
         <button class="sc-btn" data-sc="flow" onclick="pickScenario('flow', this)">
-          <strong>🔀 互動流程圖</strong>
-          <span>請購規定／作業 SOP</span>
+          <strong>🔀 互動流程圖</strong><span>請購規定／作業 SOP</span>
         </button>
         <button class="sc-btn" data-sc="hero" onclick="pickScenario('hero', this)">
-          <strong>🚀 動態說明頁</strong>
-          <span>大數字／產品照發表</span>
+          <strong>🚀 動態說明頁</strong><span>大數字／產品照發表</span>
         </button>
         <button class="sc-btn" data-sc="full" onclick="pickScenario('full', this)">
-          <strong>📑 多檔完整簡報</strong>
-          <span>結果➔原因➔行動➔決策</span>
+          <strong>📑 多檔完整簡報</strong><span>結果➔原因➔行動➔決策</span>
         </button>
       </div>
+
+      <label class="embed-toggle">
+        <input type="checkbox" id="opt-embed-data" checked onchange="buildPrompt()" />
+        <div>
+          <strong>⚡ 免上傳直接實測：將模擬數據附在 Prompt 末端</strong>
+          <div style="font-size:0.78rem; color:#065f46;">勾選後 AI 不會反問「請提供實際數字/檔案」，貼上就能立刻產出完整簡報！若已下載上方 CSV/DOCX 上傳，可取消勾選。</div>
+        </div>
+      </label>
 
       <label class="pro-toggle">
         <div>
@@ -408,12 +400,12 @@
 
       <div class="field">
         <label for="inp-topic">簡報主題 / 附件說明（可自由修改）</label>
-        <input type="text" id="inp-topic" oninput="buildPrompt()" placeholder="例如：附件為 Q4 營運檢討 Word 與業績 Excel" />
+        <input type="text" id="inp-topic" oninput="buildPrompt()" />
       </div>
 
       <div class="field">
         <label for="inp-data">核心數字、亮點或特別需求（選填）</label>
-        <textarea id="inp-data" oninput="buildPrompt()" placeholder="例如：新品首月賣出 12,860 台，超出目標 28.6%，營收破 3,200 萬"></textarea>
+        <textarea id="inp-data" oninput="buildPrompt()"></textarea>
       </div>
 
       <div class="row-2">
@@ -438,29 +430,16 @@
       </div>
 
       <div class="field">
-        <label>黃金三鐵則與加值選項（強烈建議全勾）</label>
+        <label>黃金三鐵則與加值選項</label>
         <div class="check-list">
-          <label class="check-item">
-            <input type="checkbox" id="rule-single" checked onchange="buildPrompt()" />
-            <span><strong>鐵則 1：</strong>輸出成「單一一個 HTML 檔」（避免建成網站專案資料夾）</span>
-          </label>
-          <label class="check-item">
-            <input type="checkbox" id="rule-ratio" checked onchange="buildPrompt()" />
-            <span><strong>鐵則 2：</strong>每頁 1920×1080（16:9），隨視窗等比縮放、禁止捲動</span>
-          </label>
-          <label class="check-item">
-            <input type="checkbox" id="rule-nav" checked onchange="buildPrompt()" />
-            <span><strong>鐵則 3：</strong>空白鍵／右方向鍵／點空白處下一頁，左方向鍵上一頁；<strong>點圖表只互動、不換頁</strong></span>
-          </label>
-          <label class="check-item">
-            <input type="checkbox" id="rule-quiz" onchange="buildPrompt()" />
-            <span><strong>加值：</strong>最後一頁加入「互動隨堂測驗（點擊揭曉答案）」或「滿意度回饋」</span>
-          </label>
+          <label class="check-item"><input type="checkbox" id="rule-single" checked onchange="buildPrompt()" /><span><strong>鐵則 1：</strong>輸出成「單一一個 HTML 檔」</span></label>
+          <label class="check-item"><input type="checkbox" id="rule-ratio" checked onchange="buildPrompt()" /><span><strong>鐵則 2：</strong>每頁 1920×1080（16:9），隨視窗等比縮放、禁止捲動</span></label>
+          <label class="check-item"><input type="checkbox" id="rule-nav" checked onchange="buildPrompt()" /><span><strong>鐵則 3：</strong>空白鍵／方向鍵換頁，<strong>點圖表只互動、不換頁</strong></span></label>
+          <label class="check-item"><input type="checkbox" id="rule-quiz" onchange="buildPrompt()" /><span><strong>加值：</strong>最後一頁加入「互動隨堂測驗」或「滿意度回饋」</span></label>
         </div>
       </div>
     </section>
 
-    <!-- 右側：即時 Prompt 輸出 -->
     <section class="panel output-sticky">
       <div class="panel-title">
         <span>2. 生成的黃金 Prompt（可直接貼給 AI）</span>
@@ -483,76 +462,87 @@
   <div id="toast" class="toast">已複製到剪貼簿</div>
 
   <script>
+    const SAMPLE_BASE = "https://fun.jktai123.com/antigravity/prompt_samples/";
+
     const SCENARIOS = {
-      gantt: {
-        topic: "附件為專案籌備會議紀錄（含工作分配、時程與待辦事項）",
-        data: "支援依部門篩選高亮、Hover 顯示前置工作與扣除假日的工作天數、標出今日進度虛線，右下角提供可打勾的待辦清單。",
-        pages: "1"
-      },
-      kpi: {
-        topic: "附件為各部門季度 KPI 達成表（含目標與實際數字）",
-        data: "畫出群組長條圖與 100% 目標虛線、標出未達標項目；上方按鈕可切換季度或年增率，點擊單一部門於右側顯示明細，右上角可切換成數據表格。",
-        pages: "1"
-      },
-      flow: {
-        topic: "附件為公司請購及採購作業規定（含金額核決與緊急採購）",
-        data: "畫成左到右的步驟流程圖；上方按鈕可篩選金額門檻或緊急採購並高亮對應路徑，點擊步驟顯示負責單位與時限，附「逐步播放流程」按鈕。",
-        pages: "1"
-      },
-      hero: {
-        topic: "新品上市成果或產品規格書＋產品照片",
-        data: "新品上市第一個月賣出 12,860 台，超出目標 28.6%，營收破 3,200 萬。",
-        pages: "1"
-      },
-      full: {
-        topic: "附件包含 Word 營運報告、Excel 業績／預算數據與產品照",
-        data: "請依「結果 ➔ 原因 ➔ 行動 ➔ 決策」邏輯拆頁；有數據的頁做成互動圖表，文字型頁面濃縮成一個大數字或一兩句話配動態效果，絕不塞滿條列文字。",
-        pages: "auto"
-      }
+      gantt: { topic: "專案籌備會議紀錄（含工作分配、時程與待辦事項）", data: "支援依部門篩選高亮、Hover 顯示前置工作與扣除假日的工作天數、標出今日進度虛線，右下角提供可打勾的待辦清單。", pages: "1", files: ["ex01_2027春季新品發表籌備會議紀錄.docx"],
+        inline: "【模擬數據】1.規格定案(研發,W1-3) 2.主視覺(行銷,W3-6,前置1) 3.媒體邀請函(公關,W5-8,跨春節扣4天,前置2) 4.實機Demo(研發,W4-9,前置1) 5.場地簽約(行政,W4-7) 6.體驗區背板(行銷,W7-11,前置2+5) 7.經銷商預購(業務,W8-12,前置4) 8.簡報講稿(行銷,W10-13,前置4+6) 9.總彩排(行政,W14,前置6+7+8) 10.正式發表(全體,W15,前置9)。基準週：W5。" },
+      kpi: { topic: "各部門季度 KPI 達成表（含目標與實際數字）", data: "畫出群組長條圖與 100% 目標虛線；上方按鈕切換季度、點擊部門於右側顯示明細，右上角可切換成數據表格。", pages: "1", files: ["ex02_2026六大部門三季KPI達成表.csv"],
+        inline: "【模擬數據】業務部(萬元):Q1 2120/2000,Q2 1980/2200,Q3 2560/2400｜行銷部(潛客):Q1 1260/1200,Q2 1150/1300,Q3 1520/1400｜研發部(交付%):Q1 92/90,Q2 84/90,Q3 95/92｜客服部(滿意%):Q1 90/88,Q2 86/90,Q3 93/90｜營運部(出貨%):Q1 96/95,Q2 91/95,Q3 97/96｜人資部(離職率%越低越好):Q1 3.8/4.0,Q2 4.6/4.0,Q3 3.2/4.0。" },
+      flow: { topic: "公司請購及採購作業規定（含金額核決與緊急採購）", data: "左到右六步驟流程圖；篩選金額門檻或緊急採購並高亮路徑，點擊步驟顯示負責單位與時限，附逐步播放按鈕。", pages: "1", files: ["ex03_公司請購及採購作業規定.docx"],
+        inline: "【模擬數據】1.提出請購(申請單位,1日)➔2.主管審核(部門主管,2日)➔3.依金額核決[未滿5萬:採購專員2日/5-50萬:採購+財務確認預算3日/50萬以上:財務+三家比價+總經理5日]➔4.採購開PO(採購部)➔5.交貨驗收(申請單位,3日)➔6.請款付款(財務部,月結30天)。緊急採購：主管口頭同意先買，3日內補辦。" },
+      hero: { topic: "新品上市成果或產品規格書＋產品照片", data: "新品上市第一個月賣出 12,860 台，超出目標 28.6%，營收破 3,200 萬。", pages: "1", files: ["ex05_超跑新品規格書.docx"],
+        inline: "【模擬數據】旗艦新品首月銷售 12,860 台（目標 10,000 台，超標 28.6%），累計營收突破 3,200 萬元。" },
+      full: { topic: "Word 營運報告、Excel 業績／預算數據與產品照", data: "依「結果 ➔ 原因 ➔ 行動 ➔ 決策」拆頁；數據頁做成互動圖表，文字頁濃縮成一個大數字或一兩句話配動態效果。", pages: "auto", files: ["ex04_Q4營運檢討報告.docx", "ex04_Q4各通路業績數據.csv", "ex04_明年預算規劃表.csv"],
+        inline: "【模擬數據】Q4總達成率99.4%(年增9.1%,賣3207台)。通路(實績/目標/去年):北區10850/10000/9200、中區7080/7620/7250、南區5300/6495/6016、網路4340/3600/2334。明年總預算16150萬(+36.9%)，新增充電站1800萬、舊車補貼1200萬。" }
     };
 
     const EXAMPLES = [
       { id: "ex1", cat: "商務", label: "📅 新品發表籌備甘特圖", sc: "gantt", pages: "1", theme: "商務深藍＋亮橘強調色（高對比專業感）", is3D: false, quiz: false,
-        topic: "附件為「2027 春季新品發表會」籌備會議紀錄（含 10 項工作、負責部門與 15 週時程）",
-        data: "做互動甘特圖：點部門篩選高亮、Hover 顯示前置工作與扣除春節 4 天的工作天數、標示今日進度虛線，右下角放可打勾的待辦清單。" },
+        files: ["ex01_2027春季新品發表籌備會議紀錄.docx"],
+        topic: "「2027 春季新品發表會」籌備會議紀錄（10 項工作、負責部門與 15 週時程）",
+        data: "做互動甘特圖：點部門篩選高亮、Hover 顯示前置工作與扣除春節 4 天的工作天數、標示今日進度虛線，右下角放可打勾的待辦清單。",
+        inline: SCENARIOS.gantt.inline },
       { id: "ex2", cat: "商務", label: "📊 六大部門三季 KPI", sc: "kpi", pages: "1", theme: "極簡純白＋單一品牌主色", is3D: false, quiz: false,
-        topic: "附件為 2026 年六大部門三季 KPI 達成表（含目標與實際數字）",
-        data: "畫群組長條圖＋100% 目標虛線；上方可開關 Q1–Q3 對比，點擊部門於右側顯示明細（離職率自動反向計算），右上角可一鍵切換成數據表格。" },
+        files: ["ex02_2026六大部門三季KPI達成表.csv"],
+        topic: "2026 年六大部門三季 KPI 達成表（目標與實際數字）",
+        data: "畫群組長條圖＋100% 目標虛線；上方可開關 Q1–Q3 對比，點擊部門於右側顯示明細（離職率自動反向計算），右上角可一鍵切換成數據表格。",
+        inline: SCENARIOS.kpi.inline },
       { id: "ex3", cat: "商務", label: "🔀 請購與採購核決流程", sc: "flow", pages: "1", theme: "商務深藍＋亮橘強調色（高對比專業感）", is3D: false, quiz: false,
-        topic: "附件為公司「請購及採購作業規定」（含一般請購與緊急採購）",
-        data: "左到右六步驟流程圖；上方按鈕可篩選「未滿 5 萬 / 5–50 萬 / 50 萬以上 / 緊急採購」並高亮對應路徑，點擊步驟看負責單位與時限，附逐步播放鈕。" },
+        files: ["ex03_公司請購及採購作業規定.docx"],
+        topic: "公司「請購及採購作業規定」（一般請購與緊急採購）",
+        data: "左到右六步驟流程圖；上方按鈕可篩選「未滿 5 萬 / 5–50 萬 / 50 萬以上 / 緊急採購」並高亮對應路徑，點擊步驟看負責單位與時限，附逐步播放鈕。",
+        inline: SCENARIOS.flow.inline },
       { id: "ex4", cat: "商務", label: "📑 Q4 營運完整彙報 (8頁)", sc: "full", pages: "8", theme: "深色科技黑＋霓虹青／金（發表會質感）", is3D: false, quiz: false,
-        topic: "附件含 Word 第四季營運檢討、Excel 業績與明年預算表、產品照 2 張",
-        data: "依「結果 ➔ 原因 ➔ 行動 ➔ 決策」產出 8 頁：含 99.4% 總結大數字、北中南網通路切換長條圖、月營收堆疊圖、南區缺口切換原因卡、預算只看增加篩選、主管 3 項決策卡片。" },
+        files: ["ex04_Q4營運檢討報告.docx", "ex04_Q4各通路業績數據.csv", "ex04_明年預算規劃表.csv"],
+        topic: "第四季營運檢討報告、各通路業績數據與明年預算規劃",
+        data: "依「結果 ➔ 原因 ➔ 行動 ➔ 決策」產出 8 頁：含 99.4% 總結大數字、通路切換長條圖、月營收堆疊圖、南區缺口切換原因卡、預算只看增加篩選、主管 3 項決策卡片。",
+        inline: SCENARIOS.full.inline },
       { id: "ex5", cat: "商務", label: "🏎️ 超跑新品動態發表頁", sc: "hero", pages: "1", theme: "深色科技黑＋霓虹青／金（發表會質感）", is3D: false, quiz: false,
-        topic: "附件為新款超跑 5 大段規格書 Word ＋ 車側產品照",
-        data: "濃縮規格書成主標「0 至 100 公里加速 2.9 秒」（數字從 0.0 動態跳到 2.9），副標「830 匹馬力、極速 340 km/h、限量 50 台」，搭配車照滑入對焦與速度線光效。" },
+        files: ["ex05_超跑新品規格書.docx"],
+        topic: "2027 旗艦超跑「曜石黑 V8」產品規格書",
+        data: "濃縮規格書成主標「0 至 100 公里加速 2.9 秒」（數字從 0.0 動態跳到 2.9），副標「830 匹馬力、極速 340 km/h、限量 50 台、1,680 萬起」，搭配極簡視覺光效。",
+        inline: "【模擬數據】車款：曜石黑 V8｜動力：4.0L V8 雙渦輪輕油電 830 匹馬力、900 Nm｜0-100 km/h：2.9 秒｜極速：340 km/h｜車重：1,380 kg｜限量 50 台｜售價：1,680 萬元起。" },
       { id: "ex6", cat: "教會", label: "⛪ 教會／團契年度收支簡報", sc: "kpi", pages: "6", theme: "溫暖米白＋森林墨綠（長輩／教育友善）", is3D: false, quiz: false,
-        topic: "附件為 2026 年度教會／團契帳務 CSV 明細（收入、支出與各月結餘）",
-        data: "整理成 6 頁財務報告：首頁用大數字呈現年度總奉獻與結餘；核心頁做成可點擊月份／項目切換明細的互動長條圖，字體放大清晰，長輩執事一眼看懂。" },
+        files: ["ex06_2026教會團契年度收支明細.csv"],
+        topic: "2026 年度教會／團契帳務收支明細（1–12 月收入、支出與結餘）",
+        data: "整理成 6 頁財務報告：首頁用大數字呈現年度總奉獻與結餘；核心頁做成可點擊月份／項目切換明細的互動長條圖，字體放大清晰。",
+        inline: "【模擬數據】2026年1-12月收支(元)：1月18.5萬/14.2萬、2月16.2萬/13.8萬、3月17.8萬/15.1萬、4月22.4萬/16.5萬、5月19.1萬/14.4萬、6月17.4萬/15.8萬、7月21.0萬/19.5萬、8月18.2萬/14.9萬、9月19.6萬/15.4萬、10月18.8萬/16.2萬、11月24.8萬/17.2萬、12月26.5萬/18.9萬。全年總收入238.3萬、總支出191.9萬、結餘46.4萬。" },
       { id: "ex7", cat: "教會", label: "🎹 主日服事與聖歌隊排班", sc: "gantt", pages: "1", theme: "溫暖米白＋森林墨綠（長輩／教育友善）", is3D: false, quiz: false,
-        topic: "聖歌隊與主日服事輪值表（含獻詩曲目、司琴、指揮、音控與練唱日期）",
-        data: "做成互動排班時間軸：上方可篩選「司琴 / 指揮 / 獻詩 / 音控」，標出「本週主日」虛線，點擊該週顯示當日曲目與提醒事項。" },
-      { id: "ex8", cat: "教會", label: "🏕️ 教會退修會／特會籌備流程", sc: "flow", pages: "1", theme: "商務深藍＋亮橘強調色（高對比專業感）", is3D: false, quiz: false,
+        files: ["ex07_主日服事與聖歌隊排班表.csv"],
+        topic: "聖歌隊與主日服事輪值表（W1–W6 獻詩曲目、司琴、指揮、音控）",
+        data: "做成互動排班時間軸：上方可篩選「司琴 / 指揮 / 獻詩 / 音控」，標出「W3 聖誕主日(本週)」虛線，點擊該週顯示當日曲目與練唱提醒。",
+        inline: "【模擬數據】W1(12/06)主是我的牧者/林老師/陳姊妹/張弟兄｜W2(12/13)平安夜的盼望/林老師/王姊妹/李弟兄｜W3(12/20聖誕主日-本週)榮耀歸於至高真神/黃長老/陳姊妹/張弟兄/週五19:00加練｜W4(12/27)數算主恩典/林老師/吳姊妹/趙弟兄｜W5(01/03)仰望新的一年/黃長老/王姊妹/李弟兄｜W6(01/10)活出光與鹽/林老師/陳姊妹/張弟兄。" },
+      { id: "ex8", cat: "教會", label: "🏕️ 教會退修會籌備流程", sc: "flow", pages: "1", theme: "商務深藍＋亮橘強調色（高對比專業感）", is3D: false, quiz: false,
+        files: ["ex08_教會退修會籌備SOP.docx"],
         topic: "教會兩天一夜退修會籌備 SOP（報名收費、遊覽車分組、分房、場控）",
-        data: "做成互動籌備流程圖：可切換「一般會友 / 高齡長輩 / 同工組」檢視各自注意事項與時限，附「逐步檢核播放」功能。" },
+        data: "做成互動籌備流程圖：可切換「一般會友 / 高齡長輩 / 同工組」檢視各自注意事項與時限，附「逐步檢核播放」功能。",
+        inline: "【模擬數據】階段1報名(前6週):一般線上報名2200元、長輩紙本電話登記飲食與行動需求、同工確認敬拜影音醫護名單➔階段2分房分車(前2週):長輩低樓層或電梯旁、遊覽車前段座位➔階段3現場場控(當週):前3天LINE發車號外套藥物提醒、每段聚會留15分休息。" },
       { id: "ex9", cat: "樂齡", label: "🚆 銀髮族敬老卡旅遊攻略", sc: "full", pages: "8", theme: "溫暖米白＋森林墨綠（長輩／教育友善）", is3D: false, quiz: true,
+        files: ["ex09_台灣10大銀髮敬老卡旅遊路線.csv"],
         topic: "台灣北中南東 10 大銀髮免開車旅遊路線與敬老卡 4 大注意事項",
-        data: "字體加大高對比：首頁用大數字強調「花不到 300 元玩一天」，提供北中南東區域篩選卡片與避坑提醒，末頁附 3 題長輩安全出遊互動小測驗。" },
+        data: "字體加大高對比：首頁用大數字強調「花不到 300 元玩一天」，提供北中南東區域篩選卡片與避坑提醒，末頁附 3 題長輩安全出遊互動小測驗。",
+        inline: "【模擬數據】北台灣:1.北投溫泉泡腳(免費) 2.淡水金色水岸+八里渡輪(10元) 3.平溪十分瀑布(5折,<300元) 5.大溪老街+慈湖(501半票)｜中台灣:6.台中綠空鐵道+309高美濕地(注意滿潮) 7.日月潭遊艇(玄光寺階梯陡)｜南台灣:8.安平+四草竹筏(80歲才30元) 9.高雄輕軌+駁二+旗津(進出刷卡)｜東台灣:4.礁溪+傳藝(週一至四去) 10.台東池上電動四輪車(對號車買半票)。" },
       { id: "ex10", cat: "樂齡", label: "🥾 健行隊年度 GPX 里程回顧", sc: "hero", pages: "6", theme: "溫暖米白＋森林墨綠（長輩／教育友善）", is3D: false, quiz: false,
-        topic: "青松健行隊 2026 年度登山軌跡紀錄與活動照片",
-        data: "開場用動態跳動大數字顯示年度累積總公里數與爬升高度，後面接可依「平緩 / 挑戰」篩選的路線回顧圖表與精華照片頁。" },
+        files: ["ex10_青松健行隊2026年度GPX里程紀錄.csv"],
+        topic: "青松健行隊 2026 年度 10 場登山軌跡紀錄與成果回顧",
+        data: "開場用動態跳動大數字顯示年度累積總公里數（57.5 公里）與總爬升（2,030 公尺），後面接可依「平緩 / 中級 / 挑戰」篩選的路線回顧圖表。",
+        inline: "【模擬數據】2026共10場累積57.5km、爬升2030m：平緩(三貂嶺6.8km/45m、二子坪3.6km/60m、林美石磐3.4km/110m、淡水金色水岸5.5km/15m)、中級(打鐵寮7.4km、鳴鳳6.5km、天母4.8km、飛鳳山6.2km)、挑戰(金面山5.2km/320m、草嶺古道8.5km/380m)。" },
       { id: "ex11", cat: "教學", label: "📱 長輩手機班 AI 入門簡報", sc: "full", pages: "6", theme: "溫暖米白＋森林墨綠（長輩／教育友善）", is3D: false, quiz: true,
+        files: ["ex11_長輩手機班AI入門講義.docx"],
         topic: "樂齡手機班講義：3 招用 AI 查路線、做早安圖與防詐騙",
-        data: "嚴格每頁只講一件事、超高對比大字，圖解操作步驟；最後一頁一定要有「3 題防詐騙隨堂測驗」，點擊選項立即揭曉答案與解析。" },
+        data: "嚴格每頁只講一件事、超高對比大字，圖解操作步驟；最後一頁一定要有「3 題防詐騙隨堂測驗」，點擊選項立即揭曉答案與解析。",
+        inline: "【模擬數據】第1招:用語音請AI查免開車少階梯路線｜第2招:10秒輸入祝福語做水彩早安圖｜第3招:收到領補助/急借錢簡訊先截圖問AI辨識詐騙。隨堂測驗3題：1.簡訊敬老卡點數到期點網址(選C不點問165) 2.規劃路線必加條件(選B免開車少階梯) 3.隨身包必備(選A緊急聯絡卡+兩份藥)。" },
       { id: "ex12", cat: "教學", label: "✨ 專題發表 3D 粒子轉場秀", sc: "full", pages: "8", theme: "深色科技黑＋霓虹青／金（發表會質感）", is3D: true, quiz: false,
-        topic: "年度重點成果發表（含關鍵成長數據、里程碑與未來藍圖）",
-        data: "全篇背景採用發光粒子系統，換頁時粒子飛散重組為下一頁的大數字光環、長條圖與台灣區域分布，營造如發表會影片般的連續轉場感。" }
+        files: ["ex12_年度成果發表關鍵數據.csv"],
+        topic: "年度重點成果發表（Q1–Q4 營收成長、會員數與北中南東區域占比）",
+        data: "全篇背景採用發光粒子系統，換頁時粒子飛散重組為下一頁的大數字光環、長條圖與台灣區域分布，營造如發表會影片般的連續轉場感。",
+        inline: "【模擬數據】Q1->Q4營收(億):1.18->1.32->1.46->1.615(+36.9%)｜會員(萬人):12.4->15.8->19.2->24.6｜完課率:78%->82%->86%->91%｜Q4區域占比:北39%、中28%、南23%、東10%。" }
     ];
 
     let currentSc = "gantt";
     let currentCat = "all";
-    let activeExId = null;
+    let activeExId = "ex1";
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -562,13 +552,23 @@
       window.__tt = setTimeout(() => { t.style.opacity = "0"; }, 2200);
     }
 
+    function renderSampleLinks(files) {
+      const box = document.getElementById("sample-links");
+      if (!files || files.length === 0) {
+        box.innerHTML = `<span style="font-size:0.78rem; color:#64748b;">此預設情境暫無附檔，請直接點選上方範例</span>`;
+        return;
+      }
+      box.innerHTML = files.map(fname => {
+        const url = SAMPLE_BASE + encodeURIComponent(fname);
+        const icon = fname.endsWith(".csv") ? "📊" : "📄";
+        return `<a class="sample-dl-btn" href="${url}" download="${fname}" target="_blank" rel="noopener">${icon} 下載 ${fname} ⬇</a>`;
+      }).join("");
+    }
+
     function renderExamples() {
       const list = EXAMPLES.filter(x => currentCat === "all" || x.cat === currentCat);
-      const grid = document.getElementById("examples-grid");
-      grid.innerHTML = list.map(x => `
-        <button class="ex-chip ${activeExId === x.id ? "active" : ""}" onclick="applyExample('${x.id}')">
-          ${x.label}
-        </button>
+      document.getElementById("examples-grid").innerHTML = list.map(x => `
+        <button class="ex-chip ${activeExId === x.id ? "active" : ""}" onclick="applyExample('${x.id}')">${x.label}</button>
       `).join("");
     }
 
@@ -585,9 +585,7 @@
       activeExId = id;
       currentSc = ex.sc;
 
-      document.querySelectorAll(".sc-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.sc === ex.sc);
-      });
+      document.querySelectorAll(".sc-btn").forEach(b => b.classList.toggle("active", b.dataset.sc === ex.sc));
       document.getElementById("inp-topic").value = ex.topic;
       document.getElementById("inp-data").value = ex.data;
       document.getElementById("inp-pages").value = ex.pages;
@@ -595,6 +593,7 @@
       document.getElementById("opt-3d").checked = ex.is3D;
       document.getElementById("rule-quiz").checked = ex.quiz;
 
+      renderSampleLinks(ex.files);
       renderExamples();
       buildPrompt();
       showToast(`✅ 已套用範例：${ex.label}`);
@@ -602,8 +601,7 @@
 
     function pickRandomExample() {
       const pool = EXAMPLES.filter(x => x.id !== activeExId);
-      const picked = pool[Math.floor(Math.random() * pool.length)];
-      applyExample(picked.id);
+      applyExample(pool[Math.floor(Math.random() * pool.length)].id);
     }
 
     function pickScenario(sc, btn) {
@@ -615,6 +613,7 @@
       document.getElementById("inp-topic").value = preset.topic;
       document.getElementById("inp-data").value = preset.data;
       document.getElementById("inp-pages").value = preset.pages;
+      renderSampleLinks(preset.files);
       renderExamples();
       buildPrompt();
     }
@@ -625,25 +624,22 @@
       const pages = document.getElementById("inp-pages").value;
       const theme = document.getElementById("inp-theme").value;
       const is3D = document.getElementById("opt-3d").checked;
+      const embedData = document.getElementById("opt-embed-data").checked;
       const rSingle = document.getElementById("rule-single").checked;
       const rRatio = document.getElementById("rule-ratio").checked;
       const rNav = document.getElementById("rule-nav").checked;
       const rQuiz = document.getElementById("rule-quiz").checked;
 
       const lines = [];
-      lines.push(`請將以下資料整理並製作成一份專業的 HTML 互動簡報：`);
+      lines.push("請將以下資料整理並製作成一份專業的 HTML 互動簡報：");
       lines.push(`【主題與資料來源】${topic}`);
       if (data) lines.push(`【核心內容與互動需求】${data}`);
 
       lines.push("");
       lines.push("【頁面結構與內容規範】");
-      if (pages === "auto") {
-        lines.push("- 請根據內容豐富度與邏輯結構自行判斷最適頁數，每頁只講一個重點。");
-      } else if (pages === "1") {
-        lines.push("- 濃縮製作成 1 頁高資訊密度、視覺聚焦的單頁投影片。");
-      } else {
-        lines.push(`- 規劃約 ${pages} 頁，每頁只講一個重點，保持邏輯連貫。`);
-      }
+      if (pages === "auto") lines.push("- 請根據內容豐富度與邏輯結構自行判斷最適頁數，每頁只講一個重點。");
+      else if (pages === "1") lines.push("- 濃縮製作成 1 頁高資訊密度、視覺聚焦的單頁投影片。");
+      else lines.push(`- 規劃約 ${pages} 頁，每頁只講一個重點，保持邏輯連貫。`);
       lines.push("- 每頁包含「簡潔有力的頁面標題（一個詞）」＋「一句概括重點的完整句子」。");
       lines.push("- 雙頁型分工：");
       lines.push("  1. 數據／時程／流程頁：做成可點擊篩選、Hover 看明細的「互動資訊圖表」。");
@@ -664,19 +660,26 @@
       if (rNav) lines.push("- 翻頁與互動隔離：空白鍵、右方向鍵或點擊空白處進下一頁，左方向鍵回上一頁；點擊圖表、篩選鈕或明細卡片時必須阻止事件冒泡（只互動、不換頁）。");
       if (rQuiz) lines.push("- 結尾互動頁：最後一頁請加入「互動隨堂測驗（點擊選項即揭曉答案）」或「簡報滿意度即時回饋」。");
 
+      if (embedData) {
+        const activeObj = activeExId ? EXAMPLES.find(x => x.id === activeExId) : SCENARIOS[currentSc];
+        if (activeObj && activeObj.inline) {
+          lines.push("");
+          lines.push("【模擬參考資料（請直接使用以下數據生成完整可互動 HTML 成品，不需再向我索取檔案）】");
+          lines.push(activeObj.inline);
+        }
+      }
+
       const out = lines.join("\n");
       document.getElementById("prompt-output").value = out;
       document.getElementById("char-stat").textContent = `${out.length} 字`;
     }
 
     function copyPrompt() {
-      const txt = document.getElementById("prompt-output").value;
-      navigator.clipboard.writeText(txt).then(() => showToast("📋 已複製黃金 Prompt！"));
+      navigator.clipboard.writeText(document.getElementById("prompt-output").value).then(() => showToast("📋 已複製黃金 Prompt！"));
     }
 
     function downloadTxt() {
-      const txt = document.getElementById("prompt-output").value;
-      const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+      const blob = new Blob([document.getElementById("prompt-output").value], { type: "text/plain;charset=utf-8" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = `HTML簡報_Prompt_${activeExId || currentSc}.txt`;
@@ -686,16 +689,16 @@
 
     function resetForm() {
       document.getElementById("opt-3d").checked = false;
+      document.getElementById("opt-embed-data").checked = true;
       document.getElementById("rule-single").checked = true;
       document.getElementById("rule-ratio").checked = true;
       document.getElementById("rule-nav").checked = true;
       document.getElementById("rule-quiz").checked = false;
-      pickScenario("gantt", document.querySelector('[data-sc="gantt"]'));
+      applyExample("ex1");
       showToast("🔄 已重設為預設值");
     }
 
-    renderExamples();
-    pickScenario("gantt", document.querySelector('[data-sc="gantt"]'));
+    applyExample("ex1");
   </script>
 </body>
 </html>
