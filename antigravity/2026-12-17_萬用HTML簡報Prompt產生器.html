@@ -34,7 +34,7 @@
       border-bottom: 4px solid var(--primary);
     }
     .header-inner {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -55,11 +55,11 @@
     }
 
     .container {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 22px 16px 48px;
+      padding: 20px 16px 48px;
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 1.08fr 0.92fr;
       gap: 20px;
       align-items: start;
     }
@@ -77,16 +77,104 @@
     .panel-title {
       font-size: 1.05rem;
       font-weight: 800;
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
+    }
+
+    /* 精選參考例子快選區（比照 19 組視覺代碼設計） */
+    .examples-box {
+      background: #f0f9ff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+    .examples-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .examples-head strong {
+      font-size: 0.94rem;
+      color: #0c4a6e;
+    }
+    .random-btn {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25);
+      font-family: inherit;
+    }
+    .random-btn:hover { filter: brightness(1.06); }
+
+    .cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .cat-pill {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      cursor: pointer;
+    }
+    .cat-pill.active {
+      background: #0284c7;
+      color: #fff;
+      border-color: #0284c7;
+    }
+    .examples-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      max-height: 175px;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+    .ex-chip {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: left;
+    }
+    .ex-chip:hover {
+      border-color: #0284c7;
+      background: #e0f2fe;
+    }
+    .ex-chip.active {
+      border-color: var(--primary);
+      background: #dbeafe;
+      color: var(--primary);
     }
 
     .scenario-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 8px;
       margin-bottom: 16px;
     }
@@ -171,7 +259,7 @@
     .output-sticky { position: sticky; top: 18px; }
     .prompt-box {
       width: 100%;
-      min-height: 410px;
+      min-height: 390px;
       background: var(--code-bg);
       color: var(--code-text);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -192,7 +280,7 @@
       font-family: inherit;
       font-size: 0.88rem;
       font-weight: 700;
-      padding: 9px 16px;
+      padding: 9px 15px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
       background: #fff;
@@ -201,6 +289,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      text-decoration: none;
     }
     .btn-primary {
       background: var(--primary);
@@ -213,6 +302,28 @@
       border-color: var(--accent);
       color: #fff;
     }
+
+    .ai-launch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    @media (max-width: 500px) { .ai-launch-grid { grid-template-columns: 1fr; } }
+    .ai-btn {
+      text-align: center;
+      justify-content: center;
+      color: #fff;
+      border: none;
+      font-size: 0.84rem;
+      padding: 10px 8px;
+    }
+    .ai-claude { background: linear-gradient(135deg, #d97706, #b45309); }
+    .ai-gemini { background: linear-gradient(135deg, #1a73e8, #4285f4); }
+    .ai-chatgpt { background: linear-gradient(135deg, #10a37f, #0d8a6a); }
+
     .char-stat { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
 
     .toast {
@@ -240,13 +351,29 @@
         <h1>⚡ 萬用 HTML 簡報 Prompt 產生器</h1>
         <div class="header-sub">把 Word / Excel / 規定 / 產品照直接轉成 16:9 單檔互動簡報（Claude / Gemini 皆適用）</div>
       </div>
-      <span class="badge">單檔 1920×1080・互動不換頁</span>
+      <span class="badge">單檔 1920×1080・12 組範例一鍵帶入</span>
     </div>
   </header>
 
   <main class="container">
     <!-- 左側：設定區 -->
     <section class="panel">
+      <!-- 🎯 精選參考例子一鍵帶入（12 組） -->
+      <div class="examples-box">
+        <div class="examples-head">
+          <strong>🎯 精選參考例子一鍵帶入（12 組跨領域範例）</strong>
+          <button class="random-btn" onclick="pickRandomExample()">🎲 懶人隨機抽一組</button>
+        </div>
+        <div class="cat-bar" id="cat-bar">
+          <button class="cat-pill active" onclick="filterExamples('all', this)">全部 (12)</button>
+          <button class="cat-pill" onclick="filterExamples('商務', this)">💼 商務工作</button>
+          <button class="cat-pill" onclick="filterExamples('教會', this)">⛪ 教會與團契</button>
+          <button class="cat-pill" onclick="filterExamples('樂齡', this)">🌿 樂齡與旅遊</button>
+          <button class="cat-pill" onclick="filterExamples('教學', this)">📚 教學與分享</button>
+        </div>
+        <div class="examples-grid" id="examples-grid"></div>
+      </div>
+
       <h2 class="panel-title">1. 選擇簡報情境模板</h2>
       <div class="scenario-grid" id="scenario-grid">
         <button class="sc-btn active" data-sc="gantt" onclick="pickScenario('gantt', this)">
@@ -280,7 +407,7 @@
       </label>
 
       <div class="field">
-        <label for="inp-topic">簡報主題 / 附件說明（留空則使用預設範例）</label>
+        <label for="inp-topic">簡報主題 / 附件說明（可自由修改）</label>
         <input type="text" id="inp-topic" oninput="buildPrompt()" placeholder="例如：附件為 Q4 營運檢討 Word 與業績 Excel" />
       </div>
 
@@ -345,6 +472,11 @@
         <button class="btn btn-teal" onclick="downloadTxt()">💾 下載 .txt</button>
         <button class="btn" onclick="resetForm()">🔄 重設</button>
       </div>
+      <div class="ai-launch-grid">
+        <a href="https://claude.ai/new" target="_blank" rel="noopener" class="btn ai-btn ai-claude">🟠 開啟 Claude ↗</a>
+        <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="btn ai-btn ai-gemini">✨ 開啟 Gemini ↗</a>
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="btn ai-btn ai-chatgpt">🤖 開啟 ChatGPT ↗</a>
+      </div>
     </section>
   </main>
 
@@ -379,7 +511,48 @@
       }
     };
 
+    const EXAMPLES = [
+      { id: "ex1", cat: "商務", label: "📅 新品發表籌備甘特圖", sc: "gantt", pages: "1", theme: "商務深藍＋亮橘強調色（高對比專業感）", is3D: false, quiz: false,
+        topic: "附件為「2027 春季新品發表會」籌備會議紀錄（含 10 項工作、負責部門與 15 週時程）",
+        data: "做互動甘特圖：點部門篩選高亮、Hover 顯示前置工作與扣除春節 4 天的工作天數、標示今日進度虛線，右下角放可打勾的待辦清單。" },
+      { id: "ex2", cat: "商務", label: "📊 六大部門三季 KPI", sc: "kpi", pages: "1", theme: "極簡純白＋單一品牌主色", is3D: false, quiz: false,
+        topic: "附件為 2026 年六大部門三季 KPI 達成表（含目標與實際數字）",
+        data: "畫群組長條圖＋100% 目標虛線；上方可開關 Q1–Q3 對比，點擊部門於右側顯示明細（離職率自動反向計算），右上角可一鍵切換成數據表格。" },
+      { id: "ex3", cat: "商務", label: "🔀 請購與採購核決流程", sc: "flow", pages: "1", theme: "商務深藍＋亮橘強調色（高對比專業感）", is3D: false, quiz: false,
+        topic: "附件為公司「請購及採購作業規定」（含一般請購與緊急採購）",
+        data: "左到右六步驟流程圖；上方按鈕可篩選「未滿 5 萬 / 5–50 萬 / 50 萬以上 / 緊急採購」並高亮對應路徑，點擊步驟看負責單位與時限，附逐步播放鈕。" },
+      { id: "ex4", cat: "商務", label: "📑 Q4 營運完整彙報 (8頁)", sc: "full", pages: "8", theme: "深色科技黑＋霓虹青／金（發表會質感）", is3D: false, quiz: false,
+        topic: "附件含 Word 第四季營運檢討、Excel 業績與明年預算表、產品照 2 張",
+        data: "依「結果 ➔ 原因 ➔ 行動 ➔ 決策」產出 8 頁：含 99.4% 總結大數字、北中南網通路切換長條圖、月營收堆疊圖、南區缺口切換原因卡、預算只看增加篩選、主管 3 項決策卡片。" },
+      { id: "ex5", cat: "商務", label: "🏎️ 超跑新品動態發表頁", sc: "hero", pages: "1", theme: "深色科技黑＋霓虹青／金（發表會質感）", is3D: false, quiz: false,
+        topic: "附件為新款超跑 5 大段規格書 Word ＋ 車側產品照",
+        data: "濃縮規格書成主標「0 至 100 公里加速 2.9 秒」（數字從 0.0 動態跳到 2.9），副標「830 匹馬力、極速 340 km/h、限量 50 台」，搭配車照滑入對焦與速度線光效。" },
+      { id: "ex6", cat: "教會", label: "⛪ 教會／團契年度收支簡報", sc: "kpi", pages: "6", theme: "溫暖米白＋森林墨綠（長輩／教育友善）", is3D: false, quiz: false,
+        topic: "附件為 2026 年度教會／團契帳務 CSV 明細（收入、支出與各月結餘）",
+        data: "整理成 6 頁財務報告：首頁用大數字呈現年度總奉獻與結餘；核心頁做成可點擊月份／項目切換明細的互動長條圖，字體放大清晰，長輩執事一眼看懂。" },
+      { id: "ex7", cat: "教會", label: "🎹 主日服事與聖歌隊排班", sc: "gantt", pages: "1", theme: "溫暖米白＋森林墨綠（長輩／教育友善）", is3D: false, quiz: false,
+        topic: "聖歌隊與主日服事輪值表（含獻詩曲目、司琴、指揮、音控與練唱日期）",
+        data: "做成互動排班時間軸：上方可篩選「司琴 / 指揮 / 獻詩 / 音控」，標出「本週主日」虛線，點擊該週顯示當日曲目與提醒事項。" },
+      { id: "ex8", cat: "教會", label: "🏕️ 教會退修會／特會籌備流程", sc: "flow", pages: "1", theme: "商務深藍＋亮橘強調色（高對比專業感）", is3D: false, quiz: false,
+        topic: "教會兩天一夜退修會籌備 SOP（報名收費、遊覽車分組、分房、場控）",
+        data: "做成互動籌備流程圖：可切換「一般會友 / 高齡長輩 / 同工組」檢視各自注意事項與時限，附「逐步檢核播放」功能。" },
+      { id: "ex9", cat: "樂齡", label: "🚆 銀髮族敬老卡旅遊攻略", sc: "full", pages: "8", theme: "溫暖米白＋森林墨綠（長輩／教育友善）", is3D: false, quiz: true,
+        topic: "台灣北中南東 10 大銀髮免開車旅遊路線與敬老卡 4 大注意事項",
+        data: "字體加大高對比：首頁用大數字強調「花不到 300 元玩一天」，提供北中南東區域篩選卡片與避坑提醒，末頁附 3 題長輩安全出遊互動小測驗。" },
+      { id: "ex10", cat: "樂齡", label: "🥾 健行隊年度 GPX 里程回顧", sc: "hero", pages: "6", theme: "溫暖米白＋森林墨綠（長輩／教育友善）", is3D: false, quiz: false,
+        topic: "青松健行隊 2026 年度登山軌跡紀錄與活動照片",
+        data: "開場用動態跳動大數字顯示年度累積總公里數與爬升高度，後面接可依「平緩 / 挑戰」篩選的路線回顧圖表與精華照片頁。" },
+      { id: "ex11", cat: "教學", label: "📱 長輩手機班 AI 入門簡報", sc: "full", pages: "6", theme: "溫暖米白＋森林墨綠（長輩／教育友善）", is3D: false, quiz: true,
+        topic: "樂齡手機班講義：3 招用 AI 查路線、做早安圖與防詐騙",
+        data: "嚴格每頁只講一件事、超高對比大字，圖解操作步驟；最後一頁一定要有「3 題防詐騙隨堂測驗」，點擊選項立即揭曉答案與解析。" },
+      { id: "ex12", cat: "教學", label: "✨ 專題發表 3D 粒子轉場秀", sc: "full", pages: "8", theme: "深色科技黑＋霓虹青／金（發表會質感）", is3D: true, quiz: false,
+        topic: "年度重點成果發表（含關鍵成長數據、里程碑與未來藍圖）",
+        data: "全篇背景採用發光粒子系統，換頁時粒子飛散重組為下一頁的大數字光環、長條圖與台灣區域分布，營造如發表會影片般的連續轉場感。" }
+    ];
+
     let currentSc = "gantt";
+    let currentCat = "all";
+    let activeExId = null;
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -389,14 +562,60 @@
       window.__tt = setTimeout(() => { t.style.opacity = "0"; }, 2200);
     }
 
+    function renderExamples() {
+      const list = EXAMPLES.filter(x => currentCat === "all" || x.cat === currentCat);
+      const grid = document.getElementById("examples-grid");
+      grid.innerHTML = list.map(x => `
+        <button class="ex-chip ${activeExId === x.id ? "active" : ""}" onclick="applyExample('${x.id}')">
+          ${x.label}
+        </button>
+      `).join("");
+    }
+
+    function filterExamples(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll(".cat-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderExamples();
+    }
+
+    function applyExample(id) {
+      const ex = EXAMPLES.find(x => x.id === id);
+      if (!ex) return;
+      activeExId = id;
+      currentSc = ex.sc;
+
+      document.querySelectorAll(".sc-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.sc === ex.sc);
+      });
+      document.getElementById("inp-topic").value = ex.topic;
+      document.getElementById("inp-data").value = ex.data;
+      document.getElementById("inp-pages").value = ex.pages;
+      document.getElementById("inp-theme").value = ex.theme;
+      document.getElementById("opt-3d").checked = ex.is3D;
+      document.getElementById("rule-quiz").checked = ex.quiz;
+
+      renderExamples();
+      buildPrompt();
+      showToast(`✅ 已套用範例：${ex.label}`);
+    }
+
+    function pickRandomExample() {
+      const pool = EXAMPLES.filter(x => x.id !== activeExId);
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      applyExample(picked.id);
+    }
+
     function pickScenario(sc, btn) {
       currentSc = sc;
+      activeExId = null;
       document.querySelectorAll(".sc-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       const preset = SCENARIOS[sc];
       document.getElementById("inp-topic").value = preset.topic;
       document.getElementById("inp-data").value = preset.data;
       document.getElementById("inp-pages").value = preset.pages;
+      renderExamples();
       buildPrompt();
     }
 
@@ -460,7 +679,7 @@
       const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `HTML簡報_Prompt_${currentSc}.txt`;
+      a.download = `HTML簡報_Prompt_${activeExId || currentSc}.txt`;
       a.click();
       URL.revokeObjectURL(a.href);
     }
@@ -475,6 +694,7 @@
       showToast("🔄 已重設為預設值");
     }
 
+    renderExamples();
     pickScenario("gantt", document.querySelector('[data-sc="gantt"]'));
   </script>
 </body>
