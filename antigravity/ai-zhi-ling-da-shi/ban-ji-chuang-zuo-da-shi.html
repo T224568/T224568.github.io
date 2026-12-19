@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>班級實作與音樂創意大師 100</title>
+<style>*{box-sizing:border-box}
+:root{
+--navy:#0f172a; --ink:#1e293b; --muted:#475569; --line:#e2e8f0;
+--accent:#1e3a8a; --rust:#b45309; --bg:#f6f5f0; --card:#ffffff; --soft:#f1f5f9;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),20px)}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button,a,input,textarea{min-height:44px}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+header{background:var(--navy);border-bottom:3px solid var(--rust);color:#fff}
+.head-in{max-width:1040px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.head-in h1{font-size:19px;margin:0;font-weight:900;letter-spacing:.02em}
+.head-in p{margin:4px 0 0;font-size:12.5px;color:#cbd5e1;line-height:1.5}
+.head-link{flex:none;display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;background:#334155;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;border:1px solid #475569}
+.head-link:hover{background:#475569}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 40px}
+.sheet{background:var(--card);border-radius:16px;border:1px solid var(--line);box-shadow:0 4px 20px rgba(15,23,42,.06);padding:24px 24px 28px;min-width:0}
+.hero{border-radius:14px;color:#fff;text-align:left;padding:22px 24px;background:var(--navy);border-left:6px solid var(--rust)}
+.hero h2{margin:0;font-size:clamp(22px,4.5vw,30px);font-weight:900}
+.hero p{margin:10px 0 0;font-size:14.5px;line-height:1.7;color:#e2e8f0}
+.steps{margin-top:16px;background:#fffbeb;border:1px solid #fde68a;border-left:5px solid #d97706;border-radius:10px;padding:14px 18px;min-width:0;overflow-wrap:anywhere}
+.steps h3{margin:0 0 6px;font-size:15.5px;color:#92400e}
+.steps ol{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.75;color:#44403c}
+.panel{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff;min-width:0}
+.panel>h3{margin:0 0 14px;font-size:17px;color:var(--navy)}
+.random{width:100%;border:0;border-radius:10px;padding:13px 16px;color:#fff;font-size:15.5px;font-weight:800;background:var(--rust)}
+.random:hover{background:#92400e}
+.searchrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.searchrow input{flex:1 1 240px;border:1.5px solid #cbd5e1;border-radius:10px;padding:11px 14px;font-size:15px;background:#fff;color:var(--ink)}
+.count{font-size:13.5px;color:var(--muted);font-weight:700;padding:0 4px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cat{border:1px solid #cbd5e1;background:#f8fafc;color:var(--ink);border-radius:10px;padding:8px 13px;font-weight:700;font-size:13.5px;line-height:1.3}
+.cat small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.cat.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.cat.on small{color:#cbd5e1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:16px}
+.kw{min-width:0;overflow:hidden;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 13px;line-height:1.45}
+.kw:hover{border-color:#94a3b8;background:#f8fafc}
+.kw .code{display:block;overflow-wrap:break-word;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--accent)}
+.kw .zh{display:block;font-size:15px;font-weight:700;margin-top:4px;color:var(--ink)}
+.kw .subdesc{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.kw .tag{display:inline-block;max-width:100%;margin-top:7px;font-size:11.5px;font-weight:700;color:#fff;border-radius:999px;padding:2px 9px;line-height:1.5}
+.kw.sel{border-color:var(--accent);background:#eff6ff;box-shadow:0 0 0 2px #bfdbfe inset}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:28px 10px;font-size:14.5px}
+.field-label{display:block;margin:20px 0 8px;font-weight:700;font-size:14.5px;color:var(--ink)}
+.field-label span{display:block;margin-top:4px;color:var(--muted);font-weight:400;font-size:13px}
+textarea{width:100%;border:1.5px solid #cbd5e1;border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.7;background:#f8fafc;color:var(--ink);resize:vertical}
+#custom{min-height:60px;background:#fff}
+#prompt{min-height:220px;background:#f8fafc}
+.selbar{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;padding:12px 14px;background:#f8fafc;border:1px solid var(--line);border-radius:10px}
+.selbar .code{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--accent);font-size:15px}
+.selbar .zh{font-weight:900;font-size:15.5px}
+.selbar .tag{font-size:12px;font-weight:700;color:#fff;border-radius:999px;padding:3px 10px}
+.copy{width:100%;margin-top:16px;border:0;border-radius:12px;padding:15px;color:#fff;font-size:16.5px;font-weight:900;background:var(--navy)}
+.copy:hover{background:#1e293b}
+.openrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.openrow a{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:14px;color:#fff;text-decoration:none;font-weight:800;font-size:15.5px}
+.open-gemini{background:#1d4ed8}.open-gpt{background:#047857}
+footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8;padding:18px 10px 4px;overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--navy);color:#fff;font-weight:700;font-size:14.5px;padding:12px 20px;border-radius:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:640px){
+.sheet{padding:16px 14px 20px}
+.panel{padding:16px 14px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.openrow{grid-template-columns:1fr}
+.head-in{padding:12px 16px;flex-wrap:wrap}
+.hero{padding:18px 16px}
+}</style>
+</head>
+<body>
+<header>
+<div class="head-in">
+<div>
+<h1>🎨 班級實作與音樂創意大師 100</h1>
+<p>Nano Banana 實測・20 爆款・修圖精選・Flow Music 作曲・24H 新聞・繪本旅行公仔貼圖（取自班級互動照片牆）</p>
+</div>
+<a class="head-link" href="ai-zhi-ling-da-shi-index.html">← AI 指令大師總覽</a>
+</div>
+</header>
+<main>
+<div class="sheet">
+<section class="hero">
+<h2>🎨 班級實作與音樂創意大師 100</h2>
+<p>彙整班級互動照片牆的所有實作指令：Nano Banana 實測、Gemini 20 款爆款、專業修圖精選、Google Flow Music 作曲、24H 世界新聞，以及 9101–9206 繪本／旅行／公仔／貼圖實作範本。</p>
+</section>
+<section class="steps">
+<h3>💡 3 步驟快速使用：</h3>
+<ol>
+<li><b>1. 挑選或搜尋指令：</b>依分類點選、按「🎲 隨機抽籤」，或輸入中英文關鍵字（支援前導 <code>/</code> 搜尋）。</li>
+<li><b>2. 填入主題／補充：</b>在「自訂補充」輸入你的主題或主體，系統會自動代換 <code>[主題]</code>／<code>[主體]</code> 並組出完整提示詞。</li>
+<li><b>3. 一鍵複製送出：</b>點「📋 複製完整提示詞」，直接貼到 Gemini／ChatGPT／Google Flow 即可使用。</li>
+</ol>
+</section>
+<section class="panel">
+<h3>🎯 選擇指令模式</h3>
+<button type="button" class="random" id="btn-random">🎲 懶人隨機抽籤</button>
+<div class="searchrow">
+<input type="search" id="search" placeholder="🔍 搜尋中英文關鍵字（支援 / 前綴）…" aria-label="搜尋指令">
+<span class="count" id="count"></span>
+</div>
+<div class="cats" id="cats" role="group"></div>
+<div class="grid" id="grid"></div>
+<label class="field-label" for="custom">✏️ 自訂主題／補充描述 <span>選填：可輸入想代入的主題、主體、景點、新聞關鍵字或曲風微調。</span></label>
+<textarea id="custom" rows="2" placeholder="輸入你想套用的主題、主體、經文或補充需求…"></textarea>
+<div class="selbar" id="selbar" aria-live="polite"></div>
+<label class="field-label" for="prompt">📜 完整提示詞預覽：</label>
+<textarea id="prompt" readonly rows="10"></textarea>
+<button type="button" class="copy" id="btn-copy">📋 複製完整提示詞</button>
+<div class="openrow">
+<a class="open-gemini" href="https://gemini.google.com/" target="_blank" rel="noopener">✨ 開啟 Gemini ↗</a>
+<a class="open-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">🤖 開啟 ChatGPT ↗</a>
+</div>
+</section>
+<footer>資料來源：班級互動照片牆全套實作模組（共 100 則指令）</footer>
+</div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+var CATS = [{"id": "banana", "name": "Nano Banana 實測", "icon": "🍌", "color": "#d97706"}, {"id": "gemini20", "name": "20 款爆款視覺", "icon": "✨", "color": "#7c3aed"}, {"id": "retouch", "name": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8"}, {"id": "music", "name": "Flow Music 作曲", "icon": "🎵", "color": "#0f766e"}, {"id": "news", "name": "24H 世界新聞", "icon": "📰", "color": "#334155"}, {"id": "story", "name": "故事繪本・旅行公仔", "icon": "📖", "color": "#be123c"}, {"id": "festival", "name": "節慶・封面・廣告貼圖", "icon": "🧧", "color": "#b45309"}];
+var ITEMS = [{"kw": "banana-01", "zh": "Nano Banana #01", "desc": "Nano Banana 實測指令", "cat": "banana", "catName": "Nano Banana 實測", "icon": "🍌", "color": "#d97706", "prompt": "使用這個 Google 地圖座標 台北 101 大樓與周邊信義商圈 (Taipei 101, Coordinates: 25.033976, 121.564472) 生成等距視角的 3D 建築圖像，以遊戲主題公園風格呈現，並套疊在原始地圖上。"}, {"kw": "banana-02", "zh": "Nano Banana #02", "desc": "Nano Banana 實測指令", "cat": "banana", "catName": "Nano Banana 實測", "icon": "🍌", "color": "#d97706", "prompt": "請畫出這張地圖中 台北 101 正門抬頭仰望摩天大樓街景視角 的真實世界第一人稱視角，光影逼真且細節豐富。"}, {"kw": "banana-03", "zh": "Nano Banana #03", "desc": "Nano Banana 實測指令", "cat": "banana", "catName": "Nano Banana 實測", "icon": "🍌", "color": "#d97706", "prompt": "觀察這張食品照片，識別 這道台灣牛肉麵（燉牛肉塊、牛筋、手工麵條、酸菜、青蔥、牛骨八角高湯香料） 中所有可能的原料與配料，分別放置在碗或碟中，搭配調味料與香料，俯拍角度（Knolling Flat Lay），背景為淺木紋與白色乾淨桌面。"}, {"kw": "banana-04", "zh": "Nano Banana #04", "desc": "Nano Banana 實測指令", "cat": "banana", "catName": "Nano Banana 實測", "icon": "🍌", "color": "#d97706", "prompt": "根據這張圖片，繪製 復古機械式單眼相機與多層鍍膜鏡頭 (Vintage Mechanical SLR Camera) 的 3D 立體剖面設計圖，以高擬真方式清晰展現內部構造層次，並附精準的英文標註名稱與功能說明箭頭。"}, {"kw": "banana-05", "zh": "Nano Banana #05", "desc": "Nano Banana 實測指令", "cat": "banana", "catName": "Nano Banana 實測", "icon": "🍌", "color": "#d97706", "prompt": "將這張照片轉為四格繪畫過程教學圖，主題為 這張人物臉部表情肖像（水彩手繪風格）：第一步鉛筆線稿草圖、第二步填入底色固有色、第三步加上光影與層次陰影、第四步完成細緻豐富的彩色插畫。"}, {"kw": "banana-06", "zh": "Nano Banana #06", "desc": "Nano Banana 實測指令", "cat": "banana", "catName": "Nano Banana 實測", "icon": "🍌", "color": "#d97706", "prompt": "請仔細修復這張舊照片：去除刮痕、摺痕與雜點，提升清晰度，並為 這張珍貴的長輩黑白老結婚照片，撫平摺痕並自然還原白婚紗與西裝年代色彩 進行自然細膩的上色，還原真實自然的皮膚色澤與場景光影。"}, {"kw": "banana-07", "zh": "Nano Banana #07", "desc": "Nano Banana 實測指令", "cat": "banana", "catName": "Nano Banana 實測", "icon": "🍌", "color": "#d97706", "prompt": "請將第一張人物照片中的服裝，完美替換為 剪裁合身的米白色英倫雙排扣羊毛風衣外套與休閒長褲 的版型與款式，生成高畫質真實全身照片。必須 100% 保留第一張人物的五官特徵、臉型髮型、身形比例與站立姿勢。"}, {"kw": "banana-08", "zh": "Nano Banana #08", "desc": "Nano Banana 實測指令", "cat": "banana", "catName": "Nano Banana 實測", "icon": "🍌", "color": "#d97706", "prompt": "將這張 現代簡約風格的三房兩廳住宅室內平面設計圖 的 2D 平面圖，轉換為逼真寫實的 3D 立體等距建築模型。場景擺放在木質設計工作桌面上，呈現出設計圖紙與微縮實體模型同時對照的展示效果。"}, {"kw": "banana-09", "zh": "Nano Banana #09", "desc": "Nano Banana 實測指令", "cat": "banana", "catName": "Nano Banana 實測", "icon": "🍌", "color": "#d97706", "prompt": "請將上傳的圖片進行深度多圖融合：讓第一張照片中的人物與第二張照片中的心愛寵物，悠閒坐在第三張照片中的瑞士綠油油高山草地上，手上拿著一杯熱咖啡遠眺雪山，嚴格統一所有素材的光源方向、透視比例、色溫與人物在地面上的自然投影，生成毫無合成瑕疵的電影級真實照片。"}, {"kw": "banana-10", "zh": "Nano Banana #10", "desc": "Nano Banana 實測指令", "cat": "banana", "catName": "Nano Banana 實測", "icon": "🍌", "color": "#d97706", "prompt": "將提供的設計圖稿套用到 這張品牌 Logo 與插畫，套用到磨砂深色玻璃精釀啤酒瓶與鋁質瓶蓋上，瓶身帶有微涼水珠，呈現逼真的曲面貼合、透光材質、環境反射與真實立體陰影，生成專業電商與雜誌廣告級商品展示 Mockup。"}, {"kw": "banana-11", "zh": "Nano Banana #11", "desc": "Nano Banana 實測指令", "cat": "banana", "catName": "Nano Banana 實測", "icon": "🍌", "color": "#d97706", "prompt": "請將這張房間照片改造為 明亮溫暖的北歐斯堪地那維亞風格，純白牆面、淺橡木實木傢俱、大型綠色觀葉盆栽與大面落地自然光，嚴格保留原本空間結構、天花板高度與門窗採光位置，生成高擬真室內設計完工效果圖。"}, {"kw": "banana-13", "zh": "Nano Banana #13", "desc": "Nano Banana 實測指令", "cat": "banana", "catName": "Nano Banana 實測", "icon": "🍌", "color": "#d97706", "prompt": "（在編輯器點選目標物件後輸入）換成一小盆開著粉紅色花的仙人掌，盆子、桌面與光線都不變"}, {"kw": "banana-14", "zh": "Nano Banana #14", "desc": "Nano Banana 實測指令", "cat": "banana", "catName": "Nano Banana 實測", "icon": "🍌", "color": "#d97706", "prompt": "只改招牌：招牌上的字改成「南門好咖啡」，用傳統書法毛筆字（黑色墨跡、筆畫粗細有變化、收筆有飛白，像老店手寫招牌），招牌底色不變；其他東西都不要動"}, {"kw": "banana-15", "zh": "Nano Banana #15", "desc": "Nano Banana 實測指令", "cat": "banana", "catName": "Nano Banana 實測", "icon": "🍌", "color": "#d97706", "prompt": "把這隻角色做成貼紙：去掉背景，外圍加一圈粗白邊，背景要透明，輸出透明背景的 PNG"}, {"kw": "banana-16", "zh": "Nano Banana #16", "desc": "Nano Banana 實測指令", "cat": "banana", "catName": "Nano Banana 實測", "icon": "🍌", "color": "#d97706", "prompt": "把這張圖拆成圖層：背景、主角人物/吉祥物、標題文字、日期資訊各一層，除了背景之外每層都是透明背景，大小和位置都跟原圖一樣。"}, {"kw": "banana-17", "zh": "Nano Banana #17", "desc": "Nano Banana 實測指令", "cat": "banana", "catName": "Nano Banana 實測", "icon": "🍌", "color": "#d97706", "prompt": "用這個角色當固定角色（長相、髮色或毛色、衣服、鞋子都一樣），畫一張新場景：在台北夜市快樂吃雞排，16:9 寫實風格"}, {"kw": "banana-18", "zh": "Nano Banana #18", "desc": "Nano Banana 實測指令", "cat": "banana", "catName": "Nano Banana 實測", "icon": "🍌", "color": "#d97706", "prompt": "@monochrome 把這張照片改成這個風格，畫面中所有物件的位置都不要變"}, {"kw": "gemini-01", "zh": "爆炸分解圖", "desc": "Gemini 20 款爆款英文原版提示詞", "cat": "gemini20", "catName": "20 款爆款視覺", "icon": "✨", "color": "#7c3aed", "prompt": "Exploded technical view of [主體], floating disassembled components neatly aligned in mid-air, mechanical parts diagram, engineering precision, studio lighting, isolated neutral background."}, {"kw": "gemini-02", "zh": "工程藍圖", "desc": "Gemini 20 款爆款英文原版提示詞", "cat": "gemini20", "catName": "20 款爆款視覺", "icon": "✨", "color": "#7c3aed", "prompt": "Architectural blueprint of [主體], cyanotype blue background with crisp white technical line drawings, cross-section elevations, grid overlay, handwritten engineering annotations."}, {"kw": "gemini-03", "zh": "等角 3D 插畫", "desc": "Gemini 20 款爆款英文原版提示詞", "cat": "gemini20", "catName": "20 款爆款視覺", "icon": "✨", "color": "#7c3aed", "prompt": "Clean isometric 3D illustration of [場景/主體], orthographic axonometric projection, vibrant pastel colors, miniature diorama scale, soft ambient shadows, 4k render."}, {"kw": "gemini-04", "zh": "低多邊形幾何", "desc": "Gemini 20 款爆款英文原版提示詞", "cat": "gemini20", "catName": "20 款爆款視覺", "icon": "✨", "color": "#7c3aed", "prompt": "Low-poly geometric 3D art of [主體], faceted flat polygons, vibrant gradients, stylized minimalist origami aesthetic, clean lighting."}, {"kw": "gemini-05", "zh": "鉛筆素描", "desc": "Gemini 20 款爆款英文原版提示詞", "cat": "gemini20", "catName": "20 款爆款視覺", "icon": "✨", "color": "#7c3aed", "prompt": "Detailed graphite pencil sketch of [主體], expressive hand-drawn hatching and cross-hatching linework, rough paper texture, chiaroscuro shading, artist sketchbook page."}, {"kw": "gemini-06", "zh": "科幻全息線框", "desc": "Gemini 20 款爆款英文原版提示詞", "cat": "gemini20", "catName": "20 款爆款視覺", "icon": "✨", "color": "#7c3aed", "prompt": "Futuristic 3D neon holographic wireframe of [主體], glowing electric cyan and blue vector polygon grid lines, rotating floating in dark void, sci-fi HUD aesthetic."}, {"kw": "gemini-07", "zh": "商業產品攝影", "desc": "Gemini 20 款爆款英文原版提示詞", "cat": "gemini20", "catName": "20 款爆款視覺", "icon": "✨", "color": "#7c3aed", "prompt": "Commercial studio packshot of [商品/主體], pristine cosmetic packaging design, soft diffuse natural studio lighting, delicate soft shadows, clean luxury podium background."}, {"kw": "gemini-08", "zh": "90度平鋪收納", "desc": "Gemini 20 款爆款英文原版提示詞", "cat": "gemini20", "catName": "20 款爆款視覺", "icon": "✨", "color": "#7c3aed", "prompt": "Overhead top-down 90-degree flat lay of [主題物件集合], knolling style, perfectly aligned and organized at right angles, morning natural light, textured wooden surface."}, {"kw": "gemini-09", "zh": "四階段演變同框", "desc": "Gemini 20 款爆款英文原版提示詞", "cat": "gemini20", "catName": "20 款爆款視覺", "icon": "✨", "color": "#7c3aed", "prompt": "Sequential timelapse evolution of [主體] across 4 distinct developmental stages from left to right, continuous panoramic single frame, chronological progression, unified lighting."}, {"kw": "gemini-10", "zh": "真實尺寸對比", "desc": "Gemini 20 款爆款英文原版提示詞", "cat": "gemini20", "catName": "20 款爆款視覺", "icon": "✨", "color": "#7c3aed", "prompt": "True scale comparison photo, [物件A] placed directly side-by-side with [物件B], same depth of field, ground level perspective, measuring scale context, photorealistic."}, {"kw": "gemini-11", "zh": "特殊材質重塑", "desc": "Gemini 20 款爆款英文原版提示詞", "cat": "gemini20", "catName": "20 款爆款視覺", "icon": "✨", "color": "#7c3aed", "prompt": "A [主體] completely sculpted out of [質地：e.g. frosted iridescent glass / polished mahogany / liquid chrome], caustics, subsurface scattering, macro texture."}, {"kw": "gemini-12", "zh": "立體紙藝書", "desc": "Gemini 20 款爆款英文原版提示詞", "cat": "gemini20", "catName": "20 款爆款視覺", "icon": "✨", "color": "#7c3aed", "prompt": "Intricate pop-up paper craft book illustration, layered cut-out paper folds forming [場景/主體], tactile craft paper texture, soft dimensional shadows, whimsical storybook."}, {"kw": "gemini-13", "zh": "黏土定格動畫", "desc": "Gemini 20 款爆款英文原版提示詞", "cat": "gemini20", "catName": "20 款爆款視覺", "icon": "✨", "color": "#7c3aed", "prompt": "Cute stop-motion claymation sculpture of [主體], soft plasticine matte texture with subtle artisan fingerprint details, Aardman studio style, warm tactile lighting."}, {"kw": "gemini-14", "zh": "發光霓虹燈牌", "desc": "Gemini 20 款爆款英文原版提示詞", "cat": "gemini20", "catName": "20 款爆款視覺", "icon": "✨", "color": "#7c3aed", "prompt": "Glowing luminous neon sign forming the text/shape \"[文字/圖案]\", vivid electric pink and cyan glass gas tubes, mounted on dark distressed damp brick wall with wet reflection."}, {"kw": "gemini-15", "zh": "旅遊等距地圖", "desc": "Gemini 20 款爆款英文原版提示詞", "cat": "gemini20", "catName": "20 款爆款視覺", "icon": "✨", "color": "#7c3aed", "prompt": "Stylized tourist isometric illustrated map of [地點/主題], cute landmarks, dotted navigation route with pin marker, playful vector cartography, clean pastel topography."}, {"kw": "gemini-16", "zh": "潮玩盲盒公仔", "desc": "Gemini 20 款爆款英文原版提示詞", "cat": "gemini20", "catName": "20 款爆款視覺", "icon": "✨", "color": "#7c3aed", "prompt": "Chibi vinyl collectible designer art toy figurine of [角色/主體], Pop Mart style, glossy and matte plastic finish, smooth oversized head, standing on display base."}, {"kw": "gemini-17", "zh": "剖開微縮世界", "desc": "Gemini 20 款爆款英文原版提示詞", "cat": "gemini20", "catName": "20 款爆款視覺", "icon": "✨", "color": "#7c3aed", "prompt": "A [外殼物件] cracked open in half, revealing a hidden magical miniature world of [內部細節] inside, glowing inner core, cinematic fantasy concept art, cross-section."}, {"kw": "gemini-18", "zh": "DIY 組裝說明書", "desc": "Gemini 20 款爆款英文原版提示詞", "cat": "gemini20", "catName": "20 款爆款視覺", "icon": "✨", "color": "#7c3aed", "prompt": "Step-by-step DIY flat-pack assembly instruction manual diagram for [主體], monochrome minimalist line art, numbered sequential steps 1-2-3, exploded view with arrows."}, {"kw": "gemini-19", "zh": "極端天氣對比", "desc": "Gemini 20 款爆款英文原版提示詞", "cat": "gemini20", "catName": "20 款爆款視覺", "icon": "✨", "color": "#7c3aed", "prompt": "Split panoramic comparison of [同一場景], left half under radiant sunny blue sky, transition into right half under heavy snowfall / stormy rain, atmospheric environment lighting."}, {"kw": "gemini-20", "zh": "歲月老化質感", "desc": "Gemini 20 款爆款英文原版提示詞", "cat": "gemini20", "catName": "20 款爆款視覺", "icon": "✨", "color": "#7c3aed", "prompt": "Aging progression study of [主體], showing the natural passage of time, weathered patina, subtle peeling paint, rust, moss, and vintage decay, hyper-detailed texture."}, {"kw": "upscale_vintage_4k", "zh": "老照片畫質修復 / 2K/4K 超解析度放大 (/upscale_vintage)", "desc": "模糊/破損老舊照片秒變 2K/4K 超高解析度，重建面部五官紋理、眼神光與毛孔，嚴格保持原始樣貌不改臉。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "請修復這張老舊、模糊或低解析度的照片，將畫面提升至【CUSTOM】。在嚴格 100% 保留人物真實面容、五官輪廓比例、表情神態與身分辨識度的前提下，精準修復歷史老照片的膠卷顆粒、噪點斑駁與解析度不足問題，重新建構高清晰度的微細肌膚紋理、自然毛孔、靈動眼神光與清晰髮絲。畫面細膩銳利但絕不產生數位偽影、過度銳化光暈或虛假的 AI 塑膠感，達到頂級底片數位翻修掃描的極致畫質。"}, {"kw": "face_light_skin", "zh": "調整臉部曝光與自然膚色 (HDR立體補光) (/face_light)", "desc": "挽救面部陰影過重、逆光黑臉、慘白過曝或蠟黃，平衡五官曝光並呈現自然紅潤血色通透膚質。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "請針對照片中人物的臉部光影與膚質進行專業人像校準：【CUSTOM】。自然平衡臉部曝光，柔和消除由於頂光、側光或逆光造成的面部黑眼圈、鼻翼及脖子生硬陰影，均勻補光提亮；壓制額頭或鼻樑處的反光過曝。重新校正色溫與白平衡，去除不自然的蠟黃、死白或暗沉，還原皮膚微血管的健康紅潤氣色與自然光澤。嚴格保留天然皮膚質地與真實毛孔，拒絕假面磨皮，讓面部立體生動且充滿呼吸感。"}, {"kw": "cleanup_crowd", "zh": "去除背景路人、閒人與雜物垃圾 (/cleanup)", "desc": "精準抹除背後路人遊客、雜物垃圾桶或雜亂電線，無縫還原真實背景光影與透視。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "【/cleanup】請精準且無痕地消除這張照片中【CUSTOM】。請依據照片原本的光線照射方向、陰影投射、景深虛化、色彩漸層與環境透視結構，真實自然地重構被遮擋的背景空間（如地面、牆面、建築景觀或自然景物）。消除區域與周遭邊緣必須達到完全平滑無接縫、無偽影痕跡，整體視覺效果如同拍攝當下空無一人般的乾淨純粹。"}, {"kw": "watermark", "zh": "去浮水印 / 移除文字標籤與印記 (/remove_watermark)", "desc": "精準抹除畫面浮水印、日期時間、品牌Logo或雜物，無縫智能補全背景。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "請精準修復這張圖片，徹底消除位於【CUSTOM】的所有浮水印、文字標籤、時間日期戳記或雜物。請依據周遭環境的光線方向、色彩漸層、紋理材質、景深與透視結構，無縫自然地重建修復其覆蓋的背後區域，確保邊緣銜接完全平滑自然，達到如同原相機拍攝且未曾加上任何水印文字的專業無痕效果。"}, {"kw": "restore_vintage", "zh": "修復舊照片 / 消除摺痕斑點與破損 (/restore_vintage)", "desc": "消除歲月摺痕、表面刮傷、剝落裂紋、黴斑與粗糙噪點，還原面部高清神采。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "請修復我上傳的這張老舊破損照片。徹底消除畫面上的所有摺痕、裂紋、表面劃傷、斑駁脫色、黴斑、泛黃污漬與粗糙膠卷噪點。在 100% 嚴格保留人物真實五官特徵、臉型輪廓、表情神韻的前提下，大幅提升面部皮膚紋理、眼神光、髮絲細節與服裝材質質感，讓這張珍貴的照片宛如在現代以頂級相機重新翻拍般清晰、乾淨、歷久彌新。"}, {"kw": "colorize", "zh": "黑白老照片 AI 考證上色 (變彩色) (/colorize)", "desc": "黑白變彩色！依據歷史年代真實考證上色，膚色紅潤通透，環境色彩生動。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "請將這張黑白/單色照片轉換為高度逼真的全彩照片（黑白變彩色）。請遵循【CUSTOM】之色彩指引，進行真實且細膩的色彩還原：賦予人物健康自然的紅潤皮膚血色、真實生動的瞳孔與髮色、符合時代質感的服飾色彩，以及層次分明的背景環境光影色彩。色彩飽和度適中、過渡極致自然，拒絕浮誇生硬色塊，整體畫面達到如同當年真實彩色相機拍攝的鮮活效果。"}, {"kw": "bw_classic", "zh": "彩色轉經典黑白大師膠卷 (變黑白) (/bw_classic)", "desc": "彩色變黑白！大師級徠卡/哈蘇黑白膠卷感，極致細膩銀鹽顆粒與戲劇光影。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "請將這張彩色照片轉換為大師級經典黑白藝術人像照（彩色變黑白）。套用傳奇黑白底片（如 Leica / Kodak Tri-X 400）的影調風格：擁有深邃扎實的暗部細節、通透純淨的亮部高光、極其豐富細膩的中間調灰階過渡，以及細緻有機的銀鹽底片顆粒感。強化主體人物的眼神光與輪廓邊緣光，營造出充滿故事感與永恆經典質感的黑白大作。"}, {"kw": "real_natural", "zh": "去除 AI 塑膠感・還原真實自然肌膚 (變自然) (/natural_skin)", "desc": "告別假假塑膠人與假面磨皮！還原天然毛孔紋理、細緻髮絲與物理光學景深。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "請修正這張照片中過度的 AI 塑膠假人感、假面平滑磨皮與不自然的人工光澤，還原為頂級單眼相機拍攝的「極致真實自然人像」。嚴格保留原本五官特徵、臉型與身分辨識度，去除數位塗繪感，重建天然健康的肌膚紋理、真實毛孔、細微皮膚光斑、真實髮絲與衣物纖維細節。光影需具備實體鏡頭的光學柔和散景與自然景深，拒絕任何假面感。"}, {"kw": "eyefix", "zh": "修復閉眼與半閉眼", "desc": "自然修復眨眼失誤，眼神視線精準協調，不改臉型。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "請自然修復照片中人物閉起或半閉的眼睛，讓雙眼自然睜開，並與其原本的臉部神情完全一致。請保留表情、視線方向、光線、眼型、身分辨識特徵及整體外觀。修改必須細微、真實自然且左右協調，絕不改變人物身分。"}, {"kw": "clothwrinkle", "zh": "撫平衣服皺褶 (燙衣效果)", "desc": "去除衣服凌亂摺痕，宛如剛燙好，保留布料垂墜與真實紋理。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "請修整人物衣服上明顯的皺褶、摺痕、布料堆積及不平整處，同時真實保留服裝的材質、縫線、合身程度、光影與原本輪廓。讓服裝看起來整潔得體，但仍保有自然的布料垂墜感，避免過度平滑或出現數位塗繪合成感。"}, {"kw": "portrait_to_landscape", "zh": "直轉橫 (9:16 ➔ 16:9 / 4:3 寬螢幕延伸外擴)", "desc": "將手機拍的直式照片向左右自然延伸外擴為 16:9 橫向風景/寬螢幕，主體居中或依黃金比例安置，周遭景觀無縫補全。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "請將這張直式照片無痕轉換並延伸為【CUSTOM】橫式畫面。原始照片中的人物、主體五官、身形比例與核心物件 100% 完整保留，不變形、不拉伸。請智慧分析原圖的天空、地面、牆面、周遭植被或室內景觀，精準沿著兩側邊界向外進行生成擴展（Outpainting），確保光線方向、陰影衰減、景深散景、紋理材質與環境透視結構完美銜接，呈現如同當初就是使用橫幅廣角鏡頭實地拍攝的大器寬景效果。"}, {"kw": "landscape_to_portrait", "zh": "橫換直 (16:9 ➔ 9:16 手機直式短影音/限動構圖)", "desc": "將橫式照片重新構圖並向上或向下自然延伸補全為 9:16 直式短影音/限時動態畫面，保持人物主體完整且背景比例平衡。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "請將這張橫式照片轉換重構為【CUSTOM】的手機直式構圖畫面。請以畫面核心人物/主體為中心進行垂直焦點平衡，嚴格保留人物的五官身分、比例、姿勢與服裝細節不變形。向上自然延伸補足頭頂上方空間（如天空、樹冠、室內天花板與環境光源），向下自然延伸地面、道路或前景景深，使整體直幅畫面具備極佳的視覺縱深與空間感，完美適配手機滿版直式螢幕。"}, {"kw": "to_square_ratio", "zh": "正方形轉換 (1:1 IG貼文/頭像完美構圖)", "desc": "將任意直式或橫式照片向短邊自然外擴或補景為標準 1:1 正方形，主體完美聚焦，四周景觀自然流暢。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "請將這張照片重新構圖並轉換為【CUSTOM】的 1:1 正方形畫面。主體人物的臉部結構、五官辨識度、服飾與原始清晰度完整保留，絕不對主體進行不當裁切或橫縱變形壓縮。向原本較窄的兩側或上下邊界以外自然延伸補全景物，匹配原本場景的光影色調、透視與景深層次，呈現一張視覺平衡、構圖大方的高質感 Instagram 1:1 正方形精選相片。"}, {"kw": "free_outpaint_expand", "zh": "自由指定外擴延伸方向 (向左/右/上/下任意延伸)", "desc": "需要把人物移到三分線或為海報留白？自由指定畫面延伸方位與補充內容。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "請將這張照片進行局部外擴生成（Outpainting）：【CUSTOM】。原始畫面中的所有主體人物、五官、光影及物件嚴格保持不變。自然補齊延伸區域的天空、地面、景物紋理與環境光斑，使擴展後的區域與原始畫面完全融合、天衣無縫。"}, {"kw": "change_bg_second_photo", "zh": "更換照片背景 (使用第二張參考圖) (/change_bg_ref)", "desc": "同時上傳兩張照片：第一張為人物主體，第二張為目標背景。AI 自然無縫合成，完美配合第二張圖的光線、角度與透視！", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "我一共上傳了兩張照片：【第一張照片】是人物主體照片，【第二張照片】是我想要替換的目標背景環境。\n請精準將第一張照片中的人物無痕去背並移入第二張照片的背景中：\n1.【主體保留】：100% 完整保留第一張照片人物的臉部五官結構、身形體態、膚色紋理、髮型與當前服裝，絕不改變臉型或替換身分。\n2.【環境融合】：【CUSTOM】。依據第二張背景圖的光源入射角度、明暗對比、環境反光（如背景主色調對人物輪廓的微微環境光漫射）與透視水平線，重新計算人物身上的光影折射與腳底/身後陰影，讓人物如同原先就在第二張照片場景中實體拍攝一般自然逼真，絕無生硬貼圖或白邊瑕疵。"}, {"kw": "change_bg", "zh": "文字描述更換新背景 (/change_bg)", "desc": "透過文字指定全新背景（雪景、咖啡廳、海邊），光線、陰影、透視自然配合新背景，人物完全不失真。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "請把目前照片的背景更換成【CUSTOM】，主題人物保持完全不變。完整保留臉部五官、身形、服裝、髮型、姿勢、比例與細節，並重新調整光線方向、陰影、色溫與透視，讓人物自然無縫融入新環境中。"}, {"kw": "change_outfit", "zh": "自然更換穿搭服裝", "desc": "換上指定西裝、風衣或運動裝，五官身型姿勢完美保留。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "請把人物目前的服裝更換成【CUSTOM】，並完整保留人物身分、臉部、髮型、身形、姿勢、手部、膚色、比例、表情與背景。新服裝必須完美符合身體結構與姿勢，布料材質、皺褶垂墜、光影反光都要自然真實。"}, {"kw": "change_time", "zh": "改變拍攝時間氛圍 (日落/夜景)", "desc": "白天秒變黃昏黃金時刻或繁星雨夜，光影氛圍完全匹配。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "請把場景拍攝時間改成【CUSTOM】。同步調整天空、光線方向、色溫、反射、陰影、窗戶與周遭環境，讓整個畫面符合新的時間氛圍與光影，同時保持人物五官身分和構圖完全不變。"}, {"kw": "travel_photo", "zh": "世界各地專業旅遊照", "desc": "換旅遊目的地，光線、天氣、景深自然融合，不生硬摳圖。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "將我上傳的照片轉換成在【CUSTOM】拍攝的專業、真實旅遊照。保留我的臉部與身分特徵，並自然融入當地環境。請依照目的地合理調整光線、陰影、透視、天氣、服裝與周遭景物，使用專業旅遊攝影構圖、真實景深、自然色彩與柔和背景分離，避免人物像被直接貼到背景上。"}, {"kw": "dslr_portrait", "zh": "專業單眼相機人像", "desc": "自然真實透視、淺景深、細緻分離背景，告別 AI 假人感。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "請將我上傳的照片轉換成專業單眼相機拍攝的人像照。完整保留我的臉部、五官結構、膚色、髮型與身分辨識度，呈現自然且真實的樣貌。將我置於【CUSTOM】，使用寫實光線、自然皮膚紋理、淺景深、細緻的背景分離、真實鏡頭透視與專業人像構圖。成品必須像由真人專業攝影師使用頂級單眼相機實體拍攝，絕非 AI 生成假圖。"}, {"kw": "cinematic_portrait", "zh": "電影感形象照 (海報級光影)", "desc": "戲劇性寫實光線與陰影，高階電影劇照質感，保證不改臉型。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "請將我上傳的照片轉換成專業電影感形象照，把我放在【CUSTOM】中。使用戲劇性但寫實的光線、自然陰影、淺景深、細緻背景模糊、電影式寬景構圖、真實皮膚紋理、完整服裝細節與專業電影調色。請完整保留我的身分與五官特徵，不得改變臉型，最終畫面應呈現高階電影形象攝影的真實感。"}, {"kw": "ig_luxury", "zh": "高級感 IG 精品生活照", "desc": "雜誌編輯感、精品場景與自然姿勢，真實不做作。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "請將我上傳的照片轉換成適合高端 Instagram 個人頁面的精品生活風格照片。把我放在【CUSTOM】，穿著合身質感的服裝，使用精緻自然光線、寫實環境細節、自然放鬆姿勢、專業攝影構圖、淺景深與真實皮膚紋理。畫面要有時尚雜誌編輯感，但不能顯得虛假或過度修圖；完整保留我的真實臉部與身分特徵。"}, {"kw": "linkedin_headshot", "zh": "LinkedIn / 求職商務專業頭像", "desc": "乾淨俐落、具專業信賴感，不假過度磨皮，履歷最佳門面。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "請將我上傳的照片轉換成適合 LinkedIn、公司官方網站或個人專業品牌使用的專業頭像。完整保留我的臉部、五官結構、膚色、髮型與身分辨識度，呈現自然自信的微笑與表情。使用乾淨柔和的專業攝影光線、真實皮膚紋理、柔和背景分離、清晰五官細節與俐落構圖。成品要像專業商業攝影師使用高階相機拍攝的真實人像，絕不過度磨皮或改變臉型。"}, {"kw": "natural_retouch", "zh": "自然級人像精修 (微調光影)", "desc": "改善光線、白平衡與清晰度，拒絕過度磨皮，美得毫不費力。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "請以專業修圖方式優化這張照片，同時完整保留人物身分、五官特徵、自然膚質、身體比例、髮型、服裝與整體外觀。改善光線、清晰度、白平衡、色彩與曝光，成品必須自然、真實，不要出現過度磨皮或 AI 塑膠假人感。"}, {"kw": "identity_lock", "zh": "鎖定五官特徵不改臉 (/identitylock)", "desc": "搭配修圖要求使用，強制 AI 優先鎖定臉部五官，防止被換臉。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "【/identitylock】請執行以下修圖需求：【CUSTOM】。\n【絕對核心要求】：優先強制鎖定原圖人物的臉部結構、五官特徵、眼睛形狀、膚色與身分辨識度，嚴禁改變臉型、替換五官或生成假人臉孔，修圖效果僅限於光影與細節優化。"}, {"kw": "pose_only", "zh": "只改變姿勢動作 (/poseonly)", "desc": "僅調整肢體動作，臉部、髮型、服裝完全不動。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "【/poseonly】請調整照片中人物的姿勢為：【CUSTOM】。\n【嚴格約束】：僅改變身體與四肢姿勢，絕對不修改臉部、五官、髮型、服裝材質與環境背景，確保人物身分 100% 相同且動作真實自然。"}, {"kw": "studio_quality", "zh": "攝影棚柔光與立體感 (/studioquality)", "desc": "改善光線、銳利度與立體質感，瞬間具備專業棚拍效果。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "【/studioquality】請優化這張照片的光線、銳利度與質感，呈現專業商業攝影棚的柔光打光效果。加強人物主體立體感、改善眼神光與邊緣光，同時保留天然毛孔與肌膚紋理，讓整體視覺效果精緻立體。"}, {"kw": "movie_color", "zh": "電影感專業調色", "desc": "微調對比、色溫與色調，整體氛圍精緻且維持自然膚色。", "cat": "retouch", "catName": "專業修圖精選", "icon": "🪄", "color": "#1d4ed8", "prompt": "請為這張照片套用專業的電影感調色，同時維持自然的真實膚色，人物五官與畫面主體內容嚴格不得改變。平衡亮部與陰影、細緻調整對比、飽和度、色溫與色調，使整體色調風格一致、精緻且極具質感。"}, {"kw": "music-taiwanese-worship", "zh": "溫馨莊嚴的台語主日禮拜木吉他與弦樂片", "desc": "Google Flow Music (Lyria 3) 作曲指令", "cat": "music", "catName": "Flow Music 作曲", "icon": "🎵", "color": "#0f766e", "prompt": "【中文作曲描述】\n溫馨莊嚴的台語主日禮拜木吉他與弦樂片頭曲，充滿清晨禮拜堂的盼望與平安氛圍。細膩木吉他指彈搭配溫暖的大提琴與小提琴弦樂鋪陳，純器樂演奏無歌詞，特別將中頻挖空以保留旁白人聲空間（適合 15% 預設音量背景配樂），速度 85 BPM，約 45 秒片頭曲結構，結尾最後一個和弦平滑漸弱淡出 (3-second fade-out)。\n\n【English Lyria 3 Prompt】\nWarm acoustic folk and cinematic orchestral sanctuary intro music, peaceful Sunday morning vibe, hopeful and reverent, gentle fingerpicking acoustic guitar accompanied by uplifting cello and violin strings, pure instrumental, no vocals, scooped midrange to leave clean room for voiceover narration, 85 BPM, 45-second intro structure building gently to a smooth 3-second fade-out on the final chord."}, {"kw": "music-mandarin-worship", "zh": "現代華語敬拜讚美風格", "desc": "Google Flow Music (Lyria 3) 作曲指令", "cat": "music", "catName": "Flow Music 作曲", "icon": "🎵", "color": "#0f766e", "prompt": "【中文作曲描述】\n現代華語敬拜讚美風格，明亮溫暖、鼓舞人心的靈修氛圍。細膩木吉他指彈搭配溫暖的大提琴與小提琴弦樂鋪陳，純器樂演奏無歌詞，特別將中頻挖空以保留旁白人聲空間（適合 15% 預設音量背景配樂），速度 85 BPM，約 45 秒片頭曲結構，結尾最後一個和弦平滑漸弱淡出 (3-second fade-out)。\n\n【English Lyria 3 Prompt】\nModern contemporary worship music, uplifting and inspiring spiritual atmosphere, clean studio mix, gentle fingerpicking acoustic guitar accompanied by uplifting cello and violin strings, pure instrumental, no vocals, scooped midrange to leave clean room for voiceover narration, 85 BPM, 45-second intro structure building gently to a smooth 3-second fade-out on the final chord."}, {"kw": "music-whiteboard-edu", "zh": "輕快具知識好奇心的教學與白板手繪動畫", "desc": "Google Flow Music (Lyria 3) 作曲指令", "cat": "music", "catName": "Flow Music 作曲", "icon": "🎵", "color": "#0f766e", "prompt": "【中文作曲描述】\n輕快具知識好奇心的教學與白板手繪動畫背景配樂，簡約不搶戲。細膩木吉他指彈搭配溫暖的大提琴與小提琴弦樂鋪陳，純器樂演奏無歌詞，特別將中頻挖空以保留旁白人聲空間（適合 15% 預設音量背景配樂），速度 85 BPM，約 45 秒片頭曲結構，結尾最後一個和弦平滑漸弱淡出 (3-second fade-out)。\n\n【English Lyria 3 Prompt】\nLight upbeat corporate educational background music, minimalist and curious tone for whiteboard animation, gentle fingerpicking acoustic guitar accompanied by uplifting cello and violin strings, pure instrumental, no vocals, scooped midrange to leave clean room for voiceover narration, 85 BPM, 45-second intro structure building gently to a smooth 3-second fade-out on the final chord."}, {"kw": "music-hiking-vlog", "zh": "陽光輕快的戶外山林健行與旅遊紀錄配樂", "desc": "Google Flow Music (Lyria 3) 作曲指令", "cat": "music", "catName": "Flow Music 作曲", "icon": "🎵", "color": "#0f766e", "prompt": "【中文作曲描述】\n陽光輕快的戶外山林健行與旅遊紀錄配樂，充滿大自然呼吸感與喜悅。細膩木吉他指彈搭配溫暖的大提琴與小提琴弦樂鋪陳，純器樂演奏無歌詞，特別將中頻挖空以保留旁白人聲空間（適合 15% 預設音量背景配樂），速度 85 BPM，約 45 秒片頭曲結構，結尾最後一個和弦平滑漸弱淡出 (3-second fade-out)。\n\n【English Lyria 3 Prompt】\nBreezy acoustic outdoor mountain hiking and travel vlog music, sunny, joyful and relaxing, gentle fingerpicking acoustic guitar accompanied by uplifting cello and violin strings, pure instrumental, no vocals, scooped midrange to leave clean room for voiceover narration, 85 BPM, 45-second intro structure building gently to a smooth 3-second fade-out on the final chord."}, {"kw": "music-lofi-study", "zh": "深夜台北微雨的 Lo-Fi Chil", "desc": "Google Flow Music (Lyria 3) 作曲指令", "cat": "music", "catName": "Flow Music 作曲", "icon": "🎵", "color": "#0f766e", "prompt": "【中文作曲描述】\n深夜台北微雨的 Lo-Fi Chillhop 讀書工作配樂，放鬆療癒。細膩木吉他指彈搭配溫暖的大提琴與小提琴弦樂鋪陳，純器樂演奏無歌詞，特別將中頻挖空以保留旁白人聲空間（適合 15% 預設音量背景配樂），速度 85 BPM，約 45 秒片頭曲結構，結尾最後一個和弦平滑漸弱淡出 (3-second fade-out)。\n\n【English Lyria 3 Prompt】\nLate night rainy Taipei vibe Lo-Fi chillhop beat, relaxing study and focus atmosphere, gentle fingerpicking acoustic guitar accompanied by uplifting cello and violin strings, pure instrumental, no vocals, scooped midrange to leave clean room for voiceover narration, 85 BPM, 45-second intro structure building gently to a smooth 3-second fade-out on the final chord."}, {"kw": "music-indie-pop", "zh": "陽光灑落的清晨兜風獨立流行搖滾", "desc": "Google Flow Music (Lyria 3) 作曲指令", "cat": "music", "catName": "Flow Music 作曲", "icon": "🎵", "color": "#0f766e", "prompt": "【中文作曲描述】\n陽光灑落的清晨兜風獨立流行搖滾，旋律朗朗上口。細膩木吉他指彈搭配溫暖的大提琴與小提琴弦樂鋪陳，純器樂演奏無歌詞，特別將中頻挖空以保留旁白人聲空間（適合 15% 預設音量背景配樂），速度 85 BPM，約 45 秒片頭曲結構，結尾最後一個和弦平滑漸弱淡出 (3-second fade-out)。\n\n【English Lyria 3 Prompt】\nSunlit morning drive indie pop rock song, catchy and breezy melody, gentle fingerpicking acoustic guitar accompanied by uplifting cello and violin strings, pure instrumental, no vocals, scooped midrange to leave clean room for voiceover narration, 85 BPM, 45-second intro structure building gently to a smooth 3-second fade-out on the final chord."}, {"kw": "music-cinematic-epic", "zh": "電影級史詩交響配樂", "desc": "Google Flow Music (Lyria 3) 作曲指令", "cat": "music", "catName": "Flow Music 作曲", "icon": "🎵", "color": "#0f766e", "prompt": "【中文作曲描述】\n電影級史詩交響配樂，情緒層層推進，氣勢磅礡。細膩木吉他指彈搭配溫暖的大提琴與小提琴弦樂鋪陳，純器樂演奏無歌詞，特別將中頻挖空以保留旁白人聲空間（適合 15% 預設音量背景配樂），速度 85 BPM，約 45 秒片頭曲結構，結尾最後一個和弦平滑漸弱淡出 (3-second fade-out)。\n\n【English Lyria 3 Prompt】\nCinematic epic orchestral soundtrack, building emotional tension to a grand resolution, gentle fingerpicking acoustic guitar accompanied by uplifting cello and violin strings, pure instrumental, no vocals, scooped midrange to leave clean room for voiceover narration, 85 BPM, 45-second intro structure building gently to a smooth 3-second fade-out on the final chord."}, {"kw": "music-bossa-cafe", "zh": "慵懶愜意的午後咖啡廳 Bossa N", "desc": "Google Flow Music (Lyria 3) 作曲指令", "cat": "music", "catName": "Flow Music 作曲", "icon": "🎵", "color": "#0f766e", "prompt": "【中文作曲描述】\n慵懶愜意的午後咖啡廳 Bossa Nova 爵士風格。細膩木吉他指彈搭配溫暖的大提琴與小提琴弦樂鋪陳，純器樂演奏無歌詞，特別將中頻挖空以保留旁白人聲空間（適合 15% 預設音量背景配樂），速度 85 BPM，約 45 秒片頭曲結構，結尾最後一個和弦平滑漸弱淡出 (3-second fade-out)。\n\n【English Lyria 3 Prompt】\nCozy afternoon cafe Bossa Nova jazz groove, warm and intimate, gentle fingerpicking acoustic guitar accompanied by uplifting cello and violin strings, pure instrumental, no vocals, scooped midrange to leave clean room for voiceover narration, 85 BPM, 45-second intro structure building gently to a smooth 3-second fade-out on the final chord."}, {"kw": "news-ai", "zh": "🤖 AI 技術與大模型", "desc": "24H 世界新聞精準摘要指令", "cat": "news", "catName": "24H 世界新聞", "icon": "📰", "color": "#334155", "prompt": "請搜尋過去 24 小時關於「🤖 AI 技術與大模型」（關鍵字：）的最新權威新聞，依以下格式產出繁體中文速報：\n1. 核心事件一句話\n2. 3 個關鍵事實與數據（附來源與時間）\n3. 對台灣／日常生活的實際影響"}, {"kw": "news-finance", "zh": "📈 金融市場與總體經濟", "desc": "24H 世界新聞精準摘要指令", "cat": "news", "catName": "24H 世界新聞", "icon": "📰", "color": "#334155", "prompt": "請搜尋過去 24 小時關於「📈 金融市場與總體經濟」（關鍵字：）的最新權威新聞，依以下格式產出繁體中文速報：\n1. 核心事件一句話\n2. 3 個關鍵事實與數據（附來源與時間）\n3. 對台灣／日常生活的實際影響"}, {"kw": "news-tech", "zh": "💻 科技產業與半導體", "desc": "24H 世界新聞精準摘要指令", "cat": "news", "catName": "24H 世界新聞", "icon": "📰", "color": "#334155", "prompt": "請搜尋過去 24 小時關於「💻 科技產業與半導體」（關鍵字：）的最新權威新聞，依以下格式產出繁體中文速報：\n1. 核心事件一句話\n2. 3 個關鍵事實與數據（附來源與時間）\n3. 對台灣／日常生活的實際影響"}, {"kw": "news-geopolitics", "zh": "🌍 地緣政治與國際外交", "desc": "24H 世界新聞精準摘要指令", "cat": "news", "catName": "24H 世界新聞", "icon": "📰", "color": "#334155", "prompt": "請搜尋過去 24 小時關於「🌍 地緣政治與國際外交」（關鍵字：）的最新權威新聞，依以下格式產出繁體中文速報：\n1. 核心事件一句話\n2. 3 個關鍵事實與數據（附來源與時間）\n3. 對台灣／日常生活的實際影響"}, {"kw": "news-climate", "zh": "🌿 氣候變遷與綠色能源", "desc": "24H 世界新聞精準摘要指令", "cat": "news", "catName": "24H 世界新聞", "icon": "📰", "color": "#334155", "prompt": "請搜尋過去 24 小時關於「🌿 氣候變遷與綠色能源」（關鍵字：）的最新權威新聞，依以下格式產出繁體中文速報：\n1. 核心事件一句話\n2. 3 個關鍵事實與數據（附來源與時間）\n3. 對台灣／日常生活的實際影響"}, {"kw": "news-health", "zh": "🏥 生物醫學與公共衛生", "desc": "24H 世界新聞精準摘要指令", "cat": "news", "catName": "24H 世界新聞", "icon": "📰", "color": "#334155", "prompt": "請搜尋過去 24 小時關於「🏥 生物醫學與公共衛生」（關鍵字：）的最新權威新聞，依以下格式產出繁體中文速報：\n1. 核心事件一句話\n2. 3 個關鍵事實與數據（附來源與時間）\n3. 對台灣／日常生活的實際影響"}, {"kw": "news-defense", "zh": "⚔️ 全球防衛與軍事科技", "desc": "24H 世界新聞精準摘要指令", "cat": "news", "catName": "24H 世界新聞", "icon": "📰", "color": "#334155", "prompt": "請搜尋過去 24 小時關於「⚔️ 全球防衛與軍事科技」（關鍵字：）的最新權威新聞，依以下格式產出繁體中文速報：\n1. 核心事件一句話\n2. 3 個關鍵事實與數據（附來源與時間）\n3. 對台灣／日常生活的實際影響"}, {"kw": "news-hiking", "zh": "🏔️ 戶外健行與山林安全", "desc": "24H 世界新聞精準摘要指令", "cat": "news", "catName": "24H 世界新聞", "icon": "📰", "color": "#334155", "prompt": "請搜尋過去 24 小時關於「🏔️ 戶外健行與山林安全」（關鍵字：）的最新權威新聞，依以下格式產出繁體中文速報：\n1. 核心事件一句話\n2. 3 個關鍵事實與數據（附來源與時間）\n3. 對台灣／日常生活的實際影響"}, {"kw": "news-entertainment", "zh": "🎬 文化娛樂與社群浪潮", "desc": "24H 世界新聞精準摘要指令", "cat": "news", "catName": "24H 世界新聞", "icon": "📰", "color": "#334155", "prompt": "請搜尋過去 24 小時關於「🎬 文化娛樂與社群浪潮」（關鍵字：）的最新權威新聞，依以下格式產出繁體中文速報：\n1. 核心事件一句話\n2. 3 個關鍵事實與數據（附來源與時間）\n3. 對台灣／日常生活的實際影響"}, {"kw": "prompt1_2", "zh": "9201 溫暖人生故事插畫", "desc": "依 50 字故事生成繪本封面風人生故事插畫", "cat": "story", "catName": "故事繪本・旅行公仔", "icon": "📖", "color": "#be123c", "prompt": "請根據剛剛的50字故事。設計一張溫暖的人生故事插畫。主角保持與原照片人物相同。畫面要呈現故事中最重要的瞬間。溫暖感人。高品質插畫風格。自然光線。細膩表情。像繪本封面。圖片中文字限制不可比30字多。"}, {"kw": "prompt2_2", "zh": "9201 感人電影海報", "desc": "依感人故事生成專業電影海報", "cat": "story", "catName": "故事繪本・旅行公仔", "icon": "📖", "color": "#be123c", "prompt": "請根據剛剛的感人故事。製作一張電影海報。主角為原照片人物。畫面呈現人生中最重要的時刻。感動、希望、回憶的氛圍。專業電影海報構圖。電影級光影。真實攝影風格。圖片中文字限制不可比30字多。"}, {"kw": "prompt3_2", "zh": "9201 幽默搞笑漫畫封面", "desc": "依幽默故事生成卡通漫畫封面", "cat": "story", "catName": "故事繪本・旅行公仔", "icon": "📖", "color": "#be123c", "prompt": "請根據剛剛的幽默故事。製作一張搞笑漫畫封面。主角保留原照片人物特色。誇張表情。歡樂氣氛。卡通漫畫風格。色彩鮮豔。充滿笑點。像報紙四格漫畫的封面。圖片中文字限制不可比30字多。"}, {"kw": "prompt4_2", "zh": "9201 史詩電影劇照", "desc": "依電影旁白生成奧斯卡質感劇照", "cat": "story", "catName": "故事繪本・旅行公仔", "icon": "📖", "color": "#be123c", "prompt": "請根據剛剛的電影旁白內容。製作一張史詩級電影劇照。主角保留原照片人物特徵。電影感構圖。戲劇化光影。情緒豐富。充滿故事感。像奧斯卡電影劇照。超高質感。圖片中文字限制不可比30字多。"}, {"kw": "prompt5_2", "zh": "9201 懷舊時光照片", "desc": "依第一人稱回憶生成當時年代寫實照片", "cat": "story", "catName": "故事繪本・旅行公仔", "icon": "📖", "color": "#be123c", "prompt": "請根據剛剛的第一人稱回憶內容。製作一張懷舊時光照片。保留原人物特色。畫面呈現當時年代背景。充滿回憶感。溫暖色調。細緻寫實風格。像珍藏在相簿中的經典照片。圖片中文字限制不可比30字多。"}, {"kw": "prompt_crazy_poster", "zh": "9201 八點檔連續劇海報", "desc": "戲劇衝突強烈的誇張連續劇海報", "cat": "story", "catName": "故事繪本・旅行公仔", "icon": "📖", "color": "#be123c", "prompt": "請把這個故事做成八點檔連續劇海報。戲劇衝突強烈。人物表情誇張。充滿狗血劇情。高解析度。圖片中文字限制不可比30字多。"}, {"kw": "prompt-travel-card", "zh": "AI 旅行推薦卡（3 景點）", "desc": "依人物照片推薦 3 個世界各地旅行地點", "cat": "story", "catName": "故事繪本・旅行公仔", "icon": "📖", "color": "#be123c", "prompt": "請看我的照片，推薦 3 個適合我的旅行地點。 不要只選常見的地方，世界各地都可以。 請直接做成一張「AI 旅行推薦卡」，把畫面分成 3 個旅行地點： 每個地點要有代表性美景、一句吸引人的推薦理由，以及推薦我的原因。 排版要乾淨、大氣、有質感。"}, {"kw": "prompt-9206-voice", "zh": "9206 有聲繪本旁白腳本", "desc": "阿公阿嬤床邊故事口吻 40~60 字旁白", "cat": "story", "catName": "故事繪本・旅行公仔", "icon": "📖", "color": "#be123c", "prompt": "請幫我把這張繪本插畫變成「有聲繪本旁白」： 1. 用溫暖親切、像阿公阿嬤說床邊故事的口吻，寫一段約 40～60 字的繁體中文旁白（適合唸出來約 10～15 秒）。 2. 標註建議的停頓點與語氣提示（例如：輕聲、微笑、驚喜）。 3. 推薦一種適合搭配這頁的背景音樂情緒（如：溫柔鋼琴、輕快木吉他）。"}, {"kw": "prompt-sticker-mood-plan", "zh": "LINE 心情貼圖（8 表情企劃）", "desc": "依照片設計一套 8 種常用表情的 LINE 貼圖", "cat": "festival", "catName": "節慶・封面・廣告貼圖", "icon": "🧧", "color": "#b45309", "prompt": "請看我的照片，請幫我設計一套完整 LINE 心情貼圖： 「溫馨版」 每套各設計八種常用表情，搭配簡短的文字和人物動作。 請清楚標示每個貼圖的名稱，以及詳細描述每套八個表情。 先寫出規劃，不要畫圖。"}, {"kw": "9101-festival", "zh": "9101 節慶祝福圖", "desc": "依上傳人物照片生成溫暖節慶長輩圖／祝福海報", "cat": "festival", "catName": "節慶・封面・廣告貼圖", "icon": "🧧", "color": "#b45309", "prompt": "請依我上傳的照片，製作一張溫暖喜氣的節慶祝福圖（保留人物五官神韻），加上清楚繁體中文祝福語「平安喜樂，順心如意！」，文字排在留白處不遮臉。"}, {"kw": "9104-artstyle", "zh": "9104 藝術風格實驗", "desc": "將照片轉換為油畫／水彩／浮世繪／插畫等藝術風格", "cat": "festival", "catName": "節慶・封面・廣告貼圖", "icon": "🧧", "color": "#b45309", "prompt": "請幫我畫一張「溫暖手繪水彩插畫風格」的圖片，保留我上傳照片中的人物五官特徵與構圖，筆觸自然細膩、光影柔和。"}, {"kw": "9106-commercial", "zh": "9106 AI 商業廣告", "desc": "為產品或服務設計雜誌廣告級主視覺", "cat": "festival", "catName": "節慶・封面・廣告貼圖", "icon": "🧧", "color": "#b45309", "prompt": "這是一個精品生活品牌的商業廣告主視覺，請保留我上傳的產品外觀與商標不變形，置於高質感棚拍場景中，光影立體、構圖留出標題版面空間。"}, {"kw": "9107-magazine", "zh": "9107 雜誌封面人物", "desc": "將個人照片打造成時尚雜誌封面人物", "cat": "festival", "catName": "節慶・封面・廣告貼圖", "icon": "🧧", "color": "#b45309", "prompt": "請把這張人物照片做成高質感時尚生活雜誌封面，保留人物真實五官與神韻，搭配俐落雜誌刊名與繁體中文封面標題「活出精彩人生」，版面層級分明不遮臉。"}, {"kw": "9202-pet", "zh": "9202 AI 萌寵變身", "desc": "讓毛小孩變身童話、太空人或藝術風格主角", "cat": "festival", "catName": "節慶・封面・廣告貼圖", "icon": "🧧", "color": "#b45309", "prompt": "請保留我上傳寵物照片的毛色、花紋與神韻，將牠變身成可愛奇幻風格的主角，光影與毛髮細節寫實自然，畫面溫馨討喜。"}, {"kw": "9205-storybook", "zh": "9205 我的繪本故事設定", "desc": "產出固定畫風與主角設定的繪本跨頁插畫", "cat": "story", "catName": "故事繪本・旅行公仔", "icon": "📖", "color": "#be123c", "prompt": "請為我的繪本主角「可愛的小刺蝟」設計「溫暖療癒的手繪水彩插畫」風格跨頁插畫，場景在森林小路上散步，保留繪本留白區方便放入故事文字。"}, {"kw": "9206-animate", "zh": "9206 讓繪本活起來（影片）", "desc": "將靜態繪本插畫轉為 8 秒溫馨動畫", "cat": "story", "catName": "故事繪本・旅行公仔", "icon": "📖", "color": "#be123c", "prompt": "請讓這張繪本插畫動起來，保持原本的童話插畫畫風、色彩與主角外觀不變。畫面動態：主角微笑眨眼、樹葉與光影輕柔搖曳；鏡頭緩慢推進，氛圍溫暖治癒。"}, {"kw": "travel-comic-4", "zh": "AI 旅行四格漫畫", "desc": "把旅行照片變成 2×2 四格趣味旅遊漫畫", "cat": "story", "catName": "故事繪本・旅行公仔", "icon": "📖", "color": "#be123c", "prompt": "請依我上傳的旅行照片，保留人物五官與服裝，繪製一張 2×2 四格彩色旅遊漫畫（從出發期待、途中趣事、品嚐美食到夕陽回憶），對話框使用正確繁體中文。"}, {"kw": "figurine-box", "zh": "AI 公仔系列收藏盒", "desc": "將人物或角色變成 3D 實體收藏公仔與包裝盒", "cat": "story", "catName": "故事繪本・旅行公仔", "icon": "📖", "color": "#be123c", "prompt": "請將我上傳的人物照片轉換成精緻 3D 收藏級公仔，站在展示底座上，後方擺放印有角色插畫的透明開窗收藏盒，擺在木質書桌上，攝影棚微距打光。"}];
+var state = { cat: "all", q: "", sel: ITEMS[0] };
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function visible(){
+  var q = state.q.trim().toLowerCase().replace(/^\/+/, "");
+  return ITEMS.filter(function(it){
+    if(state.cat !== "all" && it.cat !== state.cat) return false;
+    if(!q) return true;
+    return ("/" + it.kw + " " + it.kw + " " + it.zh + " " + it.desc + " " + it.catName + " " + it.prompt).toLowerCase().indexOf(q) > -1;
+  });
+}
+function renderCats(){
+  var h = '<button type="button" class="cat' + (state.cat==="all"?" on":"") + '" data-cat="all">🌐 全部<small>' + ITEMS.length + ' 個</small></button>';
+  CATS.forEach(function(c){
+    var cnt = ITEMS.filter(function(x){ return x.cat === c.id; }).length;
+    h += '<button type="button" class="cat' + (state.cat===c.id?" on":"") + '" data-cat="' + c.id + '">' + c.icon + ' ' + esc(c.name) + '<small>' + cnt + ' 個</small></button>';
+  });
+  $("cats").innerHTML = h;
+  Array.prototype.forEach.call($("cats").children, function(b){
+    b.addEventListener("click", function(){ state.cat = b.getAttribute("data-cat"); render(); });
+  });
+}
+function renderGrid(){
+  var list = visible();
+  $("count").textContent = "顯示 " + list.length + " / " + ITEMS.length + " 個";
+  if(!list.length){ $("grid").innerHTML = '<div class="empty">找不到符合的指令 😢</div>'; return; }
+  $("grid").innerHTML = list.map(function(it){
+    var sel = state.sel.kw === it.kw && state.sel.zh === it.zh;
+    return '<button type="button" class="kw' + (sel?" sel":"") + '" data-kw="' + esc(it.kw) + '">' +
+      '<span class="code">/' + esc(it.kw) + '</span>' +
+      '<span class="zh">' + esc(it.zh) + '</span>' +
+      '<span class="subdesc">' + esc(it.desc) + '</span>' +
+      '<span class="tag" style="background:' + it.color + '">' + it.icon + ' ' + esc(it.catName) + '</span></button>';
+  }).join("");
+  Array.prototype.forEach.call($("grid").children, function(b){
+    b.addEventListener("click", function(){
+      var kw = b.getAttribute("data-kw");
+      var found = ITEMS.find(function(x){ return x.kw === kw; }) || ITEMS[0];
+      state.sel = found; renderGrid(); renderPrompt();
+      $("selbar").scrollIntoView({behavior:"smooth", block:"nearest"});
+    });
+  });
+}
+function buildPrompt(){
+  var it = state.sel, custom = $("custom").value.trim();
+  var text = it.prompt;
+  if(custom){
+    if(/\[(?:主題|主體|場景\/主體|商品\/主體|主題物件集合|物件A|外殼物件|同一場景|文字\/圖案|地點\/主題|角色\/主體)\]/.test(text)){
+      text = text.replace(/\[(?:主題|主體|場景\/主體|商品\/主體|主題物件集合|物件A|外殼物件|同一場景|文字\/圖案|地點\/主題|角色\/主體)\]/g, custom);
+    } else {
+      text += "\n\n【自訂主題與補充】" + custom;
+    }
+  }
+  return text;
+}
+function renderPrompt(){
+  var it = state.sel;
+  $("selbar").innerHTML = '目前選擇：<span class="code">/' + esc(it.kw) + '</span><span class="zh">' + esc(it.zh) + '</span><span class="tag" style="background:' + it.color + '">' + it.icon + ' ' + esc(it.catName) + '</span>';
+  $("prompt").value = buildPrompt();
+}
+function render(){ renderCats(); renderGrid(); renderPrompt(); }
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+$("search").addEventListener("input", function(){ state.q = this.value; renderGrid(); });
+$("custom").addEventListener("input", renderPrompt);
+$("btn-random").addEventListener("click", function(){
+  var list = visible(); if(!list.length) list = ITEMS;
+  var pick = list[Math.floor(Math.random()*list.length)];
+  state.sel = pick; renderGrid(); renderPrompt();
+  toast("🎲 抽到「/" + pick.kw + " " + pick.zh + "」");
+});
+$("btn-copy").addEventListener("click", function(){
+  var txt = buildPrompt();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ toast("✅ 已複製「/" + state.sel.kw + " " + state.sel.zh + "」"); });
+  } else {
+    $("prompt").select(); document.execCommand("copy");
+    toast("✅ 已複製「/" + state.sel.kw + " " + state.sel.zh + "」");
+  }
+});
+render();
+</script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
