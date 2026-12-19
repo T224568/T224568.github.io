@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>多功能餐邊櫃安裝指南</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --ok: #059669;
+      --ok-bg: #ecfdf5;
+      --border: #e5e7eb;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 20px 14px 60px;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #1e293b, #334155);
+      color: #fff;
+      padding: 26px 24px;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+      margin-bottom: 18px;
+    }
+    header h1 { margin: 0 0 8px; font-size: 1.55rem; letter-spacing: 0.5px; }
+    header p { margin: 0; color: #cbd5e1; font-size: 0.95rem; }
+    .meta-row {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.8rem; padding: 4px 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.14); color: #f8fafc;
+      text-decoration: none;
+    }
+    .badge:hover { background: rgba(255,255,255,0.24); }
+
+    .progress-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    }
+    .progress-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.92rem; font-weight: 600; margin-bottom: 8px;
+    }
+    .progress-bar-bg {
+      height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%; width: 0%; background: linear-gradient(90deg, #2563eb, #10b981);
+      transition: width 0.25s ease;
+    }
+    .reset-btn {
+      background: none; border: 1px solid var(--border); border-radius: 8px;
+      padding: 4px 10px; font-size: 0.8rem; color: var(--muted); cursor: pointer;
+    }
+    .reset-btn:hover { background: #f3f4f6; color: var(--text); }
+
+    .summary-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+    .summary-box strong { color: #1d4ed8; }
+
+    .phase-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 24px 0 12px;
+      padding-left: 10px;
+      border-left: 4px solid #334155;
+      color: #0f172a;
+    }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .step-card:hover { border-color: #93c5fd; }
+    .step-card.done {
+      background: var(--ok-bg);
+      border-color: #a7f3d0;
+    }
+    .step-card.done .step-title {
+      text-decoration: line-through;
+      color: var(--ok);
+    }
+    .step-check {
+      width: 22px; height: 22px; margin-top: 2px; accent-color: var(--ok);
+      flex-shrink: 0; cursor: pointer;
+    }
+    .step-body { flex: 1; }
+    .step-header {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px;
+    }
+    .step-num {
+      background: #1e293b; color: #fff; font-size: 0.75rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 6px;
+    }
+    .step-card.done .step-num { background: var(--ok); }
+    .step-time {
+      font-size: 0.78rem; color: var(--muted); background: #f3f4f6;
+      padding: 2px 8px; border-radius: 6px; font-family: ui-monospace, monospace;
+    }
+    .step-title { font-weight: 700; font-size: 1.02rem; }
+    .step-desc { margin: 0; font-size: 0.93rem; color: #374151; }
+    .step-desc ul { margin: 6px 0 0; padding-left: 18px; }
+    .step-desc li { margin-bottom: 4px; }
+
+    .warn-tag {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: #92400e;
+      font-size: 0.85rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .checklist-footer {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-top: 24px;
+    }
+    .checklist-footer h3 { margin: 0 0 10px; font-size: 1.05rem; }
+    .checklist-footer ul { margin: 0; padding-left: 20px; font-size: 0.93rem; }
+    .checklist-footer li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🗄️ 多功能餐邊櫃安裝指南</h1>
+      <p>依優酷教學影片《餐边柜安装视频改》逐秒拆解之圖文 SOP（可點擊步驟勾選進度）</p>
+      <div class="meta-row">
+        <span class="badge">⏱️ 原片長度 04:51</span>
+        <span class="badge">🛠️ 13 個實操步驟</span>
+        <a class="badge" href="https://v.youku.com/v_show/id_XNjQ4Mzk2NTkyNA==.html?vid=XNjQ4Mzk2NTkyNA==" target="_blank" rel="noopener">📺 觀看原影片 ↗</a>
+      </div>
+    </header>
+
+    <div class="progress-card">
+      <div class="progress-top">
+        <span id="progress-text">安裝進度：0 / 13 步驟 (0%)</span>
+        <button class="reset-btn" onclick="resetProgress()">重設勾選</button>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="summary-box">
+      <strong>💡 一句話核心原則：</strong>「先鎖下櫃體與下背板定型 ➔ 壓緊滑道卡扣再接上櫃 ➔ 固定洞洞板、上背板與門擋磁吸 ➔ 最後組裝透明陽光板櫃門、拉手與門軸」。全程只要對齊<strong>背板孔方向</strong>與<strong>墊片正反面</strong>即可一次完工。
+    </div>
+
+    <div class="phase-title">階段一：分類板材與底座腳架</div>
+
+    <div class="step-card" data-step="1">
+      <input type="checkbox" class="step-check" />
+      <div class="step-body">
+        <div class="step-header">
+          <span class="step-num">步驟 1</span>
+          <span class="step-time">00:00</span>
+          <span class="step-title">開箱認識並區分板材與配件</span>
+        </div>
+        <div class="step-desc">
+          先把板材分類擺好：區分<strong>左側板／右側板</strong>、<strong>上頂板／下底板</strong>、<strong>上背板／下背板／洞洞板</strong>，以及<strong>上門板／上門框</strong>、<strong>下門板／下門框</strong>。
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card" data-step="2">
+      <input type="checkbox" class="step-check" />
+      <div class="step-body">
+        <div class="step-header">
+          <span class="step-num">步驟 2</span>
+          <span class="step-time">00:08</span>
+          <span class="step-title">安裝螺紋管塞</span>
+        </div>
+        <div class="step-desc">
+          將螺紋管塞對準櫃腳管底端，稍微用力敲／砸進去，依此方法將全部管塞裝好。
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card" data-step="3">
+      <input type="checkbox" class="step-check" />
+      <div class="step-body">
+        <div class="step-header">
+          <span class="step-num">步驟 3</span>
+          <span class="step-time">00:15</span>
+          <span class="step-title">旋入調整腳</span>
+        </div>
+        <div class="step-desc">
+          將所有調整腳以<strong>順時針方向</strong>旋入已裝好的螺紋管塞中。
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-title">階段二：組裝下櫃主體與滑道</div>
+
+    <div class="step-card" data-step="4">
+      <input type="checkbox" class="step-check" />
+      <div class="step-body">
+        <div class="step-header">
+          <span class="step-num">步驟 4</span>
+          <span class="step-time">00:26</span>
+          <span class="step-title">安裝下底板</span>
+        </div>
+        <div class="step-desc">
+          正面帶有「擋板孔」的是下底板，先對好位置，再取出螺母與螺母墊片將四個角鎖緊。
+          <div class="warn-tag">⚠️ 避坑提醒：務必確認側板與下底板的「背板孔」在同一側對齊，切勿裝反！</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card" data-step="5">
+      <input type="checkbox" class="step-check" />
+      <div class="step-body">
+        <div class="step-header">
+          <span class="step-num">步驟 5</span>
+          <span class="step-time">00:52</span>
+          <span class="step-title">安裝下櫃頂板（上井板）</span>
+        </div>
+        <div class="step-desc">
+          與下底板裝法相同，同樣先對齊背板孔方向避免裝反，再用螺母與墊片鎖好四個角。
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card" data-step="6">
+      <input type="checkbox" class="step-check" />
+      <div class="step-body">
+        <div class="step-header">
+          <span class="step-num">步驟 6</span>
+          <span class="step-time">01:02</span>
+          <span class="step-title">安裝並連接下背板</span>
+        </div>
+        <div class="step-desc">
+          <ul>
+            <li>先用背板螺絲順時針把下背板鎖在櫃框上。</li>
+            <li>再用「背板螺絲＋螺母」把多片下背板彼此鎖緊連接起來。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card" data-step="7">
+      <input type="checkbox" class="step-check" />
+      <div class="step-body">
+        <div class="step-header">
+          <span class="step-num">步驟 7</span>
+          <span class="step-time">01:24</span>
+          <span class="step-title">安裝滑道並壓緊卡扣</span>
+        </div>
+        <div class="step-desc">
+          找到滑道（注意方向標示），插入兩側預留槽並扶好，用<strong>螺絲起子把兩邊的卡扣用力往下壓緊</strong>。
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-title">階段三：組裝上櫃與洞洞板</div>
+
+    <div class="step-card" data-step="8">
+      <input type="checkbox" class="step-check" />
+      <div class="step-body">
+        <div class="step-header">
+          <span class="step-num">步驟 8</span>
+          <span class="step-time">01:37</span>
+          <span class="step-title">安裝上側板與上層板</span>
+        </div>
+        <div class="step-desc">
+          <ul>
+            <li>先區分上側板左右邊後依序鎖好。</li>
+            <li>上層板裝法與下層板相同：放好墊片、順時針鎖緊全部螺絲。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card" data-step="9">
+      <input type="checkbox" class="step-check" />
+      <div class="step-body">
+        <div class="step-header">
+          <span class="step-num">步驟 9</span>
+          <span class="step-time">02:11</span>
+          <span class="step-title">安裝洞洞板與上背板</span>
+        </div>
+        <div class="step-desc">
+          <ul>
+            <li><strong>洞洞板</strong>：先用背板螺絲順時針鎖上框體，再用「背板螺絲＋螺母」把洞洞板接縫處連接鎖緊。</li>
+            <li><strong>上背板</strong>：用背板螺絲順時針全部鎖緊即可。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-title">階段四：門擋、隔板、櫃門與收尾</div>
+
+    <div class="step-card" data-step="10">
+      <input type="checkbox" class="step-check" />
+      <div class="step-body">
+        <div class="step-header">
+          <span class="step-num">步驟 10</span>
+          <span class="step-time">02:41</span>
+          <span class="step-title">安裝門擋、磁吸與下隔板</span>
+        </div>
+        <div class="step-desc">
+          <ul>
+            <li><strong>門擋</strong>：用門擋螺絲（型號與背板螺絲相同）順時針鎖好所有門擋。</li>
+            <li><strong>門擋磁吸</strong>：撕下背膠，貼在門擋上方。</li>
+            <li><strong>下隔板</strong>：先裝好 4 個隔板扣，再放入下隔板。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card" data-step="11">
+      <input type="checkbox" class="step-check" />
+      <div class="step-body">
+        <div class="step-header">
+          <span class="step-num">步驟 11</span>
+          <span class="step-time">03:24</span>
+          <span class="step-title">組裝並安裝下櫃門</span>
+        </div>
+        <div class="step-desc">
+          <ul>
+            <li>撕掉透明門板（陽光板）外層保護膜，放進下門框並用<strong>陽光板卡扣</strong>卡緊。</li>
+            <li>裝上金色拉手。</li>
+            <li>安裝上下門軸（需一點耐心），將<strong>門軸墊片套在門軸上</strong>再裝入下櫃門。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card" data-step="12">
+      <input type="checkbox" class="step-check" />
+      <div class="step-body">
+        <div class="step-header">
+          <span class="step-num">步驟 12</span>
+          <span class="step-time">04:03</span>
+          <span class="step-title">組裝並安裝上櫃門</span>
+        </div>
+        <div class="step-desc">
+          <ul>
+            <li>撕掉門板保護膜，用陽光板卡扣卡緊固定。</li>
+            <li>安裝上櫃門拉手，接著裝好門軸並套上墊片，將所有上櫃門裝入。</li>
+          </ul>
+          <div class="warn-tag">⚠️ 避坑提醒：上櫃門拉手與下櫃門拉手不同，需加裝墊片，且墊片切勿裝反！</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card" data-step="13">
+      <input type="checkbox" class="step-check" />
+      <div class="step-body">
+        <div class="step-header">
+          <span class="step-num">步驟 13</span>
+          <span class="step-time">04:41</span>
+          <span class="step-title">掛上掛鉤，大功告成</span>
+        </div>
+        <div class="step-desc">
+          依個人收納需求，將隨附掛鉤自由搭配掛在洞洞板或側邊即完成。
+        </div>
+      </div>
+    </div>
+
+    <div class="checklist-footer">
+      <h3>✅ 完工前最後 3 項檢查</h3>
+      <ul>
+        <li><strong>預鎖再鎖緊</strong>：若某顆螺絲孔位微偏，先將同面螺絲退鬆至 8 分緊，對準全孔位後再一次鎖緊。</li>
+        <li><strong>卡扣與墊片</strong>：確認滑道卡扣已用起子壓到底、上櫃拉手墊片方向正確。</li>
+        <li><strong>調整水平</strong>：櫃體靠牆就位後，微調底部 4 顆調整腳消除晃動。</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'sideboard_install_progress_v1';
+    const cards = document.querySelectorAll('.step-card');
+    const fill = document.getElementById('progress-fill');
+    const text = document.getElementById('progress-text');
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function updateUI() {
+      const state = loadState();
+      let doneCount = 0;
+      cards.forEach(card => {
+        const id = card.dataset.step;
+        const cb = card.querySelector('.step-check');
+        const isDone = !!state[id];
+        cb.checked = isDone;
+        card.classList.toggle('done', isDone);
+        if (isDone) doneCount++;
+      });
+      const total = cards.length;
+      const pct = Math.round((doneCount / total) * 100);
+      fill.style.width = pct + '%';
+      text.textContent = `安裝進度：${doneCount} / ${total} 步驟 (${pct}%)`;
+    }
+
+    cards.forEach(card => {
+      card.addEventListener('click', (e) => {
+        const id = card.dataset.step;
+        const cb = card.querySelector('.step-check');
+        const state = loadState();
+        const nextVal = e.target === cb ? cb.checked : !cb.checked;
+        state[id] = nextVal;
+        saveState(state);
+        updateUI();
+      });
+    });
+
+    function resetProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      updateUI();
+    }
+
+    updateUI();
+  </script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
