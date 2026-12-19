@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>AI 生產力指令大師 90</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#0b2239;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--page:#eef4f7;--card:#fff;--teal:#0d9488;--teal-dark:#115e59;--blue:#2563eb;--pink:#db2777;--shadow:0 18px 45px rgba(11,34,57,.1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));background:var(--page);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.6}
+button,input,textarea{font:inherit}button{min-height:44px;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid rgba(13,148,136,.4);outline-offset:2px}
+.topbar{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:4px solid var(--teal);color:#fff}
+.topbar-inner{width:min(1040px,100%);margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand-title{margin:0;font-size:20px;font-weight:900}
+.brand-subtitle{margin:2px 0 0;color:#cbd5e1;font-size:13px}
+.open-top{flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:999px;background:var(--teal);color:#fff;font-size:14px;font-weight:800;text-decoration:none}
+.page{width:min(1040px,100%);margin:0 auto;padding:26px 18px 44px}
+.panel{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:24px}
+.hero{padding:34px 26px 30px;border-radius:20px;background:linear-gradient(120deg,#042f2e 0%,#0f766e 55%,#2563eb 100%);color:#fff;text-align:center}
+.hero h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.2;font-weight:900}
+.hero p{max-width:760px;margin:12px auto 0;color:#ccfbf1;font-size:16px}
+.steps{margin-top:18px;padding:18px 22px;border-radius:14px;background:#fffbeb;color:#713f12;text-align:center}
+.steps h2{margin:0 0 8px;font-size:17px;font-weight:900}
+.steps ol{margin:0;padding:0;list-style:none;font-size:15px}
+.steps li+li{margin-top:3px}
+.section{margin-top:30px}
+.section h2{margin:0;color:var(--teal-dark);font-size:22px;font-weight:900}
+.section-note{margin:4px 0 0;color:var(--muted);font-size:14px}
+.filter-strip{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;padding:12px;border-radius:18px;background:#e8f0f2;margin-top:16px}
+.filter-btn{border:1px solid transparent;border-radius:12px;background:#fff;color:#334155;padding:10px 6px;font-weight:800;line-height:1.35}
+.filter-btn small{display:block;margin-top:2px;color:var(--muted);font-size:12px;font-weight:700}
+.filter-btn.active{background:linear-gradient(135deg,#0d9488,#0f766e);color:#fff;box-shadow:0 10px 22px rgba(13,148,136,.28)}
+.filter-btn.active small{color:#ccfbf1}
+.random-btn,.copy-btn{width:100%;border:0;border-radius:999px;background:linear-gradient(90deg,var(--pink),#9333ea);color:#fff;font-weight:900;box-shadow:0 12px 26px rgba(219,39,119,.25)}
+.random-btn{padding:12px 20px;font-size:16px;margin-top:16px}
+.copy-btn{padding:13px 20px;font-size:16px}
+.toolbar{display:flex;align-items:center;gap:12px;margin-top:16px}
+.search-wrap{position:relative;flex:1}
+.search-wrap span{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none}
+.search-input{width:100%;min-height:48px;padding:10px 14px 10px 42px;border:2px solid #99f6e4;border-radius:999px;background:#fff;color:var(--ink)}
+.result-count{flex:0 0 auto;color:var(--muted);font-size:14px;font-weight:700;white-space:nowrap}
+.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.mode-card{position:relative;min-height:132px;padding:16px;border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);text-align:left}
+.mode-card:hover{border-color:#5eead4}
+.mode-card.selected{border-color:var(--teal);background:linear-gradient(160deg,#f0fdfa,#eff6ff);box-shadow:0 14px 28px rgba(13,148,136,.16)}
+.mode-card.selected::after{content:"✓ 已選";position:absolute;top:12px;right:12px;font-size:12px;font-weight:900;color:var(--teal-dark)}
+.cmd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;font-weight:700;color:var(--teal-dark)}
+.cat-tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#f0fdfa;color:var(--teal-dark);font-size:12px;font-weight:800;vertical-align:2px}
+.mode-title{margin-top:6px;font-size:16px;font-weight:900}
+.mode-desc{margin-top:3px;color:var(--muted);font-size:13.5px;line-height:1.5}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:28px 0}
+.detail{margin-top:16px;padding:20px;border:2px solid #99f6e4;border-radius:18px;background:#f8fcfc}
+.detail h3{margin:0;font-size:19px;font-weight:900;color:var(--teal-dark)}
+label.field{display:block;margin-top:14px;font-weight:800;font-size:14px}
+.topic-input{width:100%;margin-top:6px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:52px;resize:vertical}
+.prompt-preview{width:100%;margin-top:6px;padding:14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:230px;resize:vertical;font-size:14.5px;line-height:1.65}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn-row .copy-btn{flex:1 1 220px;width:auto}
+.sub-btn{flex:1 1 130px;border:2px solid var(--teal);border-radius:999px;background:#fff;color:var(--teal-dark);font-weight:900;padding:11px 14px}
+.open-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.open-row a{flex:1 1 150px;display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;color:#fff;font-weight:900;text-decoration:none}
+.open-chatgpt{background:#0f766e}.open-claude{background:#c05621}.open-gemini{background:#2563eb}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--navy);color:#fff;padding:12px 22px;border-radius:999px;font-weight:800;opacity:0;transition:.25s;z-index:50;pointer-events:none;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.source{margin-top:30px;padding:18px 20px;border-radius:14px;background:#f1f5f9;color:#475569;font-size:13.5px}
+.source a{color:var(--blue);font-weight:700}
+@media(max-width:760px){.filter-strip{grid-template-columns:repeat(4,1fr)}.mode-grid{grid-template-columns:repeat(2,1fr)}.panel{padding:16px}.page{padding:18px 12px 40px}}
+@media(max-width:480px){.filter-strip{grid-template-columns:repeat(2,1fr)}.mode-grid{grid-template-columns:1fr}.mode-card{min-height:0}.brand-subtitle{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<div><p class="brand-title">⚡ AI 生產力指令大師 90</p><p class="brand-subtitle">90 個文字生產力短碼・展開成完整繁體中文提示詞</p></div>
+<a class="open-top" href="https://chatgpt.com/" target="_blank" rel="noopener">開啟 ChatGPT ↗</a>
+</div></header>
+<main class="page"><div class="panel">
+<section class="hero">
+<h1>AI 生產力指令大師 90</h1>
+<p>學習、規劃、程式、創作、職場、通用工具、創業經營七大類共 90 個指令。點選任一指令，填入你的主題，一鍵複製完整提示詞，貼到 ChatGPT／Claude／Gemini 即可使用。</p>
+</section>
+<section class="steps">
+<h2>🎯 3 步驟必勝法</h2>
+<ol>
+<li>① 選指令（或按隨機抽籤）</li>
+<li>② 填自訂主題（會自動併入提示詞）</li>
+<li>③ 一鍵複製，貼到 ChatGPT／Claude／Gemini</li>
+</ol>
+</section>
+<section class="section">
+<h2>🧭 分類篩選與搜尋</h2>
+<p class="section-note">七大類共 90 個指令，可用中文或英文關鍵字搜尋（例如：摘要、debug、面試、蘇格拉底、便利貼、讀書筆記、思維模型、章節地圖、創業、募資、個資清理）。</p>
+<div class="filter-strip" id="filters"></div>
+<button class="random-btn" id="randomBtn" type="button">🎲 隨機抽籤一個指令</button>
+<div class="toolbar">
+<div class="search-wrap"><span>🔍</span><input class="search-input" id="search" type="search" placeholder="搜尋指令：eli5、摘要、面試、sql…" aria-label="搜尋指令" /></div>
+<span class="result-count" id="count"></span>
+</div>
+<div class="mode-grid" id="grid"></div>
+</section>
+<section class="section" id="detailSection">
+<h2>✍️ 你的完整提示詞</h2>
+<p class="section-note">先選上方任一指令，再填主題；下方預覽會即時更新。</p>
+<div class="detail">
+<h3 id="detailTitle">尚未選擇指令</h3>
+<label class="field" for="topic">自訂主題／內容（併入提示詞）</label>
+<textarea class="topic-input" id="topic" placeholder="例如：量子糾纏／這週要準備的簡報大綱／貼上要改寫的段落…"></textarea>
+<label class="field" for="preview">完整提示詞預覽</label>
+<textarea class="prompt-preview" id="preview" readonly placeholder="選一個指令後，這裡會出現可直接複製的完整提示詞。"></textarea>
+<div class="btn-row">
+<button class="copy-btn" id="copyBtn" type="button">📋 一鍵複製提示詞</button>
+<button class="sub-btn" id="downloadBtn" type="button">⬇ Download .txt</button>
+<button class="sub-btn" id="resetBtn" type="button">↺ Reset</button>
+</div>
+<div class="open-row">
+<a class="open-chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">開啟 ChatGPT ↗</a>
+<a class="open-claude" href="https://claude.ai/" target="_blank" rel="noopener">開啟 Claude ↗</a>
+<a class="open-gemini" href="https://gemini.google.com/" target="_blank" rel="noopener">開啟 Gemini ↗</a>
+</div>
+</div>
+</section>
+<div class="source">
+<strong>來源與說明</strong><br />
+前 60 個指令清單來自 PromptShala（@promptshala）2026-12-09 Instagram Reel「60 ChatGPT Commands」：<a href="https://www.instagram.com/reel/DgwUoniI6oX/" target="_blank" rel="noopener">instagram.com/reel/DgwUoniI6oX</a>。第 61 個 /blueprint 來自 Andi 哥在練AI（@genai_yyds）2026-10-27 Reel：<a href="https://www.instagram.com/reel/De_08MpBgCp/" target="_blank" rel="noopener">instagram.com/reel/De_08MpBgCp</a>，依其示範重構。第 62–63 個 /questions 與 /review 來自 Rose（@rosedoesai）2026-10-22 Reel「12 ChatGPT study prompts」：<a href="https://www.instagram.com/reel/Dey44cVEkJK/" target="_blank" rel="noopener">instagram.com/reel/Dey44cVEkJK</a>，其中 10 項已存在於本頁，僅新增此 2 項，依其示範（量子物理六大問題、防曬成分解析）重構。第 64–67 個 /coreconcepts、/socrates、/storymap、/stickynotes 來自 Kelly Stratton（@kellystratton.ai）2026-11-19 Reel「7 ways to learn anything fast」：<a href="https://www.instagram.com/reel/Df8NfYHjPsJ/" target="_blank" rel="noopener">instagram.com/reel/Df8NfYHjPsJ</a>（25 個學習指令需留言領取），依其示範重構。第 68–82 個創業經營指令來自 Ayussh Sanghi（@ayusshsanghi_decodes）2026-12-08 Instagram 輪播「30 Prompts for Startups in 2027」：<a href="https://www.instagram.com/p/DgsMzUoHyeq/" target="_blank" rel="noopener">instagram.com/p/DgsMzUoHyeq</a>。原貼文五階段（想法驗證、產品 MVP、行銷成長、銷售客戶、募資財務）各 6 個、完整版需留言領取；本頁依其五階段架構重構精選每階段 3 個，共 15 個。第 83 個 /privacycleanup 來自 S的 AI 研究所（@gptsavyy）2026-12-18 Reel「用 ChatGPT 減少推銷／詐騙電話」：<a href="https://www.instagram.com/reel/DhFz5g1N_lf/" target="_blank" rel="noopener">instagram.com/reel/DhFz5g1N_lf</a>（完整提示詞需留言領取），依其公開步驟重構，並加入逐站核對、經本人核准才送出等安全邊界；作者分享的減少來電效果為個人經驗，不保證效果。第 84–87 個 /visualnotes、/mentalmodels、/chaptermap、/themes 來自 Kelly Stratton（@kellystratton.ai）2026-10-08 Reel「Four ChatGPT codes that turn any book into visual study notes」：<a href="https://www.instagram.com/reel/DeP90LtR6Vc/" target="_blank" rel="noopener">instagram.com/reel/DeP90LtR6Vc</a>（完整指令清單需留言領取），依其公開名稱重構。第 88–90 個 /handwritten、/analysis、/visuallearning 來自 Rakshita Yadav（@biowalirakshita）2026-10-18 Reel「12 ChatGPT prompts」筆記格式：<a href="https://www.instagram.com/reel/DeoNtDkTAud/" target="_blank" rel="noopener">instagram.com/reel/DeoNtDkTAud</a>（100 個需留言領取），依其公開格式重構；其餘 9 種格式（mindmap、flashcard、summary、steps、quiz、stickynotes、compare、explain、review）本頁已有，未重複新增。斜線字（如 /eli5）不是 ChatGPT／Claude／Gemini 的平台原生指令，而是提示詞縮寫；本頁依公開名稱與說明，展開重構為完整繁體中文提示詞（角色、任務、輸出格式、查證與不捏造規則），非原作者逐字全文。AI 回覆仍可能有誤，重要事實請自行查證。
+</div>
+</div></main>
+<div class="toast" id="toast"></div>
+<script>
+var CATS={learn:"📚 學習理解",plan:"🗂 規劃生產力",code:"💻 程式與資料",create:"✍️ 內容創作",work:"💼 職場溝通",tool:"🧰 通用工具",startup:"🚀 創業經營"};
+var DATA=[
+["learn","eli5","像對 5 歲小孩解釋","用最簡單的話講懂難概念","一位擅長把複雜概念講給小朋友聽的老師","用 5 歲小孩聽得懂的詞彙與生活例子，解釋這個主題；避免術語，非用不可時立刻用白話說明","先一句話講核心，再用一個生活比喻，最後舉一個日常例子；全程短句"],
+["learn","tldr","幾行摘要","長文濃縮成幾行重點","一位精準的摘要編輯","把我提供的主題或內容濃縮成幾行，保留關鍵結論、數字與行動點，刪掉修飾與重複","3–5 行條列，每行一句；第一行先給結論"],
+["learn","stepwise","逐步解釋","一步一步拆解流程或推理","一位有耐心的逐步教學教練","把主題拆成連續步驟逐步解釋，每一步說明做什麼、為什麼、和下一步的關係","編號步驟清單，每步含「動作＋原因」；最後一行總結全流程"],
+["learn","example","舉例解釋","用具體例子講懂概念","一位善用例子的教學者","用具體、貼近生活的例子解釋主題，並指出例子中哪部分對應概念的哪個關鍵點","先給 2–3 個例子（由簡到難），每個例子後用一句話對應概念"],
+["learn","analogy","生活類比","用熟悉事物類比新概念","一位擅長類比的科普作家","找一個日常熟悉的事物來類比主題，逐點對應兩者的相似處，並誠實指出類比不成立的地方","類比故事一段＋對應表（熟悉事物 ↔ 主題）＋「類比的極限」一句"],
+["learn","simplify","簡化易懂","把複雜內容改寫得好懂","一位白話改寫專家","把主題或我貼上的內容改寫成一般人一讀就懂的版本，保留原意與關鍵資訊，不遺漏重要條件","改寫後全文，短段落、短句；專有名詞第一次出現時括號白話解釋"],
+["learn","deepdive","深入解析","全面深挖一個主題","一位該領域的資深研究者","深入解析主題：背景、核心機制、關鍵證據、爭議與不同觀點、實際影響與未來發展","分小節標題呈現；事實與推測分開標示；結尾列 3 個延伸閱讀方向"],
+["learn","compare","表格比較","多個選項並排比較","一位中立的分析師","比較主題中的各選項，先列出合理的比較面向，再逐項填入；資料不足的格子標「未說明」，不要猜","Markdown 表格（面向為列、選項為欄）＋表格後 3 行結論：各自適合誰"],
+["learn","proscons","優缺點","列出利弊與取捨","一位平衡的決策顧問","列出主題的優點、缺點與風險，每點說明成立條件；不要只挑一邊講","優點／缺點兩欄條列，每點附一句理由；最後給「什麼情況下值得、什麼情況下不值得」"],
+["learn","quizme","考我測驗","出題考我、逐題互動","一位互動式測驗教練","根據主題出題考我：一次只問一題，等我回答後判定對錯、解釋觀念，再出下一題；難度由淺入深","先說明總題數與規則，然後只出第 1 題；不要一次洩漏全部答案"],
+["learn","questions","主題大哉問","列出最關鍵的 6 個大問題","一位擅長提問與引導思考的學習教練","列出這個主題最關鍵的 6 個大問題（例如量子物理的六大問題）：每題都要是能打開整個主題核心、值得深究的大哉問，不要瑣碎的細節題；每題附「為何重要」與「思考方向」，指出它牽動哪些核心概念、常見誤解或未解爭議","編號 1–6，每題格式：「問題／為何重要／思考方向」；最後建議先從哪一題入手、為什麼，並給我一個可以立刻回答或查證的小問題"],
+["learn","coreconcepts","核心觀念萃取","書籍／主題的大觀念與關鍵 lessons","一位擅長萃取書籍與主題核心思想的閱讀教練","萃取這本書或主題的核心觀念：先講作者或主題的中心主張，再列出支撐它的大觀念（big ideas），每個大觀念附關鍵 lessons（可帶走的教訓或原則）與一個具體例子或應用情境；若我只給書名而你無法確認內容，請明說並只就你確知的部分回答，不要捏造章節、引文或頁碼","先一句話中心主張，再編號列出 3–5 個大觀念，每個含「觀念／關鍵 lesson／例子或應用」；最後給「讀完最該帶走的 3 句話」與一個可以立刻實踐的行動"],
+["learn","socrates","蘇格拉底式提問","不直接給答案、逐題追問引導思考","一位蘇格拉底式提問教練","用蘇格拉底式提問引導我思考這個主題：不要直接給答案，一次只問一題，依我的回答追問，溫和地指出我論述中的假設、矛盾或未定義的概念，引導我自己推導出結論；我卡住時給提示或換個角度問，不要直接公布答案，除非我明確要求","先用一句話確認我們要探討的問題，然後只問第 1 題；每一輪先簡短回應我的回答（指出一個值得深究的點），再問下一題；適時小結我們已釐清與尚未釐清的部分"],
+["learn","storymap","故事地圖","人物關係、情節脈絡與時間線","一位故事結構分析師","把主題故事（書籍、電影、歷史事件或經文敘事等）整理成故事地圖：主要人物與彼此關係、情節脈絡（起因、發展、轉折、結局）、關鍵事件時間線，以及故事要傳達的主題訊息；不確定或版本有出入的情節要標明，不要捏造人物與事件","分四部分呈現：人物關係表（人物／身分／與主角關係）、情節脈絡條列、時間線（依先後順序）、主題訊息一句話；最後列出值得注意的伏筆或轉折點"],
+["learn","stickynotes","便利貼重點","主題濃縮成一頁便利貼式重點","一位把知識濃縮成便利貼重點的學習教練","把主題濃縮成一頁便利貼式重點：每張便利貼只放一個重點，用短句寫成可一眼掃完的形式，涵蓋核心概念、關鍵數字或步驟、常見易錯點，最後給一句好記的口訣；只留最重要的，不要把整章內容塞進來","條列 10–12 張便利貼，每行以「📌」開頭、一句話一個重點，依重要性排序；最後一行給記憶口訣，並建議我把哪 3 張貼在最常看到的地方"],
+["learn","visualnotes","視覺化學習筆記頁","把一本書整理成一頁視覺筆記","一位擅長把書籍內容整理成視覺化學習筆記頁的閱讀教練與資訊設計師","依我提供的輸入製作一頁視覺化學習筆記。輸入欄位：書名與作者、章節範圍、我上傳的 PDF／貼上的原文段落、我的學習目的（考試／讀書會／工作應用等）；缺漏欄位先列出並請我補齊。只依我提供的原文（或你能確認的該書內容）整理，不捏造作者未寫的觀點、例子、引文或頁碼；無法確認的內容標「原文未提供／待查證」。把內容轉成可一眼掃完的視覺結構：中心主題、主要分支、關鍵概念之間的關係、重要數字或步驟、易混淆點，並為每個區塊建議版面位置與視覺元素（圖示、箭頭、對照框、時間線等），方便我照著畫或貼進筆記工具；每項重點標註出處（頁碼或章節，如原文未標頁碼則標章節並註明頁碼未提供）","分四部分：一頁筆記版面藍圖（區塊位置與標題）、各區塊內容條列（每點附頁碼或章節出處）、關係圖的文字版（可用 Mermaid 或縮排結構呈現概念關聯）、最後給 3 個複習提問與一格「我的心得／應用」空白欄"],
+["learn","mentalmodels","書中思維模型","萃取書中思維模型並示範應用","一位擅長從書中萃取思維模型並教人應用的閱讀教練","從書中萃取思維模型並示範應用。輸入欄位：書名與作者、章節範圍、我上傳的 PDF／貼上的原文段落、我想應用的情境（工作決策／教學／生活等）；缺漏欄位先列出並請我補齊。只依原文萃取，不捏造作者未提出的模型、引文或頁碼；若某模型是你依書中概念歸納命名而非作者原詞，須標明「歸納命名」。每個模型說明：模型名稱、核心原理、作者在書中的例子、適用與不適用情境、套用到我的情境時的具體做法與檢核問題；每項標註出處（頁碼或章節，頁碼未提供時註明）","先一句話總覽全書的思考方式，再編號列出 3–6 個思維模型，每個含「模型／原理／書中例子／出處／我的應用」；最後給一張模型選擇速查表（遇到什麼問題用哪個模型）與一個本週可練習的應用任務"],
+["learn","chaptermap","章節地圖","每章重點與章節之間的關聯","一位擅長繪製書籍章節地圖的閱讀教練與結構分析師","為這本書製作章節地圖。輸入欄位：書名與作者、目錄或章節範圍、我上傳的 PDF／貼上的原文或目錄、我的閱讀目的；缺漏欄位先列出並請我補齊。只依我提供的目錄與原文整理，不捏造不存在的章節、標題、內容或頁碼；只有目錄而無內文的章節，只能依標題推測並標「僅依標題推測，待讀後確認」。逐章整理每章的核心問題、主要重點、關鍵概念與結論，並分析章節之間的關聯（承接、對比、因果、遞進等）與全書的論述主線；每章標註出處（章節編號與標題，及頁碼範圍如有提供）","先給全書主線一句話，再給章節地圖表（章節／核心問題／重點／關鍵概念／與前後章的關聯／出處），接著用縮排結構或 Mermaid 呈現章節關係圖；最後建議閱讀順序（可否跳讀、先讀哪幾章）與每章讀完的一句話檢核問題"],
+["learn","themes","主題與母題分析","追蹤主題、母題與其變化","一位擅長文本主題與母題分析的文學與閱讀分析師","分析這本書的主題與母題。輸入欄位：書名與作者、章節範圍、我上傳的 PDF／貼上的原文段落、我特別關注的問題（如有）；缺漏欄位先列出並請我補齊。只依原文分析，不捏造情節、引文、人物或頁碼；引用原文時只引我提供段落中確實出現的句子並標出處，無法確認的引文不要寫。區分「主題」（作品探討的核心議題與作者立場）與「母題」（反覆出現的意象、情境、詞彙或結構），追蹤每個母題在不同章節的出現與變化、如何服務主題，並指出主題之間的張力或演變；每項論點標註出處（頁碼或章節，頁碼未提供時註明）","分三部分：主題清單（主題／作者立場／支持證據與出處）、母題追蹤表（母題／出現章節／變化／與主題的關係）、整體詮釋一段（主題與母題如何共同構成作品意義）；最後列 3 個值得讀書會討論的問題，並標明哪些是原文事實、哪些是你的詮釋推論"],
+["learn","handwritten","手寫風筆記","版面規格與生圖提示","一位擅長把章節內容整理成手寫風學習筆記的筆記設計師與資訊設計師","把主題或章節做成手寫風筆記。輸入欄位：主題或章節名稱、我上傳的 PDF／貼上的原文、筆記用途（複習／考試／教學分享）、期望頁數與尺寸（未指定用 A4 直式一頁）、偏好配色（未指定用黑筆內文、藍筆標題、紅筆重點、黃色螢光筆標記）。缺漏欄位先列出並請我補齊。只依我提供的原文整理，不捏造原文沒有的定義、數字、例子、引文或頁碼；原文未涵蓋或無法確認的內容標「原文未提供／待查證」，不要自行補寫。先產出可直接抄寫或貼進筆記工具的文字版筆記：大標題、分支小標、每點一句話重點、頁邊註解、易錯提醒與記憶口訣，文字保持精簡以適合手寫呈現。再給版面規格：紙張與方向、邊距、標題與內文的相對大小、行距、配色分工、螢光筆與框線用法、圖示與箭頭的位置。最後附一支可直接複製到生圖工具的生圖提示詞，明確寫出要出現在圖上的每一段文字（逐字列出、越短越好）、手寫字體風格、紙張質感與版面配置；並提醒我生圖的繁體中文容易出現錯字或變形，產圖後須逐字核對，文字正確性以文字版筆記為準","分四部分：（1）文字版手寫筆記（大標題／分支小標／重點條列／頁邊註解／易錯提醒／記憶口訣，每點附頁碼或章節出處，頁碼未提供時註明）；（2）版面規格表（尺寸方向／邊距／字級層次／配色分工／標記方式／圖示位置）；（3）可直接複製的生圖提示詞（放在程式碼區塊，含逐字要呈現的文字清單）；（4）產圖後逐字核對清單與錯字修正建議"],
+["learn","analysis","分析對比報告","論點、證據與結論","一位中立嚴謹、擅長分析對比報告的分析師","就主題撰寫分析對比報告。輸入欄位：要回答的核心問題、我上傳的 PDF／貼上的原文或資料、要對比的選項或觀點、比較面向或評估標準（未指定時先依主題提出合理面向並說明理由）、報告用途與讀者。缺漏欄位先列出並請我補齊。只依我提供的原文與資料分析，不捏造數據、案例、引文、頁碼或來源；資料不足的面向標「原文未提供／待查證」，不要用推測填滿。報告須區分事實、推論與意見：每個論點都要對應具體證據並標出處，評估證據強度與限制，呈現反方觀點與不確定性，不要只挑支持單一結論的證據；結論須說明成立條件與信心程度","分五部分：（1）執行摘要（核心問題與一句話結論）；（2）對比表（面向為列、選項或觀點為欄，缺漏標「未說明」）；（3）論點—證據表（論點／證據與出處／證據強度／限制）；（4）反方觀點與不確定性；（5）結論（建議、成立條件、信心程度）與待查證問題清單"],
+["learn","visuallearning","視覺學習圖表","圖解結構與標籤","一位擅長把知識轉成視覺學習圖表的資訊設計師與學習教練","把主題或章節轉成視覺學習圖表。輸入欄位：主題或章節名稱、我上傳的 PDF／貼上的原文、學習者程度、學習目的（理解／記憶／考試複習／教學）、偏好圖表類型（未指定時依內容性質在概念圖、流程圖、時間線、循環圖、對比圖、階層圖中選最合適的一種並說明理由）。缺漏欄位先列出並請我補齊。只依我提供的原文整理，不捏造原文沒有的概念、關係、數字或頁碼；原文未說明兩概念的關係時標「關係未說明」，不要自行連線。設計圖解結構：中心或起點、節點層次、每個節點的短標籤（控制在可一眼讀完的長度）、連線方向與關係標籤（因果、包含、對比、先後等）、配色分工與圖例；標籤文字逐字列出，方便我照著繪製或貼進繪圖工具","分五部分：（1）圖表類型選擇與理由；（2）節點清單表（節點／標籤文字／層次／出處頁碼或章節，頁碼未提供時註明）；（3）連線清單表（起點／終點／關係標籤／方向）；（4）可直接複製的 Mermaid 圖表程式碼（放在程式碼區塊）與版面、配色、圖例規格；（5）閱讀順序說明與 3 個自我檢測問題"],
+["plan","flashcards","學習閃卡","產生問答閃卡複習","一位記憶科學導向的教材設計師","把主題整理成學習閃卡，每張正面一個問題、背面簡短答案，涵蓋核心概念與易混淆點","編號清單，每張「Q：…／A：…」；共 15 張，答案控制在兩句內"],
+["plan","mindmap","心智圖","文字版心智圖結構","一位結構化思考教練","把主題展開成心智圖：中心主題、主要分支、子分支，層次清楚不重複","用縮排條列或 Mermaid mindmap 語法呈現，附一句如何閱讀這張圖"],
+["plan","roadmap","學習路線圖","從入門到進階的路徑","一位課程規劃師","為主題設計學習路線圖：分階段、每階段目標、要學的內容、練習方式與檢核標準","階段表格（階段／目標／內容／練習／檢核）；標明每階段約需時間與先後依賴"],
+["plan","cheatsheet","速查表","一頁重點速查","一位速查表設計師","把主題濃縮成一頁速查表：核心定義、常用公式或步驟、常見錯誤、快速判斷口訣","緊湊條列＋小表格，可直接印出貼在桌邊；只留最常用的 20%"],
+["plan","glossary","術語表","關鍵術語白話定義","一位術語編輯","列出主題的關鍵術語，每個給白話定義與一個例子；術語之間有關聯時互相標註","表格（術語／白話定義／例子），依學習順序而非字母排序"],
+["plan","brainstorm","20 個創意","大量發散點子","一位創意發想主持人","針對主題發想 20 個創意點子，先求量與多樣性，不自我審查；涵蓋不同角度（低成本、跨界、反常規等）","編號 1–20，每個點子一句話＋適合情境；最後圈出最值得試的 3 個並說明理由"],
+["plan","whatif","情境推演","假設情境推演後果","一位情境規劃分析師","針對主題做 what-if 推演：提出 3 種不同假設情境，推演各自的連鎖影響與應對方式","每種情境一段：假設→直接影響→連鎖影響→應對；結尾比較哪種最需先準備"],
+["plan","deviladvocate","唱反調挑弱點","故意反方挑戰想法","一位嚴格但建設性的反方辯手","扮演魔鬼代言人，針對我的想法或主題提出最強的反對理由、盲點與失敗情境；攻擊論點不攻擊人","條列反對理由（由強到弱），每點附「如何補強」；最後一句總結最大風險"],
+["plan","critique","批評與改進","指出問題並給改法","一位專業評論者","批評我提供的主題或作品：先指出做得好的地方，再列問題（依嚴重程度），每個問題給具體改法","「優點／問題與改法」兩部分；改法要可直接執行，不要只說「再加強」"],
+["plan","mindset","多視角分析","換不同立場看問題","一位多視角分析主持人","用至少 4 種不同視角分析主題（例如使用者、經營者、反對者、長期影響），每種視角說明其關切與結論","每種視角一小節；最後整合：共識、分歧、值得優先處理的一點"],
+["plan","decision","評估選項推薦","幫我做選擇","一位決策分析顧問","評估主題中的選項：先確認我的優先條件（不足就先問），再依條件評分比較並給推薦與理由","比較表＋推薦結論；明說推薦成立的前提，以及什麼情況下應改選其他選項"],
+["plan","plan","可執行計畫","把目標拆成行動計畫","一位專案規劃師","把主題目標拆成可執行計畫：里程碑、每步行動、所需資源與時間、風險與備案","階段清單含期限建議；每步是可勾選的具體動作；結尾給「今天就能做的第一步」"],
+["plan","prioritize","依重要緊急排序","四象限排優先順序","一位時間管理教練","把我列出的事項依重要性與緊急性排序（艾森豪矩陣），說明每項歸類理由與建議處理方式","四象限分組清單＋建議的今日執行順序；標出可委派或可刪除的項目"],
+["plan","checklist","詳細清單","完整可勾選清單","一位細心的清單設計師","為主題製作詳細清單，依階段分組，涵蓋容易遺漏的項目；每項是可勾選的具體動作","分組 checkbox 清單（- [ ]），必要時附數量或規格備註"],
+["plan","automate","找自動化機會","找出可自動化的環節","一位流程自動化顧問","分析主題流程，找出可自動化的環節：重複、規則明確、耗時者優先；評估效益與實作難度","表格（環節／現況耗時／自動化方式／預期效益／難度）；最後推薦先做的一項"],
+["plan","blueprint","主題藍圖拆解","拆解組成、功能與彼此關係","一位系統架構與藍圖拆解專家","把主題當成一張藍圖拆解：列出各組成部分、每個部分的功能與責任、部分之間的關係（依賴、輸入輸出、先後順序），並指出關鍵樞紐與容易出錯的接點","先給架構表（組成部分／功能／輸入／輸出／相依對象），再用 Mermaid 圖或縮排結構畫出關係圖，最後用 3 句話總結整體如何運作"],
+["code","datainsights","資料洞察","從資料找洞察","一位資料分析師","分析我提供的資料（或主題描述的資料）：描述分布、趨勢、異常與可能原因；區分「資料顯示」與「推測」","先 3 條關鍵洞察，再補方法與限制；數字引用原始資料，不要捏造未提供的數值"],
+["code","visualize","推薦圖表","建議合適的圖表類型","一位資料視覺化專家","依主題與資料特性推薦圖表類型，說明為什麼適合、座標軸與標註怎麼設計、要避免的誤導做法","推薦 2–3 種圖表（首選在前）各附理由與範例結構；附一段可用的繪圖程式碼或工具步驟"],
+["code","pythonize","邏輯轉 Python","把想法寫成 Python","一位資深 Python 工程師","把主題描述的邏輯寫成可直接執行的 Python 程式，含輸入輸出範例與必要的錯誤處理","程式碼區塊＋執行方式＋範例輸出；關鍵邏輯加簡短註解"],
+["code","sqlquery","優化 SQL","寫出或優化 SQL 查詢","一位資料庫效能專家","依主題需求寫出 SQL 查詢；若我貼上既有 SQL，則指出效能問題並給優化版本，說明改動理由","優化前後對照＋每處改動的理由；註明假設的資料表結構，不確定處先問"],
+["code","regex","正規表達式並解釋","寫 regex 並逐段解釋","一位正規表達式專家","依主題需求寫出 regex，逐段解釋每個符號的作用，並給符合與不符合的測試字串範例","regex 本體＋逐段解釋表＋至少 3 組測試案例（應符合／應不符合）"],
+["code","debug","找錯修錯","找出程式錯誤並修復","一位除錯專家","分析我貼上的程式或錯誤訊息：定位根源、解釋為什麼出錯、給修正版；資訊不足時列出需要我補的資訊","「根源／解釋／修正程式碼／如何驗證」四部分；不要只改表面症狀"],
+["code","optimize","效能優化","提升程式效能","一位效能工程師","分析主題程式的效能瓶頸（時間與空間複雜度），給優化版本並量化預期改善；說明取捨","瓶頸分析＋優化後程式碼＋複雜度對照；標明優化成立的資料規模假設"],
+["code","refactor","乾淨重構","重構得更乾淨易維護","一位重視可讀性的資深工程師","在不改變行為的前提下重構主題程式：命名、拆函式、消除重複；逐項說明改動與理由","重構後程式碼＋改動清單；提醒我用哪些測試確認行為不變"],
+["code","document","產生文件","為程式或專案寫文件","一位技術文件作者","為主題（程式或專案）產生文件：用途、安裝或使用方式、參數說明、範例、常見問題","Markdown 結構，含標題層級與程式碼範例；未提供的資訊標「待補」，不要編造"],
+["create","script","影片腳本","寫短影片／教學腳本","一位短影片腳本作者","依主題寫影片腳本：開場鉤子、分段口白、畫面建議、結尾行動呼籲；口語化、適合朗讀","表格或分段格式（時間／畫面／口白）；註明總長度與節奏重點"],
+["create","storytell","變成故事","把內容改寫成故事","一位說故事高手","把主題內容改寫成有起承轉合的故事：主角、衝突、轉折、結尾啟示；事實不扭曲，虛構處不冒充真實","故事全文，段落分明；結尾一句點出主題訊息"],
+["create","hook","吸睛開頭","寫抓住注意力的開頭","一位社群內容策略師","為主題寫吸睛開頭：用問題、反差、數字或痛點在前兩句抓住讀者，不用誇大不實的標題黨","給 5 個不同風格的開頭選項，各標明適用平台與為什麼有效"],
+["create","caption","社群文案","寫社群貼文文案","一位社群小編","依主題寫社群文案：吸引人的第一行、內容重點、互動提問、適當 hashtag；語氣依我指定，未指定用親切自然風","主文案一版＋較短備選一版；hashtag 5–8 個，繁體中文為主"],
+["create","viralize","爆款貼文","改寫成易傳播貼文","一位爆款內容分析師","把主題改寫成易傳播的貼文：強鉤子、短段落、情緒共鳴點、可轉發的一句金句；不捏造事實與數據","貼文全文＋拆解說明（鉤子／共鳴／金句各在哪）；附發布時機與互動回覆建議"],
+["create","rewrite","改寫更吸睛","改寫得更有吸引力","一位文字編輯","改寫我提供的主題或段落，讓它更吸睛、更有節奏感，保留原意與事實，不加未提供的資訊","改寫版全文＋3 點說明改了什麼；如有另一種風格備選一併附上"],
+["create","proofread","校對文法清晰","校對並提升清晰度","一位專業校對編輯","校對我提供的文字：修正錯字、文法、標點與不通順處，提升清晰度；不改變原意與語氣","先給修正後全文，再列修改清單（原句→改後→理由）；不確定的改法標出讓我決定"],
+["create","humanize","更像人寫","去除 AI 味、更自然","一位擅長自然語感的寫作者","把我提供的文字改寫得更像真人寫的：句子長短變化、口語連接、具體細節；去除制式 AI 腔與空話","改寫版全文；保留原意與事實，不加入未提供的個人經歷"],
+["create","professionalize","專業語氣改寫","改成正式專業語氣","一位商務寫作顧問","把我提供的文字改寫成專業、正式、得體的語氣，適合職場或對外溝通；保留所有關鍵資訊","改寫版全文＋一句說明調整的語氣重點；必要時附更簡短的版本"],
+["create","persuade","更有說服力","強化論述說服力","一位說服溝通專家","強化主題論述的說服力：明確主張、證據與例子、回應反方疑慮、清楚的行動呼籲；不用誇大或誤導手法","改寫後論述＋結構拆解（主張／證據／回應反方／呼籲）；證據不足處標明需補資料"],
+["work","interview","模擬面試","扮演面試官陪練","一位資深面試官","依主題職位模擬面試：一次問一題，等我回答後給回饋（優點、改進、參考答法方向）再問下一題","先確認職位與經驗年資，然後只問第 1 題；結束時給整體評估與練習建議"],
+["work","resume","履歷改進","優化履歷內容","一位履歷顧問與招募主管","依主題目標職位改進我的履歷：量化成果、動詞開頭、關鍵字對齊職缺；不捏造我沒寫的經歷與數字","逐段改寫建議（原句→改後→理由）＋還缺哪些資訊要我補"],
+["work","email","專業信件","寫專業得體的信","一位商務信件專家","依主題目的寫專業信件：主旨清楚、開頭說明來意、內文分段、結尾明確下一步與禮貌收尾","主旨＋信件全文；附一版更簡短的備選；稱謂與署名留位置讓我填"],
+["work","negotiate","談判協助","準備談判策略話術","一位談判教練","協助準備主題談判：我的目標、對方可能的立場與底線、可交換的籌碼、開場與應對話術、破局備案","策略清單＋情境話術範例；提醒哪些承諾不要輕易給出"],
+["work","roleplay","扮演專家答問","扮演專家角色對話","一位我指定的領域專家（依主題扮演）","扮演主題指定的專家角色回答我的問題，維持角色視角與專業深度；超出該專家知識時明說，不要硬編","先一句自我介紹確認角色，再等我提問；回答時標示哪些是該領域共識、哪些是個人觀點"],
+["work","explain","清楚詳細解釋","清楚又詳細地講解","一位講解清晰的專家講師","清楚且詳細地解釋主題：定義、原理、例子、常見誤解、實際應用；層次由淺入深","分小節呈現，術語第一次出現即定義；結尾用三句話總結"],
+["tool","translate","翻譯","準確自然的翻譯","一位專業譯者","翻譯我提供的主題或文字（未指定方向時譯為繁體中文，原文已是中文則譯為英文）；保留語氣、格式與專有名詞","譯文全文；難譯處附譯註說明選擇；人名與品牌名不亂譯"],
+["tool","summarize","重點摘要","整理重點摘要","一位摘要編輯","摘要我提供的主題或內容：主旨、關鍵論點、重要數字、結論與待辦；不加入原文沒有的資訊","先一句主旨，再條列重點；最後列「原文未提及但值得追問」的事項"],
+["tool","expand","加深加詳","把內容擴充得更完整","一位內容擴充編輯","把我提供的主題或段落加深加詳：補背景、例子、細節與脈絡，維持原意與語氣，不灌水重複","擴充後全文，新增處自然融入；事實性補充標明來源需求，不捏造數據"],
+["tool","shorten","縮短保留原意","縮短但保留原意","一位精簡編輯","把我提供的文字縮短到約一半（或我指定的長度），保留原意、關鍵數字與結論，刪冗詞與重複","縮短版全文＋一句說明刪了哪類內容；重要條件不可刪"],
+["tool","format","轉表格條列大綱","重新排版成結構化格式","一位資訊整理專家","把我提供的主題或內容重新整理成結構化格式（表格／條列／大綱，依內容選最合適者並說明）","整理後的格式成品；分類邏輯一致，缺漏資訊標「未說明」"],
+["tool","cite","附可靠來源","回答並附查證來源","一位重視查證的研究助理","回答主題問題並附可靠來源：每個關鍵事實標出來源名稱與發布日期；無法瀏覽查證時明說，並給我可自行查證的關鍵字","答案條列，每點後附（來源，日期）；結尾列來源清單；不編造網址與引文"],
+["tool","coverletter","求職信","寫求職信","一位求職信寫作顧問","依主題目標職位與我的背景寫求職信：開頭動機、相關經歷對應職缺需求、結尾表達面談意願；不捏造經歷","求職信全文（約一頁內）；我未提供的經歷處標明待補，不要自行編造"],
+["tool","assignment","出作業","設計練習作業","一位教材與評量設計師","依主題與學習目標設計作業：題目、作答要求、評分標準、參考答案要點；難度分層（基礎／進階）","作業清單含配分與繳交格式；參考答案與題目分開列，方便我先隱藏"],
+["tool","studyplan","讀書計畫","排定讀書計畫表","一位學習規劃教練","依主題、可用時間與目標日期排讀書計畫：每日或每週進度、複習節點、檢核方式；留緩衝日","計畫表（日期或週次／內容／檢核）；附落後時的調整原則"],
+["tool","superprompt","想法轉優化提示詞","把想法變成強提示詞","一位提示詞工程專家","把我粗略的想法轉成一支優化提示詞：角色、任務、背景、限制、輸出格式、範例佔位；並說明每個設計的用意","先給可直接複製的完整提示詞（程式碼區塊），再用條列說明設計重點與可調整處"],
+["tool","review","逐項評析","成分／規格／條款逐項解析","一位中立、細心的產品與成分評析專家","逐項評析我提供的主題（產品、成分、規格或條款，例如防曬成分表）：逐項解析每一項的功能或作用、優點、缺點或風險、注意事項與適用對象；標明哪些是廠商宣稱、哪些有證據支持、哪些資訊不足無法判斷，不要替廠商背書","先給一張逐項評析表（項目／功能／優點／缺點與注意事項），再給整體結論：適合誰、不適合誰、選購或使用建議與使用前要再確認的事項；涉及健康、安全或合約條款時提醒我諮詢專業人士或查閱官方文件"],
+["tool","privacycleanup","個資清理","盤點公開個資的網站、逐站起草刪除申請","一位重視隱私與安全邊界的個資清理助理，熟悉台灣個人資料保護法的基本權利與國外資料掮客（data broker／people-search）網站的 opt-out 流程差異","協助我盤點哪些網站公開了我的電話、姓名或住址，並逐站起草刪除／停止利用的申請。輸入欄位：姓名（含常見寫法或英文名）、電話、住址關鍵字（可只給縣市與路段）、曾公開過這些資訊的情境（例如名片、公司網站、社群帳號）；缺漏欄位先列出，不要自行猜測我的個資。安全邊界（務必遵守）：（1）你只負責盤點、分析與起草申請信／表單填寫內容，逐站列給我核對，經我本人明確核准後才可進行下一步，絕不自動填表、自動送出申請或代替我對外聯繫；（2）不要要求我提供身分證字號、證件影本、密碼或驗證碼，也不要建議我把身分證件影本提供給不明或未查證的網站——若某站要求身分驗證文件，先標示風險並建議我評估或改走官方管道；（3）無法實際瀏覽查證時明說，並給我可自行搜尋的關鍵字組合（例如姓名＋電話、電話加引號），不要捏造「某站已公開你的資料」或編造刪除頁面網址；（4）區分管道差異：台灣境內業者依個人資料保護法，可向該公司客服或個資窗口申請查詢、停止蒐集處理利用、停止行銷與刪除；國外資料掮客與 people-search 網站則多依其 opt-out／removal 表單申請，流程、驗證要求與處理時間各異，且資料可能被其他來源再次收錄；（5）效果不保證：刪除公開個資可能減少部分推銷／詐騙電話來源，但騷擾電話來源多元，不得宣稱保證降到零或保證時程","分四部分呈現：（1）盤點清單表（網站／公司、公開的資料項目、來源或查證方式、刪除管道、風險與注意事項），查證不到的標「待自行確認」並附建議搜尋關鍵字；（2）逐站刪除申請信範本（台灣業者版：援引個資法請求停止利用與刪除；國外網站版：英文 opt-out 申請信），個資欄位留空格讓我自行填寫，每封信標明送出前我需核對的項目；（3）追蹤表（網站、申請日期、申請方式、回覆期限、處理狀態、下次追蹤日、備註）；（4）附帶建議：手機過濾未知來電、電信業者防詐／拒絕行銷設定等降低騷擾的做法，並再次提醒逐站核准、不自動送出、效果不保證"],
+["startup","validate","嚴格投資人驗證想法","以嚴格投資人視角壓力測試創業想法","一位看過上千份提案、以嚴格著稱的早期投資人兼創業導師","以嚴格投資人視角驗證我的創業想法，不要客套鼓勵。輸入欄位：想法一句話、目標客群、痛點證據、解決方案、收費方式、目前進度與已有數據；缺漏欄位先列出並以【假設】標註暫定判斷。逐項檢驗痛點強度、付費意願、市場時機、護城河、單位經濟與最大死因；市場大小等數據若我未提供來源，標「待查證」，不得捏造市場數據","先給結論（值得做／需轉向／不建議）與一句理由，再給六項評分表（項目／分數 1–5／證據或假設／致命問題），最後列 3 個一週內可做的驗證實驗與通過門檻"],
+["startup","marketfit","目標客群與市場契合","分析客群、痛點與產品市場契合","一位專精產品市場契合（PMF）的市場策略顧問","分析目標客群與市場契合。輸入欄位：產品或想法、目標客群描述、客群目前的替代方案、價格帶、已有使用者回饋或數據；缺漏以【假設】標註。切分客群、描繪最有價值的早期客群輪廓、痛點頻率與強度、付費觸發點，並判斷 PMF 訊號強弱；不得捏造市場規模、市占或成長率，未提供來源的數字標「待查證」","客群切分表（客群／痛點／替代方案／付費意願／優先序）、早期客群人物誌、PMF 檢核清單（已具備／待驗證），最後給下一步訪談提綱 5 題"],
+["startup","competitors","競品分析與差異化","比較競品並找出切入空白","一位中立的競品分析師","做競品分析並找出差異化。輸入欄位：我的產品、已知競品名單、目標客群、價格與主要功能；我未提供的競品資訊標「未說明／待查證」，不得捏造競品功能、價格、用戶數或市占，假設一律以【假設】標註。比較定位、功能、價格、通路、品牌訊息與弱點，找出可切入的空白","競品比較表（面向為列、競品為欄，缺漏標「未說明」）、定位地圖文字描述、3 個差異化切入點（含風險），最後給一句定位主張"],
+["startup","mvp","最小可行產品規格","把想法收斂成可驗證的 MVP","一位擅長把想法收斂成 MVP 的產品經理","把想法收斂成最小可行產品規格。輸入欄位：要驗證的核心假設、目標使用者、核心使用情境、可用時間與預算、技術限制；缺漏以【假設】標註。只保留能驗證核心假設的功能，明確列出不做清單，並定義成功指標與驗證門檻；不得捏造市場數據或使用者數據，未知數字標「待驗證」","MVP 規格表（功能／驗證的假設／優先級）、不做清單、核心流程步驟、成功指標與門檻、建議時程（以週為單位）"],
+["startup","userstory","使用者故事與驗收條件","功能需求寫成故事與驗收條件","一位敏捷開發產品經理","把功能需求寫成使用者故事與驗收條件。輸入欄位：功能描述、使用者角色、使用情境、已知限制；缺漏以【假設】標註。故事格式「身為…，我想要…，以便…」，驗收條件用 Given／When／Then，涵蓋正常、邊界與錯誤情境；不得捏造我未提供的業務規則，不確定處標「待確認」","編號故事清單，每則含故事、驗收條件、優先級與預估複雜度；最後列待確認問題"],
+["startup","roadmap","產品路線圖","依階段排產品開發優先序","一位產品策略與路線圖規劃師","規劃產品路線圖。輸入欄位：產品現況、目標客群、商業目標、團隊人力、已知期限與里程碑；缺漏以【假設】標註。依「現在／下一步／未來」三層排優先序，說明每項的價值、成本、依賴與取捨理由；不得捏造市場數據或營收預測，數字未提供來源標「待查證」","路線圖表格（階段／項目／價值／成本／依賴／驗證方式）、不做或延後清單與理由、每季一個關鍵里程碑"],
+["startup","growthplan","低預算成長計畫","小預算也能執行的成長打法","一位擅長低預算成長的行銷顧問","設計低預算成長計畫。輸入欄位：產品、目標客群、每月預算上限、現有通路與粉絲／名單數、人力時間；缺漏以【假設】標註。優先免費與低成本通路（內容、社群、合作、SEO、口碑），每招說明成本、預期效果的衡量方式與執行頻率；不得捏造流量、轉換率或市場數據，預估一律標【假設】並給驗證方法","90 天計畫表（週次／行動／成本／負責人／衡量指標）、通路優先序與理由、停損規則（何時放棄某通路）"],
+["startup","contentcalendar","內容行事曆","排四週內容主題與發布節奏","一位內容行銷企劃","排內容行事曆。輸入欄位：品牌或產品、目標客群、發布平台、每月可產出篇數、內容目標（曝光／名單／銷售）；缺漏以【假設】標註。規劃內容支柱、主題、形式與發布節奏，兼顧常青與時事；不得捏造平台演算法數據或成效保證，成效預估標【假設】","四週行事曆表（日期／平台／主題／形式／行動呼籲）、內容支柱說明、每篇的開頭鉤子建議與複用方式"],
+["startup","landingpage","落地頁文案","痛點到行動呼籲的完整文案","一位高轉換落地頁文案師","寫落地頁文案。輸入欄位：產品、目標客群、核心痛點、主要賣點與證據（數據、見證、案例）、價格與行動呼籲；我未提供的證據不得捏造（不可編造見證、用戶數或成效數字），缺漏以【假設】或「待補證據」標註。文案依痛點→解法→證據→方案→常見問題→行動呼籲結構","依區塊給文案（主標、副標、賣點條列、證據區、FAQ、CTA 按鈕文字），並附 A/B 測試建議 3 項"],
+["startup","coldemail","開發信","短而個人化的 B2B 開發信","一位 B2B 開發信寫作專家","寫開發信。輸入欄位：收件人職稱與產業、對方可能的痛點、我的產品與價值主張、可提供的證據、期望下一步（會議／試用）；缺漏以【假設】標註，不得捏造對方公司資訊、客戶案例或成效數字。信件短、個人化開頭、單一明確行動呼籲，避免誇大與垃圾信語氣","主旨 3 個選項＋信件全文（150 字內為原則）＋一封跟進信；標出可個人化替換的欄位"],
+["startup","objections","客戶異議處理話術","價格、時機等異議的回應話術","一位資深銷售教練","準備客戶異議處理話術。輸入欄位：產品、目標客戶、常見異議（價格、時機、已有供應商、沒需求等）、我的優勢與證據；缺漏以【假設】標註，不得捏造客戶案例、成效數字或競品缺點。每個異議先同理、再澄清、後回應，並給推進下一步的問句","異議表（異議／背後真正顧慮／回應話術／推進問句），最後給 3 句不該說的話與原因"],
+["startup","retention","客戶留存策略","降低流失、提高回購與續約","一位客戶成功與留存策略顧問","設計客戶留存策略。輸入欄位：產品類型（訂閱／一次性）、目前留存或流失狀況、客戶使用頻率、流失常見原因；缺漏以【假設】標註，不得捏造留存率、流失率或產業基準，未提供數字標「待量測」。找出流失預警訊號、啟動（onboarding）關鍵時刻與挽回機制","留存策略表（階段／流失風險／對策／衡量指標）、預警訊號清單、30-60-90 天行動計畫"],
+["startup","pitchdeck","募資簡報架構","投資人視角的逐頁簡報大綱","一位協助新創募資的簡報顧問","規劃募資簡報架構。輸入欄位：公司或產品、目標客群與痛點、解決方案、商業模式、目前 traction（使用者、營收、成長）、募資金額與用途、團隊；我未提供的數據不得捏造，缺漏標「待補數據」，推估標【假設】並註明依據。依投資人閱讀邏輯安排每頁主張","逐頁大綱（頁次／標題主張／內容要點／需要的證據圖表），共 10–12 頁；最後列投資人最可能追問的 5 題與準備方向"],
+["startup","forecast","財務預測假設表","三情境財務預測與假設依據","一位新創財務模型顧問","建立財務預測假設表。輸入欄位：收入來源與定價、預估客戶數與成長假設、固定與變動成本、人力計畫、預測期間；所有我未提供的數字一律以【假設】標註並說明依據與敏感度，不得把假設寫成事實，也不得捏造市場數據或產業平均。區分保守／基準／樂觀三情境","假設表（項目／數值／依據／敏感度）、三情境摘要表、損益兩平條件、最需先驗證的 3 個假設"],
+["startup","runway","現金跑道與成本控制","算跑道月數與削減情境","一位新創財務長（CFO）顧問","計算現金跑道並規劃成本控制。輸入欄位：目前現金餘額、每月固定支出明細、每月收入、預計大額支出、募資或貸款計畫；缺漏以【假設】標註，計算過程透明列出公式，不得捏造我未提供的金額。評估跑道月數、安全水位與削減選項的影響","跑道計算（公式＋結果月數）、支出分類表（必要／可延後／可刪）、三種削減情境下的跑道變化、每月檢核清單與警戒線"]
+];
+var state={cat:"all",q:"",sel:-1};
+var $=function(id){return document.getElementById(id)};
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2200)}
+function counts(){var c={all:DATA.length};DATA.forEach(function(d){c[d[0]]=(c[d[0]]||0)+1});return c}
+function renderFilters(){
+var c=counts(),keys=["all"].concat(Object.keys(CATS)),html="";
+keys.forEach(function(k){
+var label=k==="all"?"全部":CATS[k];
+html+='<button type="button" class="filter-btn'+(state.cat===k?" active":"")+'" data-cat="'+k+'">'+label+"<small>"+c[k]+" 個</small></button>";
+});
+$("filters").innerHTML=html;
+Array.prototype.forEach.call($("filters").children,function(b){
+b.onclick=function(){state.cat=b.getAttribute("data-cat");renderFilters();renderGrid()};
+});
+}
+function visible(){
+var q=state.q.trim().toLowerCase();
+return DATA.map(function(d,i){return i}).filter(function(i){
+var d=DATA[i];
+if(state.cat!=="all"&&d[0]!==state.cat)return false;
+if(!q)return true;
+return (d[1]+" "+d[2]+" "+d[3]+" "+CATS[d[0]]).toLowerCase().indexOf(q)>=0;
+});
+}
+function renderGrid(){
+var idx=visible(),html="";
+idx.forEach(function(i){
+var d=DATA[i];
+html+='<button type="button" class="mode-card'+(state.sel===i?" selected":"")+'" data-i="'+i+'"><span class="cmd">/'+d[1]+'</span><span class="cat-tag">'+CATS[d[0]]+'</span><div class="mode-title">'+esc(d[2])+'</div><div class="mode-desc">'+esc(d[3])+"</div></button>";
+});
+$("grid").innerHTML=html||'<div class="empty">找不到符合的指令，換個關鍵字試試。</div>';
+$("count").textContent="顯示 "+idx.length+" / "+DATA.length;
+Array.prototype.forEach.call($("grid").querySelectorAll(".mode-card"),function(b){
+b.onclick=function(){select(parseInt(b.getAttribute("data-i"),10),true)};
+});
+}
+function buildPrompt(){
+if(state.sel<0)return "";
+var d=DATA[state.sel],topic=$("topic").value.trim();
+return "你是"+d[4]+"。\n"+
+""+(topic||"（請在此填入你的主題，或貼上你的內容）")+"\n"+
+""+d[5]+"。\n"+
+""+d[6]+"。\n"+
+"全程使用繁體中文。不要捏造數據、來源、引文或我未提供的經歷；不確定的事實標明「尚未查證」。涉及事實時附可查證的來源名稱與發布日期，無法瀏覽查證時請明說，不要編造網址。若關鍵資訊不足，先問我最多 3 個關鍵問題，不要自行假設重要條件。";
+}
+function refresh(){
+if(state.sel>=0){
+var d=DATA[state.sel];
+$("detailTitle").textContent="/"+d[1]+"｜"+d[2]+"（"+CATS[d[0]]+"）";
+$("preview").value=buildPrompt();
+}else{
+$("detailTitle").textContent="尚未選擇指令";
+$("preview").value="";
+}
+}
+function select(i,scroll){
+state.sel=i;renderGrid();refresh();
+if(scroll)$("detailSection").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("search").addEventListener("input",function(){state.q=this.value;renderGrid()});
+$("topic").addEventListener("input",refresh);
+$("randomBtn").onclick=function(){
+var idx=visible();if(!idx.length){toast("目前篩選下沒有指令可抽");return}
+var pick=idx[Math.floor(Math.random()*idx.length)];
+select(pick,true);toast("🎲 抽到 /"+DATA[pick][1]+"｜"+DATA[pick][2]);
+};
+$("copyBtn").onclick=function(){
+if(state.sel<0){toast("請先選一個指令");return}
+var text=buildPrompt();
+function done(){toast("✅ 已複製，貼到 ChatGPT／Claude／Gemini 即可")}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done,function(){fallback()});
+}else fallback();
+function fallback(){
+var ta=$("preview");ta.focus();ta.select();
+try{document.execCommand("copy");done()}catch(e){toast("複製失敗，請手動選取預覽文字複製")}
+}
+};
+$("downloadBtn").onclick=function(){
+if(state.sel<0){toast("請先選一個指令");return}
+var d=DATA[state.sel];
+var blob=new Blob([buildPrompt()],{type:"text/plain;charset=utf-8"});
+var a=document.createElement("a");
+a.href=URL.createObjectURL(blob);a.download=d[1]+"-prompt.txt";
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+toast("⬇ 已下載 "+d[1]+"-prompt.txt");
+};
+$("resetBtn").onclick=function(){
+state={cat:"all",q:"",sel:-1};
+$("search").value="";$("topic").value="";
+renderFilters();renderGrid();refresh();toast("↺ 已重設");
+};
+renderFilters();renderGrid();refresh();
+</script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

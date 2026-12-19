@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>AI 修圖指令大師 287</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+--navy:#0e1628; --ink:#1e293b; --muted:#64748b; --line:#e2e8f0;
+--purple:#7c3aed; --purple-d:#4c1d95; --pink:#db2777;
+--bg:#eef1f6; --card:#fff; --soft:#f5f3ff;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button,a,input,textarea{min-height:40px}
+:focus-visible{outline:3px solid #c4b5fd;outline-offset:2px}
+
+/* ── 頂欄（比照參考頁） ── */
+header{background:var(--navy);border-bottom:3px solid #1d4ed8;color:#fff}
+.head-in{max-width:960px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.head-in h1{font-size:19px;margin:0;font-weight:900;letter-spacing:.02em}
+.head-in p{margin:2px 0 0;font-size:12.5px;color:#cbd5e1}
+.head-link{flex:none;display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;
+background:#1d4ed8;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700}
+.head-link:hover{background:#2563eb}
+
+main{max-width:960px;margin:0 auto;padding:22px 14px 34px}
+.sheet{background:var(--card);border-radius:16px;box-shadow:0 6px 28px rgba(15,23,42,.10);padding:22px 22px 26px}
+
+/* ── 功能列 ── */
+.funcbar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:#eef2f7;border-radius:14px;padding:12px}
+.funcbar button,.funcbar a{border:0;border-radius:10px;background:#fff;color:#334155;font-weight:700;font-size:14px;
+padding:12px 8px;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.35}
+.funcbar .on{background:linear-gradient(135deg,#9333ea,#7c3aed);color:#fff}
+.funcbar button:hover,.funcbar a:hover{filter:brightness(.97)}
+
+/* ── 紫色主標 ── */
+.hero{margin-top:16px;border-radius:14px;color:#fff;text-align:center;padding:26px 22px 24px;
+background:linear-gradient(120deg,#2e1065 0%,#6d28d9 55%,#a21caf 100%)}
+.hero h2{margin:0;font-size:clamp(24px,5vw,32px);font-weight:900;letter-spacing:.02em}
+.hero p{margin:10px auto 0;max-width:720px;font-size:14.5px;line-height:1.75;color:#ede9fe}
+
+/* ── 3 步驟 ── */
+.steps{margin-top:16px;background:#fffbeb;border-left:5px solid #f59e0b;border-radius:10px;
+padding:16px 20px 14px;text-align:center}
+.steps h3{margin:0 0 8px;font-size:15.5px;color:#92400e}
+.steps ol{margin:0;padding:0;list-style:none;font-size:14.5px;line-height:1.9;color:#57534e}
+.steps b{color:#1e293b}
+
+/* ── 選擇區 ── */
+.panel{margin-top:18px;border:1.5px solid #e9d5ff;border-radius:14px;padding:20px}
+.panel>h3{margin:0 0 14px;font-size:17px;color:var(--purple-d)}
+.random{width:100%;border:0;border-radius:999px;padding:14px;color:#fff;font-size:16px;font-weight:900;
+background:linear-gradient(90deg,#e11d63,#9333ea);box-shadow:0 6px 18px rgba(190,24,93,.28)}
+.random:active{transform:scale(.99)}
+.searchrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.searchrow input{flex:1 1 220px;border:1.5px solid #d8b4fe;border-radius:10px;padding:11px 14px;font-size:15px;background:#fff}
+.count{display:flex;align-items:center;font-size:13.5px;color:var(--muted);font-weight:700;padding:0 4px}
+.cats{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.cat{border:1.5px solid #e9d5ff;background:#fff;color:var(--purple);border-radius:10px;
+padding:10px 14px;font-weight:700;font-size:14px;line-height:1.3}
+.cat small{display:block;font-size:11px;font-weight:500;color:#a78bfa}
+.cat.on{background:linear-gradient(135deg,#9333ea,#7c3aed);border-color:transparent;color:#fff}
+.cat.on small{color:#e9d5ff}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;margin-top:16px}
+.kw{min-width:0;overflow:hidden;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 13px;line-height:1.45}
+.kw:hover{border-color:#c4b5fd;background:var(--soft)}
+.kw .code{overflow-wrap:anywhere;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;color:var(--purple);word-break:break-all}
+.kw .zh{display:block;font-size:15px;font-weight:700;margin-top:3px}
+.kw .tag{display:inline-block;max-width:100%;margin-top:7px;font-size:11.5px;font-weight:700;color:#fff;border-radius:999px;padding:2px 9px;line-height:1.5}
+.kw.sel{border-color:var(--purple);background:var(--soft);box-shadow:0 0 0 2px #ddd6fe inset}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:28px 10px;font-size:14.5px;line-height:1.8}
+
+/* ── 自訂＋提示詞 ── */
+.field-label{display:block;margin:20px 0 8px;font-weight:700;font-size:14.5px;text-align:center}
+.field-label span{color:var(--muted);font-weight:500;font-size:13px}
+textarea{width:100%;border:1.5px solid #a855f7;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.75;background:#fdfaff;color:var(--ink);resize:vertical}
+#custom{min-height:64px}
+#prompt{min-height:210px;background:#faf5ff}
+.selbar{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:14px}
+.selbar .code{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--purple);font-size:16px}
+.selbar .zh{font-weight:900;font-size:16px}
+.selbar .tag{font-size:12px;font-weight:700;color:#fff;border-radius:999px;padding:3px 10px;text-align:center;line-height:1.5}
+.copy{width:100%;margin-top:16px;border:0;border-radius:12px;padding:16px;color:#fff;font-size:17px;font-weight:900;
+background:linear-gradient(90deg,#e11d63,#9333ea);box-shadow:0 8px 20px rgba(190,24,93,.28)}
+.copy:active{transform:scale(.99)}
+.openrow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.openrow a{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:15px;
+color:#fff;text-decoration:none;font-weight:900;font-size:16px}
+.open-gemini{background:#2563eb}.open-gpt{background:#059669}
+.openrow a:hover{filter:brightness(1.07)}
+
+/* ── 來源說明 ── */
+.source{margin-top:18px;border:1.5px solid #e9d5ff;border-radius:14px;padding:20px}
+.source h3{margin:0 0 12px;text-align:center;font-size:15.5px;color:var(--purple-d)}
+.source-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.source-card{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;font-size:13.5px;line-height:1.75;color:#475569}
+.source-card b{display:block;font-size:14px;margin-bottom:4px}
+.source-card a{color:var(--purple);font-weight:700;word-break:break-all}
+
+/* ── 底部工具列 ── */
+.toolbar{margin-top:18px;background:#fff;border-radius:14px;box-shadow:0 6px 28px rgba(15,23,42,.10);padding:16px}
+.toolbar .row1{display:flex;gap:10px;flex-wrap:wrap}
+.toolbar button{border:0;border-radius:10px;padding:12px 18px;font-weight:800;font-size:14.5px}
+.tb-copy{background:#1d4ed8;color:#fff}.tb-dl{background:#0f766e;color:#fff}
+.tb-reset{background:#fff;border:1.5px solid var(--line)!important;color:#334155}
+.toolbar hr{border:0;border-top:1.5px dashed var(--line);margin:16px 0}
+.toolbar .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.toolbar .row2 a{display:flex;align-items:center;justify-content:center;border-radius:10px;padding:14px;
+color:#fff;text-decoration:none;font-weight:900;font-size:15.5px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8;padding:18px 10px 4px}
+
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+transform:translate(-50%,16px);background:#0e1628;color:#fff;font-weight:700;font-size:14.5px;
+padding:13px 20px;border-radius:16px;line-height:1.6;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+@media (max-width:640px){
+.sheet{padding:16px 14px 20px}
+.funcbar{grid-template-columns:1fr 1fr}
+.panel,.source{padding:16px 14px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.openrow,.toolbar .row2{grid-template-columns:1fr}
+.head-in{padding:12px 16px}
+.head-link{padding:8px 12px;font-size:12.5px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="head-in">
+<div>
+<h1>✨ AI 修圖指令大師 287</h1>
+<p>287 個指令關鍵字・二十二分類・修圖＋社群內容＋經典紳士＋構圖修飾＋家庭趣味＋設計藝術＋電影海報＋鏡頭角度＋實用修復＋能量特效＋教會節慶＋電影風景＋秘碼風格＋汽車電影廣告影片提示詞</p>
+</div>
+<a class="head-link" href="https://fun.jktai123.com/antigravity/2026-12-17_AI%E5%B7%A5%E5%85%B7_08_AI%E5%B0%88%E6%A5%AD%E7%9B%B8%E7%89%87%E4%BF%AE%E5%9C%96%E5%A4%A7%E5%B8%AB.html" target="_blank" rel="noopener">參考原頁 ↗</a>
+</div>
+</header>
+
+<main>
+<div class="sheet">
+
+<nav class="funcbar" aria-label="功能列">
+<button type="button" class="on" id="fn-all">🔥 287 款修圖／社群／紳士／修飾／家庭／設計／海報／角度／修復／特效／節慶／風景／秘碼／影片指令</button>
+<button type="button" id="fn-random">🎲 懶人隨機抽籤</button>
+<button type="button" id="fn-copy">📋 一鍵複製指令</button>
+<a href="#open-ai">✨ 開啟 Gemini／ChatGPT</a>
+</nav>
+
+<section class="hero">
+<h2>🛠️ AI 修圖指令大師 287</h2>
+<p>人像質感・膚質修整・季節節慶・膠片復古・光線氛圍・背景處理・畫質修復・場景人像・用途導向・社群內容・經典紳士・構圖修飾・家庭趣味・設計藝術・電影海報・鏡頭角度・實用修復・能量特效・教會節慶・電影風景・秘碼風格・汽車電影廣告／動態特效<br>
+點一個關鍵字，自動展開成完整繁體中文提示詞：修圖類含風格、光線、背景、色調；社群類產出貼文圖、文案、標籤組、雜誌海報與動漫版，另含社群趣味 4 指令（3D IG 主頁模型人物走出畫面、iPhone 來電畫面、剪貼簿拼貼貼紙裝飾、SZA SOS 專輯封面風跳水板面對海洋，保留人物身分五官與服裝、介面文字繁體正確、不捏造帳號數據）；紳士類把同一張臉放進五種經典紳士場景（圖書館、遊艇、辦公室、雨夜經典車、地標）；構圖修飾類調整取景、留白、直式畫面與身分鎖定，可疊加在其他風格指令之後使用（例如先選風格，再加 /emptyspace /identitylock）；家庭趣味類把家庭與寵物照片變成三代全家福、節日卡片、超級英雄海報、黏土定格場景與寵物老闆，另含微縮小人 2 指令（/tinybakers 微縮烘焙師在食物上以梯子鷹架施工淋醬撒料、/tinyworkers 微縮工人修繕／裝飾任何主體，原主體保留、微縮人物比例與陰影光線一致、動作分工清楚），生成後可再要求動畫化；設計藝術類把照片與產品轉成素描、炭筆、插畫、像素藝術、產品／T恤／Logo 樣機、品牌識別、室內外渲染、房間改造、珠寶與美妝廣告攝影、戲劇光影、黃昏與雨天場景、手機桌布，另含品牌產品視覺 4 指令（極簡廣告海報、產品重力墜落加冰塊水花、紙藝場景世界、多格輪播版面，產品外觀與品牌文字保留正確、不捏造商標）與爆款設計 15 指令（爆炸分解圖、等角 3D 插畫、產品主圖攝影、多階段同框、真實尺寸對比、材質置換、立體書插畫、黏土模型、霓虹燈牌、地圖插畫、公仔收藏版、剖面切開、組裝說明圖、天氣變化、老化變換，產品／主體外觀保留、標註繁體中文正確、不捏造規格數據）與藝術人像 6 指令（黑白動漫素描與真人並置、塗鴉熊牆前奔跑、畫自己的巨幅壁畫、花卉顏料潑灑環繞、戲曲花旦華麗頭飾、緋紅漢服撐紅傘，保留人物身分五官、服裝場景光影融合、藝術元素不遮臉）與飲品廣告 3 指令（咖啡館生活美學場景、食材爆炸飛散動態、原料剖開展露分層懸浮，產品／飲品外觀與標籤保留、廣告光影、飛散／懸浮物理感真實）與色彩人像 4 指令（坐在巨型咖啡杯把手明黃背景、芥末黃時尚人像、柑橘色背景撞色穿搭、水彩臉龐融城市黃昏天際線，保留人物身分五官、色彩與服裝場景融合、水彩與城市元素不遮臉）與海報升級 1 指令（/posterupgrade 海報升級法五步驟：主體放大、背後色塊、標題手寫字＋陰影、顆粒＋陰影、全圖紙紋覆蓋，原海報主體與標題文字保留正確、版面層級分明）與數位邀請函 1 指令（/digitalinvite 彩繪信封緞帶開啟、花與海場景、倒數與行程版面、手機直式，繁體中文姓名日期地點欄位正確、可換婚禮／教會活動／生日主題）；電影海報類把人像做成雙重曝光、美學海報、眼神戲劇化特寫與火焰光影海報；鏡頭角度類改變同一主體的拍攝角度與構圖（空拍俯視、低角度、背影、逆光剪影、鏡面倒影、框中框、俯拍平鋪、追焦動態模糊等），可與風格指令疊加使用（例如先選 /goldenhour，再加 /backview /silhouette）；實用修復類解決日常照片問題（移除背景路人、暗照片修光、把自拍放進指定景點、凌亂房間整潔預覽、童年照重現成人版），另含照片急救 5 指令（/deblur 模糊變清晰、/colorize 黑白照自然上色、/openeyes 閉眼自然睜開、/fixhair 炸毛修順、/restorephoto 老照片修復破損褪色刮痕，保留人物身分五官、修復範圍與不更動部分明確、不過度美顏）；能量特效類加上電影感能量特效（黑豹守護獸加煙霧能量、全身藍焰能量包覆、分身列隊共 5 人、科幻 HUD 掃描介面，特效與光線自然融合、保留人物身分五官，HUD 一律正確繁體中文且不捏造真實生物數據）；教會節慶類以人物照片＋教會 logo 生成跨年／聖誕／新年禮拜主視覺（紫色舞台敬拜風、復古跨年風、黑金之夜、金色午夜時鐘，保留人物身分五官、logo 不重繪、繁體中文活動名／日期／經文欄位文字正確、版面層級分明）；電影風景類把場景做成電影感風景大片（夕陽剪影、黃金時刻人像、城市天際線空拍、山岳空拍、海灘俯瞰、雨夜街道、銀河星空、月亮特寫、瀑布長曝、森林光束、沙漠丘陵、雪山之巔、海浪定格、村莊晨光、寺廟雲霧、火車旅途、野生動物特寫、公路旅行、節慶燈火、自創風格範本，場景光線鏡頭氛圍完整、可換地點主體、附早安圖留白建議）；秘碼風格類以一個關鍵字切換照片風格（雜誌編輯、奢華質感、素人真實感、自拍感、專業頭像、原始真實未修、微距特寫、夜景攝影、閃光燈直打、情緒氛圍、極簡風、時尚大片、美食攝影、高端產品圖、工作桌場景、水彩風、漫畫風、貼紙風、資訊圖表、前後對比，另含生圖代碼 16 指令（/proshot 專業棚拍、/splashshot 水花飛濺、/macrodetail 微距細節、/lifestyle 生活情境、/cleanroom 乾淨房間、/relight 重新打光、/upscale4k 4K 放大修復、/outfitgrid 穿搭九宮格、/xray X 光透視、/3drender 3D 渲染、/actionfigure 公仔模型、/magazinecoverpro 雜誌封面生圖代碼版（原 /magazinecover 已收錄、避重複改名）、/adposter 廣告海報、/droneview 無人機視角、/fisheye 魚眼鏡頭、/explodedview 爆炸分解圖），保留主體身分、風格光影構圖完整、繁體文字正確）；汽車類展開為含鏡頭運動與時序分段的 AI 影片提示詞</p>
+</section>
+
+<section class="steps">
+<h3>💡 AI 修圖 3 步驟必勝法：</h3>
+<ol>
+<li>1. 修圖、<b>社群內容、經典紳士、構圖修飾、家庭趣味、設計藝術、電影海報、鏡頭角度、實用修復、能量特效、教會節慶、電影風景與秘碼風格類</b>點擊下方「<b>開啟 Gemini</b>」或「<b>開啟 ChatGPT</b>」附圖上傳照片（社群趣味 4 指令請上傳人物清晰照片，/insta3d、/slidetoanswer 如需顯示帳號名稱、來電者名稱或時間請寫在自訂補充，未寫明不捏造帳號數據與電話號碼，/scrapbookcollage 如需手寫標題與日期請寫在自訂補充；/generations 可一次上傳多張不同世代照片；微縮小人 2 指令請上傳主體清楚完整的照片，/tinybakers 上傳食物照、/tinyworkers 上傳想修繕／裝飾的任何主體照，如需指定小人數量、施工位置或裝飾內容請寫在自訂補充；/recreate 需同時上傳童年照與現在照片兩張，/teleport 請在自訂補充寫明想去的景點；照片急救 5 指令請上傳原圖（/colorize、/restorephoto 建議上傳掃描或翻拍清楚的老照片原圖，/openeyes 團體照請在自訂補充指定閉眼的人物，/colorize、/restorephoto 如已知服裝顏色、年代或破損處細節請寫在自訂補充）；品牌產品 4 指令請上傳產品正面清楚、標籤可讀的照片，/carouselart 如需指定每格文案請寫在自訂補充；爆款設計 15 指令請上傳主體清楚完整的照片，/exploded、/crackedopen、/assemblyguide 如需指定零件或步驟標註、/sizecompare 如需標示實際尺寸，請在自訂補充寫明，未寫明的規格不要讓模型捏造；藝術人像 6 指令請上傳人物清晰、最好半身或全身的照片，/operaqueen、/crimsonhanfu 會換上戲曲／漢服造型但保留同一張臉，如需指定服裝顏色、場景或姿勢請寫在自訂補充；飲品廣告 3 指令請上傳飲品／產品正面清楚、標籤可讀的照片，/explosion、/ingredientsexposed 如需指定飛散或分層的食材請寫在自訂補充，未寫明的原料不要讓模型捏造；色彩人像 4 指令請上傳人物清晰、最好半身或全身的照片，/mustardmode、/citrusframe 會換上芥末黃／撞色造型但保留同一張臉，/soulscape 如需指定城市意象請寫在自訂補充；海報升級 /posterupgrade 請上傳原海報／圖卡，標題文字會逐字保留，如需換色塊形狀或顏色請寫在自訂補充；數位邀請函 /digitalinvite 可上傳新人／主角照片或不附照片，請在自訂補充寫明主題（婚禮／教會活動／生日）、姓名、日期時間、地點與行程，未寫明的欄位不要讓模型捏造；能量特效 4 指令請上傳人物清晰、最好半身或全身的照片，/clones 需全身或半身以便列隊，/scan 如需指定 HUD 標籤文字請寫在自訂補充；教會節慶 4 指令請同時上傳人物照片＋教會 logo 兩張圖，並在自訂補充寫明節慶（跨年／聖誕／新年）、活動名、日期時間與經文，未寫明的欄位不要讓模型捏造；電影風景 20 指令請上傳場景／人物照片，或不附照片直接在自訂補充寫明地點與主體（如「合歡山清晨雲海」），/yourownstyle 請寫明地點＋時段＋氛圍＋主體；秘碼風格 36 指令請上傳想換風格的照片，/infographic 請在自訂補充寫明標題與重點內容、/beforeafter 寫明對比主題；生圖代碼 16 指令請上傳主體清楚的照片，/outfitgrid 如需指定每格穿搭、/magazinecoverpro 刊名與封面標題、/adposter 主標題與賣點、/xray／/explodedview 標註部位或零件、/cleanroom 保留的家具、/relight 想要的光線方向，請寫在自訂補充，未寫明的數據、品牌與文字不要讓模型捏造）；<b>汽車電影廣告類</b>改開 AI 影片模型（圖生影片），上傳一張汽車照片。</li>
+<li>2. 在本頁選擇修圖情境（可隨機抽籤或自訂內容）；<b>社群趣味類先確認介面文字</b>，例如 /insta3d 帳號名稱與簡介、/slidetoanswer 來電者名稱、/scrapbookcollage 手寫標題與日期，未提供的帳號數據與電話號碼不要讓模型捏造；<b>構圖修飾類可疊加在其他風格指令之後</b>，例如先選 /goldenhour 或 /gentleman，再加 /emptyspace /identitylock；<b>家庭趣味類生成後可再要求動畫化</b>，把成品圖交給 AI 影片模型讓它動起來；<b>微縮小人先確認施工分工</b>，例如 /tinybakers 淋醬或撒料位置、/tinyworkers 修繕或裝飾的部位，未指定的小人數量與動作由模型依主體合理安排；<b>鏡頭角度類可與風格指令疊加</b>，例如先選 /goldenhour 或 /travelcinematic，再加 /backview /silhouette 改變拍攝角度；<b>實用修復類先確認修復範圍</b>，例如 /nostrangers 先想好哪些人要保留、/teleport 在自訂補充寫明景點、/recreate 同時上傳童年照與現在照片；<b>照片急救類先確認修復範圍與已知資訊</b>，例如 /colorize 已知服裝顏色、/restorephoto 保留黑白或泛黃、/openeyes 指定人物與視線方向、/deblur 優先救清晰的區域；<b>品牌產品類先確認版面文字</b>，例如 /minimalposter 主標題、/carouselart 每格文案，未提供的口號、價格與功效不要讓模型自行捏造；<b>爆款設計類先確認標註內容</b>，例如 /exploded 零件名稱、/assemblyguide 步驟文字、/mapview 地名、/neonsign 燈牌文字，未提供的規格、尺寸與數據一律省略不捏造；<b>藝術人像類先確認造型</b>，例如 /operaqueen 頭飾配色、/crimsonhanfu 漢服與紅傘、/graffitibear 塗鴉牆配色，臉部一律保留本人；<b>飲品廣告類先確認食材</b>，例如 /explosion 飛散食材、/ingredientsexposed 分層原料與剖開方式，未提供的原料、功效與價格不要讓模型捏造；<b>色彩人像類先確認色彩</b>，例如 /miniwonder 杯色與服裝撞色、/mustardmode 芥末黃深淺、/citrusframe 撞色服裝顏色、/soulscape 城市意象，臉部一律保留本人；<b>海報升級先確認版面</b>，例如 /posterupgrade 色塊形狀顏色、標題手寫風格，原標題文字逐字保留；<b>數位邀請函先確認欄位</b>，例如 /digitalinvite 主題、姓名、日期時間、地點、倒數與行程，未提供的欄位直接省略不捏造；<b>能量特效類先確認特效強度</b>，例如 /panther 黑豹在左或右、/blueflame 藍焰強弱、/clones 分身姿勢、/scan HUD 標籤文字，生物數據欄位只用示意不捏造真實數值；<b>教會節慶類先確認文字欄位</b>，例如活動名、日期時間、經文與 logo 位置，未提供的欄位直接省略不捏造；<b>電影風景類先確認地點主體</b>，例如 /cityskylinedrone 城市、/milkyway 地點、/yourownstyle 地點＋時段＋氛圍＋主體，早安圖版在自訂補充寫明標題文字；<b>秘碼風格類先確認風格方向</b>，例如 /editorial 標題、/infographic 重點內容、/beforeafter 對比主題、/comic 對話文字；<b>生圖代碼類先確認版面與標註</b>，例如 /outfitgrid 每格穿搭、/magazinecoverpro 刊名與封面標題、/adposter 主標題賣點、/xray 與 /explodedview 標註文字、/upscale4k 只放大修復不換臉，未提供的數據、品牌與文字不要讓模型捏造。選好後點「<b>📋 複製修圖指令</b>」。</li>
+<li>3. 貼上直接送出！修圖指令已加入「<b>鎖定五官身分、寫實皮膚紋理、拒絕 AI 假磨皮</b>」；社群指令已加入「<b>保留主體、不遮擋臉部、繁體中文文字正確、不捏造價格與聯絡方式</b>」，社群趣味指令另加「<b>保留人物身分五官與服裝、介面文字繁體正確、不捏造帳號數據與電話號碼</b>」；紳士指令已加入「<b>同一張臉、服裝場景光影、寫實皮膚紋理</b>」；修飾指令已加入「<b>可疊加使用、保留人物身分、取景不裁頭</b>」；家庭指令已加入「<b>每位家人身分五官保留、光線色調統一、繁體中文文字正確、生成後可再動畫化</b>」，微縮小人指令另加「<b>原主體保留、微縮人物比例一致、陰影光線與原照一致、動作分工清楚</b>」；設計指令已加入「<b>保留主體身分／產品外形、材質筆觸細節、繁體中文文字正確、不捏造品牌與價格</b>」；品牌產品指令另加「<b>產品外觀與原有品牌文字正確保留、不重繪或捏造商標、版面層級與廣告光影</b>」；爆款設計指令另加「<b>產品／主體外觀保留、標註文字繁體中文正確、不捏造規格數據</b>」；藝術人像指令另加「<b>保留人物身分五官、服裝場景光影融合、藝術元素不遮臉</b>」；飲品廣告指令另加「<b>產品／飲品外觀與標籤保留、廣告光影、飛散／懸浮物理感</b>」；色彩人像指令另加「<b>保留人物身分五官、色彩與服裝場景融合、膚色不被背景染色、水彩與城市元素不遮臉</b>」；海報升級指令另加「<b>原海報主體與標題文字保留正確、五步驟依序、版面層級分明</b>」；數位邀請函指令另加「<b>繁體中文姓名日期地點欄位正確、倒數與行程版面、手機直式、不捏造欄位</b>」；電影海報指令已加入「<b>保留人物身分五官、海報版面與光影、繁體中文標題文字正確、不捏造品牌</b>」；鏡頭角度指令已加入「<b>可與風格指令疊加、保留主體身分、角度改變但主體不變形</b>」；實用修復指令已加入「<b>保留主體身分五官、修復範圍與不更動部分明確、補景與光影自然銜接</b>」，照片急救指令另加「<b>只修指定問題、不過度美顏、不捏造看不清的細節與文字</b>」；能量特效指令已加入「<b>保留人物身分五官、特效與光線融合、HUD 繁體中文文字正確、不捏造真實生物數據</b>」；教會節慶指令已加入「<b>保留人物身分五官、logo 不重繪、繁體中文活動名／日期／經文文字正確、版面層級分明</b>」；電影風景指令已加入「<b>場景光線鏡頭氛圍、可換地點主體、早安圖留白、招牌文字不捏造</b>」；秘碼風格指令已加入「<b>保留主體身分、風格光影構圖、繁體文字正確、不捏造數據</b>」，生圖代碼指令另加「<b>保留主體身分與外形、棚拍／水花／微距／透視／3D／公仔等效果光影物理真實、標註與版面文字繁體正確、不捏造規格數據</b>」；汽車影片指令已加入「<b>車型顏色不變、鏡頭運動、時序分段</b>」等專業約束。</li>
+</ol>
+</section>
+
+<section class="panel" id="picker">
+<h3>🎯 選擇修圖／社群／紳士／修飾／家庭／設計／海報／角度／修復／特效／節慶／風景／秘碼／影片功能模式</h3>
+<button type="button" class="random" id="btn-random">🎲 懶人隨機抽籤</button>
+
+<div class="searchrow">
+<input type="search" id="search" placeholder="🔍 搜尋關鍵字或中文，如 goldenhour、黃金、背景、post、貼文、海報、動漫、insta3d、IG主頁走出畫面、slidetoanswer、來電畫面、scrapbookcollage、剪貼簿拼貼、貼紙裝飾、sza、跳水板海洋、社群趣味、gentleman、紳士、西裝、遊艇、地標、emptyspace、留白、identitylock、鎖定、直式、特寫、generations、全家福、holidaycard、節日卡、superhero、超級英雄、黏土、petboss、寵物、tinybakers、微縮烘焙師、tinyworkers、微縮工人、微縮小人、梯子鷹架、sketchstyle、素描、炭筆、pixelart、像素、mockup、樣機、brandidentity、品牌、interiorrender、室內、roommakeover、房間改造、jewelryshot、珠寶、wallpaper、桌布、minimalposter、極簡海報、gravitydrop、重力墜落、冰塊水花、paperworld、紙藝場景、carouselart、多格輪播、品牌產品、exploded、爆炸分解圖、isometric、等角3D、packshot、產品主圖、timelapse、多階段同框、sizecompare、尺寸對比、materialsswap、材質置換、popup、立體書、claymodel、黏土模型、neonsign、霓虹燈牌、mapview、地圖插畫、toyversion、公仔收藏、crackedopen、剖面切開、assemblyguide、組裝說明、weatherchange、天氣變化、agingeffect、老化變換、爆款設計、sketchsyn、動漫素描並置、graffitibear、塗鴉熊、muralselfportrait、巨幅壁畫、paintbloom、花卉顏料潑灑、operaqueen、戲曲花旦、crimsonhanfu、緋紅漢服紅傘、藝術人像、lifestylecafeaesthetic、咖啡館生活美學、explosion、食材爆炸飛散、ingredientsexposed、原料剖開展露、分層懸浮、飲品廣告、miniwonder、巨型咖啡杯把手、明黃背景、mustardmode、芥末黃時尚、citrusframe、柑橘色背景、撞色穿搭、soulscape、水彩臉龐、城市黃昏天際線、色彩人像、posterupgrade、海報升級、主體放大、背後色塊、紙紋覆蓋、digitalinvite、數位邀請函、彩繪信封、緞帶開啟、倒數行程、doubleexposure、雙重曝光、imagineposter、美學海報、expressiveeyes、眼神特寫、firelighting、火焰光影、電影海報、aerial、空拍、lowangle、低角度、backview、背影、silhouette、剪影、reflection、倒影、frameinframe、框中框、flatlay、平鋪、panshot、追焦、skyview、仰望天空、鏡頭角度、nostrangers、去路人、fixlighting、修光、teleport、瞬移景點、declutter、房間整理、recreate、重現童年、實用修復、deblur、模糊變清晰、colorize、黑白上色、openeyes、閉眼睜開、fixhair、炸毛修順、restorephoto、老照片修復、照片急救、panther、黑豹守護獸、blueflame、藍焰、clones、分身列隊、scan、HUD掃描、能量特效、purplestage、紫色舞台敬拜、retroturn、復古跨年、goldnight、黑金之夜、goldclock、金色午夜時鐘、教會節慶、跨年主視覺、sunsetsilhouette、夕陽剪影、goldenhourportrait、黃金時刻人像、cityskylinedrone、城市天際線空拍、mountainaerial、山岳空拍、beachtopview、海灘俯瞰、rainystreet、雨夜街道、milkyway、銀河星空、mooncloseup、月亮特寫、waterfall、瀑布長曝、forestlight、森林光束、desertdunes、沙漠丘陵、snowpeak、雪山之巔、oceanwave、海浪定格、villagedawn、村莊晨光、templemist、寺廟雲霧、trainjourney、火車旅途、wildlife、野生動物、roadtrip、公路旅行、festivallights、節慶燈火、yourownstyle、自創風格、電影風景、editorial、雜誌編輯風、luxury、奢華質感、ugc、素人真實感、selfie、自拍感、headshot、專業頭像、rawphoto、原始真實未修、macro、微距特寫、nightphoto、夜景攝影、flash、閃光燈直打、moody、情緒氛圍、minimal、極簡風、fashion、時尚大片、foodphoto、美食攝影、productpremium、高端產品圖、workspace、工作桌場景、watercolor、水彩風、comic、漫畫風、sticker、貼紙風、infographic、資訊圖表、beforeafter、前後對比、proshot、專業棚拍、splashshot、水花飛濺、macrodetail、微距細節、lifestyle、生活情境、cleanroom、乾淨房間、relight、重新打光、upscale4k、4K放大修復、outfitgrid、穿搭九宮格、xray、X光透視、3drender、3D渲染、actionfigure、公仔模型、magazinecover、magazinecoverpro、雜誌封面、adposter、廣告海報、droneview、無人機視角、fisheye、魚眼鏡頭、explodedview、爆炸分解圖、生圖代碼、秘碼風格、汽車…" aria-label="搜尋關鍵字">
+<span class="count" id="count"></span>
+</div>
+
+<div class="cats" id="cats" role="group" aria-label="二十二分類篩選"></div>
+<div class="grid" id="grid"></div>
+
+<label class="field-label" for="custom">✏️ 自訂補充描述 <span>（選填，會併入提示詞；例：保留原服裝、背景換成台北夜景、社群貼文標題與 CTA、IG 主頁帳號名稱寫明、來電者名稱寫明、剪貼簿手寫標題與日期寫明、跳水板改黃昏背影、留白在上方放早安標題、直式 9:16、全家福背景換客廳、節日卡祝福改新年快樂、超級英雄披風改紅色、寵物西裝改深藍色、微縮烘焙師淋巧克力醬撒開心果、微縮工人幫鋼琴拋光上蠟、素描改黑白、T恤底色改白色、室內改北歐風、桌布上方留白放早安標題、極簡海報主標題改「清涼一夏」、重力墜落背景改品牌紅、紙藝場景改海島世界、輪播每格文案依序寫明、爆炸圖標註零件名稱、等角圖改直式、產品主圖改情境背景、多階段改四格、尺寸對比加手掌參照並寫明實際尺寸、材質換成原木、立體書改節慶主題、黏土模型加底座名牌、霓虹燈牌文字改「平安喜樂」、地圖標註地名依序寫明、公仔盒裝改收藏展示櫃、剖面標註內層名稱、組裝圖改六步驟、天氣改四季同框、老化改十年後版本、動漫素描改左素描右真人、花旦頭飾改藍金配色、漢服撐紅傘站古橋、咖啡館改窗邊晨光加書本筆電、爆炸飛散食材寫明草莓薄荷冰塊、原料分層依序寫明咖啡豆牛奶焦糖、巨型咖啡杯改白色配寶藍穿搭、芥末黃西裝全身、柑橘背景配紫色穿搭加圓形框、水彩臉龐融台北黃昏天際線、海報升級色塊改拱門奶油白、標題改毛筆手寫、數位邀請函主題改教會活動並寫明姓名日期地點行程、雙重曝光疊入健行山景、海報主標題改「平安喜樂」、眼神改溫柔堅定、火焰改金色火星、空拍改直式 9:16、剪影保留夕陽天空、平鋪背景改木桌、追焦主體保持清晰、去路人保留右邊兩位家人、修光保留夕陽氛圍、瞬移去馬丘比丘、房間整理保留原家具只收雜物、重現童年保留原站位、模糊只救臉部背景保留散景、黑白上色洋裝是紅色、閉眼只修右邊第二位看鏡頭、炸毛只收飛絲保留蓬鬆、老照片保留黑白去除邊框、黑豹站右後方煙霧改紫色、藍焰減弱不要遮臉、分身改一字排開、HUD 標籤改「身分確認中」、跨年禮拜 12月31日晚上8點經文寫明、聖誕禮拜改紅金配色、logo 放右上角、夕陽剪影換海邊牽手、銀河地點改合歡山加帳篷、電影風景上方留白放早安標題、資訊圖表標題與重點依序寫明、前後對比改房間整理、貼紙描邊改粉紅、專業棚拍背景改深灰、水花飛濺背景改品牌藍、微距細節特寫花蕊水珠、生活情境改晨間咖啡、乾淨房間保留原家具、重新打光改黃昏窗光、4K放大只修清晰不換臉、穿搭九宮格每格服裝依序寫明、X光透視標註部位寫明、3D渲染改黏土質感、公仔模型加收藏盒裝、雜誌封面刊名與封面標題寫明、廣告海報主標題與賣點寫明、無人機視角俯瞰健行步道、魚眼鏡頭臉部不變形、爆炸分解圖零件標註依序寫明、影片改直式 9:16、車色改珍珠白）</span></label>
+<textarea id="custom" rows="2" placeholder="想再指定什麼？寫在這裡，複製時會自動加進指令…"></textarea>
+
+<div class="selbar" id="selbar" aria-live="polite"></div>
+<label class="field-label" for="prompt">📜 完整修圖／社群／紳士／修飾／家庭／設計／海報／角度／修復／特效／節慶／風景／秘碼／影片提示詞（點擊下方按鈕一鍵複製）：</label>
+<textarea id="prompt" readonly rows="9"></textarea>
+
+<button type="button" class="copy" id="btn-copy">📋 複製修圖指令</button>
+<div class="openrow" id="open-ai">
+<a class="open-gemini" href="https://gemini.google.com/" target="_blank" rel="noopener">✨ 開啟 Gemini</a>
+<a class="open-gpt" href="https://chatgpt.com" target="_blank" rel="noopener">🤖 開啟 ChatGPT</a>
+</div>
+</section>
+
+<section class="source">
+<h3>📚 來源與使用說明：</h3>
+<div class="source-grid">
+<div class="source-card"><b style="color:#db2777">📌 關鍵字來源</b>
+PromptShala（@promptshala）IG 圖卡「100 ChatGPT Photo Editing Commands」，100 個修圖關鍵字分九類收錄，拼字已修正；另加社群內容 9 個（原 5 個加社群趣味 4 個）、經典紳士 5 個、構圖修飾 9 個、家庭趣味 7 個（原 5 個加微縮小人 2 個）、設計藝術 60 個（原 26 個加品牌產品 4 個加爆款設計 15 個加藝術人像 6 個加飲品廣告 3 個加色彩人像 4 個加海報升級 1 個加數位邀請函 1 個）、電影海報 4 個、鏡頭角度 15 個、實用修復 10 個（原 5 個加照片急救 5 個）、能量特效 4 個、教會節慶 4 個、電影風景 20 個、秘碼風格 36 個（原 20 個加生圖代碼 16 個）、汽車電影廣告 4 個，共 287 個。</div>
+<div class="source-card"><b style="color:#7c3aed">⚠️ 關鍵字不是原生指令</b>
+/goldenhour、/post、/caption、/insta3d、/slidetoanswer、/scrapbookcollage、/sza、/gentleman、/emptyspace、/identitylock、/generations、/petboss、/tinybakers、/tinyworkers、/sketchstyle、/productmockup、/minimalposter、/gravitydrop、/paperworld、/carouselart、/exploded、/isometric、/packshot、/assemblyguide、/sketchsyn、/operaqueen、/lifestylecafeaesthetic、/explosion、/ingredientsexposed、/miniwonder、/mustardmode、/citrusframe、/soulscape、/posterupgrade、/digitalinvite、/sunsetsilhouette、/milkyway、/yourownstyle、/editorial、/ugc、/rawphoto、/infographic、/beforeafter、/proshot、/splashshot、/upscale4k、/outfitgrid、/xray、/3drender、/actionfigure、/magazinecoverpro、/adposter、/droneview、/fisheye、/explodedview、/doubleexposure、/firelighting、/aerial、/silhouette、/nostrangers、/teleport、/deblur、/colorize、/openeyes、/fixhair、/restorephoto、/panther、/blueflame、/clones、/scan、/purplestage、/goldclock、/clouds-to-zoom 這類寫法不是 Gemini／ChatGPT 或影片模型的平台原生斜線指令，只是風格縮寫；本頁已幫你展開成完整描述，貼上才有效。</div>
+<div class="source-card"><b style="color:#059669">🛡️ 防翻車約束</b>
+每則提示詞都內建鎖定五官身分、保留臉部、寫實皮膚紋理、拒絕假磨皮，減少換臉與塑膠感；社群類另加不遮擋主體、繁體中文文字正確與不捏造資訊；其中社群趣味 4 指令另加保留人物身分五官與服裝、介面與手寫文字一律正確繁體中文，帳號名稱、粉絲數、電話號碼與日期只用使用者提供的內容、未提供直接省略不捏造，/sza 僅借鑑構圖概念、不複製原專輯封面圖像與字體；紳士類另加同一張臉、服裝合身與手部正確；修飾類另加可疊加在風格指令之後、取景不裁頭與留白不遮主體；家庭類另加每位家人身分五官保留、光線色調統一、繁體中文祝福文字正確，生成後可再要求動畫化；其中微縮小人 2 指令另加原主體外形、顏色、材質與構圖保留，微縮人物比例彼此一致，陰影方向、接觸陰影與受光色溫與原照一致，梯子鷹架與工具比例合理、動作分工清楚不遮擋主體重點；設計類另加保留主體身分／產品外形、材質筆觸細節、繁體中文文字正確，未提供的品牌、價格與聯絡方式直接省略不捏造；其中品牌產品 4 指令另加產品外觀、包裝標籤與原有品牌文字正確保留、不重繪或捏造商標、廣告版面層級與光影符合真實物理；爆款設計 15 指令另加產品／主體外觀保留、分解／剖面／組裝標註一律正確繁體中文，未提供的規格、尺寸、零件名稱與數據直接省略不捏造；藝術人像 6 指令另加保留人物身分五官（戲曲／漢服造型只換服裝頭飾、不換臉，素描側與真人側同一張臉）、服裝場景光影融合、塗鴉／壁畫／顏料等藝術元素不遮擋臉部；飲品廣告 3 指令另加產品／飲品外觀、包裝與標籤文字正確保留、不重繪或捏造商標，廣告光影與倒影符合真實物理，飛散食材的軌跡、大小透視與動態模糊、懸浮分層的間距對齊與接觸陰影符合重力與物理感，未提供的原料、功效與價格直接省略不捏造；色彩人像 4 指令另加保留人物身分五官（芥末黃／撞色造型只換服裝、不換臉，水彩臉龐仍須一眼認得出本人）、色彩與服裝場景光影融合、膚色不被明黃／芥末黃／柑橘色背景染色，巨型咖啡杯比例與接觸陰影合理、水彩與城市天際線元素不遮擋臉部與五官；海報升級 1 指令另加原海報主體與標題文字逐字保留、正確繁體中文，五步驟（主體放大、背後色塊、標題手寫字＋陰影、顆粒＋陰影、全圖紙紋覆蓋）依序執行、版面層級分明，未提供的品牌、日期與價格直接省略不捏造；數位邀請函 1 指令另加姓名、日期、時間、地點、倒數與行程欄位只用使用者提供的內容、正確繁體中文，未提供直接省略不捏造，人物照片保留身分五官、臉部不被信封花卉與文字遮擋，手機直式版面層級分明；電影海報類另加保留人物身分五官、海報版面與光影層次、繁體中文標題文字正確，未提供的品牌、片名與日期直接省略不捏造；鏡頭角度類另加可與風格指令疊加、保留主體身分、角度改變但主體外形與比例不變形、取景不裁頭；實用修復類另加修復範圍與不更動部分明確劃分、保留主體身分五官、補景與光線透視自然銜接，不把修復做成換場景或換人；其中照片急救 5 指令另加只修指定問題（清晰度／上色／眼部／飛絲／破損褪色刮痕）、不過度美顏不年輕化、看不清的細節與文字不捏造、老照片不上色不現代化（除非自訂補充指定）；能量特效類另加保留人物身分五官、特效與環境光線融合（受光、反射、煙霧與火焰邊緣自然）、特效不遮擋臉部，HUD 標籤一律正確繁體中文，生物數據只用示意圖形或「--」佔位，不捏造心率、血氧、年齡、身分等真實數據；教會節慶類另加保留人物身分五官、教會 logo 原樣置入不重繪不改色、繁體中文活動名／日期／經文欄位文字正確，未提供的活動名、日期、地點與經文直接省略不捏造，版面層級（主標題＞日期＞經文）分明、文字不遮臉與 logo；電影風景類另加場景、光線、鏡頭與氛圍符合真實物理與地理邏輯，人物入鏡時保留身分五官，建築、招牌與地標文字不捏造，早安圖標題一律正確繁體中文並排在天空或留白區、不遮主體；秘碼風格類另加保留主體身分（人物五官／產品外形與標籤）、風格光影構圖依關鍵字設定、所有文字正確繁體中文，未提供的品牌、價格與數據直接省略不捏造；其中生圖代碼 16 指令另加棚拍光影、水花飛濺物理、微距焦點、房間原家具保留、重新打光只換光線不換場景、4K 放大只修復清晰度不換臉不增減主體、九宮格同一人物五官服裝一致、X 光透視與爆炸分解標註一律正確繁體中文、3D 渲染與公仔模型仍認得出主體、雜誌封面與廣告海報版面層級分明、無人機與魚眼視角主體不變形，未提供的刊名、品牌、價格、規格與數據直接省略不捏造。</div>
+<div class="source-card"><b style="color:#b91c1c">🚗 汽車電影廣告來源</b>
+@johnsavage.ai 2026-12-10 Reel：4 張汽車照片＋4 則提示詞做成電影級汽車廣告（作者稱提示詞以 Claude 撰寫、一張照片＋一則提示詞在 AI 影片模型生成，可換自己的車；完整提示詞需留言「CARS」領取）。本頁 4 則為依示範畫面重構，非作者原文。<br><a href="https://www.instagram.com/reel/Dgx8u1SJb1e/?fqnt=b3NtMWdoa3BzZGU2" target="_blank" rel="noopener">觀看原 Reel ↗</a></div>
+<div class="source-card"><b style="color:#0d9488">📱 社群內容來源</b>
+Lena Brooks（@lenabrooks.ai）2026-10-24 Reel：示範 5 個把照片變社群內容的指令（/post 貼文圖、/caption 文案、/hashtags 標籤組、/poster 雜誌海報、/anime 動漫版）；完整 50+ 指令需留言「CODE」領取，貼文無全文。本頁 5 則為依示範重構，非作者原文。<br><a href="https://www.instagram.com/reel/De3yMAJu3K7/" target="_blank" rel="noopener">觀看原 Reel ↗</a></div>
+<div class="source-card"><b style="color:#0d9488">📱 社群趣味來源</b>
+Chloe（@chloeceyi_）2026-10-26 Reel：示範 4 款社群趣味效果（/insta3d 3D IG 主頁模型人物走出畫面、/slidetoanswer iPhone 來電畫面、/scrapbookcollage 剪貼簿拼貼貼紙裝飾、/sza SZA SOS 專輯封面風跳水板面對海洋）；本頁新增到「📱 社群內容」分類。本頁 4 則為依示範重構，非作者原文，斜線字非平台原生指令；介面文字改為正確繁體中文，帳號數據與電話號碼不捏造，/sza 僅借鑑構圖概念。<br><a href="https://www.instagram.com/reel/De9AA06NIAa/" target="_blank" rel="noopener">觀看原 Reel ↗</a></div>
+<div class="source-card"><b style="color:#854d0e">🎩 經典紳士來源</b>
+AI PromptX7（@aipromptx7）2026-12-05 Reel：同一張臉用 5 個指令變五種經典紳士形象（/gentleman 三件式西裝木質圖書館、/oldmoney 奶油毛衣夕陽遊艇老錢風、/ceo 深藍西裝現代辦公室、/classiccar 駝色長大衣雨夜經典黑車、/samarkand 深色西裝撒馬爾罕雷吉斯坦廣場）；完整提示詞在作者 Telegram，貼文無全文。本頁 5 則為依示範重構，非作者原文，斜線字非平台原生指令。<br><a href="https://www.instagram.com/reel/DgkoCcuOhhZ/" target="_blank" rel="noopener">觀看原 Reel ↗</a></div>
+<div class="source-card"><b style="color:#a21caf">🧩 構圖修飾來源</b>
+Tarun（@digitalmarketingtrending）2026-12-11 輪播「100+ ChatGPT 圖片提示詞短碼」：貼文內文公開 11 個修飾指令，其中 /backgroundblur（背景模糊）、/highcontrast（高對比）原已收錄，本頁新增其餘 9 個（/chestup、/waistup、/diffusedlight、/emptyspace、/portraitmode、/closeupdetail、/verticalframe、/identitylock、/outfittransfer），可疊加在其他風格指令之後使用（例如先選風格再加 /emptyspace /identitylock）；完整清單需留言「CODES」領取。本頁 9 則為依公開名稱與用途重構，非作者原文，斜線字非平台原生指令。<br><a href="https://www.instagram.com/p/DgznxcWE1lY/" target="_blank" rel="noopener">觀看原貼文 ↗</a></div>
+<div class="source-card"><b style="color:#16a34a">🏠 家庭趣味來源</b>
+Kelly Stratton（@kellystratton.ai）2026-11-25 Reel「5 Secret ChatGPT image codes」：示範 5 個家庭照片趣味指令（/generations 多世代照片合併全家福、/holidaycard 可列印節日卡片、/superhero 電影海報超級英雄、/claymationphoto 照片版黏土定格場景、/petboss 寵物穿西裝坐 CEO 辦公桌），每個示範生成後還再要求讓圖片動起來；200+ 指令需留言「PHOTO」領取，貼文無全文。本頁 5 則為依示範重構，非作者原文，斜線字非平台原生指令，生成後可再要求動畫化。<br><a href="https://www.instagram.com/reel/DgLqV1XMavV/" target="_blank" rel="noopener">觀看原 Reel ↗</a></div>
+<div class="source-card"><b style="color:#16a34a">🧑‍🍳 微縮小人來源</b>
+AI Mayuri（@mayuri.tech）2026-11-12 Reel「tiny baker's masterpiece」：普通食物照變微縮烘焙師傑作，一群微縮廚師在食物上以梯子鷹架施工、淋醬、撒料、搬食材。本頁新增 2 個到「🏠 家庭趣味」分類（/tinybakers 微縮烘焙師在食物上施工、/tinyworkers 微縮工人修繕／裝飾任何主體，後者為依示範泛化延伸，可用於鋼琴、教堂模型、健行裝備等主體）。本頁 2 則為依示範重構泛化，非作者原文，斜線字非平台原生指令，生成後可再要求動畫化。<br><a href="https://www.instagram.com/reel/DfpDMKQtFO6/" target="_blank" rel="noopener">觀看原 Reel ↗</a></div>
+<div class="source-card"><b style="color:#4338ca">🎨 設計藝術來源</b>
+Ammar Almasouei（@ammaralmasouei）2026-10-31 Reel「500 個 ChatGPT 修圖指令」系列第 6 集，編號 137–164 共 28 個；其中 /cinematicportrait（電影感人像）、/foodphotography（美食攝影）原已收錄，本頁新增其餘 26 個為「🎨 設計藝術」分類（繪畫藝術、品牌樣機、空間渲染、廣告場景）。本頁 26 則為依公開名稱展開重構，非作者原文，斜線字非平台原生指令。<br><a href="https://www.instagram.com/reel/DfKFCDPOpot/" target="_blank" rel="noopener">觀看原 Reel ↗</a></div>
+<div class="source-card"><b style="color:#e11d48">🥤 品牌產品來源</b>
+Serena（@serenainux）2026-09-23 Reel「Quick codes to generate images with chatgpt」：以可口可樂罐示範 6 種產品視覺，其中 /pixelart、/blueprint（本頁 /blueprintart）原已收錄，本頁新增其餘 4 個品牌產品指令到「🎨 設計藝術」分類（/minimalposter 極簡廣告海報、/gravitydrop 產品重力墜落加冰塊水花動態、/paperworld 紙藝場景世界、/carouselart 多格輪播版面）；完整清單需留言領取，貼文無全文。本頁 4 則為依示範重構，非作者原文，斜線字非平台原生指令。<br><a href="https://www.instagram.com/reel/DdpzVSDh--C/" target="_blank" rel="noopener">觀看原 Reel ↗</a></div>
+<div class="source-card"><b style="color:#4338ca">💥 爆款設計來源</b>
+Learn Computer（@learncomputer1.in）2026-10-31 Reel「20 VIRAL CHATGPT IMAGE PROMPTS」：說明欄公開列 19 個爆款圖片指令，其中 /blueprint、/lowpoly、/sketch、/flatlay 本頁原已收錄（/blueprintart、/lowpoly、/sketchstyle、/flatlay），不重複，本頁新增其餘 15 個到「🎨 設計藝術」分類（/exploded 爆炸分解圖、/isometric 等角 3D 插畫、/packshot 產品主圖攝影、/timelapse 多階段同框、/sizecompare 真實尺寸對比、/materialsswap 材質置換、/popup 立體書插畫、/claymodel 黏土模型、/neonsign 霓虹燈牌、/mapview 地圖插畫、/toyversion 公仔收藏版、/crackedopen 剖面切開、/assemblyguide 組裝說明圖、/weatherchange 天氣變化、/agingeffect 老化變換）。本頁 15 則為依公開清單重構，非作者原文，斜線字非平台原生指令。<br><a href="https://www.instagram.com/reel/DfLzXbevPTC/" target="_blank" rel="noopener">觀看原 Reel ↗</a></div>
+<div class="source-card"><b style="color:#9333ea">🎭 藝術人像來源</b>
+PhD in AI（@phd_inai）2026-09-27 Reel：示範 6 款藝術人像效果（/sketchsyn 黑白動漫素描與真人並置、/graffitibear 塗鴉熊牆前奔跑、/muralselfportrait 畫自己的巨幅壁畫、/paintbloom 花卉顏料潑灑環繞、/operaqueen 戲曲花旦華麗頭飾、/crimsonhanfu 緋紅漢服撐紅傘）；本頁新增到「🎨 設計藝術」分類。本頁 6 則為依示範重構，非作者原文，斜線字非平台原生指令；戲曲／漢服造型只換服裝頭飾、保留同一張臉。<br><a href="https://www.instagram.com/reel/Ddy5ohqNVoX/" target="_blank" rel="noopener">觀看原 Reel ↗</a></div>
+<div class="source-card"><b style="color:#b45309">☕ 飲品廣告來源</b>
+Anastasiya Lex（@anastasiya.lex）2026-09-20 Reel：用指令把普通飲品照變成廣告級生活照，示範 3 個（/lifestylecafeaesthetic 咖啡館生活美學場景、/explosion 食材爆炸飛散動態、/ingredientsexposed 原料剖開展露分層懸浮）；完整清單需留言「commands」領取，貼文無全文。本頁 3 則為依示範重構，非作者原文，斜線字非平台原生指令。<br><a href="https://www.instagram.com/reel/DdgwFSRBS2v/" target="_blank" rel="noopener">觀看原 Reel ↗</a></div>
+<div class="source-card"><b style="color:#d97706">🌈 色彩人像來源</b>
+PhD in AI（@phd_inai）2026-11-09 Reel：示範 4 款色彩人像效果（/miniwonder 坐在巨型咖啡杯把手、明黃背景、/mustardmode 芥末黃時尚人像、/citrusframe 柑橘色背景撞色穿搭、/soulscape 水彩臉龐融城市黃昏天際線）；本頁新增到「🎨 設計藝術」分類。本頁 4 則為依示範重構，非作者原文，斜線字非平台原生指令；芥末黃／撞色造型只換服裝、保留同一張臉。<br><a href="https://www.instagram.com/reel/DfhkHeThZmp/" target="_blank" rel="noopener">觀看原 Reel ↗</a></div>
+<div class="source-card"><b style="color:#db2777">🌸 海報升級來源</b>
+Alena（@createwithalena）2026-12-02 Reel 花卉海報升級教學：示範海報升級法五步驟（主體放大、背後色塊、標題手寫字＋陰影、顆粒＋陰影、全圖紙紋覆蓋）；本頁新增 /posterupgrade 到「🎨 設計藝術」分類。本頁 1 則為依教學步驟重構，非作者原文，斜線字非平台原生指令；原海報主體與標題文字逐字保留、正確繁體中文。<br><a href="https://www.instagram.com/reel/DgcgW7rRL4C/" target="_blank" rel="noopener">觀看原 Reel ↗</a></div>
+<div class="source-card"><b style="color:#0284c7">💌 數位邀請函來源</b>
+The Digital Yes（@thedigitalyes）2026-11-15 Reel 義大利海岸數位婚禮邀請函：示範彩繪信封緞帶開啟、花與海場景、倒數與行程版面的手機直式數位邀請函；本頁新增 /digitalinvite 到「🎨 設計藝術」分類，可換婚禮／教會活動／生日主題。本頁 1 則為依示範重構，非作者原文，斜線字非平台原生指令；姓名、日期、地點等欄位改為正確繁體中文，未提供不捏造。<br><a href="https://www.instagram.com/reel/DfxK-mFRjdv/" target="_blank" rel="noopener">觀看原 Reel ↗</a></div>
+<div class="source-card"><b style="color:#be123c">🎬 電影海報來源</b>
+Pratik Deore（@trickan.ai）2026-11-23 Reel「4 ChatGPT Prompts That Create CINEMATIC Photos」：示範 4 個電影海報風格指令（/doubleexposure 電影感雙重曝光人像疊風景、/imagineposter 美學海報風格轉換、/expressiveeyes 眼神戲劇化特寫海報、/firelighting 火焰光影強烈海報效果）；100+ 提示詞 PDF 需留言「PDF」領取，貼文無全文。本頁 4 則為依公開名稱展開重構，非作者原文，斜線字非平台原生指令。<br><a href="https://www.instagram.com/reel/DgE79szAWzA/" target="_blank" rel="noopener">觀看原 Reel ↗</a></div>
+<div class="source-card"><b style="color:#0369a1">📸 鏡頭角度來源</b>
+W3Buddy（@w3buddy）2026-10-28 Reel「16 CAMERA ANGLE COMMANDS」：同一主體換 16 種拍攝角度（空拍、低角度、背影、螺旋、剪影、倒影、框景、平鋪等）；其中 /bokeh（散景）原已收錄為 /portraitbokeh，不重複，本頁新增其餘 15 個為「📸 鏡頭角度」分類，/portrait、/action、/frame、/pan 為避與既有指令混淆，改名 /portraitshot、/actionshot、/frameinframe、/panshot。鏡頭角度指令可與風格指令疊加使用（例如先選 /goldenhour，再加 /backview /silhouette）。本頁 15 則為依公開名稱展開重構，非作者原文，斜線字非平台原生指令。<br><a href="https://www.instagram.com/reel/DfEUGqBKEIm/" target="_blank" rel="noopener">觀看原 Reel ↗</a></div>
+<div class="source-card"><b style="color:#475569">🛠️ 實用修復來源</b>
+David Ho（@david_knowsai）2026-12-09 Reel「5 secret codes for ChatGPT」：示範 5 個實用修復指令（/nostrangers 移除旅遊照背景路人並自然補景、/fixlighting 暗照片提亮平衡光線、/teleport 自拍放進指定景點並融合光線透視、/declutter 凌亂房間變整潔有序的預覽、/recreate 童年照加現在照片重現當年場景成人版）；200+ 指令需留言「Prompts」領取，貼文無全文。本頁 5 則為依示範重構，非作者原文，斜線字非平台原生指令。<br><a href="https://www.instagram.com/reel/DgvXQQTxSCe/" target="_blank" rel="noopener">觀看原 Reel ↗</a></div>
+<div class="source-card"><b style="color:#0f766e">🩹 照片急救來源</b>
+chiara 琪亞（@lynexaai）2026-10-11 Reel「拍壞的照片一句指令救回來」：公開列 7 種急救用法，其中移除路人、光線調整原已收錄（/nostrangers、/fixlighting），本頁新增其餘 5 個到「🛠️ 實用修復」分類（/deblur 模糊變清晰、/colorize 黑白照自然上色、/openeyes 閉眼自然睜開、/fixhair 炸毛修順、/restorephoto 老照片修復破損褪色刮痕）；20 個指令需留言領取，貼文無全文。本頁 5 則為依公開清單重構，非作者原文，斜線字非平台原生指令。<br><a href="https://www.instagram.com/reel/DeWwB4-JGG7/" target="_blank" rel="noopener">觀看原 Reel ↗</a></div>
+<div class="source-card"><b style="color:#1d4ed8">⚡ 能量特效來源</b>
+Rohit Shakya（@rrshakya.ai）2026-10-12 Reel「Stop Editing Images the Hard Way」：示範 4 個電影感能量特效指令（/panther 身後黑豹守護獸加煙霧能量、/blueflame 全身藍色火焰能量包覆、/clones 複製 4 個分身列隊共 5 人、/scan 科幻 HUD 掃描介面含臉部框選與數據面板）；貼文無完整提示詞全文。本頁 4 則為依示範重構，非作者原文，斜線字非平台原生指令；HUD 文字改為正確繁體中文，生物數據只用示意、不捏造真實數值。<br><a href="https://www.instagram.com/reel/DeZRSHwvGNp/" target="_blank" rel="noopener">觀看原 Reel ↗</a></div>
+<div class="source-card"><b style="color:#6d28d9">⛪ 教會節慶來源</b>
+Fabrício Vasconcelos（@vasconcelostech.br）2026-12-13 Reel：只用人物照片＋教會 logo，示範 4 款跨年禮拜（Culto da Virada）主視覺（/purplestage 紫色舞台敬拜風、/retroturn 復古跨年風、/goldnight 黑金之夜、/goldclock 金色午夜時鐘），完整提示詞需留言「VIRADA」領取，貼文無全文；本頁新增為「⛪ 教會節慶」分類，也適用聖誕禮拜與新年禮拜。本頁 4 則為依公開名稱重構，非作者原文，斜線字非平台原生指令；使用時同時上傳人物照片與教會 logo，並在自訂補充寫明活動名、日期時間與經文。<br><a href="https://www.instagram.com/reel/Dg5L6woopWY/" target="_blank" rel="noopener">觀看原 Reel ↗</a></div>
+<div class="source-card"><b style="color:#0e7490">🎞️ 電影風景來源</b>
+Infinity Digitals（@infinity_digitals_official）2026-12-08 貼文「50 Powerful ChatGPT Prompts for Cinematic Visuals」：海報僅前 5 名稱可辨識，本頁依主題重構精選 20 個為「🎞️ 電影風景」分類（/sunsetsilhouette 夕陽剪影、/goldenhourportrait 黃金時刻人像、/cityskylinedrone 城市天際線空拍、/mountainaerial 山岳空拍、/beachtopview 海灘俯瞰、/rainystreet 雨夜街道電影感、/milkyway 銀河星空、/mooncloseup 月亮特寫、/waterfall 瀑布長曝、/forestlight 森林光束、/desertdunes 沙漠丘陵、/snowpeak 雪山之巔、/oceanwave 海浪定格、/villagedawn 村莊晨光、/templemist 寺廟雲霧、/trainjourney 火車旅途、/wildlife 野生動物特寫、/roadtrip 公路旅行、/festivallights 節慶燈火、/yourownstyle 自創風格範本）。本頁 20 則為依主題重構精選，非海報逐字清單、非作者原文，斜線字非平台原生指令。<br><a href="https://www.instagram.com/p/Dgt6kZ8I79m/" target="_blank" rel="noopener">觀看原貼文 ↗</a></div>
+<div class="source-card"><b style="color:#b45309">🔑 秘碼風格來源</b>
+Excel Guru India（@excel_guru_india）2026-11-30 貼文「ChatGPT Secret Commands」公開列 24 個秘碼指令，其中 /goldenhour、/flatlay、/sketch、/anime 本頁原已收錄（/goldenhour、/flatlay、/sketchstyle、/anime），不重複，本頁新增其餘 20 個為「🔑 秘碼風格」分類（/editorial 雜誌編輯風、/luxury 奢華質感、/ugc 素人真實感、/selfie 自拍感、/headshot 專業頭像、/rawphoto 原始真實未修、/macro 微距特寫、/nightphoto 夜景攝影、/flash 閃光燈直打、/moody 情緒氛圍、/minimal 極簡風、/fashion 時尚大片、/foodphoto 美食攝影、/productpremium 高端產品圖、/workspace 工作桌場景、/watercolor 水彩風、/comic 漫畫風、/sticker 貼紙風、/infographic 資訊圖表、/beforeafter 前後對比）。本頁 20 則為依公開清單重構，非作者原文，斜線字非平台原生指令。<br><a href="https://www.instagram.com/p/DgX988BPc63/" target="_blank" rel="noopener">觀看原貼文 ↗</a></div>
+<div class="source-card"><b style="color:#b45309">🔑 生圖代碼來源</b>
+CreatorHub Owl（@creatorhub.owl）2026-11-30 貼文「ChatGPT Image Codes」公開列 22 個生圖代碼，99 個需留言領取；其中 /headshot、/packshot、/declutter、/blueprint、/doubleexposure、/exploded 本頁原已收錄（/blueprint 為 /blueprintart），/magazinecover 亦原已收錄，不重複，本頁新增其餘 16 個到「🔑 秘碼風格」分類（/proshot 專業棚拍、/splashshot 水花飛濺、/macrodetail 微距細節、/lifestyle 生活情境、/cleanroom 乾淨房間、/relight 重新打光、/upscale4k 4K 放大修復、/outfitgrid 穿搭九宮格、/xray X 光透視、/3drender 3D 渲染、/actionfigure 公仔模型、/magazinecoverpro 雜誌封面（生圖代碼版，避與原 /magazinecover 重複改名）、/adposter 廣告海報、/droneview 無人機視角、/fisheye 魚眼鏡頭、/explodedview 爆炸分解圖）。本頁 16 則為依公開清單重構，非作者原文，斜線字非平台原生指令。<br><a href="https://www.instagram.com/p/DgYMyO0gofD/" target="_blank" rel="noopener">觀看原貼文 ↗</a></div>
+</div>
+</section>
+</div>
+
+<div class="toolbar">
+<div class="row1">
+<button type="button" class="tb-copy" id="tb-copy">📋 一鍵複製 Prompt</button>
+<button type="button" class="tb-dl" id="tb-dl">💾 下載.txt</button>
+<button type="button" class="tb-reset" id="tb-reset">🔄 重設</button>
+</div>
+<hr>
+<div class="row2">
+<a class="open-gemini" href="https://gemini.google.com/" target="_blank" rel="noopener">✨ 開啟 Gemini ↗</a>
+<a class="open-gpt" href="https://chatgpt.com" target="_blank" rel="noopener">🤖 開啟 ChatGPT ↗</a>
+</div>
+</div>
+
+<footer>AI 修圖指令大師 287・修圖關鍵字整理自 PromptShala IG「100 ChatGPT Photo Editing Commands」；社群內容 5 則依 Lena Brooks（@lenabrooks.ai）Reel 示範重構、社群趣味 4 則依 Chloe（@chloeceyi_）Reel 示範重構、經典紳士 5 則依 AI PromptX7（@aipromptx7）Reel 示範重構、構圖修飾 9 則依 Tarun（@digitalmarketingtrending）輪播公開名稱與用途重構、家庭趣味 5 則依 Kelly Stratton（@kellystratton.ai）Reel 示範重構、微縮小人 2 則依 AI Mayuri（@mayuri.tech）Reel 示範重構泛化、設計藝術 26 則依 Ammar Almasouei（@ammaralmasouei）Reel 公開名稱展開重構、品牌產品 4 則依 Serena（@serenainux）Reel 示範重構、爆款設計 15 則依 Learn Computer（@learncomputer1.in）Reel 公開清單重構、藝術人像 6 則依 PhD in AI（@phd_inai）Reel 示範重構、飲品廣告 3 則依 Anastasiya Lex（@anastasiya.lex）Reel 示範重構、色彩人像 4 則依 PhD in AI（@phd_inai）Reel 示範重構、海報升級 1 則依 Alena（@createwithalena）Reel 教學步驟重構、數位邀請函 1 則依 The Digital Yes（@thedigitalyes）Reel 示範重構、電影海報 4 則依 Pratik Deore（@trickan.ai）Reel 公開名稱展開重構、鏡頭角度 15 則依 W3Buddy（@w3buddy）Reel 公開名稱展開重構、實用修復 5 則依 David Ho（@david_knowsai）Reel 示範重構、照片急救 5 則依 chiara 琪亞（@lynexaai）Reel 公開清單重構、能量特效 4 則依 Rohit Shakya（@rrshakya.ai）Reel 示範重構、教會節慶 4 則依 Fabrício Vasconcelos（@vasconcelostech.br）Reel 公開名稱重構、電影風景 20 則依 Infinity Digitals（@infinity_digitals_official）貼文主題重構精選（非海報逐字清單）、秘碼風格 20 則依 Excel Guru India（@excel_guru_india）貼文公開清單重構、生圖代碼 16 則依 CreatorHub Owl（@creatorhub.owl）貼文公開清單重構（/magazinecover 原已收錄、新版改名 /magazinecoverpro）、汽車電影廣告 4 則依 @johnsavage.ai Reel 示範畫面重構，皆非作者原文<br>效果依各平台模型而定，生成後可再以光線、背景、膚色自然度或鏡頭節奏微調。</footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* 資料：[關鍵字, 中文名, 風格, 光線, 背景, 色調] */
+var CATS = [
+{id:"portrait", name:"人像質感", icon:"🎬", color:"#7c3aed", items:[
+["cinematicportrait","電影感人像","電影劇照式人像，淺景深、敘事感構圖","戲劇化側光，明暗對比強烈","背景壓暗並柔和虛化，突出人物","電影調色，青橙對比、暗部沉穩"],
+["dslrlook","單眼相機感","全片幅單眼直出質感，銳利細節與自然景深","自然光為主，曝光準確不過曝","背景呈現真實鏡頭散景","色彩還原真實，白平衡準確"],
+["photorealisticsketch","寫實素描風","鉛筆素描與寫實照片融合，保留五官立體感","素描排線呈現明暗層次","背景淡化為紙面留白與輕描線條","黑白灰階，紙紋質感"],
+["portraitenhance","人像全面強化","整體人像優化，清晰度、對比與細節同步提升","補足面部光線，消除死黑陰影","背景乾淨不搶戲","色彩飽滿但不溢出，膚色健康"],
+["luxuryportrait","奢華人像","高級訂製感人像，服裝與姿態顯貴氣","柔和金色光暈，珠寶般光澤","深色高級背景或豪華室內","金黑配色，濃郁高貴"],
+["editorialportrait","編輯雜誌人像","時尚編輯大片風格，大膽構圖與留白","硬光或造型光，輪廓分明","簡約純色或建築線條背景","高級灰或強烈對比色調"],
+["magazinecover","雜誌封面","雜誌封面級人像，人物置中、標題留白區","棚拍均勻光，面部明亮","純色或漸層封面背景","鮮明吸睛，印刷級色彩"],
+["fashioneditorial","時尚大片","時裝秀後台／型錄大片，強調服裝與姿態","時尚硬光，陰影俐落","秀場或極簡攝影棚背景","冷調高對比，時尚感拉滿"],
+["streetstyle","街頭時尚","街拍潮流風，動態抓拍感","自然日光，帶城市光影","都市街景、塗鴉牆或斑馬線","鮮活高飽和，潮流氛圍"],
+["candidportrait","自然抓拍","不經意的生活抓拍，表情放鬆真實","現場自然光，不打閃光燈感","保留生活場景但適度虛化","溫暖日常色調，像底片生活照"],
+["dramaticportrait","戲劇化人像","情緒張力強烈的人像特寫","單側強光，半臉明半臉暗","全暗或煙霧背景","低飽和冷調，氛圍凝重"],
+["monochromeportrait","黑白人像","經典黑白人像，強調結構與情緒","光影層次豐富，灰階過渡細膩","背景簡化為灰階層次","純黑白，高反差或柔灰階"],
+["portraitpolish","人像精修","專業修圖師精修完成度，乾淨俐落","面部光線均勻，去除雜光","背景清理雜物，邊緣整齊","膚色均勻，整體通透"],
+["premiumportrait","高級感人像","精品廣告級人像，質感細膩","柔光箱質感，皮膚透亮","深灰或香檳金漸層背景","低飽和高級色，沉穩耐看"],
+["creativeportrait","創意人像","藝術創意構圖，道具或投影玩出新意","彩色光或投影光影","概念性場景或抽象背景","大膽配色，藝術感強"],
+["moodportrait","氛圍情緒人像","情緒氛圍優先，安靜憂鬱或溫柔","窗邊弱光，柔和包覆","模糊室內或雨窗背景","低對比柔色，電影氛圍"],
+["cinematicselfie","電影感自拍","自拍角度升級為電影劇照質感","面部主光加背景環境光","背景虛化帶場景故事感","電影調色，膚色自然"]
+]},
+{id:"skin", name:"膚質修整", icon:"✨", color:"#db2777", items:[
+["naturalskin","自然膚質","保留真實皮膚狀態，只修瑕疵不磨皮","還原自然光澤，去除油光死白","背景不動，僅處理皮膚","膚色還原健康本色"],
+["skintouch","膚質微修","輕度修膚，淡化痘印與暗沉","面部光線柔和均勻","背景保持原樣","膚色提亮半階，不過白"],
+["facebalance","面部光影平衡","修正臉部左右明暗不均與陰影","補光平衡，消除法令紋死影","背景曝光同步校正","整體色溫統一"],
+["sharpendetails","細節銳化","睫毛、髮絲、眼神光全面銳化","提升局部對比與清晰度","背景維持柔和不跟著銳化","色彩不變，只增細節"],
+["softportrait","柔焦人像","夢幻柔焦，人像邊緣帶光暈","柔光擴散，高光暈開","背景融化成色塊","粉嫩低對比，少女感"]
+]},
+{id:"season", name:"季節節慶", icon:"🍂", color:"#ea580c", items:[
+["winterportrait","冬日人像","冬裝氛圍，呼氣白霧與雪景元素","冷冽冬日光，帶藍調","雪地、枯枝或冬日街道","冷藍白，乾淨清透"],
+["summerportrait","夏日人像","清涼夏日感，陽光與汗珠般的活力","強烈陽光，藍天白雲光","海邊、泳池或綠蔭背景","高飽和藍綠，清爽明亮"],
+["autumnportrait","秋日人像","秋裝與落葉氛圍，溫暖懷舊","午後斜陽，金黃光線","楓葉、銀杏或秋日公園","橙紅金黃，暖調濃郁"],
+["springportrait","春日人像","春花爛漫，輕盈浪漫","柔和春日晨光","櫻花、油菜花或嫩綠背景","粉嫩柔色，生機盎然"],
+["holidaysanta","聖誕老人節慶","聖誕帽、禮物與節慶裝飾入鏡","暖黃燈串光，節慶氛圍","聖誕樹、雪景或壁爐背景","紅綠金聖誕配色"],
+["festiveportrait","節慶人像","喜慶節日氛圍，燈籠或煙火元素","暖光與彩燈光暈","節慶市集或燈會背景","紅金喜慶，熱鬧明亮"],
+["traditionalportrait","傳統服飾人像","傳統服飾與古典造型，莊重典雅","柔和古典光，似古畫","古建築、屏風或庭園背景","沉穩傳統色，低飽和"],
+["royalportrait","皇室貴族人像","皇室肖像畫風，華服與儀態","古典油畫式側光","宮殿、帷幕或王座背景","深紅金，油畫質感"],
+["weddingportrait","婚紗人像","婚紗禮服浪漫人像，幸福氛圍","柔美逆光或窗光","花藝、教堂或草地背景","純淨白與柔粉，夢幻通透"]
+]},
+{id:"film", name:"膠片復古", icon:"🎞️", color:"#b45309", items:[
+["filmlook","膠片感","底片拍攝質感，細膩顆粒","高光柔和溢出，暗部不死黑","背景帶底片景深","膠片色彩，輕微褪色"],
+["vintagelook","復古懷舊","老照片懷舊風，年代感拉滿","泛黃光線，柔和對比","復古場景或老街背景","褪色黃調，邊角暗角"],
+["profilm","專業底片","專業彩色負片質感，寬容度高","光線過渡如底片般順滑","背景層次豐富","專業底片色，膚色討喜"],
+["retroportrait","復古人像","七八零年代人像寫真風","直閃或硬光復古打法","復古室內或純色背景紙","濃郁復古色，顆粒明顯"],
+["analoglook","類比相機感","傻瓜相機隨手拍的類比味","閃光燈直打，日期戳氛圍","生活場景原汁原味","偏色與漏光，隨性真實"],
+["kodaklook","柯達膠片色","Kodak 經典暖黃膠片色","陽光感強，暖意十足","背景暖調統一","黃橙暖調，紅色濃郁"],
+["cinemacolor","電影色彩","好萊塢電影標準調色","光影戲劇化，層次分明","背景色與人物分離","青橙電影色，專業感"],
+["tealorange","青橙色調","暗部青藍、高光橙黃的經典對比","膚色暖、環境冷","背景偏青藍襯托人物","青橙強對比，商業大片感"],
+["mattefinish","霧面質感","暗部提亮的霧面褪色感","光線柔和無死黑","背景霧化低對比","低飽和霧面，文青風"],
+["highcontrast","高對比","黑白分明、衝擊力強","硬光強陰影","背景壓暗或提亮極端化","高反差，色彩濃烈"],
+["lowkeyportrait","低調暗部人像","大部分畫面沉入暗部，只亮臉部","單一窄光勾勒輪廓","全黑背景","深邃黑調，神秘高級"],
+["highkeyportrait","高調明亮人像","整體明亮通透，幾乎無陰影","多燈均勻打亮","純白或淺色背景","清新明亮，乾淨純潔"],
+["colorgrading","專業調色","影視級色彩分級，統一全片色調","光線色彩分離處理","背景與人物色彩協調","風格化色調，專業完成度"],
+["cinemagrading","電影分級調色","院線電影調色流程質感","高光暗部各自染色","背景融入電影場景色","電影專屬色板，沉浸感"],
+["filmgrading","膠片分級調色","底片掃描分級，顆粒與色偏並存","光暈與 halation 紅邊","背景帶底片層次","復古膠片色，懷舊溫暖"]
+]},
+{id:"light", name:"光線氛圍", icon:"🌅", color:"#d97706", items:[
+["goldenhour","黃金時刻","日落前金色陽光灑滿人物","低角度暖金光，髮絲透光","背景金色光暈與長影","暖金色調，浪漫溫柔"],
+["sunsetportrait","夕陽人像","夕陽剪影或半剪影人像","逆光夕陽，天空漸層","海邊或山巔夕陽背景","橙紅紫漸層，壯麗"],
+["sunriseportrait","日出人像","清晨第一道光，清新希望感","柔和晨光，薄霧透光","山海日出或晨霧背景","清透粉金，空氣感"],
+["nightportrait","夜景人像","城市夜景人像，燈火璀璨","面部補光加背景燈光散景","霓虹街景或夜空背景","深藍夜色配暖燈"],
+["neonportrait","霓虹人像","賽博霓虹光打在臉上","粉藍霓虹雙色光","霓虹招牌或夜店背景","高飽和粉藍，未來感"],
+["raincinematic","雨夜電影感","雨絲、濕地反光的電影場景","路燈與霓虹在雨中暈開","雨夜街道背景","冷藍濕潤，孤寂電影感"],
+["softglow","柔光光暈","整體蒙上柔和光暈，夢幻","高光擴散，皮膚發光","背景融成柔光色塊","粉嫩柔色，仙氣"],
+["dreamyglow","夢幻光暈","比柔光更夢幻的發光感","光暈包覆人物邊緣","背景星芒或光斑","奶油色調，童話感"],
+["haloeffect","光環效果","頭後光環或逆光輪廓光","強逆光形成光圈","暗背景襯托光環","神聖金光或冷白光"],
+["dramaticlighting","戲劇光影","舞台式戲劇打光，張力十足","聚光燈效果，明暗極端","全暗或煙霧背景","高對比，情緒濃烈"],
+["softlighting","柔和光線","大面積柔光，無硬陰影","窗邊漫射光般溫柔","背景明亮柔和","低對比，膚色細膩"],
+["rimlighting","輪廓光","髮絲與肩線被光勾邊","背後或側後方強光","深色背景凸顯輪廓","冷暖輪廓光對比"],
+["goldenlighting","金色光線","金粉般的光灑落全身","暖金光束與光斑","背景金色虛化","奢華金調，貴氣"],
+["studiolighting","棚拍燈光","專業攝影棚三點打光","主光、補光、輪廓光齊全","純色棚拍背景","色彩準確，商業質感"]
+]},
+{id:"bg", name:"背景處理", icon:"🌫️", color:"#0891b2", items:[
+["backgroundblur","背景模糊","人物銳利、背景大幅模糊","主體光線不變","背景高斯模糊，邊緣自然","背景色彩融成色塊"],
+["portraitbokeh","人像散景","大光圈圓形光斑散景","背景燈光化為圓形光斑","奶油般化開的散景背景","柔和色塊，夢幻"],
+["depthoffield","淺景深","淺景深突出主體，焦外柔順","焦點在眼睛，餘皆漸糊","前後景漸進虛化","色彩層次分明"],
+["lensblur","鏡頭模糊","移軸或鏡頭模糊特效","模糊帶光學質感","背景呈鏡頭散景紋理","保持原色，僅虛化"],
+["backgroundreplace","更換背景","保留人物，換上全新場景背景","人物光線與新背景光向一致","換成指定場景（可自訂補充）","整體色調與新背景融合"],
+["objectremoval","移除雜物","移除畫面中指定或多餘物件","修補處光線與周圍一致","背景智慧填補，無痕跡","色彩銜接自然"],
+["subjectremoval","移除路人","移除背景路人與干擾人物","填補區域光影合理","背景還原乾淨場景","整體色調統一"],
+["photoshop","專業修圖合成","Photoshop 級精修與合成完成度","光影重塑，合成無破綻","背景清理與延伸畫布","專業調色，輸出級品質"]
+]},
+{id:"restore", name:"畫質修復", icon:"🛠️", color:"#059669", items:[
+["oldphotorestore","老照片修復","修復劃痕、摺痕、霉斑與破損","還原曝光，去除泛黃","背景破損處智慧修補","色彩還原當年原貌"],
+["hdrboost","HDR 強化","高動態範圍，亮暗部細節全保留","天空不過曝、陰影有細節","背景層次大幅提升","色彩豐富，通透立體"],
+["4kportrait","4K 高解析人像","升級至 4K 級清晰度，細節銳利","光線細節完整保留","背景同步高解析","色彩精準，印刷級"],
+["resolutionboost","解析度提升","模糊照片放大變清晰","去除模糊與噪點","背景細節一併重建","色彩不失真"],
+["colorrestore","色彩還原","褪色老照片恢復鮮活色彩","曝光與白平衡校正","背景色彩同步還原","還原真實年代色彩"],
+["colorpop","色彩跳脫","主體色彩鮮明跳出畫面","主體提亮，背景壓暗","背景降飽和襯托主體","主體高飽和，吸睛"],
+["naturalcolors","自然色彩","去除濾鏡偏色，還原真實色","白平衡校正至自然光","背景色彩真實","所見即所得的真實色"],
+["luxuryupgrade","奢華升級","整體質感升級為精品廣告級","光澤感提升，材質顯貴","背景升級為高級場景","金黑高級色，質感拉滿"]
+]},
+{id:"scene", name:"場景人像", icon:"🌍", color:"#2563eb", items:[
+["travelportrait","旅行人像","旅途打卡人像，地標入鏡","旅行地自然光","知名景點或異國街景背景","明亮鮮活，度假感"],
+["travelcinematic","旅行電影感","旅行 Vlog 電影劇照風","黃金時刻或藍調時刻光","壯闊風景作背景","電影調色，故事感"],
+["natureportrait","自然人像","融入大自然，清新療癒","林間斑駁光或草地日光","森林、草原或溪流背景","綠意盎然，自然色"],
+["beachportrait","海灘人像","海邊度假人像，陽光沙灘","海面反光補亮面部","沙灘、浪花或椰影背景","藍白金，清爽明亮"],
+["mountainportrait","山岳人像","登山戶外人像，壯闊大景","高山清透陽光","雲海、稜線或雪山背景","冷冽清透，空氣感"],
+["cityportrait","城市人像","都市時尚人像，建築線條","城市光影與玻璃反光","摩天大樓或商圈背景","現代冷調，俐落"],
+["urbanlook","都會風格","街頭都會潮流造型","霓虹或櫥窗光","巷弄、塗鴉或地鐵背景","高對比潮流色"],
+["sunsetcity","城市夕陽","城市天際線夕陽人像","夕陽暖光加城市燈火初上","天際線與晚霞背景","橙紫漸層，浪漫都市"],
+["carcinematic","汽車電影感","與愛車同框的電影海報感","車漆反光與夕陽光","公路或城市夜景背景","電影青橙，速度感"],
+["bikecinematic","機車電影感","騎士風格電影劇照","風吹髮絲，動態光影","公路、山道或海岸背景","濃郁電影色，自由感"]
+]},
+{id:"use", name:"用途導向", icon:"🎯", color:"#9333ea", items:[
+["productphotography","產品攝影","電商產品主圖級拍攝質感","均勻棚光，材質細節清晰","純白或情境背景","色彩準確，賣相佳"],
+["productluxury","奢華產品照","精品廣告級產品攝影","戲劇光影，材質光澤","深色高級或大理石背景","金黑奢華，貴氣逼人"],
+["productstudio","產品棚拍","專業攝影棚產品照","柔光箱均勻打光","無縫背景紙，乾淨俐落","真實還原產品色"],
+["foodphotography","美食攝影","餐廳菜單級美食照，垂涎欲滴","側逆光突出蒸氣與油光","木桌、餐具情境背景","暖調飽和，食慾感"],
+["fitnessphotography","健身攝影","肌肉線條與力量感特寫","硬光雕刻肌肉陰影","健身房或深色背景","高對比，力量感"],
+["instagramportrait","IG 人像","Instagram 熱門人像風格","明亮討喜的網紅光","打卡景點或咖啡廳背景","鮮明濾鏡色，吸睛"],
+["instagramstory","IG 限時動態","直式 9:16 限動版面，上下留字區","明亮均勻光","背景延伸填滿直式畫面","鮮活色彩，適合加字"],
+["reelcover","Reel 封面","直式短影音封面，標題留白","人物面部明亮突出","背景簡化不搶標題","高對比吸睛色"],
+["profilepicture","個人頭像","社群頭像裁切，臉部置中清晰","面部光線均勻討喜","背景簡潔虛化","膚色健康，親和力"],
+["businessheadshot","商務形象照","專業商務頭像，可信賴感","棚拍均勻光，無死影","淺灰或辦公室虛化背景","沉穩專業色調"],
+["corporateportrait","企業形象人像","企業官網團隊形象照風格","明亮專業光","現代辦公空間背景","企業藍灰，專業一致"],
+["linkedinheadshot","LinkedIn 頭像","LinkedIn 專業頭像規格，方形裁切","柔和面光，笑容清晰","純色或辦公虛化背景","自然專業，不過度修圖"],
+["youtubethumbnail","YouTube 縮圖","16:9 縮圖，表情誇張吸睛、留標題區","人物強光突出","背景高對比簡化","超高飽和，點擊率導向"],
+["viralphotoshoot","爆款寫真","社群爆款寫真風格，話題感","網紅打光，皮膚透亮","熱門打卡場景背景","鮮明夢幻，分享欲強"]
+]},
+{id:"social", name:"社群內容", icon:"📱", color:"#0d9488", items:[
+["post","社群貼文圖","把我上傳的照片做成可直接上傳社群的貼文圖（建議直式 4:5，版面完整、不裁掉主體），一眼看懂主題","版面含醒目標題、3–5 項服務／重點項目（條列短句）與一個明確的行動呼籲 CTA（例：私訊預約、留言領取、點擊連結）；標題最大、項目次之、CTA 用對比色按鈕或色塊凸顯","完整保留人物身分、臉部特徵與照片主體，文字排在留白或半透明色塊區，絕不遮擋臉部與主體；需要延伸背景時自然補齊，不改變主體","所有文字使用正確繁體中文，字體清晰易讀、無錯字無亂碼；我未提供的品牌名、價格、電話、地址不要捏造，先用【請填入】佔位並在圖外列出待填清單"],
+["caption","社群文案","依我上傳的照片內容，寫出可直接發布的社群貼文文案；先簡述你從照片看到的主體、場景與氛圍，再給文案","提供 3 個版本：溫暖故事版、專業資訊版、簡短吸睛版；每版含第一行鉤子句、正文 2–4 句、一個互動式 CTA（提問或邀請留言）","只依照片可見內容寫，不推測人物身分、年齡、關係或未出現的地點與事件；看不清楚的細節不要寫死","使用繁體中文，口語自然、適合台灣社群讀者，emoji 適量點綴不堆疊；不要捏造價格、日期、優惠或聯絡方式，缺的資訊用【請填入】標示"],
+["hashtags","標籤組","依我上傳的照片內容產出可直接複製貼上的 hashtag 標籤組；先列出你辨識到的主體、場景、活動與氛圍關鍵詞","分三組：核心主題標籤 5 個、場景／受眾標籤 5 個、長尾搜尋標籤 5–10 個；最後附一整段可一鍵複製的合併版","只用與照片內容真正相關的標籤，不蹭無關熱門詞、不重複同義詞灌水；人物身分不明時不猜測姓名或職業","以繁體中文標籤為主，可搭配少量通用英文標籤；每個標籤不含空格與標點，總數控制在 15–20 個，並簡短說明每組用途"],
+["poster","雜誌封面海報","把我上傳的照片做成專業雜誌封面式海報（建議直式 3:4 或 A4 比例），具備封面級視覺衝擊","版面含頂部刊名大標、主標題、2–3 條封面導讀小標與日期／期數位置；標題層級分明、留白得當，像真實雜誌封面","完整保留人物身分、臉部特徵、髮型與服裝，刊名與標題排在上方與兩側留白，絕不遮擋臉部與主體；背景可適度延伸或壓暗襯托人物","所有文字使用正確繁體中文，排版對齊、字距均勻、無錯字無亂碼；刊名與日期我未提供時用【請填入】佔位，不要捏造真實雜誌名稱或名人姓名"],
+["anime","動漫插畫版","把我上傳的照片轉成可愛動漫插畫版，保留原構圖與人物姿勢，畫面乾淨精緻","人物改為日系動漫畫風：大眼睛、柔和線條、清透上色；背景同步轉為動漫場景，保留原場景的主要元素與氛圍","保留人物身分特徵：臉型、髮型髮色、服裝款式與配色、標誌性配件都要認得出來是同一個人；不遮擋主體、不增減人物","除非我另外要求，畫面不要加任何文字；若需加字，一律使用正確繁體中文、無錯字無亂碼"],
+["insta3d","3D IG 主頁・人物走出畫面","把我上傳的人物照片做成 3D IG 主頁模型圖（直式 4:5）：一支巨型智慧型手機立在畫面中央，螢幕顯示 Instagram 個人主頁介面（頭像、貼文格線、精選動態圓圈），人物以 3D 立體感從螢幕中走出來、一腳跨出畫面邊框，陰影落在手機外的地面，像社群趣味廣告大片","介面結構清楚：上方頭像與帳號列、中段簡介區、下方三欄貼文格線，格線小圖用原照片場景的縮圖感畫面；人物走出螢幕的透視與遮擋關係正確（身體在螢幕外、背景留在螢幕內），邊緣無貼圖感","人物完整保留本人身分五官、臉型、神韻、髮型髮色與原服裝，一眼認得出是本人，手腳正確、姿勢自然；手機外形、螢幕反光與地面投影符合真實物理，背景乾淨純色或柔和漸層襯托手機與人物","介面文字一律正確繁體中文、筆畫完整、無錯字無亂碼；帳號名稱、簡介、貼文數、粉絲數等帳號數據只用我在自訂補充提供的內容，未提供時直接省略數字與帳號名、不捏造、不留佔位文字；色彩鮮明、3D 渲染質感，輸出高解析度","在自訂補充寫明帳號名稱與簡介（未寫明則省略）、指定背景色、人物走出姿勢（跨步／揮手／坐螢幕邊緣）、直式 4:5 或 9:16"],
+["slidetoanswer","iPhone 來電畫面","把我上傳的人物照片做成 iPhone 來電畫面圖（直式 9:16）：人物照片全屏作為來電背景（臉部置於畫面上半部、清晰不被介面遮擋），畫面呈現 iPhone 來電介面——上方來電者名稱區、下方「滑動來接聽」滑桿與接聽／拒接按鈕，像手機正在響鈴的截圖","介面元素位置與比例符合 iPhone 來電畫面：時間與狀態列在最上方、來電者名稱與「行動電話」小字在上段、底部滑動接聽條置中，圖示圓潤清晰；背景照片帶輕微暗角襯托介面文字可讀性","人物完整保留本人身分五官、臉型、神韻、髮型髮色與原服裝，一眼認得出是本人，臉部絕不被名稱、按鈕或滑桿遮擋；照片光影保留原氛圍，介面陰影與毛玻璃質感真實","介面文字一律正確繁體中文（如「滑動來接聽」「行動電話」）、筆畫完整、無錯字無亂碼；來電者名稱、電話號碼、時間只用我在自訂補充提供的內容，未提供時省略名稱與號碼、不捏造任何電話號碼或帳號數據、不留佔位文字；輸出高解析度手機畫面質感","在自訂補充寫明來電者顯示名稱與時間（未寫明則省略）、指定背景照片氛圍（日常／旅行／節慶）、直式 9:16"],
+["scrapbookcollage","剪貼簿拼貼貼紙裝飾","把我上傳的照片做成剪貼簿拼貼圖（直式 4:5）：主照片以拍立得／撕邊照片形式置於畫面中央，周圍拼貼撕紙色塊、和紙膠帶、貼紙（星星、花朵、愛心、箭頭）、郵票、票根與手寫小紙條，層層疊貼像手工剪貼簿頁面，溫暖有生活感","拼貼層次分明：底層色紙與方格紙紋、中層撕邊紙片與膠帶、上層主照片與貼紙，紙張厚度、撕邊毛邊、膠帶半透明感與淡淡投影真實；貼紙只裝飾邊角、絕不遮擋人物臉部與主體重點","人物完整保留本人身分五官、臉型、神韻、髮型髮色與原服裝，一眼認得出是本人，主照片內容不變形、不換場景；拼貼元素圍繞主照片構圖，版面留一角放手寫標題或日期","手寫字一律正確繁體中文、筆畫完整、無錯字無亂碼，標題與日期只用我在自訂補充提供的內容，未提供時不生成文字、不捏造地點與日期；配色溫暖協調（奶油紙色配主照片色系），手作質感細膩，輸出高解析度","在自訂補充寫明手寫標題與日期（未寫明則不加字）、指定拼貼色系（粉嫩／復古／清新綠）、貼紙主題、直式 4:5 或 9:16"],
+["sza","SZA SOS 專輯封面風・跳水板面對海洋","把我上傳的人物照片做成 SZA《SOS》專輯封面風格致敬圖（方形 1:1）：人物獨自坐在高高伸向海洋的跳水板末端，背對或側對鏡頭望向無邊海面，天空與海水佔據大半畫面，孤寂自由的專輯封面構圖（僅借鑑跳水板面對海洋的構圖概念，不複製原專輯封面圖像與字體）","構圖極簡：跳水板由畫面一側斜伸向中央，人物小而清晰坐在板端，雙腳垂下；海面波紋與天空漸層層次細膩，地平線置於畫面中上段，留白遼闊","人物保留本人身分五官（側臉／背影時髮型、身形與神韻仍是本人）、髮型髮色與原服裝（或依自訂補充換簡潔造型），姿勢自然、手腳正確，人物與跳水板的接觸陰影與比例合理","藍色系電影色調（深海藍配天空淺藍與白色跳水板），氛圍安靜孤寂；除非自訂補充指定標題，畫面不加任何文字（指定時一律正確繁體中文、無錯字），不生成原專輯名稱字體與商標，輸出高解析度","指定視角（背影／側面）、時段（正午藍天／黃昏／藍調）、服裝造型、方形 1:1 或直式 9:16 桌布版"]
+]},
+{id:"gentleman", name:"經典紳士", icon:"🎩", color:"#854d0e", items:[
+["gentleman","經典紳士・木質圖書館","深色三件式西裝（西裝外套、背心與長褲）、白襯衫、深色領帶與口袋巾，皮鞋擦亮；站姿挺拔，單手輕扶書架或整理袖口，沉穩紳士儀態","圖書館暖黃檯燈為主光、窗邊柔和自然光補亮面部，臉部明亮、輪廓帶溫暖光暈，不死黑","古典木質圖書館：深色實木書架與滿牆精裝書、皮革扶手椅、黃銅檯燈，背景適度虛化襯托人物","深棕、墨綠與金色暖調，電影感低飽和，寫實高級雜誌人像質感"],
+["oldmoney","老錢風・夕陽遊艇","奶油色針織毛衣、白襯衫領口微露、卡其色長褲與棕色樂福鞋，不戴誇張飾品與大 Logo，低調老錢風；姿態放鬆，倚靠遊艇欄杆望向鏡頭","夕陽金色側逆光灑在肩線與髮絲，海面反光柔和補亮面部，膚色溫暖自然","豪華遊艇甲板：白色船身與柚木甲板、海面與夕陽天空，遠處海岸線柔和虛化","奶油白、卡其與夕陽金，低飽和高級感，度假雜誌寫實風"],
+["ceo","執行長・現代辦公室","深藍色合身西裝、白襯衫與深色領帶，雙臂抱胸、自信站姿，下巴微抬、眼神直視鏡頭，執行長氣場","整面落地窗自然日光為主光，面部均勻明亮，肩線有俐落輪廓光，無死黑陰影","現代高層辦公室：落地窗俯瞰城市天際線，簡約辦公桌與皮椅在側邊虛化，空間感開闊","深藍、灰與冷白，俐落企業形象照，銳利寫實、專業可信"],
+["classiccar","經典黑車・雨夜石板路","駝色長大衣、深色襯衫與西裝內搭、深色長褲與皮鞋，單手插口袋站在車旁，沉穩電影男主角儀態","雨夜路燈與經典車圓形頭燈的暖光為主光，面部有柔和光不死黑，雨絲在光中微微可見，濕地面反光","雨夜歐式石板路街道，旁邊停一輛經典黑色老爺車（圓形頭燈、鍍鉻細節、亮面車漆帶雨滴），老建築與路燈背景虛化，地面有積水倒影","駝色與黑對比冷藍雨夜、暖黃燈光點綴，電影劇照低飽和寫實質感"],
+["samarkand","撒馬爾罕地標紳士","深色合身西裝、白襯衫與深色領帶，站姿挺拔，雙手自然垂放或單手插口袋，旅遊形象照儀態","中亞午後明亮陽光，面部補光均勻不死黑，天空湛藍，建築藍色瓷磚在陽光下鮮明","烏茲別克撒馬爾罕雷吉斯坦廣場（Registan）：三座經學院、藍色馬賽克瓷磚圓頂與宣禮塔完整入鏡，廣場石板地面，人物在前景置中、不遮擋地標主體","深色西裝對比藍綠瓷磚與砂色建築，明亮寫實旅遊大片質感","可換地標：把「撒馬爾罕雷吉斯坦廣場」換成任何想去的地標（例：台北 101、巴黎鐵塔、京都清水寺、教會建築），服裝、光線與人物一致性約束不變，背景改用該地標最具代表性的角度與完整外觀"]
+]},
+{id:"modifier", name:"構圖修飾", icon:"🧩", color:"#a21caf", items:[
+["chestup","胸部以上取景","將畫面重新構圖為胸部以上取景，頭部、頸部與肩膀完整入鏡，臉部為視覺中心，適合頭像與形象照","人物置中或採三分法，頭頂保留適當呼吸空間，肩線在畫面下緣自然收尾，絕不切到頭頂、下巴或耳朵","背景依原場景自然延伸或適度虛化，不新增干擾元素，不遮擋臉部","光線與色調維持原照片或所疊加風格指令的設定，只改取景範圍，不改變服裝、髮型與膚色"],
+["waistup","腰部以上取景","將畫面重新構圖為腰部以上取景，完整呈現上半身、服裝與手部姿態，適合形象照與社群人像","頭頂保留呼吸空間，腰部在畫面下緣自然收尾，手臂與手部完整入鏡、不被裁切，人物比例自然不拉長","背景依原場景自然延伸或適度虛化，保留場景氛圍但不搶主體，不遮擋臉部與服裝重點","光線與色調維持原照片或所疊加風格指令的設定，只改取景範圍，服裝款式與顏色不變"],
+["diffusedlight","柔和均勻光","改為柔和漫射光，像陰天自然光或大型柔光箱打光，光線均勻包覆人物與場景","取景與構圖不變，只調整光線品質；消除臉部硬陰影、眼窩死黑與額頭鼻尖的過曝油光","背景光線同步柔化，明暗過渡平順，不出現生硬的明暗交界或搶眼光斑","降低整體反差、高光不過曝、暗部保留細節，膚色均勻自然，保留寫實皮膚紋理"],
+["emptyspace","留白放文字","在畫面上方或一側留出乾淨的留白區供後續放標題文字，人物移到畫面另一側或下方，適合早安圖、海報與貼文封面","留白區約佔畫面三分之一，人物完整入鏡、不被裁切，臉部避開留白區，版面重心平衡","留白區背景簡潔：柔和虛化、純色或漸層天空／牆面，低對比、無雜物、無路人，不遮擋主體","留白區色調與整體協調、對比低，方便疊加繁體中文標題；除非我在自訂補充指定文字，否則不要直接在留白區生成任何文字"],
+["portraitmode","直式人像構圖","改為直式人像構圖，人物為絕對主體，適合手機人像照與社群直式貼文","建議直式 4:5（需要 9:16 請在自訂補充指定），頭頂保留呼吸空間，肩線與上半身自然入鏡，臉部置於畫面上三分之一","上下自然延伸原背景，背景適度虛化襯托人物，邊緣銜接無痕，不新增干擾元素","光線與色調維持原照片或所疊加風格指令的設定，只改構圖方向，人物不拉伸、不變形"],
+["closeupdetail","特寫細節","拉近為特寫鏡頭，呈現主體關鍵細節：人物特寫呈現眼睛、睫毛與皮膚紋理，產品特寫呈現材質與工藝細節","主體佔畫面大部分，焦點落在眼睛或關鍵細節上，不切掉重要部位，構圖有呼吸感不壓迫","背景大幅虛化成柔和色塊，完全不搶主體，邊緣銜接自然","細節銳利但保留真實紋理與毛孔，拒絕 AI 假磨皮與塑膠感，光線柔和不死黑"],
+["verticalframe","直式畫面","將整張畫面轉為直式，適合限時動態、Reels／Shorts 封面、手機桌布與早安圖","建議直式 9:16（需要其他比例請在自訂補充指定），主體置於中央安全區，上下留出標題與介面安全邊距，絕不裁掉頭部與主體","上下自然延伸原背景元素（天空、地面、牆面或場景），延伸處光影與透視一致，銜接無痕","光線與色調維持原照片或所疊加風格指令的設定，人物與主體不拉伸、不變形、不增減"],
+["identitylock","鎖定臉部身分","嚴格鎖定人物身分：臉型、五官比例、眼睛、鼻子、嘴巴、神韻、年齡感、髮型髮色與標誌性特徵完全保留，一看就知道是同一個人","無論疊加何種風格、場景、服裝或取景修飾，只改指令指定的項目，臉部本身不變、不美顏變形、不年輕化或老化","背景可依所疊加的風格指令改變，但不得影響臉部辨識，文字與版面絕不遮擋臉部","膚色自然健康，保留寫實皮膚紋理與毛孔細節，拒絕換臉、假磨皮、塑膠感與過度美顏"],
+["outfittransfer","套用參考圖服裝造型","將第二張參考圖的服裝造型套用到第一張照片的人物身上：款式、顏色、材質、剪裁與配件依參考圖還原，穿著合身自然","保留第一張人物臉部、身材比例、姿勢與取景，服裝依身形貼合，褶皺、垂墜與陰影符合真實物理，手部與手指正確","背景維持第一張照片或所疊加風格指令的場景，不把參考圖的人物、臉部與背景帶入畫面","服裝受光方向與色溫與場景一致，材質細節清晰，整體像同一時間同一地點拍攝","使用方式：同時上傳兩張圖，第一張是人物照片、第二張是服裝參考圖，送出時註明哪張是哪張；若只上傳一張，請在自訂補充描述想套用的服裝款式與顏色"]
+]},
+{id:"family", name:"家庭趣味", icon:"🏠", color:"#16a34a", items:[
+["generations","多世代全家福合併","把我上傳的多張不同世代照片（祖父母、父母、孩子等）合併成同一張全家福：所有人自然地站在／坐在同一個場景中合影，站位依身高與輩分安排，長輩居中、晚輩在兩側或前方，彼此距離與互動自然，像同一次拍攝的團體照","全體統一為同一光源方向與同一色溫，光線、陰影與色調完全一致，不可每個人各自帶著原照片的光線；每個人臉部明亮、不死黑，整體像同一台相機同一次拍攝","統一背景（溫馨客廳、庭園或節慶場景，依照片氛圍選擇或依自訂補充指定），背景乾淨不搶人；人物比例依真實身高與年齡合理安排，不把大人縮小、不把小孩放大","溫暖自然的家庭照色調，膚色健康一致，寫實高解析度團體照質感","生成後動畫化建議：把成品圖交給 AI 影片模型，要求全家人一起微笑、輕輕揮手，鏡頭緩慢推近，5–8 秒，所有人五官與站位不變、不增減人物"],
+["holidaycard","可列印節日卡片","把我上傳的家庭照片做成可列印的節日卡片（建議直式 5:7 或 A5 比例、四邊留安全裁切邊距）：照片為卡片主視覺，搭配節慶邊框與裝飾（聖誕可加雪花、燈串與松枝；新年可加燈籠與梅花；依自訂補充指定節日）","版面含大標祝福語與一行小字署名／年份位置，文字排在上方或下方留白區，絕不遮擋任何家人的臉；祝福語未指定時直接顯示「佳節愉快・平安喜樂」，署名未指定時省略該行，畫面嚴禁出現佔位文字","完整保留每位家人的身分、臉部特徵與原照片構圖，不增減人物、不換臉；需要延伸背景時自然補齊節慶場景","所有文字使用正確繁體中文，字體溫暖清晰、筆畫完整、無錯字無亂碼；色彩適合列印（不過曝、不死黑），輸出高解析度","生成後動畫化建議：把卡片圖交給 AI 影片模型，要求雪花輕輕飄落、燈串微微閃爍，家人微笑眨眼，祝福文字全程保持清晰不變形，5–8 秒，可做 LINE 動態賀卡"],
+["superhero","電影海報超級英雄","把照片中的人物變成電影海報級超級英雄：合身的超級英雄戰服與飄揚披風（配色依自訂補充，未指定用經典紅藍配色）、英雄站姿（挺胸、雙手叉腰或單拳向天），氣勢十足但保留人物本身的可愛／帥氣特質","電影海報戲劇光：強烈輪廓光勾出披風與肩線，面部主光明亮、眼神有光，天空帶雲層與光束","城市天際線或雲端天空背景，人物居中偏下、上方留海報標題空間；背景適度虛化襯托英雄，不遮擋人物","好萊塢超級英雄電影海報調色，色彩濃郁、對比強烈，寫實電影質感；除非自訂補充指定標題文字，否則畫面不要生成任何文字","生成後動畫化建議：把海報圖交給 AI 影片模型，要求披風隨風飄揚、雲層流動、鏡頭緩慢推近英雄臉部，最後定格，5–8 秒，人物五官與戰服不變"],
+["claymationphoto","黏土定格場景（照片版）","把我上傳的照片完整重建為黏土定格動畫場景（照片版，單張靜態圖）：人物、服裝、道具與背景全部變成手工黏土模型，保留原照片的構圖、姿勢與場景元素","黏土表面保留手工捏塑痕跡與細微指紋紋理，邊緣圓潤不銳利；場景像微縮模型攝影，淺景深、柔和棚拍光","背景同步重建為黏土微縮場景（黏土樹木、房屋、家具等依原場景元素），比例像定格動畫佈景，不混入真實照片元素","溫暖飽和的黏土色彩，材質霧面柔軟，整體像定格動畫電影的單格劇照，精緻可愛","生成後動畫化建議：把黏土圖交給 AI 影片模型，要求以定格逐格跳動的方式動起來（每秒約 8–12 格的黏土定格感），人物揮手或走動，黏土質感與指紋紋理全程保留，5–8 秒"],
+["petboss","寵物老闆 CEO","把我上傳的寵物照片變成寵物老闆：寵物穿著合身小西裝（外套、襯衫與領帶，顏色依自訂補充，未指定用深藍色西裝配紅領帶），端坐在 CEO 辦公桌後方的大皮椅上，前爪自然放在桌面，神情自信威嚴又可愛","辦公室落地窗自然光為主光，寵物臉部與毛髮明亮清晰，西裝布料紋理與毛髮細節都銳利寫實","現代高層辦公室：大辦公桌上有筆電、文件與名牌（名牌不生成文字或依自訂補充顯示寵物名字），落地窗俯瞰城市，背景適度虛化","企業形象照質感，深藍與木質暖調，寫實高解析度，幽默但不廉價","生成後動畫化建議：把成品圖交給 AI 影片模型，要求寵物眨眼、微微點頭，前爪輕敲桌面像在開會，鏡頭緩慢推近，5–8 秒，寵物毛色花紋與西裝不變"],
+["tinybakers","微縮烘焙師施工","把我上傳的食物照片變成微縮烘焙師的施工現場：一群身穿廚師服、戴廚師帽的微縮烘焙師（約 6–10 位，數量依自訂補充）在食物上分工合作——有人站在梯子與鷹架上淋巧克力醬／糖漿、有人在高處撒開心果碎／糖粉／可可粉、有人合力搬運莓果與食材、有人推著小推車運送材料、有人站在盤邊指揮調度，動作自然忙碌、彼此不重疊，施工位置依食物形狀合理安排","微縮人物比例彼此一致（身高約為食物高度的二分之一到三分之一，不忽大忽小），梯子、鷹架、醬料桶與工具與小人比例相符；小人的陰影方向、長度與濃淡、接觸陰影、受光色溫與原照片光線完全一致，醬料帶真實光澤與流動感，撒下的碎料有自然落點與投影","完整保留原食物的外形、擺盤、餐具、桌面與背景，不換食物、不增減主菜、不改變食物顏色與份量；新增的淋醬與撒料只出現在施工處並自然附著於食物表面，小人與鷹架不遮擋食物主體重點","寫實微縮攝影質感，食物質感（酥皮、奶油、醬汁、水果）細膩誘人，淺景深但小人與施工細節清晰銳利；除非自訂補充指定，畫面不加任何文字、商標或浮水印，未提供的品牌與店名不要捏造","生成後動畫化建議：把成品圖交給 AI 影片模型，要求醬料緩緩流下、碎料輕輕撒落、小人搬運與推車走動、指揮者揮手調度，鏡頭緩慢推近施工處，5–8 秒，食物外形與小人比例、陰影全程不變"],
+["tinyworkers","微縮工人修繕裝飾","把我上傳的任何主體照片（鋼琴、教堂模型、健行裝備、書桌、產品、建築模型等）變成微縮工人的修繕／裝飾現場：一群穿工作服、戴安全帽的微縮工人（約 6–10 位，數量依自訂補充）在主體上分工合作——有人在梯子與鷹架上刷漆／拋光／掛裝飾、有人合力搬運零件與材料、有人拉繩吊掛物件、有人拿量尺測量、有人站在旁邊指揮調度；修繕或裝飾的內容依主體屬性與自訂補充決定，未指定時依主體合理安排（如鋼琴拋光上蠟、模型補漆、裝備整理保養）","微縮人物比例彼此一致（身高約為主體高度的二分之一到三分之一，依主體大小調整、不忽大忽小），梯子、鷹架、吊繩與工具與小人比例相符；小人的陰影方向、長度與濃淡、接觸陰影、受光色溫與原照片光線完全一致，工具與材料投影落在主體表面自然合理","完整保留原主體的外形、顏色、材質、標誌、位置與原照片構圖和背景，不換主體、不增減主體部件、不改變主體顏色；修繕／裝飾只在施工處呈現進行中的狀態，小人與鷹架不遮擋主體重點與標誌","寫實微縮攝影質感，主體材質（木紋、金屬、布料、漆面）細節清晰，淺景深但小人與施工細節銳利；除非自訂補充指定，畫面不加任何文字、商標或浮水印，未提供的品牌、型號與規格不要捏造","生成後動畫化建議：把成品圖交給 AI 影片模型，要求小人刷漆拋光、搬運走動、吊掛物件緩緩升起、指揮者揮手調度，鏡頭緩慢環繞或推近施工處，5–8 秒，主體外形與小人比例、陰影全程不變"]
+]},
+{id:"design", name:"設計藝術", icon:"🎨", color:"#4338ca", items:[
+["sketchstyle","鉛筆素描","把我上傳的照片轉成鉛筆素描：保留原構圖、人物姿勢與場景元素，以手繪素描線條重新描繪主體","石墨鉛筆排線與交叉排線呈現明暗，線條有輕重粗細與手繪抖動感，紙面帶細微紙紋，擦痕與留白自然","背景同步簡化為素描線條與淡排線，次要元素淡化，襯托主體不搶戲","黑白灰階為主，灰階過渡細膩，像美術素描本上的完成稿；除非自訂補充指定，畫面不加文字","指定只畫人物特寫、全身，或改成速寫草稿感（線條更鬆、保留起稿線）"],
+["pencilsketch","精細素描","把我上傳的照片轉成精細寫實鉛筆素描：五官、髮絲與衣紋逐處刻畫，接近照片級細節但保有手繪質感","多硬度鉛筆層層疊加，皮膚以細密排線與暈染呈現，眼睛高光、睫毛與髮絲根根分明，紙紋細膩","背景以柔和灰階暈染虛化，保留場景輪廓但不搶主體，邊緣漸淡融入紙面","黑白灰階、明暗層次豐富，像專業肖像素描原作；畫面不加文字與浮水印","指定紙色（白紙／米色素描紙）、只保留臉部特寫，或加入淡彩鉛筆局部上色"],
+["charcoal","炭筆畫","把我上傳的照片轉成炭筆畫：粗獷有力的炭黑筆觸描繪主體，情緒與結構感強烈","炭筆粉末質感、手指暈抹的柔邊與橡皮擦出的高光並存，暗部濃黑、筆觸方向可見，紙面帶粗紋","背景以大面積炭黑與暈染壓暗，人物從暗部中浮現，戲劇感強","黑白高對比、灰階粗獷，像美術館炭筆肖像；畫面不加文字","指定柔和炭筆（暈染多、邊緣軟）或強烈炭筆（筆觸硬、對比極端）"],
+["chalkart","彩色粉筆","把我上傳的照片轉成彩色粉筆畫：粉筆色塊與疊色描繪主體，像黑板或粉彩紙上的手繪作品","粉筆粉末顆粒、疊色與手指暈抹痕跡清楚，邊緣帶粉感不銳利，色塊之間保留紙面透氣感","深色黑板或深灰粉彩紙背景襯托粉筆色彩，背景元素以淡粉筆線條簡化","粉嫩高明度色彩、霧面質感，溫暖手作感；若需加字，一律正確繁體中文粉筆字、無錯字","指定黑板風（深綠／黑底）或粉彩紙風（淺底），或改成街頭粉筆地畫視角"],
+["cartoonportrait","卡通肖像","把我上傳的人物照片轉成卡通肖像：保留髮型、臉型與標誌性特徵，改為親切討喜的卡通造型，適合頭像與貼圖","乾淨俐落的描邊線條、平塗色塊加簡單陰影，眼睛放大但不變形，皮膚平滑無毛孔","背景簡化為純色或簡單圖案色塊，不遮擋人物，留白乾淨","明亮飽和的卡通配色，整體像專業插畫師的客製卡通頭像；除非指定，畫面不加文字","指定 Q 版大頭、美式卡通或日系卡通，或加上職業／興趣小道具"],
+["caricature","漫畫諷刺","把我上傳的人物照片轉成漫畫諷刺畫（caricature）：適度誇張最具代表性的五官與特徵（鼻子、笑容、髮型、眼鏡等），幽默但不醜化、不惡意嘲諷","手繪漫畫線條加水彩或馬克筆上色，誇張比例仍一眼認得出是本人，表情生動","背景簡化，加入與人物職業／興趣相關的小道具或場景暗示，不堆滿畫面","鮮活漫畫配色，像市集現場速寫的諷刺漫畫成品；若需加字，一律正確繁體中文、無錯字","指定誇張程度（輕微／中等／強烈）、黑白線稿版，或全家一起入畫"],
+["illustration","插畫風","把我上傳的照片轉成精緻插畫：保留原構圖、人物與場景元素，以插畫語言重新詮釋，適合書籍、簡報與社群配圖","細膩線條加平塗與漸層上色，材質以色塊與筆觸暗示（髮絲、衣紋、植物），畫面乾淨有層次","背景同步插畫化，保留原場景主要元素並適度簡化，前景、中景、背景分明","協調的插畫配色（可指定色系），整體像繪本或雜誌插畫；除非指定，畫面不加文字","指定繪本風、扁平向量風、水彩風或復古海報插畫風"],
+["lineartcolor","彩色線條","把我上傳的照片轉成彩色線條藝術：以彩色線條勾勒主體輪廓與結構，線條本身就是色彩與明暗","連續或交織的彩色線條疏密呈現明暗，線條流暢有節奏，局部保留少量色塊點綴","背景留白或極淡色，線條主體突出，畫面呼吸感強","鮮明漸層彩線（可指定色系）配乾淨底色，現代藝術海報感；畫面不加文字","指定單色線條、霓虹線條，或線條加水彩暈染的混合風"],
+["pixelart","像素藝術","把我上傳的照片轉成像素藝術（pixel art）：以方塊像素重新構成主體，保留可辨識的輪廓、姿勢與主要配色","像素格清晰銳利、無模糊抗鋸齒，色板精簡（約 16–32 色），明暗以像素色塊分階呈現","背景同步像素化並簡化，保留場景氛圍元素，整體像復古遊戲畫面","復古電玩配色、對比鮮明；輸出時像素邊緣保持銳利，不要糊成馬賽克照片","指定像素密度（8-bit 粗像素／16-bit 細像素）、遊戲場景版或頭像版"],
+["lowpoly","低多邊形","把我上傳的照片轉成低多邊形（low poly）藝術：以三角形多邊形面片拼構主體，保留輪廓與主要明暗","多邊形面片大小有節奏，臉部與關鍵部位面片較密、背景較疏，面片邊緣銳利、平面上色","背景以大面片色塊簡化，保留場景色調氛圍，襯托主體","現代幾何配色、漸層自然，像 3D 低多邊形海報；畫面不加文字","指定面片疏密、只做人物頭像，或改成低多邊形動物／風景版"],
+["wireframe","線框結構","把我上傳的照片主體轉成線框結構圖：以細線網格呈現主體的立體結構與曲面走向，像 3D 建模線框","均勻細線構成的網格沿主體曲面佈線，節點與邊線清晰，局部可保留少量面片透出原色","深色或純色背景襯托線框，背景元素去除或僅留淡線輪廓","科技感配色（白線／青線配深底，或黑線配白底），精密乾淨；畫面不加文字","指定線框顏色、半線框半實體對照版，或加上尺寸標註線（不生成數字文字）"],
+["blueprintart","藍圖工程圖","把我上傳的照片主體（建築、產品或物件）轉成藍圖工程圖：白線描繪於深藍底，含正視、側視或剖面等工程圖視角","精確的工程製圖線條、剖面線與尺寸標註線（標註線可留空，不生成假數字），線寬分級清楚","深藍藍圖紙背景帶細微紙紋與摺痕，版面像正式工程圖紙，四邊留圖框","藍白雙色、專業製圖感；若需標題文字，一律正確繁體中文，未提供的名稱與尺寸直接省略、不捏造","指定建築立面藍圖、產品三視圖，或復古手繪藍圖風"],
+["productmockup","產品樣機","把我上傳的產品照片做成產品樣機展示圖：產品外形、顏色、材質與標誌完整保留，置於專業展示場景中","產品表面材質細節清晰（金屬、玻璃、布料、塑膠光澤正確），陰影與反射符合真實物理","乾淨的攝影棚或情境背景（桌面、生活場景依產品屬性選擇），背景不搶產品、不遮擋","電商主圖級色彩與銳利度，產品為絕對主角；未提供的品牌名、價格與規格文字不要捏造，畫面不加多餘文字","指定使用情境（手持、桌面、戶外）、背景色系，或多角度並排展示"],
+["tshirtdesign","T恤設計預覽","把我上傳的圖案／照片做成 T恤設計預覽：圖案印在 T恤正面胸口位置，T恤平放或穿在模特兒身上展示（依自訂補充，未指定用平放展示）","圖案隨布料褶皺自然變形，印刷質感真實（網版印刷／直噴的墨感），T恤布紋與縫線清晰","乾淨純色或簡約場景背景，T恤完整入鏡不裁切，版型與顏色清楚","圖案色彩準確、不溢色；圖案中的文字一律正確繁體中文、無錯字，未提供的品牌與價格不要捏造","指定 T恤底色、圖案大小與位置、平放／掛拍／真人穿著展示"],
+["logomockup","Logo樣機","把我上傳的 Logo 做成樣機展示：Logo 完整保留原造型、比例與配色，套用到招牌、名片、包裝、牆面或手機畫面等載體上（依自訂補充，未指定用招牌加名片組合）","Logo 隨載體材質呈現真實質感（壓印、燙金、印刷、發光招牌的光澤與陰影正確），邊緣銳利不變形","載體場景專業乾淨、光線自然，Logo 為視覺焦點，背景不雜亂","品牌展示級質感，配色與原 Logo 一致；Logo 以外的文字不要新增，未提供的品牌資訊不要捏造","指定載體（咖啡杯、購物袋、店面招牌、App 圖示等）或多載體品牌牆展示"],
+["brandidentity","品牌識別","依我上傳的 Logo 或產品照片，延伸設計一整套品牌識別展示：Logo、名片、信封／信紙、包裝、購物袋與社群頭像等應用並排呈現","全套應用共用同一配色、字體風格與圖形元素，材質質感真實（紙紋、壓印、印刷光澤），排版整齊專業","乾淨的品牌展示版面（平放俯拍或階梯陳列），背景中性不搶戲，各應用大小比例合理","品牌配色一致、整體高級感；所有文字一律正確繁體中文，未提供的品牌名、電話、地址直接省略、不捏造、不留佔位文字","指定行業別（咖啡、教會活動、教學品牌等）、主色系，或只做名片加包裝的精簡版"],
+["interiorrender","室內渲染","把我上傳的室內照片或平面概念，做成室內設計渲染圖：空間格局、門窗位置與主要家具保留或依指定風格配置，呈現完工後效果","寫實渲染質感：木地板、布料、石材、玻璃等材質紋理正確，家具比例與透視合理，軟裝搭配協調","完整呈現一個空間（客廳／臥室／廚房依照片），視角為室內設計常用的一點或兩點透視，畫面乾淨無雜物","自然採光加室內燈光，色溫溫暖，整體像室內設計公司提案渲染圖；畫面不加文字","指定風格（北歐、日式、現代、工業風）、白天／夜晚燈光，或換家具配置"],
+["exteriorrender","建築外觀渲染","把我上傳的建築照片或概念，做成建築外觀渲染圖：建築量體、樓層與開窗保留，呈現完工後外觀效果","寫實建築渲染：外牆、玻璃、屋頂等材質正確，陰影與反射符合日照方向，植栽與街道元素自然","建築完整入鏡，天空、綠化與周邊環境搭配合理，視角為人視或微俯瞰的建築攝影角度","明亮日光、色彩清透，像建案或建築師事務所的效果圖；未提供的建案名稱與價格不要捏造，畫面不加文字","指定黃昏燈光版、季節（春櫻／秋楓），或改成手繪建築透視圖風"],
+["roommakeover","房間改造","把我上傳的房間照片做改造前後效果：保留房間格局、門窗與固定結構，換上全新風格的家具、牆色、燈具與軟裝，呈現改造後樣貌","新家具與軟裝材質寫實、比例正確，牆面與地板更換乾淨，燈光氛圍同步升級，空間透視不變形","同一視角呈現改造後完整空間，乾淨整齊、生活感適中，不堆雜物","明亮舒適的居家色調，像室內改造節目的完成畫面；畫面不加文字","指定改造風格與預算感（小資改造／精品改造）、保留的原家具，或改造前後並排對照"],
+["furniturestyle","家具風格替換","把我上傳的室內照片中的家具換成指定風格（依自訂補充，未指定換成北歐風）：格局、門窗、牆面與地板不變，只替換家具與軟裝","新家具材質、比例與透視正確，陰影與受光與原空間一致，像同一時間拍攝","空間結構與視角完全保留，替換後整體風格統一、不混搭衝突","色調與原空間光線協調，寫實室內照片質感；畫面不加文字","指定目標風格（日式無印、工業、法式、藤編度假風等）或只換沙發／餐桌單件"],
+["jewelryshot","珠寶攝影","把我上傳的珠寶照片做成高級珠寶攝影：珠寶外形、鑲嵌與寶石顏色完整保留，呈現精品廣告級特寫","寶石火彩與金屬光澤銳利，微距細節清晰（爪鑲、切面、刻紋），反光受控不過曝","深色絲絨、大理石或柔和漸層背景襯托珠寶，可加水珠／花瓣等少量點綴但不遮擋主體","奢華濃郁色調、高對比，精品廣告質感；未提供的品牌名與價格不要捏造，畫面不加文字","指定佩戴展示（手模／耳模）、背景色系，或節慶禮盒情境"],
+["beautyproduct","美妝廣告","把我上傳的美妝產品照片做成美妝廣告圖：產品外形、包裝與標籤完整保留，置於廣告級情境中","包裝材質光澤真實（玻璃、霧面、金屬蓋），產品邊緣銳利，倒影與陰影自然","依產品屬性搭配情境（水感、植物、花瓣、絲綢或純色漸層），背景襯托產品不搶戲，版面留標題空間","清透高級的美妝廣告色調；標籤文字保持原樣清晰，新增文字一律正確繁體中文，未提供的品牌、功效與價格不要捏造","指定情境風格（清新水感／奢華金／植物天然），或加上手持使用情境"],
+["dramaticlight","戲劇光影","把我上傳的照片改成戲劇光影效果：強烈明暗對比的舞台式打光，主體從暗部中浮現，情緒張力拉滿","單一主光源（側光或聚光）雕刻輪廓，暗部深邃但保留細節，高光不過曝，煙霧或光束可加強氛圍","背景壓暗或全黑，僅留光影層次，完全襯托主體","高對比、低飽和的電影色調，寫實質感；畫面不加文字","指定光的方向與顏色（冷藍／暖金）、半臉明暗，或加上窗格光影"],
+["sunsetscene","黃昏場景","把我上傳的照片場景改成黃昏時刻：天空呈現夕陽漸層，整體籠罩金色晚霞光，主體與構圖保留","低角度夕陽暖光、長影與金色輪廓光，天空由橙紅漸層到紫藍，雲層帶晚霞色彩","原場景元素保留並染上黃昏光影，可適度加入飛鳥、遠山或水面倒影加強氛圍，不遮擋主體","暖橙紫漸層、浪漫電影感，膚色與主體顏色自然不過度染色；畫面不加文字","指定海邊黃昏、城市黃昏或山巔黃昏，或改成日出清晨版"],
+["rainyday","雨天氛圍","把我上傳的照片改成雨天氛圍：細雨、濕地面反光與霧氣籠罩場景，主體與構圖保留","雨絲在光中可見，地面積水倒影與濕潤反光真實，整體光線柔和偏冷，霧氣增加景深","原場景保留並加上雨天元素（屋簷滴水、傘、霧濛濛遠景），不遮擋主體與臉部","冷藍灰調、濕潤電影感，情緒安靜療癒；畫面不加文字","指定小雨清新版、暴雨戲劇版，或雨夜霓虹版"],
+["phonewallpaper","手機桌布","把我上傳的照片做成手機桌布：直式 9:16 構圖，主體置於中央安全區，上下留出時間與圖示的乾淨空間","主體清晰銳利，上下延伸背景自然銜接，重要元素避開頂部時間區與底部圖示區","背景上下自然延伸（天空、場景或漸層），整體低干擾、耐看，不遮擋主體","色彩鮮明但不刺眼，適合長時間觀看；除非自訂補充指定標題，否則畫面不加文字（指定時一律正確繁體中文、無錯字）","指定早安圖版（上方留白加大標題）、鎖定畫面版，或極簡漸層版"],
+["minimalposter","極簡廣告海報","把我上傳的產品照片做成極簡廣告海報（直式 4:5 或 2:3）：單一產品為絕對主角，置於畫面中央或下三分之一，產品完整入鏡、正面標籤朝向鏡頭；大面積留白只留一組標題層級（主標題最大、一行副標、底部小型品牌或資訊列），像國際品牌平面廣告。主標題與副標依自訂補充，未指定時不新增口號，只保留產品原有品牌文字與乾淨留白","產品外觀完整保留：外形、比例、顏色、材質、包裝結構與標籤版面與原照片一致，瓶身／罐身／盒面不變形、不增減零件；原有品牌文字與商標保持正確、清晰可讀、位置不移位，不重繪、不仿造、不新增其他商標，文字不被裁切或被光影遮住","單一純色或柔和漸層背景（取自產品主色或品牌色，未指定時用與產品對比的乾淨淺色），只加一組幾何色塊、圓形光暈或細線作版面錨點，不堆道具；四邊留均勻安全邊距，標題排在留白區、絕不壓住產品與標籤","棚拍柔光為主、單側輪廓光勾出產品邊緣，地面一道短而柔和的接觸陰影或淡淡倒影，光影符合真實物理；配色克制（主色加中性色）、對比乾淨，印刷海報級銳利度；新增文字一律正確繁體中文、筆畫完整、無錯字無亂碼，未提供的價格、功效、日期與聯絡方式直接省略、不捏造、不留佔位文字","指定主標題與副標文字、背景品牌色、直式 4:5／2:3／9:16，或產品改斜角動態擺放"],
+["gravitydrop","產品重力墜落・冰塊水花","把我上傳的產品照片做成重力墜落廣告圖（直式 4:5 或 9:16）：產品自畫面上方墜落、定格在落入水面或冰塊堆的瞬間，帶輕微傾斜動勢；周圍冰塊飛濺、透明水花呈皇冠狀向外綻開、水珠四散，產品表面帶細密冷凝水珠，清涼動感拉滿（示範為飲料罐；若產品不適合碰水，改為墜入冰塊與水花環繞但不浸泡產品本身）","產品外觀完整保留：外形、比例、顏色、材質與包裝結構不因墜落變形，標籤正面朝向鏡頭、原有品牌文字與商標正確清晰可讀，不被水花、冰塊或水珠遮擋關鍵字樣；不重繪、不仿造、不新增其他商標。冰塊透明帶內部氣泡與折射，水花、水珠形狀與飛濺方向符合重力與流體物理","單一品牌色或深淺漸層背景襯托水花（依產品主色，未指定用清涼深藍或品牌紅對比底），畫面下半部為水面／冰塊堆、上方留墜落軌跡與標題留白；不堆其他道具，水花不溢出畫面邊緣、不遮產品","高速攝影棚拍質感：水珠與冰塊邊緣銳利凝結，背光與輪廓光穿透水花與冰塊、產品正面補光均勻，冷凝水珠與材質反光真實；色彩鮮明清涼、對比強烈，廣告主視覺級完成度；除非自訂補充指定標題，否則畫面不加文字（指定時一律正確繁體中文、無錯字），未提供的價格與功效不捏造","指定墜落高度與傾斜角度、水花大小、背景品牌色、直式 9:16，或改成產品衝出水面版"],
+["paperworld","紙藝場景世界","把我上傳的產品照片放進紙藝場景世界：產品置於畫面中央的紙藝微縮舞台，周圍以層層紙雕、摺紙與剪紙構成完整場景（紙藝山海、城市、森林、雲朵或節慶佈景，依產品屬性選擇或依自訂補充指定主題），像手工紙藝廣告佈景，產品是真實主角、場景是紙做的世界","產品外觀完整保留真實材質：外形、比例、顏色、包裝與標籤與原照片一致，原有品牌文字與商標正確清晰可讀，不紙藝化、不變形、不被紙藝道具遮擋，不重繪或新增其他商標；紙藝場景保留紙紋、剪裁邊緣、摺痕與層疊厚度，邊緣乾淨、層次分明","前景、中景、背景三層紙藝景深（前景紙花草／雲朵微糊、產品在中景舞台、背景紙山水或紙建築），各層以間隔與陰影拉出立體感；版面留上方或一側標題留白，道具只服務場景故事、不喧賓奪主","柔和棚拍光斜射紙層，層與層之間投下真實柔和陰影，產品受光與場景光向一致、接觸陰影落在紙舞台上；配色以產品品牌色為主軸、紙藝色塊協調克制，手作溫度與廣告精緻度並存；除非自訂補充指定標題，否則畫面不加文字，紙藝道具上不生成假文字（指定標題時一律正確繁體中文、無錯字），未提供的品牌、價格與功效不捏造","指定紙藝主題（海島／森林／城市／教會節慶／四季）、主色系、直式 4:5 或 9:16，或改成產品也紙藝化的全紙版（標籤文字仍須正確）"],
+["carouselart","多格輪播版面","把我上傳的產品照片做成多格輪播版面（Instagram 輪播圖組）：一次生成 5 格並排的輪播總覽圖，每格直式 4:5、格與格之間以細白線清楚分隔、之後可逐格裁切發布；第 1 格封面主視覺（產品英雄圖加大標題）、第 2 格產品細節特寫（材質、標籤、開蓋／使用部位）、第 3 格使用情境、第 4 格重點條列（只寫我提供的賣點）、第 5 格收尾（產品加品牌與行動呼籲位置）。五格共用同一配色、字體層級與版面格線，像同一套品牌輪播貼文","每一格的產品外觀一致且完整保留：外形、比例、顏色、材質、包裝與標籤五格相同，原有品牌文字與商標正確清晰可讀，不因換格變形、換色或增減零件；不重繪、不仿造、不新增其他商標。細節格放大時標籤文字仍須正確、不糊成假字","五格背景同色系漸進變化（封面最強、內頁漸淡、收尾回到主色），每格留均勻安全邊距、標題與內文排在留白或色塊區、絕不壓住產品與標籤；格線對齊、頁碼位置一致（如需頁碼用 1/5–5/5 小字置於角落），整體節奏像可滑動閱讀的故事","統一棚拍廣告光線與色調，五格光向、陰影與產品反光一致；所有新增文字一律正確繁體中文、筆畫完整、無錯字無亂碼，標題最大、內文次之、頁碼最小；我未提供的賣點、價格、功效、日期與聯絡方式不要捏造，該格改放產品情境圖或直接省略文字欄位，嚴禁佔位文字","在自訂補充依序寫明每格文案、指定格數（3–7 格）、主色系，或改成跨格連續全景版（產品與背景橫跨多格、裁切後滑動連貫）"],
+["exploded","爆炸分解圖","把我上傳的產品／物件做成爆炸分解圖（exploded view）：產品沿組裝軸線拆解，零件依組裝順序在空中分層懸浮排列，零件之間以細虛線連接對應位置，一眼看懂內部結構與組裝關係，像工業設計說明圖","零件外形、比例、顏色與材質與原產品一致，只拆解照片可見或結構上合理的部件，不捏造不存在的零件、型號與規格；每個主要零件旁以引線標註繁體中文名稱（依自訂補充，未指定時只標通用名稱如外殼、主體、底座），標註不遮擋零件","乾淨的淺色或深色純色背景，零件間距均勻、排列有秩序，整體置中並留呼吸空間；光影柔和一致，零件帶淡淡投影呈現懸浮感","工業設計圖質感：邊緣銳利、材質真實、色彩準確，標註文字一律正確繁體中文、字體清晰、無錯字無亂碼，輸出高解析度","指定拆解方向（垂直分層／水平展開／斜軸）、是否加零件標註與標註名稱、背景深淺，或改成無標註純視覺版"],
+["isometric","等角 3D 插畫","把我上傳的場景／產品／建築轉成等角 3D 插畫（isometric）：以 45 度等角投影呈現微縮模型般的立體場景，主體置於方形底座或浮島上，結構清楚、比例可愛，像遊戲場景或設計插畫","保留主體的主要外形、配色與標誌性元素，簡化成圓潤乾淨的 3D 造型，細節適量不過度複雜；若有人物，保留髮型、服裝配色與特徵，改為等角小人比例","純色或柔和漸層背景，底座邊緣俐落，場景元素（樹木、家具、道路、道具）依原場景合理配置，不增減主體、不遮擋重點","柔和均勻的 3D 渲染光、淡淡投影，色彩鮮明討喜、材質霧面乾淨，插畫完成度高；除非自訂補充指定，畫面不加文字，輸出高解析度","指定底座形式（方形地塊／圓形浮島／無底座）、場景元素增減、直式 4:5，或指定配色系"],
+["packshot","產品主圖攝影","把我上傳的產品做成電商產品主圖攝影（packshot）：產品置中、佔畫面主要比例，正面或最佳三分之四角度完整呈現，像品牌官網與電商平台的主圖","產品外形、比例、顏色、材質、包裝結構與標籤商標完整保留、清晰可讀，不重繪或捏造商標，不增減產品配件（除非自訂補充指定組合裝）；產品邊緣銳利、無變形","純白或乾淨淺色無縫背景，產品下方帶自然柔和投影，畫面四邊留均勻邊距，適合直接上架使用","均勻專業棚拍光、材質光澤真實、色彩準確不偏色，高解析度商業攝影質感；畫面不加文字、價格或浮水印","指定背景（純白／淺灰／情境桌面）、角度（正面／三分之四／俯拍）、單品或組合裝，或直式 4:5 電商版"],
+["timelapse","多階段同框","把我上傳的主體做成多階段同框圖：同一主體的不同階段（成長、建造、製作、季節或狀態變化，依主體性質與自訂補充決定）在同一畫面中由左至右依序並排呈現，像時間流逝的對照圖","每個階段都是同一主體，外形特徵、配色與比例一致，變化只在階段差異（大小、完成度、顏色、狀態）；階段數量預設 4 個，每格下方可標繁體中文階段名稱（依自訂補充，未指定用第一階段、第二階段等通用標示），不捏造日期與數據","各階段共用同一背景與地面線，間距均勻、大小對齊，畫面像一張完整的時間軸圖；光線方向與色調全格一致","寫實或插畫質感依主體決定，整體乾淨有秩序，標註文字一律正確繁體中文、無錯字無亂碼，輸出高解析度","指定階段數（3–6 格）、階段主題（成長／建造／四季／製作過程）與每格標註文字，或改直式上下排列"],
+["sizecompare","真實尺寸對比","把我上傳的產品／物件與常見參照物並排，呈現真實尺寸對比：參照物用手掌、硬幣、手機、書本或捲尺（依物件大小合理選擇或依自訂補充指定），讓人一眼理解物件實際大小","產品外形、比例、顏色與標籤完整保留，產品與參照物的相對大小符合真實比例、不誇大不縮小；只有我在自訂補充提供實際尺寸時才標示數字，未提供時只做視覺對比、絕不捏造長寬高或重量數據","乾淨桌面或純色背景，產品與參照物同平面並排、底部對齊，帶自然接觸陰影，構圖簡潔突出對比關係","明亮均勻的產品攝影光，材質與色彩真實，參照物質感正確（手掌膚色自然、硬幣金屬光澤）；若標示尺寸，數字與單位清晰正確、繁體中文標註無錯字，輸出高解析度","在自訂補充寫明實際尺寸（例：長 15 公分）與指定參照物，或改成與多個參照物同時對比"],
+["materialsswap","材質置換","把我上傳的主體換上指定材質（依自訂補充，未指定換成原木）：外形、結構與比例完全不變，只把表面材質換成原木、大理石、金屬、玻璃、皮革、毛線或巧克力等指定材質，呈現材質實驗的趣味效果","新材質的紋理、光澤、反射與邊角處理真實細膩，完整覆蓋主體表面且順著原結構走向；若主體有標籤或標誌，依自訂補充決定保留或一併材質化，未指定時保留標誌可辨識","保留原場景或換乾淨背景襯托材質質感，主體置中完整入鏡，地面帶符合材質的投影與反光","光線突出材質特性（木紋溫潤、金屬冷光、玻璃透光、毛線柔軟），色彩準確，寫實渲染質感，輸出高解析度；畫面不加文字","在自訂補充指定材質（例：換成白大理石／透明玻璃／編織毛線），或指定只換部分零件、其餘保留原材質"],
+["popup","立體書插畫","把我上傳的場景／主體轉成立體書（pop-up book）插畫：畫面像翻開的立體書頁，場景元素以紙雕層層立起，前景、中景、背景分層錯落，書頁邊緣與摺線可見，充滿手作紙藝魅力","保留主體與場景的主要元素、配色與構圖重點，改為紙雕剪裁造型：邊緣帶紙張厚度與淡淡陰影，人物保留髮型、服裝配色與特徵，改為紙藝小人比例","以翻開的書本為底座，書頁為淺色紙面，立體元素從書頁中央升起；背景乾淨柔和，突出立體書本體，整體像產品攝影拍攝的手作立體書","柔和自然光、紙張紋理細膩、層次陰影真實，色彩溫暖討喜；除非自訂補充指定書名或標題，畫面不加文字，若加字一律正確繁體中文，輸出高解析度","指定書頁主題氛圍（節慶／森林／城市）、是否在書頁下方加繁體中文標題，或直式 4:5"],
+["claymodel","黏土模型","把我上傳的主體做成黏土模型：以彩色黏土手工捏塑的微縮模型造型，圓潤可愛，表面帶細微指紋與手工捏痕，置於桌面或展示底座上，像手作黏土作品攝影","保留主體的外形特徵、配色與標誌性元素，簡化成黏土造型但一眼認得出來；若有人物，保留髮型、臉型特徵與服裝配色，改為黏土小人比例，五官以黏土捏塑呈現","乾淨桌面或柔和純色背景，模型下方帶自然投影，可加簡單底座；背景不雜亂，突出黏土模型本體","柔和均勻光、黏土霧面質感與色彩飽和討喜，微距攝影般的景深，寫實手作質感；除非自訂補充指定底座名牌文字，畫面不加文字，輸出高解析度","指定黏土風格（霧面陶土／亮面樹脂黏土）、是否加底座與名牌文字，或改成多個黏土角色同框"],
+["neonsign","霓虹燈牌","把我上傳的主體輪廓或指定文字做成霓虹燈牌：發光的霓虹燈管勾勒主體造型（或繁體中文文字），安裝在深色牆面上，夜晚發光氛圍強烈，像店面招牌或酒吧霓虹牆","主體輪廓準確可辨、燈管線條流暢連續；若做文字燈牌，文字依自訂補充（例：平安喜樂），一律正確繁體中文、筆畫完整、無錯字無亂碼，未指定文字時只做主體輪廓燈、不自行生成文字；燈管顏色依自訂補充，未指定用粉紅配冰藍雙色","深色磚牆、水泥牆或夜色背景，燈牌帶安裝支架與電源線等真實細節，牆面有霓虹光暈與反射，環境光壓暗襯托發光主體","霓虹光暈柔和擴散、燈管中心亮白、邊緣彩色光暈，夜景氛圍濃厚，寫實攝影質感，輸出高解析度；除燈牌本身文字外不加其他文字或浮水印","在自訂補充寫明燈牌文字與顏色、牆面材質（磚牆／水泥／木牆），或改成主體輪廓加文字組合版"],
+["mapview","地圖插畫","把我上傳的場景／地點轉成地圖插畫：以俯視地圖視角重新繪製，道路、建築、河流、綠地與地標以插畫圖示呈現，像旅遊手繪地圖或景區導覽圖","保留場景的主要地標、道路走向與相對位置，建築改為可愛的插畫小圖示但外形特徵可辨；地名標籤只標我自訂補充提供的名稱或照片中可辨識的地標，未提供的地名不要捏造，直接省略標籤","地圖底色柔和（米白、淺綠或淺藍），道路、河川與綠地區塊分明，可加指北針與圖例小圖示；整體版面完整、邊緣乾淨，適合列印或社群分享","手繪插畫質感、線條乾淨、配色協調討喜，所有標籤文字一律正確繁體中文、無錯字無亂碼，輸出高解析度","在自訂補充依序寫明要標註的地名與位置、指定地圖風格（手繪水彩／扁平插畫／復古地圖），或直式 4:5 導覽版"],
+["toyversion","公仔收藏版","把我上傳的主體做成公仔收藏版：主體變成精緻的收藏公仔（figure），附展示底座，置於透明收藏盒或展示櫃中，像限量收藏品的產品照","公仔完整保留主體外形特徵、配色與標誌性元素；若有人物，保留臉型、髮型與服裝，改為公仔比例但一眼認得是本人；配件依原照片合理配置，不捏造品牌商標與限量編號","透明壓克力收藏盒或乾淨展示背景，盒面帶真實反光但不遮擋公仔；可加底座名牌，名牌文字依自訂補充，未指定時不加文字、不捏造系列名稱","精品收藏品攝影光、材質光澤真實（塑膠、樹脂或搪膠質感），色彩準確，寫實高解析度；除名牌指定文字外不加其他文字或浮水印","指定公仔形式（盒裝未拆／拆盒展示／展示櫃陳列）、底座名牌文字，或改成 Q 版比例"],
+["crackedopen","剖面切開","把我上傳的產品／物件／食物做成剖面切開圖：主體被整齊切開或剖開一半，露出內部結構與層次，切面平整、內部細節清晰，像產品剖面廣告或食物切面特寫","外形、顏色與材質與原主體一致，切面位置合理（正中剖開或切下一角）；內部結構依主體性質合理呈現（食物層次、產品內部零件、建築樓層），不捏造不存在的規格與數據；標註依自訂補充，未指定時不加標註或只標通用名稱","乾淨背景襯托主體，切開的兩部分並排或一前一後呈現，帶自然投影；切面受光充足、內部細節不死黑","材質與切面質感真實細膩（食物濕潤、金屬剖面、木材年輪依主體決定），色彩準確，廣告級寫實質感；若加標註一律正確繁體中文、無錯字，輸出高解析度","指定切法（正中剖開／切下一角／多片切片）、是否加內層標註與標註名稱，或改成懸浮剖面版"],
+["assemblyguide","組裝說明圖","把我上傳的產品／家具／物件做成組裝說明圖：以多格步驟圖呈現組裝過程，每格一個步驟，零件由散到整逐步組合成完成品，像 IKEA 式說明書的清晰版面","產品外形、零件形狀與配色與原產品一致，步驟順序符合真實組裝邏輯，不捏造不存在的零件、工具與規格；每格標步驟編號與簡短繁體中文說明（依自訂補充，未指定用通用說明如「裝上底座」「鎖緊螺絲」），箭頭指示組裝方向","乾淨白底或淺色底，格線分明、每格間距均勻，零件與完成品大小比例一致；整體版面像專業說明書，閱讀順序由左至右、由上至下","線條與色塊乾淨的說明圖質感（或寫實渲染依自訂補充），所有文字一律正確繁體中文、無錯字無亂碼，編號與箭頭清晰，輸出高解析度","指定步驟數（4–8 步）與每步說明文字、風格（線條說明書／寫實渲染），或改直式長圖版"],
+["weatherchange","天氣變化","把我上傳的場景做成天氣變化圖：同一場景在不同天氣下並排呈現（晴天、多雲、雨天、雪天四格，或依自訂補充指定單一天氣改造），主體與構圖完全相同，只變天氣與光線氛圍","主體外形、位置、服裝與場景結構每格完全一致，變化只在天空、光線、降水與地面狀態（雨天地面濕亮反光、雪天積雪、晴天藍天白雲）；人物臉部與身分每格保留一致，不因天氣改變五官","各格共用同一視角與構圖，格線或漸層分割分明；每格下方可標繁體中文天氣名稱（晴天／多雲／雨天／雪天），標籤不遮擋主體","每種天氣的光線與色調真實（晴天明亮、雨天冷灰、雪天清透、黃昏暖金），整體對照效果強烈，寫實攝影質感，標籤文字正確繁體中文，輸出高解析度","指定天氣組合（四季版：春夏秋冬／單格改雨天或雪景）、是否加天氣標籤，或改直式 9:16 桌布版"],
+["agingeffect","老化變換","把我上傳的主體做成老化變換圖：呈現主體隨時間老化的樣貌（人物年齡增長、產品／建築／物件的歲月痕跡，依主體性質決定），可做單張老化版或多階段並排對照（依自訂補充，未指定做現在與老化後兩格對照）","人物老化時完整保留身分五官與神韻，一眼認得是同一人，只增加自然的歲月痕跡（皺紋、白髮、膚質變化），不換臉、不誇張醜化；物件老化時保留外形結構，只增加鏽蝕、褪色、磨損、藤蔓等合理痕跡；不宣稱是真實未來預測，僅為示意效果","各階段共用同一背景、視角與構圖，間距均勻、大小對齊；每格下方可標繁體中文階段名稱（現在／十年後／三十年後，依自訂補充），不捏造真實日期與數據","光線與色調各格一致、老化痕跡質感真實細膩，寫實攝影質感，標籤文字一律正確繁體中文、無錯字無亂碼，輸出高解析度","指定老化程度（十年後／三十年後／古董級）、單張或多格對照、物件老化痕跡種類（鏽蝕／褪色／藤蔓）"],
+["sketchsyn","黑白動漫素描與真人並置","把我上傳的人物照片做成黑白動漫素描與真人並置的藝術人像：同一人物左右並置（或依自訂補充上下並置），一側是寫實真人照片、另一側是黑白動漫素描版的同一個人，兩側同一張臉、同一髮型、同一姿勢與服裝輪廓，像真人與動漫分身並肩同框","素描側以鉛筆排線、墨線輪廓與網點呈現動漫風五官與髮絲，保留本人臉型、眼神與標誌性特徵，一眼認得出是同一人；真人側保留寫實皮膚紋理與毛孔，拒絕假磨皮；中間交界處可讓素描線條自然過渡到真人照片","背景簡潔：素描側為白紙質感、真人側為柔和虛化的原場景或純色背景，兩側版面對齊、人物大小一致；畫面不加文字（除非自訂補充指定標題，須正確繁體中文）","黑白素描對比彩色真人的強烈對照，素描側灰階層次豐富、真人側膚色自然，整體像藝術展並置作品，輸出高解析度","指定並置方向（左右／上下）、素描在左或右、動漫風格強弱（寫實素描／少年漫畫風）、直式 9:16 或橫式"],
+["graffitibear","塗鴉熊牆前奔跑","把我上傳的人物照片做成塗鴉熊牆前奔跑的街頭藝術人像：身後整面牆是色彩鮮豔的塗鴉熊（街頭塗鴉風格的大熊圖案、噴漆筆觸與滴流），人物在牆前奔跑、姿勢充滿動感，像街頭攝影大片","人物服裝休閒街頭風（保留原服裝或依自訂補充換街頭造型），奔跑姿勢自然、手腳正確、髮絲與衣角帶動感；人物受日光照亮、牆面帶正確投影，塗鴉噴漆質感、牆面磚紋與斑駁細節真實","背景為整面塗鴉牆與街道地面，塗鴉熊佔滿牆面但不遮擋人物臉部；可帶少量街頭元素（路燈、地面標線），不出現其他品牌、店名或無關文字，塗鴉若有字樣須為抽象圖形不捏造品牌","鮮豔街頭色彩（塗鴉熊配色依自訂補充，未指定用繽紛撞色），日光通透、對比明快，寫實街頭攝影質感，膚色自然，輸出高解析度","指定塗鴉熊配色與風格、奔跑方向（向左／向右／朝鏡頭）、服裝造型、直式 9:16"],
+["muralselfportrait","畫自己的巨幅壁畫","把我上傳的人物照片做成畫自己的巨幅壁畫藝術人像：人物站在梯子／鷹架上，手持畫筆／噴漆罐正在牆上畫自己的巨幅肖像壁畫，壁畫半完成（一部分已上色、一部分仍是素描稿），像藝術家創作自畫像的紀實場景","壁畫肖像必須是同一張臉：五官、髮型與神韻與本人一致，壁畫筆觸、顏料質感與牆面紋理真實；人物服裝沾少量顏料的藝術家造型（或保留原服裝），手持工具姿勢與手部正確，梯子／鷹架比例合理","背景為高牆與工作空間（畫室或戶外牆面依自訂補充），顏料桶、畫具與調色盤點綴，壁畫佔畫面大半、人物在壁畫前形成大小對比；不出現其他品牌或無關文字","壁畫色彩豐富但未完成處保留素描稿對照，環境光柔和、顏料光澤真實，寫實紀實攝影質感，輸出高解析度","指定壁畫完成度（半完成／接近完成）、作畫工具（畫筆／噴漆罐）、場景（畫室／戶外牆）、直式或橫式"],
+["paintbloom","花卉顏料潑灑環繞","把我上傳的人物照片做成花卉顏料潑灑環繞的藝術人像：人物半身居中，周圍漂浮綻放的花朵、花瓣與彩色顏料潑灑／飛濺，像花卉與顏料在空中凝固的瞬間，夢幻而充滿生命力","花瓣與顏料滴帶真實質感與景深（前景柔焦、人物清晰），顏料顏色鮮豔但不沾染遮擋臉部；人物服裝簡潔襯托花卉（保留原服裝或依自訂補充換素色造型），髮絲與花瓣互動自然","背景柔和漸層（淺色或深色依自訂補充，未指定用柔和淺色），花卉與顏料環繞成圓形／漩渦構圖框住人物，層次分明；畫面不加文字","花卉色彩繽紛、顏料光澤細膩，柔光打亮人物臉部、膚色自然保留皮膚紋理，寫實藝術攝影質感，輸出高解析度","指定花種與配色（玫瑰／向日葵／櫻花）、背景深淺、顏料潑灑強弱、直式 9:16 桌布版"],
+["operaqueen","戲曲花旦華麗頭飾","把我上傳的人物照片做成戲曲花旦華麗頭飾藝術人像：人物換上戲曲花旦造型——華麗頭面（點翠／水鑽頭飾、鳳冠或大頭飾）、戲曲妝容（保留本人五官輪廓與神韻、一眼認得出是本人）、刺繡戲服（水袖、雲肩、繡花紋樣），像戲曲舞台定裝照","頭飾珠翠、水鑽與流蘇細節精緻真實，戲服刺繡紋樣與布料光澤細膩；妝容濃淡適中不掩蓋本人臉型與眼神，手勢可帶戲曲身段（蘭花指、水袖姿勢，手部正確）","背景為戲曲舞台或深色漸層棚拍背景，柔和聚光打亮人物與頭飾，帶淡淡舞台煙霧或屏風元素；不出現其他文字、品牌或無關人物","紅金／藍金等戲曲經典配色（依自訂補充），珠光寶氣但膚色仍自然，寫實棚拍質感，輸出高解析度","指定頭飾配色（紅金／藍金／粉銀）、戲服顏色、妝容濃淡、直式 9:16"],
+["crimsonhanfu","緋紅漢服撐紅傘","把我上傳的人物照片做成緋紅漢服撐紅傘藝術人像：人物換上緋紅色漢服（交領／齊胸襦裙、寬袖、刺繡紋樣與腰封），手撐紅色油紙傘，站在古橋／庭院／竹林等古風場景（依自訂補充，未指定用江南庭院），像古風寫真大片","漢服布料垂墜感、刺繡與暗紋細節真實，髮髻與髮簪步搖精緻（髮型可古風造型但臉型五官保留本人）；撐傘姿勢優雅、手部正確，傘面帶雨滴或光影質感","背景古風場景虛化有景深：庭院、古橋流水、竹林或落花（依自訂補充），可帶細雨、霧氣或花瓣飄落；不出現現代建築、品牌或無關文字","緋紅漢服與紅傘對比青綠／水墨色背景，柔和自然光、膚色自然保留皮膚紋理，寫實古風攝影質感，輸出高解析度","指定場景（古橋／庭院／竹林／雪景）、天氣（細雨／晴天／落花）、漢服紅色深淺、直式 9:16"],
+["lifestylecafeaesthetic","咖啡館生活美學場景","把我上傳的飲品／產品照片放進咖啡館生活美學場景（直式 4:5）：飲品置於咖啡館窗邊木桌或大理石桌面前景、為畫面絕對主角，旁邊自然搭配生活感道具（打開的書本、筆電一角、太陽眼鏡、小花瓶或可頌，依飲品屬性選擇或依自訂補充指定），背景是柔和虛化的咖啡館內景（窗光、吊燈、綠植與座位），像社群上高質感的生活美學廣告照","產品／飲品外觀完整保留：杯型／瓶身／罐身外形、比例、顏色、液面與冰塊狀態、包裝與標籤與原照片一致，原有品牌文字與商標正確清晰可讀、正面朝向鏡頭，不被道具、蒸氣或光影遮擋關鍵字樣，不重繪、不仿造、不新增其他商標；杯壁冷凝水珠、奶泡或拉花質感真實","窗邊自然光斜射桌面，飲品帶通透高光與柔和投影，桌面倒影與接觸陰影符合真實物理；背景淺景深虛化、前景飲品銳利，版面留一側或上方乾淨留白可放標題，道具只烘托生活氛圍、不喧賓奪主","暖調咖啡館色調（木質、奶油白、柔和晨光），清透高級、廣告攝影完成度；除非自訂補充指定標題，否則畫面不加文字（指定時一律正確繁體中文、無錯字），未提供的品牌、價格與功效不捏造，輸出高解析度","指定場景氛圍（窗邊晨光／午後暖陽／夜晚燈光）、搭配道具、桌面材質、直式 4:5 或 9:16"],
+["explosion","食材爆炸飛散動態","把我上傳的飲品／產品照片做成食材爆炸飛散廣告圖（直式 4:5）：產品置於畫面中央、完整靜止清晰，周圍食材（水果切片、莓果、薄荷葉、咖啡豆、冰塊、香料等，依飲品口味選擇或依自訂補充指定）自產品後方向外爆炸飛散，呈放射狀軌跡定格在空中，帶水花、汁液飛濺或粉末雲霧，清涼動感與食慾感拉滿，像飲品廣告主視覺","產品／飲品外觀完整保留：外形、比例、顏色、包裝與標籤與原照片一致，標籤正面朝向鏡頭、原有品牌文字與商標正確清晰可讀，不被飛散食材、水花或粉末遮擋關鍵字樣，不重繪、不仿造、不新增其他商標；食材新鮮多汁、切面與水珠細節真實，未提供的原料不要捏造進畫面（自訂補充寫明的食材優先）","單一品牌色或深淺漸層背景襯托飛散食材（依產品主色，未指定用與產品對比的乾淨色），食材由中心向外大小透視遞減、近大遠小，飛散軌跡符合爆炸物理與重力拋物線，邊緣食材帶輕微動態模糊、產品本身銳利凝結；畫面四邊留安全邊距，食材不溢出裁切","高速攝影棚拍質感：背光與輪廓光穿透水花與水果切面，產品正面補光均勻，食材陰影與投影方向一致；色彩鮮明飽滿、對比強烈，廣告主視覺級完成度；除非自訂補充指定標題，否則畫面不加文字（指定時一律正確繁體中文、無錯字），未提供的價格與功效不捏造，輸出高解析度","在自訂補充寫明飛散食材、指定爆炸強度（輕盈飄散／強烈爆炸）、背景品牌色、直式 4:5 或 9:16"],
+["ingredientsexposed","原料剖開展露・分層懸浮","把我上傳的飲品／產品照片做成原料剖開展露圖（直式 4:5）：飲品杯／瓶／罐置於畫面中央，容器剖開或改為透明剖面，內部原料分層懸浮展露——由下而上依序是原料層（如咖啡豆／茶葉、水果、牛奶／奶泡、冰塊、糖漿等，依飲品配方選擇或依自訂補充指定順序），每層食材在空中整齊懸浮、層與層之間留均勻間距，像把一杯飲品的組成拆開展給人看的廣告圖","產品／飲品外觀保留：容器外形、比例與標籤位置與原照片一致，標籤正面朝向鏡頭、原有品牌文字與商標正確清晰可讀，不被懸浮食材遮擋關鍵字樣，不重繪、不仿造、不新增其他商標；剖面邊緣整齊、容器壁厚與玻璃／塑膠材質真實，食材質感細膩（果肉纖維、奶泡綿密、冰塊透明帶氣泡），未提供的原料不要捏造（自訂補充寫明的分層順序優先）","乾淨的淺色或品牌色漸層背景，懸浮各層沿垂直軸對齊、間距均勻，食材大小比例合理、不重疊不遮擋標籤；每層下方帶淡淡投影呈現懸浮感，版面一側留標題或標註留白（標註只在自訂補充提供名稱時才加，一律正確繁體中文）","柔和棚拍廣告光、食材受光一致，懸浮陰影與接觸陰影符合物理感（食材靜止懸浮、無墜落模糊），色彩清透鮮明、層次分明，產品廣告級完成度；未提供的原料名稱、功效與價格不捏造，嚴禁佔位文字，輸出高解析度","在自訂補充依序寫明分層原料（由下而上）、指定剖開方式（容器剖面／食材在杯外分層懸浮）、是否加原料標註、背景色、直式 4:5 或 9:16"],
+["miniwonder","微縮奇境・巨型咖啡杯把手","把我上傳的人物照片做成微縮奇境色彩人像（直式 4:5）：人物縮小成微縮小人，悠閒坐在一個巨型咖啡杯的杯把手上，雙腳自然垂下輕晃、手輕扶杯沿或把手，杯中咖啡表面帶細膩拉花與裊裊蒸氣，人物與巨杯的比例對比強烈又可愛，像時尚雜誌的奇幻廣告大片","人物完整保留本人身分五官、髮型髮色與神韻，一眼認得出是本人；服裝保留原穿搭或依自訂補充換成與明黃背景撞色的鮮明造型（寶藍、緋紅或翠綠），布料褶皺與垂墜感真實；坐在把手上的姿勢自然、手腳正確，臀部與把手接觸面有正確接觸陰影，微縮比例下臉部仍清晰不糊","背景為整面明亮飽和的明黃色純色牆面／攝影棚背景，巨型咖啡杯（白色或依自訂補充指定杯色）佔畫面下半部，杯碟只露出一部分；畫面乾淨不堆道具，上方留乾淨留白可放標題，蒸氣不遮擋人物臉部；不出現品牌商標、店名或無關文字","明黃背景配白色巨杯與撞色服裝，色彩鮮明飽和、對比明快；棚拍柔光均勻打亮人物與杯身，咖啡液面與陶瓷釉面光澤真實，膚色自然保留皮膚紋理，拒絕假磨皮；除非自訂補充指定標題，否則畫面不加文字（指定時一律正確繁體中文、無錯字），輸出高解析度","指定杯子顏色與拉花圖案、背景黃色深淺、人物姿勢（坐把手／站杯沿／靠杯身）、服裝撞色、直式 4:5 或 9:16"],
+["mustardmode","芥末黃時尚人像","把我上傳的人物照片做成芥末黃時尚人像（直式 4:5）：人物換上芥末黃色系時尚造型（芥末黃西裝套裝／長大衣／針織洋裝，依人物氣質與自訂補充選擇），站在芥末黃色系攝影棚背景前，姿勢自信俐落，像時尚雜誌的單色系大片","人物完整保留本人身分五官、臉型、神韻、髮型髮色與年齡感，一眼認得出是本人，只換服裝不換臉；芥末黃服裝剪裁合身、布料紋理（毛呢、針織或西裝料）細膩真實，配飾克制（金色耳環／墨鏡／皮帶擇一至二），手部正確、姿勢自然不僵硬","背景為芥末黃漸層或同色系色塊牆面（深淺芥末黃分層），人物與背景同色系但以明暗與輪廓光清楚分離，絕不糊成一片；地面帶柔和投影，畫面一側留乾淨留白可放標題；不出現品牌商標或無關文字","芥末黃主色配暖棕、奶油白與金色點綴，色調濃郁高級、暖而不髒；棚拍造型光勾勒肩線與髮絲，膚色在黃色環境中仍自然健康、不被染黃，保留皮膚紋理，拒絕假磨皮；除非自訂補充指定標題，否則畫面不加文字（指定時一律正確繁體中文、無錯字），輸出高解析度","指定服裝款式（西裝／長大衣／洋裝）、芥末黃深淺、背景同色或撞色（深綠／酒紅）、半身或全身、直式 4:5 或 9:16"],
+["citrusframe","柑橘色背景撞色穿搭","把我上傳的人物照片做成柑橘色背景撞色穿搭人像（直式 4:5）：人物站在整面鮮亮的柑橘橙色背景前，穿著與柑橘色強烈撞色的造型（寶藍、紫色、翠綠或桃紅，依自訂補充，未指定用寶藍），姿勢活潑自信，像時尚品牌的色彩廣告大片；畫面可加一圈柑橘色圓形色框或拱門造型框住人物（frame 構圖）","人物完整保留本人身分五官、臉型、神韻、髮型髮色與年齡感，一眼認得出是本人，只換服裝不換臉；撞色服裝剪裁與布料質感真實，配飾與鞋包可再加一小面積第三色點綴，整體撞色大膽但不雜亂；手部正確、姿勢自然","背景為飽和柑橘橙純色牆面／攝影棚背景，可帶圓形或拱門色框（深一階柑橘色或奶油白邊框）形成框中框，人物完整在框內、頭頂不被框切到；地面投影柔和，上方或一側留乾淨留白可放標題；不出現品牌商標或無關文字","柑橘橙對比寶藍（或指定撞色）的強烈互補配色，色彩鮮明飽和、夏日活力感；棚拍光均勻明亮，人物輪廓與背景清楚分離，膚色自然不被橙色背景染色，保留皮膚紋理，拒絕假磨皮；除非自訂補充指定標題，否則畫面不加文字（指定時一律正確繁體中文、無錯字），輸出高解析度","指定撞色服裝顏色（寶藍／紫色／翠綠／桃紅）、框形（圓形／拱門／無框純背景）、柑橘色深淺、半身或全身、直式 4:5 或 9:16"],
+["soulscape","水彩臉龐融城市黃昏天際線","把我上傳的人物照片做成水彩臉龐融城市黃昏天際線的藝術人像（直式 4:5）：人物臉龐以水彩暈染筆觸呈現，髮絲與肩線化作水彩色塊向外暈開，臉部輪廓內與背景融合成城市黃昏天際線——高樓剪影、亮起的窗燈、晚霞漸層天空與飛鳥，像靈魂與城市同框的水彩雙重曝光作品","人物五官完整保留本人臉型、眼神、神韻與髮型輪廓，一眼認得出是本人，眼睛與臉部中心保持清晰、絕不被建築與晚霞遮擋；水彩顏料的水痕、暈染邊緣、紙紋與顏料沉澱質感真實，城市元素主要落在頭髮、肩膀與背景暈染區","背景為水彩紙面質感的黃昏漸層（橙紅、紫藍與金色晚霞），城市天際線剪影沿畫面下半部與髮絲邊緣自然生長，建築窗燈如星點；可依自訂補充指定城市意象（如台北 101 輪廓），未指定用通用城市天際線，不捏造店名與招牌文字；畫面不加文字（除非自訂補充指定標題，須正確繁體中文）","水彩透明感配黃昏暖紫漸層，顏料暈染層次豐富、留白透氣，整體夢幻療癒；膚色以水彩色塊呈現但仍自然，輸出高解析度水彩藝術作品質感","指定城市意象（台北／通用天際線／海港城市）、黃昏色調（橙紅／紫藍／粉金）、水彩暈染強弱、直式 4:5 或 9:16 桌布版"],
+["posterupgrade","海報升級法五步驟","把我上傳的海報／圖卡依海報升級法五步驟重新設計（直式 4:5 或保留原比例）：①主體放大——主視覺主體（花卉／人物／產品）放大佔畫面主要比例、完整不裁切；②背後色塊——主體背後加一塊與主體對比的幾何色塊（圓形／拱門／矩形）襯托層次；③標題手寫字＋陰影——主標題改手寫字體感並加柔和投影，壓在色塊與留白區；④顆粒＋陰影——全圖加細膩膠片顆粒，主體與色塊帶真實投影拉出立體感；⑤全圖紙紋覆蓋——最後覆蓋一層均勻紙紋質感，像印刷海報成品","原海報主體完整保留：外形、顏色、材質與標誌性元素不變，只放大與重新排版，不增減主體、不換主體；原標題與所有文字內容逐字保留、一律正確繁體中文、筆畫完整、無錯字無亂碼，手寫字感只改字體風格不改內容，未提供的品牌、日期、價格與聯絡方式不要捏造","版面層級分明：主體最大、主標題次之、副標與資訊列最小，四邊留均勻安全邊距，標題與文字絕不遮擋主體重點（臉部／花心／產品標籤）；色塊只作襯托不搶主體，背景乾淨與色塊、主體形成三層景深","配色取自主體主色加對比色塊，顆粒細膩不糊字、紙紋均勻不髒畫面，投影方向一致符合光源；整體像專業設計師升級後的印刷海報，輸出高解析度","指定色塊形狀與顏色（圓形／拱門／矩形）、標題手寫風格（毛筆／鋼筆／粉筆）、紙紋與顆粒強弱，或保留原比例／改直式 9:16"],
+["digitalinvite","數位邀請函視覺","把我上傳的照片（新人／主角／活動主視覺，可不附照片依自訂補充主題生成）做成數位邀請函視覺（手機直式 9:16）：畫面上半部是彩繪信封以緞帶開啟的瞬間，信封蓋掀起、緞帶飄散，邀請卡從信封中浮現；中段展開花與海場景（義大利海岸風情：檸檬與花卉、藍白建築、海面波光，依主題可換教會花藝或生日氣球花束）；下半部是邀請資訊版面——主標題、姓名、日期時間、地點、倒數天數與行程流程依序排列，像手機上滑動閱讀的數位邀請函首頁","信封彩繪細節精緻（花卉／海岸圖案手繪質感）、緞帶光澤與飄動弧度真實，邀請卡紙紋與燙金邊框細膩；若有上傳人物照片，人物保留身分五官與服裝、以圓形或拱門框置於版面中段，臉部不被花卉與文字遮擋；花、海、建築光影融合自然，層次分明","版面層級分明：主標題最大、姓名次之、日期地點再次、倒數與行程最小，四邊留手機安全邊距，重要文字避開頂部與底部系統區；倒數區以數字格（天／時／分）呈現，行程以時間軸小圖示排列，整體像可直接傳 LINE 的邀請函主視覺","義大利海岸配色（檸檬黃、海洋藍、奶油白與花卉粉）或依主題調整，浪漫精緻；所有文字一律正確繁體中文、筆畫完整、無錯字無亂碼，姓名、日期、時間、地點、倒數與行程只用我在自訂補充提供的內容，未提供時直接省略該欄位、不捏造、不留佔位文字；輸出高解析度","在自訂補充寫明主題（婚禮／教會活動／生日）、姓名、日期時間、地點、行程流程與倒數起算日；指定信封配色與花種、手機直式 9:16"]
+]},
+{id:"cinemaposter", name:"電影海報", icon:"🎬", color:"#be123c", items:[
+["doubleexposure","電影感雙重曝光","把我上傳的人物照片做成電影海報級雙重曝光（直式 2:3）：人物肖像為主體輪廓（側臉或正面，依原照片角度），輪廓內疊入風景（山海、森林、城市或星空，依照片氛圍選擇或依自訂補充指定），人像與風景無縫融合，敘事感強烈，像電影主視覺海報","人物臉部清晰可辨、五官完整，風景主要落在頭髮、肩膀、服裝與背景漸層區，絕不遮擋眼睛與臉部；上方或下方留出海報標題區，版面層級分明","深色或漸層背景襯托人物剪影邊緣，融合邊緣柔和自然，風景與人像的明暗銜接無痕，不出現生硬拼貼感","電影調色（深邃暗部配風景亮部），寫實高解析度；若自訂補充指定標題，標題一律正確繁體中文、筆畫完整、無錯字無亂碼，未指定標題時畫面不要生成任何文字","指定疊入的風景（健行山景、教堂、海岸、城市夜景、星空）、側臉或正面構圖，或指定海報主標題文字"],
+["imagineposter","美學海報風格轉換","把我上傳的照片轉換成美學海報風格（直式 2:3）：保留照片主體與構圖重點，重新排版為藝術海報，運用大面積留白、色塊、幾何形狀與排版元素，設計感強烈，像展覽或電影節主視覺","版面含大標題、副標小字與底部資訊列的層級位置，標題最大、副標次之、資訊列最小，文字排在留白或色塊區，絕不遮擋臉部與主體","純色、漸層或細紋理背景與主體形成對比，背景延伸自然，整體色塊比例協調、不雜亂","高級設計感配色（可指定色系），印刷海報級質感；所有文字一律正確繁體中文、無錯字無亂碼，未提供的品牌名、片名、日期與地點不要捏造，直接省略該欄位，嚴禁出現佔位文字","指定海報風格（極簡、復古、瑞士排版、日系、展覽海報）、主標題與副標文字，或指定主色系"],
+["expressiveeyes","眼神戲劇化特寫海報","把我上傳的人物照片做成眼神戲劇化特寫海報（直式 2:3）：臉部極近特寫、雙眼為絕對視覺中心，眼神戲劇化（堅定、憂傷或銳利，依自訂補充，未指定用堅定有故事感），虹膜、睫毛與眼神光細節銳利清晰","戲劇化側光或窗光雕刻臉部，半臉明暗有層次，眼睛受光充足、眼神有光，皮膚紋理寫實不磨皮，情緒張力拉滿","背景壓暗並大幅虛化，完全襯托臉部特寫；上方或下方留海報標題區，文字絕不遮擋眼睛與臉部","電影海報調色、高對比低飽和，寫實高解析度；若自訂補充指定標題，標題一律正確繁體中文、無錯字無亂碼，未指定標題時畫面不要生成任何文字","指定眼神情緒（溫柔、堅定、憂傷、銳利）、只露雙眼／半臉／全臉特寫，或指定海報主標題文字"],
+["firelighting","火焰光影海報","把我上傳的人物照片做成火焰光影強烈海報效果（直式 2:3）：人物為海報主角，火焰與火星在身側及背景環繞升騰，氣勢強烈像動作電影主視覺，服裝保留原樣（或依自訂補充改深色造型）","橙紅火焰光照亮人物一側臉部與肩線，另一側以冷色輪廓光對比，面部明亮不死黑；火焰與人物保持安全距離感，不遮擋臉部、不燒到頭髮與皮膚，火星飄散自然","深黑煙霧背景襯托火焰與人物，煙霧層次細膩；上方或下方留海報標題區，版面層級分明","黑橙電影海報調色、對比強烈，火焰與皮膚受光符合真實物理，寫實高解析度；若自訂補充指定標題，標題一律正確繁體中文、無錯字無亂碼，未指定標題時畫面不要生成任何文字，未提供的品牌不要捏造","指定火焰強度（火星點綴／烈焰環繞）、火焰顏色（橙紅／金色／藍色），或指定海報主標題文字"]
+]},
+{id:"cameraangle", name:"鏡頭角度", icon:"📸", color:"#0369a1", items:[
+["aerial","空拍俯視","改為空拍俯視角度：鏡頭在主體正上方或高空斜上方俯瞰，主體置於畫面中心或三分點，周圍環境（道路、田野、海岸、屋頂、廣場紋理）展開成幾何圖案，展現主體與環境的尺度關係","高空俯瞰取景，主體完整入鏡、不被裁切；若為人物，髮型、服裝顏色與姿勢仍可辨認是同一人，身體比例不拉長、不壓扁","地面紋理與線條（斑馬線、步道、田埂、浪花）成為構圖元素，環境乾淨不雜亂，不新增干擾物件","空拍機航拍質感：光線均勻、色彩清透、細節銳利，陰影方向一致，像專業無人機攝影作品","指定正俯視（90 度垂直）或斜俯視（約 45 度）、飛行高度感（低空特寫／高空大景）、直式 9:16；可疊加 /travelcinematic、/natureportrait 等風格指令"],
+["lowangle","低角度","改為低角度仰拍：鏡頭在主體下方往上拍，主體顯得高大有氣勢，天空或建築上層成為背景，適合人物英雄感、建築與產品的崇高感","鏡頭約在腰部或地面高度仰拍，人物下巴、頸部與肩線自然，絕不出現鼻孔特寫式變形，臉部比例不拉長，頭頂不裁切","背景以天空、樹冠或建築立面為主，線條向上匯聚加強氣勢，背景適度虛化不搶主體","明亮通透，面部補光均勻不死黑，輪廓帶自然光邊，寫實攝影質感","指定仰拍強度（輕微低角度／極端地面仰拍）、背景換天空或建築；可疊加 /gentleman、/ceo、/superhero 等風格指令"],
+["portraitshot","細節肖像","改為細節肖像取景：頭肩特寫，臉部為絕對主體，眼睛、睫毛、皮膚紋理、髮絲與服裝領口細節清晰呈現，像專業肖像攝影的近距離作品","臉部置於畫面上三分之一，頭頂保留呼吸空間，下巴與雙肩完整入鏡，焦點落在眼睛，眼神有光","背景大幅虛化成柔和色塊或保留原場景氛圍但不搶戲，邊緣銜接自然","柔和主光加眼神光，膚色自然、保留毛孔與真實紋理，拒絕假磨皮，淺景深肖像質感","指定只拍臉部／頭肩／半身、眼神方向（直視鏡頭／望向遠方）；可疊加 /cinematicportrait、/editorialportrait 等風格指令"],
+["backview","背影","改為背影角度：從主體正後方或斜後方拍攝，人物背對鏡頭望向場景（山海、街道、夕陽、教堂或遠方地標），以背影說故事，氛圍感與代入感強烈","人物位於畫面下方或一側，頭部、肩背與服裝完整入鏡，視線方向留出空間，讓觀者跟著人物一起看向場景","前方場景完整展開並成為畫面主角，景深層次分明，人物與場景的距離感自然","依場景光線（夕陽暖光／晨光／藍調）統一氛圍，人物背部受光自然，寫實旅行攝影質感","指定背影大小（近景背影／小小背影大景）、望向的場景；可疊加 /goldenhour、/mountainportrait、/travelcinematic 等風格指令"],
+["spiral","螺旋構圖","改為螺旋構圖：運用螺旋樓梯、蜿蜒山路、盤旋步道或弧形線條形成螺旋視覺動線，視線沿螺旋由外而內匯聚到主體，主體位於螺旋中心或黃金分割點","主體清晰突出、完整入鏡，螺旋線條引導視線但不纏繞遮擋主體；原場景無螺旋元素時，以弧形道路、欄杆、植栽或光影曲線自然形成螺旋感，不硬造不合理建築","背景線條層次分明、透視合理，螺旋結構符合真實建築與物理，不變形、不扭曲主體","光影沿螺旋線條流動，明暗層次加強立體感，寫實建築／旅行攝影質感","指定螺旋載體（旋轉樓梯／山路髮夾彎／貝殼紋理特寫）、俯視或平視螺旋；可疊加 /travelportrait、/cityportrait 等場景指令"],
+["sideview","側面角度","改為側面角度：人物或主體呈 90 度側面輪廓，額頭、鼻樑、嘴唇、下巴的側臉線條清晰，目光望向畫面一側，沉靜有故事感；產品或建築則呈現完整側面外形","側臉置於畫面一側，目光前方留出呼吸空間，頭頂與肩線完整入鏡，臉部比例不變形，髮型輪廓完整","背景簡潔或大幅虛化襯托側臉線條，可保留窗光、街景等氛圍元素但不遮擋輪廓","側光勾勒輪廓邊緣，面部明暗有層次但不死黑，膚色自然，寫實人像質感","指定左側臉或右側臉、閉眼沉思或望向遠方；可疊加 /moodportrait、/monochromeportrait 等風格指令"],
+["actionshot","動態抓拍","改為動態抓拍：捕捉動作最高潮的瞬間（跳躍、奔跑、轉身、揮手、運動擊球等依主體與場景決定），髮絲與衣角帶動態，表情生動自然，像體育或街頭攝影的決定性瞬間","主體動作完整入鏡、不被裁切，快門凝結主體清晰銳利，背景可帶輕微動態模糊襯托速度感，四肢與手部正確不變形","保留原場景氛圍，背景人物與雜物適度虛化或簡化，不遮擋主體動作","明亮清晰的抓拍光線，面部不死黑，色彩鮮活，寫實高速快門攝影質感","指定動作（跳躍／奔跑／轉圈／運動項目）、凝結清晰或帶動態模糊；可疊加 /streetstyle、/fitnessphotography 等風格指令"],
+["wideview","廣角環境","改為廣角環境角度：廣角鏡頭把主體與完整環境一起收進畫面，主體在場景中佔比適中但清晰可辨，環境交代地點與故事，適合旅行大景、建築與團體場景","主體置於畫面中心或三分點、完整入鏡，廣角透視自然，邊緣人物與建築不拉伸變形，臉部不因廣角扭曲","環境元素完整展開（地標、山海、街道、室內全景），前景、中景、背景層次分明，畫面不雜亂","光線均勻通透，天空與地面曝光平衡，色彩鮮明，寫實廣角攝影質感","指定主體佔比（環境為主小人物／人物與環境各半）、直式或橫式；可疊加 /travelportrait、/cityportrait、/natureportrait 等風格指令"],
+["silhouette","逆光剪影","改為逆光剪影：主體背對強光源（夕陽、日出、窗光或舞台光），人物成為深色剪影輪廓，髮型、肩線與姿勢線條清晰，背景天空呈現漸層色彩，情緒與氛圍拉滿","剪影完整入鏡、輪廓邊緣銳利，姿勢可辨認（站立、張開雙臂、牽手等依原照片），頭頂與四肢不裁切","背景為夕陽／日出漸層天空、海面或窗景，光源位置合理，雲層與地平線層次分明，不遮擋剪影","剪影深而不死黑、邊緣帶細微輪廓光，天空橙紅紫或藍調漸層，電影海報級氛圍","指定光源（夕陽／日出／窗光）、剪影姿勢、直式 9:16 早安圖版；可疊加 /sunsetportrait、/sunriseportrait 等風格指令"],
+["peek","遮擋探頭","改為遮擋探頭角度：主體從牆角、門框、窗簾、樹葉或建築柱子後探出頭來，前景遮擋物形成畫框與偷看視角，俏皮有互動感，像被鏡頭捕捉到的瞬間","臉部完整露出、不被遮擋物擋住五官，探頭姿勢自然，前景遮擋約佔畫面三分之一，視線看向鏡頭或場景","遮擋物材質與光影真實（牆面、木門、綠葉），背景保留原場景氛圍，景深讓前景微糊、主體清晰","明亮自然光，面部受光均勻，色彩鮮活，寫實生活抓拍質感","指定遮擋物（牆角／門框／樹葉／書架）、表情（微笑／驚喜）；可疊加 /candidportrait、/instagramportrait 等風格指令"],
+["reflection","鏡面倒影","改為鏡面倒影構圖：主體與其倒影同時入鏡（湖面、水窪、鏡面、玻璃幕牆或拋光地面），上下或左右對稱構圖，倒影清晰但帶自然波紋或材質感，夢幻對稱美","主體本體完整清晰，倒影位置與角度符合真實反射物理，對稱軸置於畫面中央或三分線，兩者都不被裁切","反射面材質真實：水面帶細微漣漪、鏡面銳利、玻璃帶淡淡透光，背景與倒影銜接自然","光線與色彩在倒影中同步呈現，整體氛圍寧靜夢幻，寫實攝影質感","指定反射面（湖面／水窪／鏡子／玻璃建築）、對稱方向；可疊加 /sunsetportrait、/natureportrait、/cityportrait 等風格指令"],
+["frameinframe","框中框","改為框中框構圖：利用門框、窗框、拱門、橋洞、樹枝或建築開口在畫面內形成第二個畫框，主體位於內框之中，前景框體與主體形成層次與深度","主體在內框中完整入鏡、清晰突出，內框邊緣不切到頭部與主體重點，前景框體可微糊或剪影化襯托主體","前景框體材質真實（木門、石拱、窗格、枝葉），框外與框內光影有層次差，空間透視合理","框內主體受光充足、框體適度壓暗形成對比，寫實旅行／建築攝影質感","指定框體（拱門／窗框／樹枝／橋洞）、主體在框中的位置；可疊加 /travelportrait、/traditionalportrait 等風格指令"],
+["flatlay","俯拍平鋪","改為俯拍平鋪（flat lay）：鏡頭在正上方 90 度垂直俯拍，物件、食物或產品整齊平鋪在桌面或地面上，依網格或對角線排列，留白呼吸感強，適合產品、美食與手帳風照片","所有物件完整入鏡、不重疊遮擋重點，排列有秩序與節奏，比例真實不拉伸，主體物件位於視覺中心","桌面或背景材質乾淨（木桌、大理石、亞麻布、純色紙），搭配少量道具點綴但不喧賓奪主，邊緣留白均勻","均勻柔和的俯拍光、陰影短而柔和，色彩鮮明準確，像電商與美食雜誌的平鋪攝影","指定背景材質與色系、排列方式（網格／散落自然／對角線）、直式 4:5；可疊加 /foodphotography、/productphotography 等風格指令"],
+["panshot","追焦動態模糊","改為追焦動態模糊（panning）：鏡頭跟隨移動中的主體同步平移，主體保持清晰銳利，背景化為水平流動的動態模糊線條，速度感與動感強烈，適合跑者、騎士、車輛與運動主體","主體完整入鏡、臉部與關鍵細節清晰不糊，移動方向前方留出空間，姿勢與四肢正確不變形","背景模糊成方向一致的色帶與線條，保留場景色彩氛圍但不出現清晰干擾物，地面與主體接觸陰影合理","主體受光清晰、背景色帶流暢，色彩鮮活，寫實運動追焦攝影質感","指定移動方式（奔跑／騎車／駕車）、模糊強度（輕微／強烈速度感）；可疊加 /actionshot 概念、/bikecinematic、/fitnessphotography 等風格指令"],
+["skyview","仰望天空","改為仰望天空角度：鏡頭低角度朝向天空，主體位於畫面下方或一角，天空佔據大部分畫面（雲朵、藍天、晚霞或星空），留白遼闊，適合早安圖、桌布與勵志海報，上方留白可放標題","主體完整入鏡、不被裁切，位於畫面下三分之一或一角，仰拍下臉部與身體比例自然不變形，頭頂上方留大面積天空","天空層次豐富：雲朵形狀自然、漸層過渡柔和，可帶樹梢、屋簷或山稜作前景邊框，不遮擋主體","清透晨光或晚霞色彩，天空由淺到深漸層，整體寧靜開闊，寫實攝影質感；除非自訂補充指定標題，否則畫面不加文字","指定天空時段（清晨藍天／夕陽晚霞／星空）、直式 9:16 早安圖版並在上方留白放標題；可疊加 /sunriseportrait、/phonewallpaper 等風格指令"]
+]},
+{id:"repair", name:"實用修復", icon:"🛠️", color:"#475569", items:[
+["nostrangers","移除背景路人","移除我上傳照片背景中的所有路人與陌生人（景點、街道、海灘、餐廳等背景人物），只保留前景主要人物，讓畫面像在無人時刻拍攝一樣乾淨；若我在自訂補充指定要保留的同行者（例：保留右邊兩位家人），那些人必須完整保留","修復範圍只限背景路人及其影子、倒影與遮擋區域：路人站過的位置以周圍場景自然補齊（地面紋理、牆面、階梯、欄杆、植栽、水面等依原場景延續），補景的透視、紋理方向、光影與景深與周圍一致，不留模糊色塊、重複紋理或殘影","不更動部分：前景主要人物的臉部、身分、髮型、服裝、姿勢與位置完全保留，地標與建築外觀、招牌文字、構圖與畫面比例不變，不新增人物或物件，不把場景換成其他地點","整體光線、色調與原照片一致，補景區域受光方向與陰影合理，寫實高解析度，像原圖直出而非修圖痕跡","指定要保留的同行者、只移除遠處路人保留近處氛圍人物，或連背景車輛／雜物一併移除"],
+["fixlighting","修復光線提亮","修復我上傳的暗照片光線：整體提亮並平衡曝光，救回太暗的人臉與主體，同時壓住過曝的天空、窗戶與燈光，讓亮部與暗部都有細節，像在光線充足時拍攝","修復範圍只限光線與曝光：修正臉部陰影、眼窩死黑、背光黑臉、左右明暗不均與偏色白平衡；暗部提亮時抑制噪點，高光不過曝，膚色還原健康自然，不做誇張 HDR 或假磨皮","不更動部分：人物身分、五官、髮型、服裝、姿勢、場景、構圖與畫面比例完全保留，不增減人物與物件，不改變時段氛圍（夕陽照保留夕陽暖意、夜景保留夜晚感，只把主體救亮）","光線柔和均勻、色溫自然，保留寫實皮膚紋理與毛孔細節，整體通透但不死白，寫實高解析度","指定提亮強度（輕微／明顯）、保留的氛圍（夕陽／夜景／室內暖光），或只修人臉不動背景"],
+["teleport","瞬移指定景點","把我上傳的自拍人物放進指定景點（目的地依自訂補充，例：馬丘比丘、巴黎鐵塔、京都清水寺、台北 101；若我未指定景點，請先問我要去哪裡，不要自行選地點），生成像真的到此一遊的寫實旅遊照，人物站在景點最佳觀景位置、地標完整入鏡","修復／融合範圍：人物大小與景點透視比例合理，雙腳或身體與地面接觸自然、帶正確方向的接觸陰影；人物受光方向、色溫與景點當下光線一致（陽光、陰影、環境反光同步），邊緣銜接無白邊、無貼圖感，景深層次真實","不更動部分：人物身分、五官、臉型、神韻、髮型與服裝完整保留，不換臉、不換裝（除非自訂補充指定換裝）；景點地標外觀正確完整，不變形、不增減建築，不遮擋地標主體","明亮寫實的旅遊攝影質感，膚色自然、保留皮膚紋理，天空與環境色彩真實，輸出高解析度；畫面不加文字或浮水印","在自訂補充寫明景點與時段（例：瞬移去馬丘比丘、清晨薄霧），或指定全身／半身、直式 9:16"],
+["declutter","房間整潔預覽","把我上傳的凌亂房間照片變成整潔有序的預覽：收起散落的衣物、雜物、紙箱、電線與桌面堆積，物品歸位到櫃子、抽屜與收納盒，床鋪平整、桌面清空、地面露出，像專業整理師完成後的樣子，讓我預覽整理後的效果","修復範圍只限雜亂物品與收納：該收的收、該疊的疊、該掛的掛，保留適量生活感（床頭書、桌上小盆栽等可保留），不要清空成無人居住的樣品屋；整理後露出的牆面、地板與桌面紋理自然補齊，光影一致","不更動部分：房間格局、門窗位置、牆色、地板與大型家具（床、衣櫃、書桌、沙發）的位置與款式完全保留，不裝修、不換家具、不改空間大小（除非自訂補充指定改造，例：預覽廚房櫃安裝後效果）","光線明亮均勻、色調自然，空間透視與原照片一致，寫實室內照片質感，輸出高解析度；畫面不加文字","指定整理強度（輕度收納／徹底大掃除）、要保留的物品，或指定預覽新家具／櫃體安裝後的效果"],
+["recreate","重現童年場景成人版","我會同時上傳兩張照片：第一張是童年照、第二張是我現在的照片（若順序不同我會在自訂補充註明）。請重現童年照的場景、站位、姿勢與構圖，但人物換成現在成人的我，生成「同一個場景、同一個姿勢、長大後的我」的寫實照片","修復／重建範圍：依童年照還原場景元素（地點、背景物件、道具、光線氛圍與年代感細節），人物姿勢、站位與鏡頭角度對應原照；成人身形比例自然，服裝可呼應童年照款式與配色的成人版（或依自訂補充指定穿現在服裝）","不更動部分：成人臉部以現在照片為準，完整保留現在的五官、臉型、神韻與年齡感，不把成人臉做成小孩、不混合兩張臉、不年輕化；童年照只提供場景、姿勢與構圖，不沿用童年五官；若童年照有其他家人，依自訂補充決定保留站位或只留我一人，未指定時只重現我一人","光線與色調可保留童年照的年代氛圍但畫質升級為清晰寫實，膚色自然、保留皮膚紋理，輸出高解析度；畫面不加文字或浮水印","指定服裝（呼應童年款式／現在服裝）、保留或移除其他家人，或改成童年與現在並排對照版"],
+["deblur","模糊變清晰","救回我上傳的模糊照片：修正手震、失焦、移動模糊與低解析造成的糊邊，讓人物臉部、眼睛、髮絲、服裝紋理與場景邊緣恢復清晰銳利，像當時對焦準確拍攝的一樣；若照片中有招牌、文件等文字，盡量還原到可辨識，但看不清的字不要猜測捏造","修復範圍只限清晰度與細節還原：針對模糊區域去模糊、降噪並重建合理細節（睫毛、髮絲、衣物紋理、建築線條），銳化適度、不產生白邊光暈、鋸齒或過度銳化的假細節；原本有意保留的背景散景與景深層次維持不變，不要把整張照片銳化成平面","不更動部分：人物身分、五官、臉型、神韻、年齡感、髮型、服裝、姿勢、表情、場景、構圖與畫面比例完全保留，不換臉、不美顏、不瘦臉、不增減人物與物件；模糊處無法確定的細節以自然柔和呈現，不要捏造不存在的五官特徵、飾品或文字","光線、色調與原照片一致，膚色自然、保留寫實皮膚紋理與毛孔，不磨皮成塑膠感，輸出高解析度寫實照片；畫面不加文字或浮水印","指定要優先救清晰的區域（例：只救中間人物臉部、背景維持散景）、清晰強度（自然還原／明顯銳利），或同時輕微提亮暗部"],
+["colorize","黑白照自然上色","為我上傳的黑白照片自然上色：依場景與年代推測合理顏色——膚色健康自然、服裝、頭髮、天空、植栽、建築與物件顏色符合真實世界與當時年代，讓老照片像當年以彩色底片拍攝一樣生動；若我在自訂補充提供已知顏色（例：軍服是深綠色、洋裝是紅色），一律以我提供的顏色為準","修復範圍只限上色：顏色邊界精準貼合每個物件與人物輪廓，不溢色、不串色，同一物件的明暗層次依原黑白灰階保留，陰影與高光帶正確的環境色反射；髮色、瞳色依灰階深淺合理推測，不確定時選自然常見色，不做鮮豔卡通式配色","不更動部分：人物身分、五官、臉型、神韻、年齡感、髮型、服裝款式、姿勢、場景、構圖與畫面比例完全保留，不換臉、不美顏、不年輕化、不把舊服裝與舊場景現代化，不增減人物與物件","整體色調自然柔和、略帶年代感，飽和度適中不過豔，膚色不偏紅不偏黃，保留寫實皮膚紋理；輸出高解析度；畫面不加文字或浮水印","在自訂補充寫明已知顏色（服裝、制服、建築、車輛）、年代（例：1960 年代台灣街景），或指定上色濃淡（淡雅／鮮明）"],
+["openeyes","閉眼自然睜開","救回我上傳照片中閉眼或半閉眼的人物：讓閉著的眼睛自然睜開，像拍照瞬間正好睜眼看鏡頭一樣，雙眼大小、形狀與位置對稱自然，視線方向與頭部角度一致（預設看向鏡頭，若原照片視線看向別處則依原方向，依自訂補充指定）；團體照若只有部分人閉眼，只修閉眼的人","修復範圍只限眼部：只調整眼瞼與眼睛，虹膜顏色與眼白自然（若另一隻眼有睜開或照片中可辨識瞳色，依其顏色），眼神光位置與原照片光線方向一致，睫毛與眼周細節真實；眼睛大小維持本人比例，不放大眼睛、不加雙眼皮、不改眼型","不更動部分：人物身分、五官、臉型、神韻、年齡感、眉毛、髮型、表情、嘴型、服裝、姿勢、其他人物、場景、構圖與畫面比例完全保留，不換臉、不美顏、不磨皮；若人物戴眼鏡，鏡片反光與鏡框維持原樣，眼睛在鏡片後自然睜開","光線與色調與原照片一致，眼周皮膚保留寫實紋理與自然陰影，不留修圖痕跡，輸出高解析度寫實照片；畫面不加文字或浮水印","指定要修的人物（例：只修右邊第二位）、視線方向（看鏡頭／看左邊／看下方），或眼睛睜開程度（自然全開／微微笑眼）"],
+["fixhair","炸毛修順","修順我上傳照片中炸毛、毛躁、靜電飛翹的頭髮：收服頭頂與髮緣的碎髮飛絲、撫平毛躁蓬亂，讓髮型整齊順滑、髮絲走向自然，像剛梳理整理過一樣，但保留頭髮的自然蓬鬆度與光澤","修復範圍只限頭髮飛絲與毛躁：只處理翹起、散亂、靜電吸附的碎髮與髮緣毛邊，修順後露出的背景依周圍場景自然補齊；保留一絲自然碎髮與髮絲層次，不要修成一整片無紋理的假髮或安全帽","不更動部分：人物身分、五官、臉型、神韻、年齡感、髮型款式、髮長、分線、髮色、服裝、姿勢、場景、構圖與畫面比例完全保留，不換髮型、不染髮、不美顏、不增減人物與物件；團體照只修指定人物時其他人完全不動","頭髮光澤與受光方向與原照片一致，髮絲根根可辨、邊緣與背景銜接自然，膚色與整體色調不變，輸出高解析度寫實照片；畫面不加文字或浮水印","指定要修的人物（團體照時）、修順程度（只收飛絲保留蓬鬆／整體服貼順滑），或保留少量自然碎髮"],
+["restorephoto","老照片修復","修復我上傳的老照片：修補破損、摺痕、刮痕、裂紋、污漬、霉斑、褪色泛黃與缺角，讓照片恢復乾淨完整的樣子，像當年剛沖洗出來的新照片；同時校正褪色的對比與色偏，救回臉部與場景細節","修復範圍只限損傷與褪色：破損、刮痕與缺失處依周圍紋理、對稱結構與場景邏輯自然補齊，補齊的服裝、背景與物件紋理與原照片一致；臉部若有損傷，以保留可辨識的五官特徵為優先謹慎修復，不捏造不存在的人物、物件、招牌文字或裝飾；摺痕與污漬去除後不留色塊或模糊痕跡","不更動部分：人物身分、五官、臉型、神韻、年齡感、髮型、服裝款式、姿勢、場景、構圖與畫面比例完全保留，不換臉、不美顏、不年輕化、不把舊服裝與舊場景現代化；原照片是黑白或泛黃色調就維持該色調（除非自訂補充指定上色，否則不上色），不增減人物","保留老照片的年代氛圍但畫面乾淨清晰，黑白照灰階層次豐富、彩色照色彩還原自然不過豔，保留寫實皮膚紋理，輸出高解析度、可列印的修復版；畫面不加文字或浮水印（原照片既有的日期戳或邊框依自訂補充決定保留或去除，未指定時保留）","指定保留黑白／泛黃／上色、去除或保留邊框與日期戳、已知的人物或場景細節（幫助補齊破損處），或修復強度（保留歲月痕跡／全面翻新）"]
+]},
+{id:"energy", name:"能量特效", icon:"⚡", color:"#1d4ed8", items:[
+["panther","黑豹守護獸煙霧能量","在人物身後或身側加入一隻威嚴的黑豹守護獸：體型比人物略大、姿態警戒而沉穩，黑色毛皮帶細膩光澤與肌肉線條，雙眼發出淡淡能量光；黑豹由煙霧與能量凝聚而成，邊緣局部化為流動的深色煙霧與微光粒子，像守護靈獸現身，氣勢強烈但不搶走人物主角位置","人物完整保留、位於畫面前景中心，黑豹在身後一側探出頭與前爪，絕不遮擋人物臉部與上半身重點；煙霧在人物腳邊與黑豹周圍自然流動，層次分明","保留原場景並適度壓暗背景襯托黑豹與煙霧，煙霧顏色以深灰黑為主、帶一色能量光（藍／紫／金擇一，依自訂補充）；地面帶正確接觸陰影與煙霧投影","電影感暗調、對比強烈，黑豹毛皮、煙霧體積感與粒子光點寫實細膩，人物受煙霧與能量光的邊緣光照亮一側，整體光線融合自然，寫實高解析度；畫面不加文字或浮水印","指定黑豹位置（左後方／右後方／正後方）、煙霧與能量光顏色、黑豹姿態（站立守護／低伏蓄勢／仰頭咆哮但不遮臉），或直式 9:16"],
+["blueflame","全身藍焰能量包覆","人物全身被藍色火焰能量包覆：藍焰沿身體輪廓、肩臂與衣角升騰流動，像能量覺醒或超能力啟動的瞬間，火焰呈半透明的電漿質感、內層亮白藍、外層深藍，帶細小火星與能量粒子向上飄散","火焰環繞全身但不遮擋臉部：臉部清晰完整、五官不被火焰覆蓋，火焰主要在身體兩側、背後與腳邊形成光環；姿勢保留原照片（或依自訂補充改握拳／張開雙臂的覺醒姿勢）","保留原場景並壓暗背景，讓藍焰成為主要光源；地面與周圍物件帶藍色反光與火焰投影，煙霧極少、以能量光暈為主，空間感真實","藍焰光照亮人物臉部與服裝一側、另一側保留環境光，皮膚受藍光但膚色仍自然可辨；火焰邊緣、光暈與粒子符合真實光影，電影特效級質感，寫實高解析度；畫面不加文字或浮水印","指定藍焰強度（薄層包覆／烈焰升騰）、火焰顏色微調（電光藍／青藍／藍紫漸層）、覺醒姿勢，或直式 9:16"],
+["clones","分身列隊共 5 人","把人物複製成分身列隊：原人物加 4 個分身、共 5 人同框，排成一字橫列、V 字隊形或前後縱深列隊（依自訂補充，未指定用一字橫列、原人物站正中央）；5 人同一張臉、同一套服裝、同一髮型，姿勢可略有變化（站姿、抱胸、叉腰、微笑、看向不同方向），像超能力分身或團隊合照","5 人大小與透視比例一致、站位間距均勻，每個人完整入鏡不被裁切、不互相遮擋臉部；腳下各有正確方向的接觸陰影，地面銜接自然，不出現漂浮或貼圖感","保留原場景並視需要自然延伸背景寬度容納 5 人（延伸部分與原場景紋理、光線一致），不新增其他人物或物件，構圖平衡、畫面不擁擠","全體光線方向、色溫與陰影一致，像同一次拍攝；每張臉的五官、神韻與年齡感完全相同，膚色自然、保留皮膚紋理，寫實高解析度；畫面不加文字或浮水印","指定隊形（一字排開／V 字／前後兩排）、分身姿勢變化程度、原人物位置（正中央／最前方），或橫式 16:9 團體照版"],
+["scan","科幻 HUD 掃描介面","在人物照片上疊加科幻 HUD 掃描介面：臉部周圍有科技感框選角標與圓形掃描環，一道水平掃描光線掃過臉部或上半身，畫面兩側與四角分佈半透明數據面板、刻度、波形與連線標註，像電影裡的身分掃描系統正在運作","人物完整保留、臉部清晰不被面板遮擋，框選角標貼合臉部輪廓但不壓住五官；面板排在畫面邊緣與留白區，層級分明、線條俐落，HUD 元素與人物保持前後景深感","保留原場景並適度壓暗或加冷色調襯托 HUD 發光線條（青藍或冰藍為主，依自訂補充）；掃描光在臉部與服裝上帶真實受光與反光，介面光暈柔和不刺眼","HUD 標籤一律正確繁體中文、筆畫完整、無錯字無亂碼，標籤範例：「身分掃描中」「臉部鎖定」「能量讀取中」「系統正常」「掃描完成」；數據欄位只用示意波形、進度條與「--」佔位，不捏造心率、血氧、體溫、年齡、姓名、身分證號等任何真實生物或個人數據；整體科幻電影質感，寫實高解析度","指定 HUD 標籤文字（例：改「健行隊員確認中」）、介面顏色（青藍／冰藍／金色）、掃描範圍（只掃臉部／全身），或直式 9:16 教學開場版"]
+]},
+{id:"church", name:"教會節慶", icon:"⛪", color:"#6d28d9", items:[
+["purplestage","紫色舞台敬拜風","教會節慶禮拜主視覺、紫色舞台敬拜風：深紫到品紅的舞台燈光漸層，敬拜舞台聚光燈光束、柔和光暈與漂浮光塵，人物站在舞台光影中像敬拜主領／講員出場主視覺，莊重又充滿盼望的跨年敬拜氛圍；適用跨年禮拜，也適用聖誕禮拜與新年禮拜（節慶依自訂補充，未指定預設跨年禮拜）","直式海報版面（預設 4:5，或依自訂補充改 9:16 直式／16:9 橫式簡報版）：人物半身置於畫面一側或下半部，另一側與上半部留給標題文字；教會 logo 放在版面角落（左上或右上，依自訂補充）以原始圖形呈現；版面層級分明：活動主標題最大、日期時間次之、經文欄位最小但清晰，人物不遮擋文字、文字不遮擋臉部與 logo","背景為虛化的敬拜舞台：紫色燈光與光束、敬拜樂團與會眾剪影柔焦、星光粒子與薄霧，景深層次真實；人物受紫色舞台光照亮一側、另一側保留自然膚色，邊緣銜接無貼圖感；不出現其他教會名稱、品牌或無關文字","繁體中文標題文字：主標題欄位放活動名（例：「跨年禮拜」「聖誕讚美禮拜」「新年禮拜」，依自訂補充）、副標欄位放日期時間（例：「12月31日 晚上 8:00」）、經文欄位放一句經文（依自訂補充，未提供則省略經文欄位不捏造）；字體粗黑有力、白色或金色、筆畫完整無錯字；整體紫金配色、高對比、印刷海報級質感","指定節慶（跨年／聖誕／新年）、活動名、日期時間、經文、人物位置（左／右）、logo 位置，或直式 9:16／橫式 16:9 簡報版"],
+["retroturn","復古跨年風","教會節慶禮拜主視覺、復古跨年風：1970–80 年代復古海報美學，暖橘、芥末黃、奶油白與深棕的復古配色，半色調網點、膠片顆粒與輕微褪色質感，人物像復古雜誌封面主角（講道夫妻／雙人主領同框亦可），懷舊溫暖的跨年氛圍；適用跨年禮拜，也適用聖誕禮拜與新年禮拜（節慶依自訂補充）","直式復古海報版面：上方大標題、下方人物與資訊欄，復古拱形或圓形色塊襯托人物；教會 logo 放在版面角落以原始圖形呈現（可加奶油白底襯托但不改圖形與顏色）；版面層級分明：活動名最大、日期時間次之、經文欄位最小但清晰，文字不遮擋臉部與 logo","背景為復古色塊、太陽放射線或波浪線條，星星與跨年煙火小圖騰點綴，帶膠片顆粒與印刷網點；人物光線與復古色調融合、膚色仍自然；不出現其他品牌、教會名稱或無關英文標語","繁體中文標題文字：主標題欄位放活動名（例：「跨年禮拜」）、副標欄位放日期時間、經文欄位放一句經文（皆依自訂補充，未提供經文則省略不捏造）；復古粗體字、深棕或奶油白、筆畫完整無錯字；整體暖調復古、像老海報印刷質感，可列印","指定節慶與活動名、日期時間、經文、復古年代感強弱、單人或夫妻雙人、logo 位置，或直式 9:16／橫式 16:9"],
+["goldnight","黑金之夜","教會節慶禮拜主視覺、黑金之夜：深黑背景配香檳金光澤，人物在金色聚光與光塵中登場，莊重華麗的跨年夜敬拜氛圍，像年度盛典海報；適用跨年禮拜，也適用聖誕禮拜與新年禮拜（節慶依自訂補充）","直式海報版面：人物半身居中偏下或置於一側，金色光暈在人物身後形成光環；教會 logo 放在版面角落以原始圖形呈現（深色底上保持清晰，必要時加細金框襯托但不改圖形）；版面層級分明：活動名最大（金色）、日期時間次之（白色）、經文欄位最小，留白高級，文字不遮擋臉部與 logo","純黑漸層背景，金色光塵、細光線、淡淡煙火或星光點綴，畫面邊緣一道金色細框線；人物受金色聚光、輪廓帶金邊光，陰影沉穩；不出現其他教會名稱、品牌或無關文字","繁體中文標題文字：主標題欄位放活動名（例：「跨年禮拜」）、副標欄位放日期時間、經文欄位放一句經文（皆依自訂補充，未提供經文則省略不捏造）；金色襯線或粗黑標題、筆畫完整無錯字；黑金高對比、奢華印刷海報質感","指定節慶與活動名、日期時間、經文、金色濃淡（香檳金／玫瑰金）、人物位置、logo 位置，或直式 9:16／橫式 16:9"],
+["goldclock","金色午夜時鐘","教會節慶禮拜主視覺、金色午夜時鐘：巨大金色時鐘在人物身後，時鐘指針接近午夜十二點，象徵跨年倒數與新年開始，金色齒輪、光芒與煙火環繞，人物站在時鐘前像迎接新年的講員／主領；最適用跨年禮拜，也可改聖誕禮拜與新年禮拜（節慶依自訂補充）","直式海報版面：金色時鐘圓形佔背景上半部、人物半身在下半部或一側，標題在時鐘上方或下方留白區；教會 logo 放在版面角落以原始圖形呈現；版面層級分明：活動名最大、日期時間次之、經文欄位最小，文字不遮擋臉部、logo 與時鐘指針","深藍黑夜空背景，金色時鐘帶羅馬數字刻度與齒輪細節，星光、煙火與光塵點綴；時鐘刻度與數字正確完整、指針指向 11:55 到 12:00 之間（依自訂補充指定倒數時刻），不出現錯誤數字或亂碼；人物受金色時鐘光照亮、邊緣帶金邊光","繁體中文標題文字：主標題欄位放活動名（例：「跨年禮拜」）、副標欄位放日期時間（例：「12月31日 晚上 10:00 起」）、經文欄位放一句經文（皆依自訂補充，未提供經文則省略不捏造）；金色粗黑或襯線標題、筆畫完整無錯字；深藍黑配金、節慶盛典印刷海報質感","指定指針時刻（倒數 5 分鐘／正午夜十二點）、節慶與活動名、日期時間、經文、logo 位置，或直式 9:16／橫式 16:9 簡報版"]
+]},
+{id:"cinemascene", name:"電影風景", icon:"🎞️", color:"#0e7490", items:[
+["sunsetsilhouette","夕陽剪影","把我上傳的照片場景（或依自訂補充指定地點）做成電影感夕陽剪影：人物／樹木／地標成為深色剪影立於地平線，背後整片夕陽晚霞","夕陽低垂地平線，天空由橙紅漸層到紫藍，剪影邊緣帶細微金色輪廓光","低角度平視、主體置於畫面下三分之一，天空佔大半畫面，構圖留白遼闊","電影調色、氛圍寧靜壯闊，剪影深而不死黑，輸出高解析度","可換主體：牽手家人、孤樹、教堂尖塔、健行者；可換地點：海邊、山巔、湖畔；早安圖版可在上方天空／留白區加大標題「早安」與短副標，文字一律正確繁體中文、不遮主體"],
+["goldenhourportrait","黃金時刻人像","把我上傳的人物照片放進黃金時刻場景：夕陽前一小時的金色光線灑在人物與背景，保留人物身分五官、髮型與服裝","低角度暖金側逆光，髮絲與肩線帶金色光邊，臉部補光柔和、膚色自然保留紋理","半身或全身中景，背景（草原／海邊／街道）柔和虛化帶金色散景","暖金電影色調、浪漫通透，拒絕假磨皮，輸出高解析度","可換地點：海邊、麥田、城市街道、山坡；可指定直式 9:16；早安圖版可在上方天空／留白區加大標題「早安」與短副標，文字一律正確繁體中文、不遮主體"],
+["cityskylinedrone","城市天際線空拍","把我上傳的城市照片（或依自訂補充指定城市）做成電影感天際線空拍：高樓群、河流／海灣與道路燈火展開成壯闊城市全景","黃昏藍調時刻，建築窗燈與街道車流燈軌亮起，天空深藍漸層","空拍機高空斜俯視，前景建築、中景河灣、背景天際線層次分明，不傾斜變形","電影級城市夜景色調、細節銳利，招牌文字不捏造，輸出高解析度","可換城市：台北（101）、高雄港、台中、香港維港；可改清晨版；早安圖版可在上方天空／留白區加大標題「早安」與短副標，文字一律正確繁體中文、不遮主體"],
+["mountainaerial","山岳空拍","把我上傳的山景照片（或依自訂補充指定山岳）做成電影感山岳空拍：層層山稜、雲海與蜿蜒山路／步道展開","清晨斜射光雕刻山稜明暗，雲海在山谷間流動，山尖帶金色光邊","空拍高空俯瞰斜角，山稜線條引導視線，前景山峰銳利、遠山漸淡","清透冷暖對比的電影色調、空氣感強，輸出高解析度","可換山岳：合歡山、玉山、阿里山、太魯閣；可加健行小人點綴；早安圖版可在上方天空／留白區加大標題「早安」與短副標，文字一律正確繁體中文、不遮主體"],
+["beachtopview","海灘俯瞰","把我上傳的海灘照片（或依自訂補充指定海灘）做成電影感海灘俯瞰：浪花線、沙灘紋理與淺海漸層構成抽象圖案","正午或午後明亮日光，海水由淺綠漸層到深藍，浪花泡沫潔白細膩","正上方 90 度垂直俯瞰，浪花弧線斜切畫面，可點綴小小人物／陽傘作尺度參照","清新鮮明的度假電影色調、圖案感強，輸出高解析度","可換海灘：墾丁、澎湖、沖繩；可改夕陽金色海面版；早安圖版可在上方天空／留白區加大標題「早安」與短副標，文字一律正確繁體中文、不遮主體"],
+["rainystreet","雨夜街道電影感","把我上傳的街道照片（或依自訂補充指定街道）做成雨夜街道電影感畫面：濕地面倒映霓虹與街燈，細雨在光中可見","冷藍夜色配暖黃街燈與彩色霓虹，地面積水倒影拉長光影，霧氣增加景深","街道縱深一點透視，前景水窪倒影、中景行人撐傘剪影、背景燈火虛化","王家衛式電影色調、濕潤浪漫，招牌文字不捏造，輸出高解析度","可換地點：台北巷弄、九份老街、東京街道；可改無人街道版；早安圖版可在上方天空／留白區加大標題「早安」與短副標，文字一律正確繁體中文、不遮主體"],
+["milkyway","銀河星空","把我上傳的夜景照片（或依自訂補充指定地點）做成電影感銀河星空：銀河拱門橫跨夜空，地面有山稜／湖面／孤樹剪影","無光害深藍夜空，銀河核心星塵細節豐富，地面帶淡淡星光與遠方微光","廣角仰拍，地面佔下四分之一、星空佔大半，銀河斜貫或成拱門構圖","深邃通透的星空攝影色調、星點銳利不拖線，輸出高解析度","可換地點：合歡山、阿里山、蘭嶼、湖畔營地；可加帳篷暖光；早安圖版可在上方天空／留白區加大標題「早安」與短副標，文字一律正確繁體中文、不遮主體"],
+["mooncloseup","月亮特寫","把我上傳的月亮照片（或直接生成）做成電影感月亮特寫：滿月佔據畫面，月海、隕石坑與邊緣山影細節清晰","月面明暗界線層次細膩，前景可帶薄雲或樹梢剪影輕掠月面","長焦特寫，月亮置於三分點或置中，背景深藍夜空帶稀疏星點","清冷高對比的電影色調、月面質感真實，輸出高解析度","可換月相：滿月、弦月、新月；可加飛鳥／飛機剪影掠過；早安圖版可在上方天空／留白區加大標題「早安」與短副標，文字一律正確繁體中文、不遮主體"],
+["waterfall","瀑布長曝","把我上傳的瀑布照片（或依自訂補充指定瀑布）做成電影感瀑布長曝：水流化作絲綢般的白色長曝光，水霧瀰漫潭面","柔和陰天或林間散射光，水流絲滑、岩石與植栽細節銳利，水霧帶光暈","正面或斜角中景，瀑布佔畫面中央，前景岩石／溪流引導視線","清新濕潤的電影色調、綠意濃郁，輸出高解析度","可換瀑布：十分瀑布、烏來、太魯閣；可改秋楓環繞版；早安圖版可在上方天空／留白區加大標題「早安」與短副標，文字一律正確繁體中文、不遮主體"],
+["forestlight","森林光束","把我上傳的森林照片（或依自訂補充指定森林）做成電影感森林光束畫面：晨光穿過樹冠形成一道道光束，霧氣在林間流動","清晨斜射光束穿透薄霧，地面光斑與苔蘚質感細膩，暗部保留層次","林間步道縱深構圖，光束由畫面上方斜落，前景樹幹框景","神聖寧靜的電影色調、綠金對比，輸出高解析度","可換森林：阿里山神木、溪頭竹林、太平山；可加健行者背影；早安圖版可在上方天空／留白區加大標題「早安」與短副標，文字一律正確繁體中文、不遮主體"],
+["desertdunes","沙漠丘陵","把我上傳的沙漠照片（或依自訂補充指定沙漠）做成電影感沙漠丘陵：連綿沙丘曲線與風紋，駱駝隊／旅人小小剪影點綴","日出或日落低角度光，沙丘一面金黃、一面陰影，曲線明暗對比強烈","高空或山丘俯瞰，沙丘稜線以 S 曲線貫穿畫面，天空留白簡潔","暖金極簡的電影色調、圖案感與孤寂感並存，輸出高解析度","可換場景：撒哈拉、敦煌鳴沙山、納米比紅沙漠；可改星空沙漠版；早安圖版可在上方天空／留白區加大標題「早安」與短副標，文字一律正確繁體中文、不遮主體"],
+["snowpeak","雪山之巔","把我上傳的雪山照片（或依自訂補充指定雪山）做成電影感雪山之巔：雪峰聳立雲海之上，稜線銳利、冰雪質感真實","清晨第一道光染紅峰頂（日照金山），山腰雲海翻湧，天空清透漸層","遠景長焦壓縮山層，前景暗色山稜、中景雲海、背景雪峰層次分明","冷藍配金紅的電影色調、壯闊高潔，輸出高解析度","可換雪山：玉山雪景、富士山、喜馬拉雅；可改登山者登頂版；早安圖版可在上方天空／留白區加大標題「早安」與短副標，文字一律正確繁體中文、不遮主體"],
+["oceanwave","海浪定格","把我上傳的海浪照片（或直接生成）做成電影感海浪定格：巨浪捲曲成管狀水牆，水珠與泡沫凝固在空中","逆光穿透浪壁呈現通透翡翠綠，浪尖泡沫潔白、光影層次豐富","水面低角度近距離，浪管佔滿畫面，可帶小小衝浪者作尺度對比","鮮明通透的海洋電影色調、動感凝結，輸出高解析度","可換浪況：巨浪管浪、拍岸浪花、夕陽金浪；可加衝浪者；早安圖版可在上方天空／留白區加大標題「早安」與短副標，文字一律正確繁體中文、不遮主體"],
+["villagedawn","村莊晨光","把我上傳的村莊照片（或依自訂補充指定村莊）做成電影感村莊晨光：炊煙、田野與屋舍在晨霧中甦醒，遠山層疊","日出暖光斜灑屋頂與田野，薄霧在村莊上空流動，窗燈未熄的微光點綴","高處俯瞰全景，前景田野、中景村莊、背景遠山與晨空層次分明","溫暖療癒的電影色調、煙火氣與寧靜並存，輸出高解析度","可換村莊：池上、九份、合掌村、瑞士小鎮；可改梯田版；早安圖版可在上方天空／留白區加大標題「早安」與短副標，文字一律正確繁體中文、不遮主體"],
+["templemist","寺廟雲霧","把我上傳的寺廟／教堂照片（或依自訂補充指定建築）做成電影感雲霧畫面：建築在雲霧中若隱若現，飛簷／尖塔穿出霧面","清晨柔光，雲霧流動帶層次，建築輪廓與燈火在霧中透出暖光","遠景長焦，建築置於畫面三分點，前景樹梢／山稜剪影框景","空靈莊嚴的電影色調、留白寫意，招牌文字不捏造，輸出高解析度","可換建築：法鼓山、佛光山、山間教堂、京都寺院；可改黃昏燈火版；早安圖版可在上方天空／留白區加大標題「早安」與短副標，文字一律正確繁體中文、不遮主體"],
+["trainjourney","火車旅途","把我上傳的火車照片（或依自訂補充指定路線）做成電影感火車旅途畫面：列車行經山海之間，車窗暖光與沿途風景同框","黃昏或清晨光線，列車車身帶金色光邊，窗內暖黃燈光與車外冷色景觀對比","側面追焦或高處俯瞰彎道，列車以曲線貫穿畫面，前景草原／海面引導視線","懷舊浪漫的旅行電影色調，車身標誌文字不捏造，輸出高解析度","可換路線：平溪線、阿里山小火車、海岸線列車；可改車窗內望版；早安圖版可在上方天空／留白區加大標題「早安」與短副標，文字一律正確繁體中文、不遮主體"],
+["wildlife","野生動物特寫","把我上傳的動物照片（或依自訂補充指定動物）做成電影感野生動物特寫：動物眼神與毛髮／羽毛細節銳利，棲地環境柔和虛化","黃金時刻側光雕刻動物輪廓，眼神有光，背景散景呈現棲地色塊","長焦特寫，動物置於三分點、目光前方留空間，淺景深突出主體","國家地理式電影色調、質感真實不卡通化，輸出高解析度","可換動物：梅花鹿、台灣黑熊、貓頭鷹、狐狸；可改母子同框版；早安圖版可在上方天空／留白區加大標題「早安」與短副標，文字一律正確繁體中文、不遮主體"],
+["roadtrip","公路旅行","把我上傳的公路照片（或依自訂補充指定公路）做成電影感公路旅行畫面：筆直公路伸向遠方山海，車輛／旅人背影在路上","夕陽暖光鋪滿路面，路邊草原／海岸帶金色光澤，天空晚霞漸層","路面低角度一點透視，公路中線引導視線至地平線，兩側景觀對稱展開","自由開闊的美式公路電影色調，車牌與路牌文字不捏造，輸出高解析度","可換公路：台11線海岸、蘇花公路、66號公路；可改騎車版；早安圖版可在上方天空／留白區加大標題「早安」與短副標，文字一律正確繁體中文、不遮主體"],
+["festivallights","節慶燈火","把我上傳的節慶照片（或依自訂補充指定節慶）做成電影感節慶燈火畫面：滿天燈籠／燈飾與人群剪影，節慶氛圍濃厚","夜幕深藍配暖黃燈火，燈光散景如星河，煙火或天燈點綴夜空","街道縱深或廣場全景，前景燈飾虛化光斑、中景人群、背景主燈／建築","溫暖歡騰的電影色調、光影層次豐富，招牌文字不捏造，輸出高解析度","可換節慶：台灣燈會、平溪天燈、聖誕市集、跨年煙火；可改無人群版；早安圖版可在上方天空／留白區加大標題「早安」與短副標，文字一律正確繁體中文、不遮主體"],
+["yourownstyle","自創風格範本","自創風格範本：把我上傳的照片（或依自訂補充指定的地點與主體）做成電影感畫面，風格由我在自訂補充定義（例：地點＋時段＋氛圍＋主體，如「合歡山清晨雲海、健行者背影、寧靜壯闊」）；未指定時依照片場景自動選擇最適合的電影風景處理","依自訂補充的時段與氛圍打光（清晨／黃金時刻／藍調／夜晚），光線方向與陰影符合真實物理，主體受光充足不死黑","依主體選擇鏡頭（廣角全景／空拍俯瞰／長焦壓縮／低角度），前景、中景、背景層次分明，構圖留呼吸空間","電影調色、氛圍統一，色彩與質感寫實，招牌與文字不捏造，輸出高解析度","在自訂補充寫明地點、主體、時段與氛圍，套用同一範本可批量生成系列圖；可指定直式 9:16；早安圖版可在上方天空／留白區加大標題「早安」與短副標，文字一律正確繁體中文、不遮主體"]
+]},
+{id:"secretstyle", name:"秘碼風格", icon:"🔑", color:"#b45309", items:[
+["editorial","雜誌編輯風","把我上傳的照片做成雜誌編輯風大片：大膽構圖與留白，主體姿態自信、版面感強，像時尚雜誌內頁","造型硬光或窗光，輪廓分明、明暗層次豐富，膚色自然保留紋理","簡約純色或建築線條背景，上方或一側留標題留白，不遮主體","高級灰或強烈對比配色，印刷級質感；除非指定標題不加文字，指定時正確繁體中文","指定雜誌風格（時尚／生活／商業）、主標題文字、直式 4:5"],
+["luxury","奢華質感","把我上傳的照片做成奢華質感畫面：主體呈現高級訂製感，材質與細節顯貴氣，保留主體身分與外形","柔和金色光暈、珠寶般光澤，暗部沉穩不死黑","深色高級背景或豪華室內，背景虛化襯托主體","金黑配色、濃郁高貴，寫實高解析度；不加品牌文字、不捏造商標","指定奢華元素（金箔／大理石／絲絨）、色系、直式 4:5"],
+["ugc","素人真實感","把我上傳的照片做成 UGC 素人真實感內容：像真實使用者隨手拍的生活照，自然不做作，適合社群分享","日常自然光、輕微曝光不完美感保留，膚色真實、拒絕假磨皮","真實生活場景（家中、街道、咖啡館），背景帶生活痕跡但不雜亂遮主體","手機直出色彩、真實親切；除非指定不加文字與濾鏡字樣","指定場景（開箱／日常／探店）、直式 9:16 限動版"],
+["selfie","自拍感","把我上傳的人物照片做成自然自拍感畫面：手持手機自拍視角，人物看向鏡頭、表情自然，保留本人五官與服裝","正面柔光、眼神有光，輕微廣角自拍透視但臉部不變形","背景為日常場景適度虛化，手臂入鏡邊緣自然不遮臉","手機前鏡頭真實色彩、皮膚紋理保留，拒絕過度美顏","指定自拍場景（旅行／咖啡館／鏡子自拍）、表情、直式 9:16"],
+["headshot","專業頭像","把我上傳的人物照片做成專業頭像：頭肩取景、正面或微側、笑容自然自信，保留本人五官髮型，服裝整潔專業","棚拍均勻柔光、眼神光清晰，膚色自然保留紋理","純色或辦公環境虛化背景，乾淨不搶戲，頭頂留呼吸空間","商務形象照質感、色彩準確，方形或直式裁切皆可","指定背景色、服裝（西裝／襯衫／休閒專業）、方形 1:1"],
+["rawphoto","原始真實未修","把我上傳的照片還原成原始真實未修感：去除過度濾鏡與美顏，呈現相機直出的真實色彩與質感，保留主體身分與場景","光線還原真實曝光，明暗與白平衡自然，不做 HDR 過度處理","背景保留原場景真實細節，不虛化造假、不增減物件","真實膚色、毛孔與材質紋理完整，拒絕塑膠感與假磨皮","指定還原強度（輕微／完全直出）、保留或去除原濾鏡色調"],
+["macro","微距特寫","把我上傳的主體做成微距特寫：極近距離放大細節（花蕊、水珠、紋理、眼瞳、材質），淺景深突出焦點","柔和側光雕刻細節紋理，高光不過曝，背景光斑柔和","背景大幅虛化成色塊，主體細節佔畫面主要比例、焦點銳利","微距攝影質感、色彩通透，輸出高解析度；不加文字","指定特寫部位、背景色系、直式 4:5 桌布版"],
+["nightphoto","夜景攝影","把我上傳的照片做成夜景攝影畫面：夜色、燈火與長曝光光軌，場景與主體保留，氛圍寧靜璀璨","深藍夜空配暖黃燈火，曝光平衡、暗部保留細節不死黑，燈光星芒自然","城市／街道／湖畔夜景層次分明，倒影與光軌引導視線，招牌文字不捏造","電影夜景色調、細節銳利，輸出高解析度","指定夜景地點、光軌或星空、直式 9:16"],
+["flash","閃光燈直打","把我上傳的照片做成閃光燈直打風格：正面硬閃打亮主體、背景壓暗，像派對與街頭抓拍的復古閃光照","機頂閃光直打，人物明亮銳利、影子落在身後牆面，膚色真實不慘白","背景暗部保留場景輪廓，主體與背景對比強烈，氛圍熱鬧即興","高對比鮮明色彩、膠片閃光質感，保留皮膚紋理","指定場景（派對／街頭／餐廳）、閃光強弱、直式 4:5"],
+["moody","情緒氛圍","把我上傳的照片做成情緒氛圍畫面：低飽和、暗調與故事感，人物／場景情緒濃厚，保留主體身分","柔和窗光或陰天散射光，明暗對比克制，暗部保留層次","背景壓暗虛化，留白營造孤寂或沉思氛圍，不遮主體","低飽和電影色調、霧面質感，膚色自然不灰敗","指定情緒（憂鬱／沉靜／懷舊）、色調冷暖、直式 4:5"],
+["minimal","極簡風","把我上傳的照片做成極簡風畫面：單一主體、大面積留白、乾淨幾何構圖，去除多餘元素，保留主體身分與外形","均勻柔光、陰影短而柔和，畫面通透不刺眼","純色或柔和漸層背景，主體置於三分點或置中，留白呼吸感強","克制配色（主色加中性色）、高級簡潔；除非指定標題不加文字","指定背景色、主體位置、直式 4:5 或 9:16 桌布版"],
+["fashion","時尚大片","把我上傳的人物照片做成時尚大片：造型感強的服裝與姿勢，保留本人五官髮型，服裝依原穿搭強化或依補充指定","棚拍造型光、輪廓光勾勒肩線與髮絲，膚色自然保留紋理","純色攝影棚或建築場景背景，構圖大膽留白，不遮人物","時尚雜誌配色與對比，印刷級質感；不加品牌文字、不捏造商標","指定造型風格（街頭／高訂／復古）、背景色、直式 4:5"],
+["foodphoto","美食攝影","把我上傳的食物照片做成專業美食攝影：食物為絕對主角，色澤誘人、蒸氣與質感細膩，保留食物外形與擺盤","窗邊自然光斜射，食物高光通透、陰影柔和，背景淺景深虛化","木桌／大理石桌面與少量餐具道具烘托，不遮食物主體，版面留標題留白","暖調食慾色、鮮明飽滿，廣告級完成度；除非指定不加文字與店名","指定角度（俯拍／45 度／特寫）、桌面材質、直式 4:5"],
+["productpremium","高端產品圖","把我上傳的產品照片做成高端產品圖：產品完整保留外形、顏色、材質與標籤，置於精品廣告場景","棚拍柔光加輪廓光，材質光澤與倒影真實，產品邊緣銳利","深色或品牌色漸層背景配幾何展台，版面留標題留白，道具克制不搶產品","精品廣告色調與對比；標籤文字正確保留，不重繪或捏造商標、價格與功效","指定背景色系、展台形式、直式 4:5 或方形 1:1"],
+["workspace","工作桌場景","把我上傳的照片做成工作桌場景圖：整齊有氛圍的桌面（筆電、筆記本、咖啡、綠植、檯燈），主體置於桌面中央","窗邊晨光或檯燈暖光，桌面材質與物件陰影真實，整體明亮專注","俯拍或 45 度桌面全景，物件排列有秩序，背景書架／牆面適度虛化","清新專注的生產力色調；螢幕與紙面文字不捏造，未提供內容保持空白或模糊","指定桌面風格（極簡／木質／電競）、俯拍或平視、直式 4:5"],
+["watercolor","水彩風","把我上傳的照片轉成水彩風畫作：透明水彩暈染、紙紋與水痕，保留主體輪廓、人物五官與場景元素","水彩色塊層層疊加、留白透氣，邊緣暈染自然，顏料沉澱質感真實","背景淡彩暈染或紙面留白，襯托主體不搶戲","清透水彩配色、療癒手繪感；除非指定不加文字，指定時正確繁體中文","指定水彩濃淡、紙色、只畫人物或全景、直式 4:5"],
+["comic","漫畫風","把我上傳的照片轉成漫畫風：粗描邊、網點與平塗色塊，保留人物五官特徵、髮型與服裝，一眼認得出本人","漫畫式明暗分階、速度線或集中線加強動感，表情生動不變形","背景簡化為漫畫場景色塊與網點，可加對話框（文字依補充提供）","鮮明漫畫配色；對話框文字一律正確繁體中文，未提供時不生成對話文字","指定漫畫風格（日系／美式／四格）、對話文字、直式 4:5"],
+["sticker","貼紙風","把我上傳的主體做成貼紙風圖案：主體完整保留並加上粗白邊描邊，像可撕貼的防水貼紙，置於乾淨背景","平塗鮮明色彩、簡單陰影，貼紙表面帶淡淡光澤，邊緣俐落","純色或透明感背景，貼紙置中完整入鏡，可加少量小圖示點綴不遮主體","可愛討喜的貼紙配色；除非指定文字不加字，指定時正確繁體中文","指定描邊顏色、背景色、加表情或小道具、方形 1:1"],
+["infographic","資訊圖表","把我上傳的照片／主題做成資訊圖表圖卡：標題、圖示與條列重點版面清楚，主體圖片置於版面一側，層級分明","版面含大標題、3–5 項重點（圖示加短句）、底部資訊列，色塊分區、留白均勻","乾淨淺色或品牌色背景，圖文對齊成格線，文字絕不遮主體圖片重點","專業圖卡配色；所有文字一律正確繁體中文、無錯字，數據與內容只用我提供的，未提供不捏造、不留佔位文字","在自訂補充寫明標題與每項重點、指定主色系、直式 4:5"],
+["beforeafter","前後對比","把我上傳的照片做成前後對比圖：左右（或上下）並排兩格，左為原始狀態、右為改善後狀態，同一主體、同一角度與構圖對齊","兩格光線與色調一致，差異只在改善項目（整理／修復／造型／場景），不誇大效果","格線分隔清楚，每格上方標「之前」「之後」繁體中文標籤，不遮主體重點","寫實對照質感、色彩準確；標籤文字正確繁體中文，未提供的數據與功效不捏造","指定對比主題（房間整理／照片修復／造型）、左右或上下排列、直式 4:5"],
+["proshot","專業棚拍","把我上傳的照片做成專業攝影棚棚拍大片：主體置於棚內中央，姿態自信、造型整潔，保留人物五官髮型與服裝（或產品外形與標籤）","三點式棚拍打光：主光柔和、補光均勻、輪廓光勾勒髮絲與肩線，眼神光清晰、膚色自然保留紋理","純色無縫背景紙或漸層棚景，地面帶淡淡倒影，構圖留呼吸空間不遮主體","商業棚拍級色彩與銳利度、印刷質感；除非指定標題不加文字，指定時正確繁體中文","指定背景色（深灰／純白／品牌色）、全身或半身、直式 4:5"],
+["splashshot","水花飛濺","把我上傳的主體做成水花飛濺動態大片：主體完整保留，清澈水花與水珠在主體周圍飛濺凝固，動感十足","高速快門凝結水珠、逆光或側光讓水花通透閃亮，主體受光充足、標籤與臉部清晰不被水花遮擋","純色或漸層廣告背景，水花軌跡環繞主體形成視覺動線，地面帶水面倒影","清涼鮮明的廣告色調、水珠折射真實符合物理；不加品牌文字、不捏造商標","指定背景色、水花強弱、加冰塊或水果、直式 4:5"],
+["macrodetail","微距細節","把我上傳的主體做成極致微距細節特寫：放大表面紋理與細節（花蕊水珠、皮膚紋理、材質編織、眼瞳虹膜、產品工藝），焦點銳利、細節層次豐富","柔和側光雕刻紋理、高光不過曝，淺景深讓焦點外柔和虛化成光斑","背景大幅虛化成純色塊，特寫部位佔滿畫面、構圖帶抽象美感","微距攝影級通透色彩、輸出高解析度；不加文字","指定特寫部位、背景色系、直式 4:5 桌布版"],
+["lifestyle","生活情境","把我上傳的主體放進自然生活情境場景：主體融入日常使用情境（晨間咖啡、居家閱讀、戶外健行、辦公日常），保留人物五官服裝或產品外形標籤","窗邊自然光或黃金時刻暖光，生活感光影真實，膚色與材質紋理自然","真實生活場景帶環境敘事（桌面、街景、山徑），背景適度虛化襯托主體、不搶戲","溫暖親切的生活雜誌色調；除非指定不加文字，指定時正確繁體中文","指定情境（咖啡館／居家／健行／辦公）、時段、直式 4:5"],
+["cleanroom","乾淨房間","把我上傳的房間照片整理成乾淨整潔版：保留原房間格局、家具與擺設位置，只收走雜物、衣物與凌亂物品，床鋪桌面整齊、地面清爽","保留原房間光線方向與色溫，整理後明亮通透、陰影自然銜接","同一機位同一構圖，牆面地板材質與原照一致，不增減家具、不換裝潢風格","寫實居家攝影質感、色彩準確；不加文字","指定保留或收走的物品、只整理桌面或全室、直式 4:5"],
+["relight","重新打光","把我上傳的照片重新打光：只改變光線方向、色溫與氛圍，保留人物五官服裝、場景與構圖完全不變","依指定光線重塑明暗（黃昏窗光／棚拍柔光／夜景霓虹／清晨逆光），陰影方向、眼神光與環境反射一致符合物理","背景場景與物件不增減，只隨新光線改變明暗與色溫，邊緣銜接自然","電影感光影層次、膚色自然不染色、保留皮膚紋理；不加文字","指定光線（黃昏／清晨／霓虹／棚拍）、光源方向、冷暖色調"],
+["upscale4k","4K 放大修復","把我上傳的照片放大修復成 4K 高解析度：提升清晰度與細節、去除模糊噪點與壓縮痕跡，保留人物五官身分、服裝、場景與構圖完全不變","還原真實曝光與白平衡，明暗層次自然，不做過度 HDR、不改變原光線氛圍","背景細節同步清晰化，不增減物件、不換背景，招牌與文字看不清處不捏造","寫實高解析度、膚色與材質紋理真實，拒絕假磨皮與塑膠感、不過度美顏不年輕化","指定修復強度、優先清晰區域（臉部／主體）、輸出直式或橫式"],
+["outfitgrid","穿搭九宮格","把我上傳的人物照片做成穿搭九宮格：3x3 共九格，同一人物九套不同穿搭造型，每格姿勢自然、服裝完整入鏡，九格皆保留同一張臉與髮型","每格棚拍均勻柔光一致，膚色自然、服裝材質與顏色準確","每格純色或柔和漸層背景可略有變化，格線分隔整齊、人物比例一致不裁頭不裁腳","時尚型錄級色彩與質感；除非指定每格標籤不加文字，指定時正確繁體中文","在自訂補充依序寫明九套穿搭、背景色系、方形 1:1"],
+["xray","X 光透視","把我上傳的主體做成 X 光透視圖：外層半透明、內部骨骼或結構清晰顯露（人物骨骼／產品內部零件／行李內容），主體輪廓與比例保留","黑底藍白 X 光影像質感，骨骼與結構明暗層次分明、邊緣銳利，帶醫學影像的冷光氛圍","純黑或深藍背景，主體置中完整入鏡，可加細線標註指向部位","X 光片寫實質感；標註文字一律正確繁體中文，未提供部位名稱不捏造、不生成診斷結論","在自訂補充寫明標註部位、透視對象（人物／產品／行李）、直式 4:5"],
+["3drender","3D 渲染","把我上傳的主體轉成精緻 3D 渲染模型：立體建模質感、材質與光影細膩，保留主體外形、顏色與標誌特徵，一眼認得出原主體","3D 場景柔和全局光、材質反射與接觸陰影真實，邊緣抗鋸齒乾淨","簡約純色或柔和漸層背景配展示台，主體以三分之四角度立體呈現，構圖留白","高品質 3D 渲染色調（可選寫實／黏土／等角風）；除非指定標題不加文字，指定時正確繁體中文","指定渲染風格（寫實／黏土／低多邊形）、背景色、方形 1:1"],
+["actionfigure","公仔模型","把我上傳的人物／主體做成收藏級公仔模型：Q 版或寫實比例公仔站在展示底座上，保留人物五官髮型與招牌服裝（或主體外形特徵），附配件小物","棚拍展示光，公仔材質光澤與塗裝細節清晰，底座帶接觸陰影","收藏展示櫃或純色背景，可加透明盒裝與名牌，公仔完整入鏡不遮臉","精緻玩具攝影質感、色彩鮮明；名牌文字一律正確繁體中文，未提供名稱不捏造、不重繪商標","指定比例風格（Q 版／寫實）、盒裝或裸展示、配件、直式 4:5"],
+["magazinecoverpro","雜誌封面","把我上傳的人物照片做成雜誌封面生圖代碼版：人物為封面主角置中偏下，保留本人五官髮型與服裝，封面版面完整（刊名、封面標題、條碼區）","棚拍均勻亮光、面部明亮眼神有光，膚色自然保留紋理，封面印刷級銳利度","純色或場景封面背景，刊名在上方、封面標題分列兩側不遮臉，版面層級分明","鮮明吸睛的雜誌印刷色彩；刊名與標題一律正確繁體中文，只用我提供的文字，未提供不捏造刊名、期號與價格","在自訂補充寫明刊名、封面標題、直式 3:4 封面比例"],
+["adposter","廣告海報","把我上傳的主體做成廣告海報：主體為視覺焦點，版面含主標題、副標賣點與行動呼籲區，保留人物五官或產品外形標籤","廣告棚拍光、主體明亮立體，背景光影烘托賣點氛圍，材質與倒影真實","品牌色或漸層背景配幾何色塊，主標題在上方或一側留白區、絕不遮主體與臉部","高完成度廣告配色與對比；所有文字一律正確繁體中文，只用我提供的標題賣點，未提供不捏造品牌、價格與功效","在自訂補充寫明主標題、賣點、品牌色、直式 4:5 或 9:16"],
+["droneview","無人機視角","把我上傳的場景／主體改成無人機空拍視角：高空俯瞰或斜俯瞰全景，場景地貌與主體位置關係清楚，保留主體特徵","清晨或黃金時刻空拍光線，地貌紋理與陰影層次豐富，天空與地面曝光平衡","俯瞰構圖帶引導線（步道／海岸／街道），前景地貌、中景主體、背景遠景層次分明","空拍電影色調、細節銳利；招牌與地名文字不捏造，除非指定標題不加文字","指定俯瞰高度感、地點主體、直式 9:16 或橫式 16:9"],
+["fisheye","魚眼鏡頭","把我上傳的照片做成魚眼鏡頭效果：超廣角桶狀變形、畫面邊緣彎曲包覆，中心主體突出，保留人物五官身分與服裝、臉部不扭曲變形","現場光線保留並加強中心亮度，邊緣暗角自然，色彩鮮明有街頭活力","圓形或滿版魚眼構圖，背景場景環繞彎曲，主體置於中心不被邊緣拉扯","鮮明街頭攝影色調、動感趣味；除非指定不加文字","指定滿版或圓形魚眼、場景、直式 4:5"],
+["explodedview","爆炸分解圖","把我上傳的產品／主體做成爆炸分解圖：各零件沿中軸依序分離懸浮排列、間距均勻，主體外形、顏色與標籤保留，零件關係一目了然","棚拍柔光，零件材質、接縫與陰影真實，懸浮感帶淡淡投影","乾淨淺色或深色背景，零件沿垂直或斜向軸線對齊，可加細線標註指向零件","技術插圖級清晰質感；標註文字一律正確繁體中文，未提供零件名稱與規格不捏造、不留佔位文字","在自訂補充依序寫明零件標註、背景深淺、直式 4:5"]
+]},
+{id:"carad", name:"汽車電影廣告／動態特效", icon:"🚗", color:"#b91c1c", items:[
+["clouds-to-zoom","穿雲俯衝揭示","鏡頭自雲層之上俯衝穿雲，拉遠揭示沙漠山景與別墅，最後推近 SUV 特寫收尾","一鏡到底、無跳剪；先高速俯衝穿雲，穿雲後減速拉遠成大全景，再平滑推近車頭三分之四角度特寫，結尾穩定停留","0–2 秒雲海與山巔、鏡頭向下俯衝；2–4 秒穿出雲層，沙漠、山景與別墅全景展開，SUV 位於畫面中心；4–7 秒鏡頭推近 SUV 車頭與車側線條；7–8 秒特寫定格，保留廣告標題留白","電影級廣告調色、真實日光與車漆反射、空氣透視與景深自然；建議 8 秒、16:9 橫式，發 Reels／Shorts 改 9:16 並讓車輛保持置中","可換主體：把 SUV 換成產品、建築全景或人物出場，保留「穿雲俯衝→拉遠揭示場景→推近主體特寫」的節奏即可"],
+["telekinetic-build","隔空組裝成車","雙手在畫面兩側隔空引導，汽車零件漂浮旋轉、依序自動組裝成整車","固定中景微推近，雙手手勢引導零件飛行方向；組裝完成後繞車半圈緩慢環繞，展示整車","0–2 秒空場景中輪圈、車門、引擎蓋等零件漂浮入畫；2–5 秒零件依底盤、車身、車窗、輪圈順序精準吸附組裝，帶細微金屬光澤與氣流；5–7 秒整車完成、車燈亮起；7–8 秒環繞定格英雄角度","高級汽車廣告質感、棚拍級光影、零件材質與接縫真實；建議 8 秒、16:9 橫式，社群直式改 9:16 並縮小手部佔比","可換主體：換成產品組裝（手機、家具、機器人）、建築構件拼合，或人物出場前的服裝配件自動就位"],
+["smoke-reveal","煙火散去揭示","濃煙與火焰環繞車輛，煙火逐漸散去後完整揭示皮卡全貌","低角度緩慢推近，煙霧散去時輕微橫移至車頭三分之四角度，結尾穩定英雄鏡頭、無抖動","0–2 秒畫面被煙霧與火光佔據，只見車輛輪廓與頭燈光暈；2–4 秒火焰退去、煙霧向兩側散開，車頭格柵與車身線條逐步顯露；4–6 秒皮卡完整揭示，地面殘煙與火星飄散；6–8 秒推近定格，氣勢收尾","戲劇化電影調色、火光與車漆反射真實、煙霧體積感細膩不過曝；建議 8 秒、16:9 橫式，Reels／Shorts 改 9:16 並讓車頭置中","可換主體：換成產品登場、建築夜景亮相或人物出場，保留「煙火遮蔽→散去→完整揭示」的懸念節奏"],
+["quality-select","細節特寫巡覽","依序巡覽頭燈、格柵徽標、輪圈等細節特寫，最後回到車頭全景","平滑滑軌式移動與微距推近，每個細節停留片刻再銜接到下一個；結尾拉遠回到車頭全景，一鏡到底無跳剪","0–2 秒頭燈特寫，燈組依序亮起；2–4 秒滑向格柵與徽標，材質紋理清晰；4–6 秒下降至輪圈與煞車卡鉗特寫，緩慢旋轉展示；6–8 秒拉遠回到車頭全景定格","精品廣告微距質感、材質與反射真實、淺景深但細節銳利；建議 8 秒、16:9 橫式，直式 9:16 時依序上下巡覽細節","可換主體：換成產品細節巡覽（手錶、手機、鞋款）、建築材質特寫，或人物造型細節出場"]
+]}
+];
+
+var ALL = [];
+CATS.forEach(function(c){ c.items.forEach(function(it){
+ALL.push({kw:it[0], zh:it[1], style:it[2], light:it[3], bg:it[4], tone:it[5], swap:it[6]||"",
+video:c.id==="carad", social:c.id==="social", gentleman:c.id==="gentleman", modifier:c.id==="modifier", family:c.id==="family", design:c.id==="design", cinemaposter:c.id==="cinemaposter", cameraangle:c.id==="cameraangle", repair:c.id==="repair", energy:c.id==="energy", church:c.id==="church", cinemascene:c.id==="cinemascene", secret:c.id==="secretstyle", cat:c.id, catName:c.name, icon:c.icon, color:c.color});
+});});
+
+var state = { cat:"all", q:"", sel:null};
+var $ = function(id){ return document.getElementById(id);};
+
+function findKw(kw){ for(var i=0;i<ALL.length;i++) if(ALL[i].kw===kw) return ALL[i]; return ALL[0];}
+state.sel = findKw("goldenhour");
+
+function visible(){
+var q = state.q.trim().toLowerCase();
+return ALL.filter(function(x){
+if(state.cat!=="all" && x.cat!==state.cat) return false;
+if(!q) return true;
+return (x.kw+" "+x.zh+" "+x.catName+" "+x.style+" "+x.light+" "+x.bg+" "+x.tone+" "+x.swap).toLowerCase().indexOf(q)>-1;
+});
+}
+
+function renderCats(){
+var html = '<button type="button" class="cat'+(state.cat==="all"?" on":"")+'" data-cat="all">🌐 全部<small>'+ALL.length+' 個</small></button>';
+CATS.forEach(function(c){
+html += '<button type="button" class="cat'+(state.cat===c.id?" on":"")+'" data-cat="'+c.id+'">'
++ c.icon+" "+c.name+"<small>"+c.items.length+" 個</small></button>";
+});
+$("cats").innerHTML = html;
+Array.prototype.forEach.call($("cats").children, function(b){
+b.addEventListener("click", function(){ state.cat=b.getAttribute("data-cat"); render();});
+});
+}
+
+function renderGrid(){
+var list = visible();
+$("count").textContent = "顯示 "+list.length+" / "+ALL.length+" 個";
+if(!list.length){
+$("grid").innerHTML = '<div class="empty">找不到符合的關鍵字 😢<br>換個搜尋詞，或點「全部」看完整 "+ALL.length+" 個。</div>';
+return;
+}
+$("grid").innerHTML = list.map(function(x){
+return '<button type="button" class="kw'+(state.sel.kw===x.kw?" sel":"")+'" data-kw="'+x.kw+'" aria-pressed="'+(state.sel.kw===x.kw)+'">'
++ '<span class="code">/'+x.kw+'</span><span class="zh">'+x.zh+'</span>'
++ '<span class="tag" style="background:'+x.color+'">'+x.icon+" "+x.catName+'</span></button>';
+}).join("");
+Array.prototype.forEach.call($("grid").children, function(b){
+if(!b.getAttribute("data-kw")) return;
+b.addEventListener("click", function(){ select(findKw(b.getAttribute("data-kw")), true);});
+});
+}
+
+function buildPrompt(){
+var x = state.sel, custom = $("custom").value.trim();
+if(x.video){
+var vlines = [
+"請用我上傳的這一張汽車照片，在 AI 影片模型（圖生影片）生成一支電影級汽車廣告影片，套用「/"+x.kw+" "+x.zh+"」動態特效（汽車電影廣告／動態特效）。",
+"\u3010畫面\u3011"+x.style+"。",
+"\u3010時序分段\u3011"+x.bg+"。",
+"\u3010鏡頭運動\u3011"+x.light+"。",
+"\u3010主體一致性\u3011全程同一輛車，車型、顏色、輪圈造型與車身比例保持不變，不變形、不增減車輛、不出現多餘文字或浮水印；車輛與光影反射符合真實物理。",
+"\u3010廣告質感與比例\u3011"+x.tone+"。"
+];
+if(custom) vlines.push("\u3010自訂補充\u3011"+custom+"。");
+vlines.push("\u3010可換主體\u3011"+x.swap+"。");
+vlines.push("\u3010備註\u3011本提示詞依 @johnsavage.ai 示範 Reel 畫面重構，非作者原文（作者原文需留言「CARS」領取），送出前可刪去本行。");
+return vlines.join("\n");
+}
+if(x.gentleman){
+var glines = [
+"請依我上傳的這張個人照片，套用「/"+x.kw+" "+x.zh+"」經典紳士形象指令（🎩 經典紳士），把同一個我放進以下場景，生成寫實高級感人像照片。",
+"\u3010服裝造型\u3011"+x.style+"。",
+"\u3010場景背景\u3011"+x.bg+"。",
+"\u3010光線\u3011"+x.light+"。",
+"\u3010色調與質感\u3011"+x.tone+"。"
+];
+if(custom) glines.push("\u3010自訂補充\u3011"+custom+"。");
+if(x.swap) glines.push("\u3010可換地標\u3011"+x.swap+"。");
+glines.push("\u3010重要約束\u3011鎖定五官身分，完整保留我的臉部特徵、臉型、神韻與年齡感，五種形象都是同一張臉，不得換臉或變成另一個人；髮型可整理俐落但不得改變臉型；保留寫實皮膚紋理與毛孔細節，拒絕 AI 假磨皮、塑膠感與過度美顏；身材比例自然、服裝合身不變形，手部與手指正確；畫面不加任何文字或浮水印，輸出高解析度寫實照片。");
+glines.push("\u3010備註\u3011本提示詞依 AI PromptX7（@aipromptx7）Reel 示範重構，非作者原文（完整提示詞在作者 Telegram，貼文無全文）；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。");
+return glines.join("\n");
+}
+if(x.modifier){
+var mlines = [
+"請依我上傳的這張照片，套用「/"+x.kw+" "+x.zh+"」構圖修飾指令（🧩 構圖修飾）。本修飾指令可單獨使用，也可疊加在其他風格指令之後使用：例如先選 /goldenhour、/gentleman 等風格指令，再加上本修飾指令（也可同時疊加多個修飾指令，如 /emptyspace /identitylock），風格與場景不變，只調整以下修飾項目。",
+"\u3010修飾效果\u3011"+x.style+"。",
+"\u3010取景與版面\u3011"+x.light+"。",
+"\u3010背景與空間\u3011"+x.bg+"。",
+"\u3010光線與質感\u3011"+x.tone+"。"
+];
+if(custom) mlines.push("\u3010自訂補充\u3011"+custom+"。");
+if(x.swap) mlines.push("\u3010使用方式\u3011"+x.swap+"。");
+mlines.push("\u3010疊加用法\u3011若我同時提供了其他風格指令或上一張生成圖，請保留該風格、場景與服裝，只套用本修飾指令的調整，不要重置成原照片風格。");
+mlines.push("\u3010重要約束\u3011若畫面有人物，鎖定五官身分，完整保留人物臉部特徵、臉型、神韻與年齡感，不得換臉或變成另一個人；保留寫實皮膚紋理與毛孔細節，拒絕 AI 假磨皮、塑膠感與過度美顏；主體不被遮蔽、不被裁切，邊緣銜接自然，輸出高解析度寫實照片；除非我另外指定，畫面不要加任何文字或浮水印。");
+mlines.push("\u3010備註\u3011本提示詞依 Tarun（@digitalmarketingtrending）2026-12-11 輪播公開的修飾指令名稱與用途重構，非作者原文（完整清單需留言「CODES」領取）；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。");
+return mlines.join("\n");
+}
+if(x.family){
+var tiny = ["tinybakers","tinyworkers"].indexOf(x.kw)>-1;
+var flines = [
+tiny? "請依我上傳的照片，套用「/"+x.kw+" "+x.zh+"」微縮小人指令（🏠 家庭趣味），保留原主體，加入一群微縮小人在主體上分工施工，生成寫實高品質微縮攝影圖片。": "請依我上傳的照片，套用「/"+x.kw+" "+x.zh+"」家庭趣味指令（🏠 家庭趣味），生成寫實高品質圖片。",
+"\u3010場景造型\u3011"+x.style+"。",
+"\u3010版面與光線\u3011"+x.light+"。",
+"\u3010主體保留\u3011"+x.bg+"。",
+"\u3010文字與質感\u3011"+x.tone+"。"
+];
+if(custom) flines.push("\u3010自訂補充\u3011"+custom+"。");
+flines.push(tiny? "\u3010重要約束\u3011原主體保留：完整保留原主體的外形、顏色、材質、標誌、位置與原照片構圖和背景，不換主體、不增減主體部件；微縮人物比例彼此一致、與主體的相對大小合理，梯子、鷹架與工具比例相符；陰影方向、接觸陰影、受光色溫與原照片光線完全一致，小人與道具的投影自然落在主體與桌面上；動作分工清楚、姿勢自然、手部與手指正確，小人不重疊、不遮擋主體重點；寫實微縮攝影質感，拒絕塑膠感與卡通化；所有文字使用正確繁體中文、無錯字無亂碼，嚴禁出現佔位文字，未提供的品牌、店名與規格不要捏造；畫面不加浮水印，輸出高解析度。": "\u3010重要約束\u3011鎖定身分：每位家人（或寵物）的臉部特徵、臉型、神韻、年齡感、髮型髮色（寵物毛色與花紋）完整保留，一看就知道是同一家人／同一隻寵物，不得換臉、不得增減人物或寵物；光線方向與色調全體統一，像同一次拍攝；保留寫實皮膚紋理（寵物保留毛髮細節），拒絕 AI 假磨皮、塑膠感與過度美顏；手部與手指正確，身材比例自然；所有文字使用正確繁體中文、無錯字無亂碼，嚴禁出現佔位文字；畫面不加浮水印，輸出高解析度。");
+flines.push("\u3010生成後可再動畫化\u3011"+x.swap+"。");
+flines.push(tiny? "\u3010備註\u3011本提示詞依 AI Mayuri（@mayuri.tech）2026-11-12 Reel「tiny baker\'s masterpiece」示範重構泛化，非作者原文（/tinyworkers 為依微縮烘焙師示範泛化延伸到任何主體）；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。": "\u3010備註\u3011本提示詞依 Kelly Stratton（@kellystratton.ai）2026-11-25 Reel「5 Secret ChatGPT image codes」示範重構，非作者原文（200+ 指令需留言「PHOTO」領取，貼文無全文）；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。");
+return flines.join("\n");
+}
+if(x.design){
+var dlines = [
+"請依我上傳的照片，套用「/"+x.kw+" "+x.zh+"」設計藝術指令（🎨 設計藝術），生成高品質圖片。",
+"\u3010設計風格與主體\u3011"+x.style+"。",
+"\u3010材質筆觸與細節\u3011"+x.light+"。",
+"\u3010背景與版面\u3011"+x.bg+"。",
+"\u3010色彩與質感\u3011"+x.tone+"。"
+];
+if(custom) dlines.push("\u3010自訂補充\u3011"+custom+"。");
+if(x.swap) dlines.push("\u3010可調整\u3011"+x.swap+"。");
+dlines.push("\u3010重要約束\u3011保留主體身分／產品外形：若畫面有人物，鎖定五官身分，完整保留臉部特徵、臉型、神韻、年齡感與髮型髮色，不得換臉或變成另一個人（漫畫諷刺的適度誇張除外，但仍須一眼認得出本人）；若為產品、Logo、建築或空間，完整保留外形、比例、顏色與標誌，不得變形或增減主體。材質與筆觸細節依上述設定精確呈現，手部與手指正確；所有文字使用正確繁體中文、筆畫完整、無錯字無亂碼，文字絕不遮擋臉部與主體；我未提供的品牌名、價格、日期與聯絡方式不要捏造，直接省略該欄位，嚴禁出現佔位文字；畫面不加浮水印，輸出高解析度。");
+var drink3 = ["lifestylecafeaesthetic","explosion","ingredientsexposed"].indexOf(x.kw)>-1;
+var color4 = ["miniwonder","mustardmode","citrusframe","soulscape"].indexOf(x.kw)>-1;
+var poster1 = x.kw==="posterupgrade";
+var invite1 = x.kw==="digitalinvite";
+var art6 = ["sketchsyn","graffitibear","muralselfportrait","paintbloom","operaqueen","crimsonhanfu"].indexOf(x.kw)>-1;
+var brand4 = ["minimalposter","gravitydrop","paperworld","carouselart"].indexOf(x.kw)>-1;
+var viral15 = ["exploded","isometric","packshot","timelapse","sizecompare","materialsswap","popup","claymodel","neonsign","mapview","toyversion","crackedopen","assemblyguide","weatherchange","agingeffect"].indexOf(x.kw)>-1;
+if(brand4) dlines.push("\u3010品牌產品約束\u3011產品外觀與原有品牌文字必須正確保留：外形、比例、顏色、材質、包裝結構、標籤版面與商標位置與我上傳的產品照片一致，品牌文字清晰可讀、不被遮擋或裁切；不重繪、不仿造、不新增任何商標，也不把產品換成其他品牌或款式；版面層級分明、光影與陰影符合真實物理，文字絕不壓住產品與標籤。");
+if(viral15) dlines.push("\u3010爆款設計約束\u3011產品／主體外觀必須保留：外形、比例、顏色、材質與標誌性元素與我上傳的照片一致，不變形、不增減主體；所有標註、標籤與說明文字一律正確繁體中文、筆畫完整、無錯字無亂碼，標註以引線或版面位置對應正確部位、絕不遮擋主體重點；我未提供的規格、尺寸、重量、零件名稱、型號、日期與數據不要捏造，直接省略該欄位，嚴禁出現佔位文字或假數據。");
+if(drink3) dlines.push("\u3010飲品廣告約束\u3011產品／飲品外觀與標籤必須正確保留：容器／包裝外形、比例、顏色、液面與標籤版面與我上傳的照片一致，品牌文字清晰可讀、不被道具、飛散食材或懸浮分層遮擋或裁切；不重繪、不仿造、不新增任何商標，也不把產品換成其他品牌或口味；廣告光影、倒影與接觸陰影符合真實物理，飛散軌跡與動態模糊、懸浮間距與投影符合重力與物理感；我未提供的原料、功效、價格不要捏造，直接省略，嚴禁佔位文字。");
+if(art6) dlines.push("\u3010藝術人像約束\u3011保留人物身分五官：完整保留臉部特徵、臉型、神韻、年齡感與髮型髮色（/operaqueen、/crimsonhanfu 只換戲曲／漢服服裝與頭飾，臉仍是本人；/sketchsyn 素描側與真人側必須是同一張臉、同一姿勢；/muralselfportrait 壁畫肖像必須是同一張臉），不得換臉或變成另一個人；服裝、場景與光影融合自然，人物受光方向、陰影與環境一致，邊緣無貼圖感；塗鴉、壁畫、顏料潑灑等藝術元素不遮擋臉部與五官。");
+if(invite1) dlines.push("\u3010數位邀請函約束\u3011邀請資訊欄位必須正確：姓名、日期、時間、地點、倒數與行程只用我提供的內容逐字呈現，一律正確繁體中文、筆畫完整、無錯字無亂碼，未提供的欄位直接省略、不捏造、不留佔位文字；若有上傳人物照片，保留人物身分五官與服裝，臉部不被信封、花卉與文字遮擋；彩繪信封、緞帶、花與海場景光影融合自然，版面層級分明（主標題＞姓名＞日期地點＞倒數行程），手機直式閱讀安全邊距充足。");
+if(poster1) dlines.push("\u3010海報升級約束\u3011原海報主體與標題文字必須正確保留：主體外形、顏色與標誌性元素不變，標題與所有文字逐字保留、一律正確繁體中文、筆畫完整、無錯字無亂碼，手寫字感只改字體風格不改內容；五步驟依序執行（主體放大、背後色塊、標題手寫字＋陰影、顆粒＋陰影、全圖紙紋覆蓋），版面層級分明（主體＞主標題＞副標＞資訊列），文字絕不遮擋主體重點；我未提供的品牌、日期、價格與聯絡方式不要捏造，直接省略，嚴禁佔位文字。");
+if(color4) dlines.push("\u3010色彩人像約束\u3011保留人物身分五官：完整保留臉部特徵、臉型、神韻、年齡感與髮型髮色（/mustardmode、/citrusframe 只換芥末黃／撞色服裝造型，臉仍是本人；/miniwonder 微縮比例下臉部仍須清晰可辨；/soulscape 水彩臉龐仍須一眼認得出本人），不得換臉或變成另一個人；色彩與服裝場景融合自然，人物受光方向、陰影與明黃／芥末黃／柑橘色背景一致，膚色自然不被背景染色，邊緣無貼圖感；巨型咖啡杯、水彩暈染與城市天際線等元素不遮擋臉部與五官。");
+if(invite1) dlines.push("\u3010備註\u3011本提示詞依 The Digital Yes（@thedigitalyes）2026-11-15 Reel 義大利海岸數位婚禮邀請函示範重構，非作者原文；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。");
+else if(poster1) dlines.push("\u3010備註\u3011本提示詞依 Alena（@createwithalena）2026-12-02 Reel 花卉海報升級教學步驟重構，非作者原文；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。");
+else if(color4) dlines.push("\u3010備註\u3011本提示詞依 PhD in AI（@phd_inai）2026-11-09 Reel 示範重構，非作者原文；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。");
+else if(drink3) dlines.push("\u3010備註\u3011本提示詞依 Anastasiya Lex（@anastasiya.lex）2026-09-20 Reel 示範重構，非作者原文（完整清單需留言「commands」領取，貼文無全文）；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。");
+else if(art6) dlines.push("\u3010備註\u3011本提示詞依 PhD in AI（@phd_inai）2026-09-27 Reel 示範重構，非作者原文；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。");
+else dlines.push(brand4? "\u3010備註\u3011本提示詞依 Serena（@serenainux）2026-09-23 Reel「Quick codes to generate images with chatgpt」示範重構，非作者原文（完整清單需留言領取，貼文無全文）；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。": (viral15? "\u3010備註\u3011本提示詞依 Learn Computer（@learncomputer1.in）2026-10-31 Reel「20 VIRAL CHATGPT IMAGE PROMPTS」說明欄公開清單重構，非作者原文；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。": "\u3010備註\u3011本提示詞依 Ammar Almasouei（@ammaralmasouei）2026-10-31 Reel「500 個 ChatGPT 修圖指令」第 6 集（編號 137–164）公開名稱展開重構，非作者原文；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。"));
+return dlines.join("\n");
+}
+if(x.cinemaposter){
+var clines = [
+"請依我上傳的照片，套用「/"+x.kw+" "+x.zh+"」電影海報指令（🎬 電影海報），生成電影海報級圖片。",
+"\u3010海報風格與主體\u3011"+x.style+"。",
+"\u3010版面與光影\u3011"+x.light+"。",
+"\u3010背景與融合\u3011"+x.bg+"。",
+"\u3010色彩與文字\u3011"+x.tone+"。"
+];
+if(custom) clines.push("\u3010自訂補充\u3011"+custom+"。");
+if(x.swap) clines.push("\u3010可調整\u3011"+x.swap+"。");
+clines.push("\u3010重要約束\u3011保留人物身分五官：完整保留臉部特徵、臉型、神韻、年齡感與髮型髮色，一看就知道是同一個人，不得換臉或變成另一個人；保留寫實皮膚紋理與毛孔細節，拒絕 AI 假磨皮、塑膠感與過度美顏；海報版面層級分明、光影符合真實物理，手部與手指正確；所有文字使用正確繁體中文、筆畫完整、無錯字無亂碼，文字絕不遮擋臉部與主體；我未提供的品牌名、片名、演員名與日期不要捏造，直接省略該欄位，嚴禁出現佔位文字；畫面不加浮水印，輸出高解析度。");
+clines.push("\u3010備註\u3011本提示詞依 Pratik Deore（@trickan.ai）2026-11-23 Reel「4 ChatGPT Prompts That Create CINEMATIC Photos」公開名稱展開重構，非作者原文（100+ 提示詞 PDF 需留言「PDF」領取，貼文無全文）；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。");
+return clines.join("\n");
+}
+if(x.cameraangle){
+var alines = [
+"請依我上傳的照片，套用「/"+x.kw+" "+x.zh+"」鏡頭角度指令（📸 鏡頭角度），把同一主體改用以下拍攝角度與構圖重新呈現，生成寫實高品質照片。本鏡頭角度指令可單獨使用，也可與風格指令疊加使用：例如先選 /goldenhour、/travelcinematic 等風格指令，再加上本角度指令（也可同時疊加多個角度或修飾指令，如 /backview /silhouette /identitylock），風格、場景與服裝不變，只改變拍攝角度與構圖。",
+"\u3010拍攝角度與構圖\u3011"+x.style+"。",
+"\u3010鏡頭位置與取景\u3011"+x.light+"。",
+"\u3010背景與場景關係\u3011"+x.bg+"。",
+"\u3010光線與質感\u3011"+x.tone+"。"
+];
+if(custom) alines.push("\u3010自訂補充\u3011"+custom+"。");
+if(x.swap) alines.push("\u3010可調整與疊加建議\u3011"+x.swap+"。");
+alines.push("\u3010疊加用法\u3011若我同時提供了其他風格指令或上一張生成圖，請保留該風格、場景、服裝與色調，只套用本鏡頭角度的拍攝位置與構圖改變，不要重置成原照片角度。");
+alines.push("\u3010重要約束\u3011保留主體身分：若畫面有人物，鎖定五官身分，完整保留臉部特徵、臉型、神韻、年齡感、髮型髮色與服裝（背影／剪影角度臉部不可見時，髮型、服裝與身形仍須是同一人），不得換臉或變成另一個人；若為產品、建築或物件，完整保留外形、比例、顏色與標誌。角度改變但主體外形與比例不變形、不拉伸，取景不裁頭、不遮擋主體重點；保留寫實皮膚紋理與毛孔細節，拒絕 AI 假磨皮、塑膠感與過度美顏；手部與手指正確，透視與光影符合真實物理；除非我另外指定，畫面不要加任何文字或浮水印，輸出高解析度寫實照片。");
+alines.push("\u3010備註\u3011本提示詞依 W3Buddy（@w3buddy）2026-10-28 Reel「16 CAMERA ANGLE COMMANDS」公開名稱展開重構，非作者原文；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。");
+return alines.join("\n");
+}
+if(x.repair){
+var rlines = [
+"請依我上傳的照片，套用「/"+x.kw+" "+x.zh+"」實用修復指令（🛠️ 實用修復），只修復以下指定範圍，生成寫實高品質照片。",
+"\u3010修復任務\u3011"+x.style+"。",
+"\u3010修復範圍\u3011"+x.light+"。",
+"\u3010保留不更動\u3011"+x.bg+"。",
+"\u3010光線與質感\u3011"+x.tone+"。"
+];
+if(custom) rlines.push("\u3010自訂補充\u3011"+custom+"。");
+if(x.swap) rlines.push("\u3010可調整\u3011"+x.swap+"。");
+rlines.push("\u3010重要約束\u3011保留主體身分五官：完整保留人物臉部特徵、臉型、神韻、年齡感與髮型髮色，一看就知道是同一個人，不得換臉或變成另一個人；修復範圍以外一律不更動，不增減人物與物件、不換場景、不改構圖比例；補景、提亮與融合的光線方向、透視與色溫必須與原場景一致，邊緣銜接自然無痕；保留寫實皮膚紋理與毛孔細節，拒絕 AI 假磨皮、塑膠感與過度美顏；手部與手指正確；除非我另外指定，畫面不要加任何文字或浮水印，輸出高解析度寫實照片。");
+var rescue5 = ["deblur","colorize","openeyes","fixhair","restorephoto"].indexOf(x.kw)>-1;
+if(rescue5) rlines.push("\u3010照片急救約束\u3011只修復上述指定的照片問題（清晰度／上色／眼部／頭髮飛絲／破損褪色刮痕），其餘一律不更動；保留人物身分五官與年齡感，不過度美顏、不年輕化、不瘦臉、不放大眼睛；看不清或已損毀的細節、文字與顏色不要捏造，無法確定的部分自然柔和呈現或依我在自訂補充提供的已知資訊處理；老照片維持原色調與年代感，除非我指定上色，否則不上色、不現代化。");
+rlines.push(rescue5? "\u3010備註\u3011本提示詞依 chiara 琪亞（@lynexaai）2026-10-11 Reel「拍壞的照片一句指令救回來」公開清單重構，非作者原文（20 個指令需留言領取，貼文無全文）；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。": "\u3010備註\u3011本提示詞依 David Ho（@david_knowsai）2026-12-09 Reel「5 secret codes for ChatGPT」示範重構，非作者原文（200+ 指令需留言「Prompts」領取，貼文無全文）；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。");
+return rlines.join("\n");
+}
+if(x.energy){
+var elines = [
+"請依我上傳的照片，套用「/"+x.kw+" "+x.zh+"」能量特效指令（⚡ 能量特效），生成電影感寫實圖片。",
+"\u3010特效效果\u3011"+x.style+"。",
+"\u3010人物與構圖\u3011"+x.light+"。",
+"\u3010背景與融合\u3011"+x.bg+"。",
+"\u3010光線與質感\u3011"+x.tone+"。"
+];
+if(custom) elines.push("\u3010自訂補充\u3011"+custom+"。");
+if(x.swap) elines.push("\u3010可調整\u3011"+x.swap+"。");
+elines.push("\u3010重要約束\u3011保留人物身分五官：完整保留臉部特徵、臉型、神韻、年齡感、髮型髮色與服裝（/clones 的 5 人必須是同一張臉、同一套服裝），一看就知道是同一個人，不得換臉或變成另一個人；特效與光線必須融合：煙霧、火焰、能量光與 HUD 發光線條要與環境光方向一致，在人物皮膚、服裝與地面留下正確的受光、反光與陰影，邊緣銜接自然，不出現貼圖感或生硬拼貼；特效絕不遮擋臉部與五官；保留寫實皮膚紋理與毛孔細節，拒絕 AI 假磨皮、塑膠感與過度美顏；手部與手指正確，身體比例自然。若畫面出現任何文字（尤其 /scan 的 HUD 標籤），一律正確繁體中文、筆畫完整、無錯字無亂碼；數據欄位只用示意波形、進度條與「--」佔位，不捏造心率、血氧、體溫、年齡、姓名、身分證號等任何真實生物或個人數據；畫面不加浮水印，輸出高解析度。");
+elines.push("\u3010備註\u3011本提示詞依 Rohit Shakya（@rrshakya.ai）2026-10-12 Reel「Stop Editing Images the Hard Way」示範重構，非作者原文（貼文無完整提示詞全文）；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。");
+return elines.join("\n");
+}
+if(x.church){
+var hlines = [
+"請依我上傳的兩張圖片——第一張是人物照片、第二張是教會 logo——套用「/"+x.kw+" "+x.zh+"」教會節慶主視覺指令（⛪ 教會節慶），生成教會節慶禮拜主視覺海報，適用跨年禮拜、聖誕禮拜與新年禮拜（節慶依自訂補充，未指定預設跨年禮拜）。若我只上傳人物照片、未附教會 logo，請先提醒我補上 logo，不要自行設計或捏造教會 logo。",
+"\u3010主視覺風格\u3011"+x.style+"。",
+"\u3010版面與人物\u3011"+x.light+"。",
+"\u3010背景氛圍\u3011"+x.bg+"。",
+"\u3010文字與質感\u3011"+x.tone+"。"
+];
+if(custom) hlines.push("\u3010自訂補充\u3011"+custom+"。");
+if(x.swap) hlines.push("\u3010可調整\u3011"+x.swap+"。");
+hlines.push("\u3010重要約束\u3011保留人物身分五官：完整保留臉部特徵、臉型、神韻、年齡感與髮型髮色，一看就知道是同一個人，不得換臉或變成另一個人；服裝可依主視覺整理得體，但不換人（除非自訂補充指定換裝）。教會 logo 不重繪：完整保留我上傳 logo 的圖形、顏色、比例與文字，原樣置入版面角落，不重繪、不變形、不改色、不增減筆畫，不捏造其他教會名稱或標誌，logo 清晰完整、不被文字或人物遮擋。繁體中文標題文字正確：活動名、日期時間、經文欄位依自訂補充填寫，筆畫完整、無錯字無亂碼，文字絕不遮擋臉部與 logo；我未提供的活動名、日期、時間、地點、經文與講員名不要捏造，直接省略該欄位，嚴禁出現佔位文字。版面層級分明（主標題＞日期時間＞經文），節慶氛圍與光影融合自然，人物受光方向與背景一致、邊緣銜接無貼圖感；保留寫實皮膚紋理與毛孔細節，拒絕 AI 假磨皮、塑膠感與過度美顏；手部與手指正確；畫面不加浮水印，輸出高解析度、可列印海報質感。");
+hlines.push("\u3010備註\u3011本提示詞依 Fabrício Vasconcelos（@vasconcelostech.br）2026-12-13 Reel 跨年禮拜主視覺示範、依公開名稱重構，非作者原文（完整提示詞需留言「VIRADA」領取，貼文無全文）；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。");
+return hlines.join("\n");
+}
+if(x.cinemascene){
+var vslines = [
+"請依我上傳的照片（若未上傳照片，依自訂補充指定的地點與主體直接生成），套用「/"+x.kw+" "+x.zh+"」電影風景指令（🎞️ 電影風景），生成電影感風景圖片。",
+"\u3010場景與主體\u3011"+x.style+"。",
+"\u3010光線與時段\u3011"+x.light+"。",
+"\u3010鏡頭與構圖\u3011"+x.bg+"。",
+"\u3010氛圍與色調\u3011"+x.tone+"。"
+];
+if(custom) vslines.push("\u3010自訂補充\u3011"+custom+"。");
+if(x.swap) vslines.push("\u3010可換地點主體與早安圖留白\u3011"+x.swap+"。");
+vslines.push("\u3010重要約束\u3011場景與主體符合真實物理與地理邏輯，光線方向、陰影、反射與透視一致；若畫面有人物，保留人物身分五官、髮型與服裝，不得換臉；建築、招牌與地標文字不捏造，未提供的地名、品牌與日期直接省略；除非自訂補充指定標題，畫面不加文字（指定時一律正確繁體中文、筆畫完整、無錯字，文字排在天空或留白區、不遮主體）；畫面不加浮水印，輸出高解析度。");
+vslines.push("\u3010備註\u3011本提示詞依 Infinity Digitals（@infinity_digitals_official）2026-12-08 貼文「50 Powerful ChatGPT Prompts for Cinematic Visuals」主題重構精選，非海報逐字清單（海報僅前 5 名稱可辨識），非作者原文；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。");
+return vslines.join("\n");
+}
+if(x.secret){
+var klines = [
+"請依我上傳的照片，套用「/"+x.kw+" "+x.zh+"」秘碼風格指令（🔑 秘碼風格），生成高品質圖片。",
+"\u3010風格與主體\u3011"+x.style+"。",
+"\u3010光線\u3011"+x.light+"。",
+"\u3010構圖與背景\u3011"+x.bg+"。",
+"\u3010色調與質感\u3011"+x.tone+"。"
+];
+if(custom) klines.push("\u3010自訂補充\u3011"+custom+"。");
+if(x.swap) klines.push("\u3010可調整\u3011"+x.swap+"。");
+klines.push("\u3010重要約束\u3011保留主體身分：若畫面有人物，鎖定五官身分，完整保留臉部特徵、臉型、神韻、年齡感與髮型髮色，不得換臉或變成另一個人；若為產品、食物或物件，完整保留外形、比例、顏色、材質與標籤，不得變形或增減主體。保留寫實皮膚與材質紋理，拒絕 AI 假磨皮與塑膠感（水彩／漫畫／貼紙／3D 渲染／公仔模型／X 光透視依風格呈現，但仍須認得出主體；/upscale4k 只放大修復、不換臉不增減主體，/relight 只換光線不換場景，/cleanroom 保留原家具只收雜物）；手部與手指正確，風格、光影與構圖符合上述設定；所有文字使用正確繁體中文、筆畫完整、無錯字無亂碼，文字絕不遮擋臉部與主體；我未提供的品牌、價格、數據與聯絡方式不要捏造，直接省略，嚴禁佔位文字；畫面不加浮水印，輸出高解析度。");
+var code16 = ["proshot","splashshot","macrodetail","lifestyle","cleanroom","relight","upscale4k","outfitgrid","xray","3drender","actionfigure","magazinecoverpro","adposter","droneview","fisheye","explodedview"].indexOf(x.kw)>-1;
+klines.push(code16? "\u3010備註\u3011本提示詞依 CreatorHub Owl（@creatorhub.owl）2026-11-30 貼文「ChatGPT Image Codes」公開清單重構，非作者原文（清單共 22 個，其中 /headshot、/packshot、/declutter、/blueprint、/doubleexposure、/exploded、/magazinecover 本頁原已收錄、不重複，雜誌封面新版改名 /magazinecoverpro）；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。": "\u3010備註\u3011本提示詞依 Excel Guru India（@excel_guru_india）2026-11-30 貼文「ChatGPT Secret Commands」公開清單重構，非作者原文（清單共 24 個，其中 /goldenhour、/flatlay、/sketch、/anime 本頁原已收錄、不重複）；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。");
+return klines.join("\n");
+}
+if(x.social){
+var slines = [
+"請依我上傳的這張照片，套用「/"+x.kw+" "+x.zh+"」社群內容指令（社群內容）。",
+"\u3010任務\u3011"+x.style+"。",
+"\u3010內容結構\u3011"+x.light+"。",
+"\u3010主體與依據\u3011"+x.bg+"。",
+"\u3010文字與風格\u3011"+x.tone+"。"
+];
+if(custom) slines.push("\u3010自訂補充\u3011"+custom+"。");
+var fun4 = ["insta3d","slidetoanswer","scrapbookcollage","sza"].indexOf(x.kw)>-1;
+if(x.swap) slines.push("\u3010可調整\u3011"+x.swap+"。");
+slines.push("\u3010重要約束\u3011若畫面有人物，鎖定五官身分，完整保留人物臉部特徵、髮型與神韻，不得換臉或變成另一個人；文字與版面絕不遮擋臉部與照片主體；所有文字使用正確繁體中文、無錯字無亂碼；我未提供的品牌、價格、日期與聯絡方式不要捏造，用【請填入】佔位。");
+if(fun4) slines.push("\u3010社群趣味約束\u3011保留人物身分五官與服裝：完整保留臉部特徵、臉型、神韻、年齡感、髮型髮色與原服裝（/sza 背影／側面時髮型與身形仍須是本人），不得換臉或變成另一個人；介面與手寫文字一律正確繁體中文、筆畫完整、無錯字無亂碼，文字與介面元素絕不遮擋臉部；帳號名稱、粉絲數、貼文數、電話號碼、日期等數據只用我提供的內容，未提供時直接省略、不捏造、不留佔位文字；/sza 僅借鑑跳水板面對海洋的構圖概念，不複製原專輯封面圖像、字體與商標。");
+slines.push(fun4? "\u3010備註\u3011本提示詞依 Chloe（@chloeceyi_）2026-10-26 Reel 示範重構，非作者原文；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。": "\u3010備註\u3011本提示詞依 Lena Brooks（@lenabrooks.ai）Reel 示範重構，非作者原文（完整 50+ 指令需留言「CODE」領取）；/"+x.kw+" 是提示詞縮寫，不是平台原生斜線指令，貼上這段完整提示詞才有效，送出前可刪去本行。");
+return slines.join("\n");
+}
+var lines = [
+"請幫我修這張照片，套用「/"+x.kw+" "+x.zh+"」風格（"+x.catName+"）。",
+"\u3010風格\u3011"+x.style+"。",
+"\u3010光線\u3011"+x.light+"。",
+"\u3010背景\u3011"+x.bg+"。",
+"\u3010色調\u3011"+x.tone+"。"
+];
+if(custom) lines.push("\u3010自訂補充\u3011"+custom+"。");
+lines.push("\u3010重要約束\u3011若畫面有人物，鎖定五官身分，完整保留人物臉部特徵、臉型、神韻與年齡感，不得換臉或變成另一個人；保留寫實皮膚紋理與毛孔細節，拒絕 AI 假磨皮、塑膠感與過度美顏；主體不被遮蔽，邊緣銜接自然，輸出高解析度寫實照片。");
+return lines.join("\n");
+}
+
+function renderPrompt(){
+var x = state.sel;
+$("selbar").innerHTML = '目前選擇：<span class="code">/'+x.kw+'</span><span class="zh">'+x.zh+'</span>'
++ '<span class="tag" style="background:'+x.color+'">'+x.icon+" "+x.catName+'</span>'
++ (x.video? '<span class="tag" style="background:#111827">🎬 AI 影片提示詞・依示範畫面重構，非作者原文</span>':"")
++ (x.social? '<span class="tag" style="background:#111827">📱 社群內容提示詞・依示範重構，非作者原文・斜線字非平台原生指令</span>':"")
++ (x.gentleman? '<span class="tag" style="background:#111827">🎩 經典紳士提示詞・依示範重構，非作者原文・斜線字非平台原生指令</span>':"")
++ (x.modifier? '<span class="tag" style="background:#111827">🧩 構圖修飾提示詞・可疊加在風格指令之後・依公開名稱重構，非作者原文</span>':"")
++ (x.family? '<span class="tag" style="background:#111827">🏠 家庭趣味提示詞・依示範重構，非作者原文・斜線字非平台原生指令・生成後可再動畫化</span>':"")
++ (x.design? '<span class="tag" style="background:#111827">🎨 設計藝術提示詞・依公開名稱／示範重構，非作者原文・斜線字非平台原生指令</span>':"")
++ (x.cinemaposter? '<span class="tag" style="background:#111827">🎬 電影海報提示詞・依公開名稱重構，非作者原文・斜線字非平台原生指令</span>':"")
++ (x.cameraangle? '<span class="tag" style="background:#111827">📸 鏡頭角度提示詞・可與風格指令疊加・保留主體身分・依公開名稱重構，非作者原文</span>':"")
++ (x.repair? '<span class="tag" style="background:#111827">🛠️ 實用修復提示詞・保留主體身分五官・修復範圍明確・依示範重構，非作者原文</span>':"")
++ (x.energy? '<span class="tag" style="background:#111827">⚡ 能量特效提示詞・保留人物身分五官・特效與光線融合・依示範重構，非作者原文</span>':"")
++ (x.church? '<span class="tag" style="background:#111827">⛪ 教會節慶提示詞・人物照片＋教會 logo・logo 不重繪・依公開名稱重構，非作者原文</span>':"")
++ (x.cinemascene? '<span class="tag" style="background:#111827">🎞️ 電影風景提示詞・依主題重構精選，非海報逐字清單・斜線字非平台原生指令</span>':"")
++ (x.secret? '<span class="tag" style="background:#111827">🔑 秘碼風格提示詞・依公開清單重構，非作者原文・斜線字非平台原生指令</span>':"");
+$("prompt").rows = x.video? 13: ((x.social||x.gentleman||x.modifier||x.family||x.design||x.cinemaposter||x.cameraangle||x.repair||x.energy||x.church||x.cinemascene||x.secret)? 13: 9);
+$("btn-copy").textContent = x.video? "📋 複製影片指令（貼到 AI 影片模型）": (x.social? "📋 複製社群內容指令（附照片貼到 Gemini／ChatGPT）": (x.gentleman? "📋 複製紳士形象指令（附個人照片貼到 Gemini／ChatGPT）": (x.modifier? "📋 複製修飾指令（可疊加在風格指令之後）": (x.family? "📋 複製家庭趣味指令（附家庭／寵物照片貼到 Gemini／ChatGPT）": (x.design? "📋 複製設計藝術指令（附照片貼到 Gemini／ChatGPT）": (x.cinemaposter? "📋 複製電影海報指令（附照片貼到 Gemini／ChatGPT）": (x.cameraangle? "📋 複製鏡頭角度指令（附照片貼到 Gemini／ChatGPT，可與風格指令疊加）": (x.repair? "📋 複製實用修復指令（附照片貼到 Gemini／ChatGPT）": (x.energy? "📋 複製能量特效指令（附照片貼到 Gemini／ChatGPT）": (x.church? "📋 複製教會節慶指令（附人物照片＋教會 logo 貼到 Gemini／ChatGPT）": (x.cinemascene? "📋 複製電影風景指令（附場景照片或指定地點貼到 Gemini／ChatGPT）": (x.secret? "📋 複製秘碼風格指令（附照片貼到 Gemini／ChatGPT）": "📋 複製修圖指令"))))))))))));
+$("prompt").value = buildPrompt();
+}
+
+function render(){ renderCats(); renderGrid(); renderPrompt();}
+
+function select(x, scroll){
+state.sel = x;
+renderGrid(); renderPrompt();
+if(scroll){
+var y = $("selbar").getBoundingClientRect().top + window.pageYOffset - 14;
+window.scrollTo({top:y, behavior:"smooth"});
+}
+}
+
+var toastTimer = null;
+function toast(msg){
+var t = $("toast"); t.textContent = msg; t.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ t.classList.remove("show");}, 2600);
+}
+
+function copyPrompt(){
+var text = buildPrompt();
+function done(){ toast("✅ 已複製「/"+state.sel.kw+" "+state.sel.zh+"」指令，"+(state.sel.video? "貼到 AI 影片模型、附上汽車照片送出吧！": (state.sel.social? "附上照片貼到 Gemini／ChatGPT 送出吧！": (state.sel.gentleman? "附上個人照片貼到 Gemini／ChatGPT 送出吧！": (state.sel.modifier? "附上照片貼到 Gemini／ChatGPT，可疊加在風格指令之後送出吧！": (state.sel.family? "附上家庭／寵物照片貼到 Gemini／ChatGPT 送出吧，生成後還可再要求動畫化！": (state.sel.design? "附上照片貼到 Gemini／ChatGPT 送出吧！": (state.sel.cinemaposter? "附上照片貼到 Gemini／ChatGPT 送出吧！": (state.sel.cameraangle? "附上照片貼到 Gemini／ChatGPT，可與風格指令疊加送出吧！": (state.sel.repair? "附上照片貼到 Gemini／ChatGPT 送出吧！": (state.sel.energy? "附上人物照片貼到 Gemini／ChatGPT 送出吧！": (state.sel.church? "附上人物照片與教會 logo 貼到 Gemini／ChatGPT 送出吧！": (state.sel.cinemascene? "附上照片或寫明地點主體貼到 Gemini／ChatGPT 送出吧！": (state.sel.secret? "附上照片貼到 Gemini／ChatGPT 送出吧！": "貼到 Gemini／ChatGPT 送出吧！"))))))))))))));}
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done, function(){ fallback();});
+} else fallback();
+function fallback(){
+var ta = $("prompt"); ta.focus(); ta.select();
+try{ document.execCommand("copy"); done();}
+catch(e){ toast("複製失敗，請長按上方提示詞手動複製");}
+}
+}
+
+function randomPick(){
+var list = visible().length? visible(): ALL;
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var pick = list[Math.floor(Math.random()*list.length)];
+if(reduced || list.length<2){ select(pick,true); toast("🎲 抽到「/"+pick.kw+" "+pick.zh+"」"); return;}
+var n = 0, btn = $("btn-random"), orig = btn.textContent;
+var iv = setInterval(function(){
+var t = list[Math.floor(Math.random()*list.length)];
+btn.textContent = "🎲 /"+t.kw+" "+t.zh+" …";
+if(++n>=11){ clearInterval(iv); btn.textContent = orig; select(pick,true);
+toast("🎲 抽到「/"+pick.kw+" "+pick.zh+"」，點複製就能用！");}
+}, 70);
+}
+
+$("search").addEventListener("input", function(){ state.q = this.value; renderGrid();});
+$("custom").addEventListener("input", renderPrompt);
+$("btn-random").addEventListener("click", randomPick);
+$("fn-random").addEventListener("click", randomPick);
+$("btn-copy").addEventListener("click", copyPrompt);
+$("fn-copy").addEventListener("click", copyPrompt);
+$("tb-copy").addEventListener("click", copyPrompt);
+$("fn-all").addEventListener("click", function(){
+state.cat="all"; state.q=""; $("search").value=""; render();
+$("picker").scrollIntoView({behavior:"smooth"});
+});
+$("tb-dl").addEventListener("click", function(){
+var blob = new Blob([buildPrompt()], {type:"text/plain;charset=utf-8"});
+var a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+var prefix = state.sel.video? "影片指令": (state.sel.social? "社群指令": (state.sel.gentleman? "紳士指令": (state.sel.modifier? "修飾指令": (state.sel.family? "家庭指令": (state.sel.design? "設計指令": (state.sel.cinemaposter? "電影海報指令": (state.sel.cameraangle? "鏡頭角度指令": (state.sel.repair? "實用修復指令": (state.sel.energy? "能量特效指令": (state.sel.church? "教會節慶指令": (state.sel.cinemascene? "電影風景指令": (state.sel.secret? "秘碼風格指令": "修圖指令"))))))))))));
+a.download = prefix+"-"+state.sel.kw+".txt";
+document.body.appendChild(a); a.click(); a.remove();
+setTimeout(function(){ URL.revokeObjectURL(a.href);}, 2000);
+toast("💾 已下載"+prefix+"-"+state.sel.kw+".txt");
+});
+$("tb-reset").addEventListener("click", function(){
+state.cat="all"; state.q=""; $("search").value=""; $("custom").value="";
+state.sel = findKw("goldenhour"); render();
+toast("🔄 已重設，回到全部 "+ALL.length+" 個關鍵字");
+});
+
+render();
+</script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

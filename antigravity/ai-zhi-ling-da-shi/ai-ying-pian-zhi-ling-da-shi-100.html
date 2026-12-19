@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>AI 影片指令大師 122</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --page:#eef1f6; --card:#ffffff; --ink:#17202e; --muted:#5b6b7f; --line:#dde4ee;
+  --navy:#0b1220; --accent:#e11d63; --accent2:#7c3aed; --amber:#f59e0b; --cyan:#0891b2;
+  --soft:#f3f0ff; --chip:#f1f5f9; --shadow:0 18px 45px rgba(11,18,32,.12);
+  --steps-bg:#fffbeb; --steps-ink:#713f12; --steps-line:#f59e0b;
+  --note-bg:#eff6ff; --note-ink:#1e3a5f; --note-line:#93c5fd;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --page:#0a0f1a; --card:#131c2c; --ink:#e8eef7; --muted:#9db0c6; --line:#26344a;
+    --soft:#1d2440; --chip:#1a2639; --shadow:0 18px 45px rgba(0,0,0,.45);
+    --steps-bg:#2a2110; --steps-ink:#fde68a; --steps-line:#b45309;
+    --note-bg:#10233c; --note-ink:#bfdbfe; --note-line:#2563eb;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  background:var(--page);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.6}
+button,input,textarea{font:inherit}
+button{min-height:44px;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
+  outline:3px solid rgba(225,29,99,.4);outline-offset:2px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;
+  border-bottom:4px solid var(--accent)}
+.topbar-inner{width:min(1080px,100%);margin:0 auto;padding:10px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand-title{margin:0;font-size:19px;font-weight:900;letter-spacing:.02em;line-height:1.3}
+.brand-sub{margin:1px 0 0;color:#aebdd2;font-size:12.5px;line-height:1.4}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.open-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:7px 15px;
+  border-radius:999px;color:#fff;font-size:14px;font-weight:800;text-decoration:none}
+.open-flow{background:linear-gradient(90deg,#2563eb,#0891b2)}
+.open-gemini{background:linear-gradient(90deg,#7c3aed,#e11d63)}
+.open-btn:hover{filter:brightness(1.12)}
+
+.page{width:min(1080px,100%);margin:0 auto;padding:22px 16px 48px}
+.panel{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:22px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:20px;color:#fff;text-align:center;
+  padding:38px 24px 32px;
+  background:linear-gradient(125deg,#0b1220 0%,#312e81 52%,#9d174d 100%)}
+.hero::before,.hero::after{content:"";position:absolute;left:0;right:0;height:22px;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.85) 0 26px,transparent 26px 52px);
+  background-size:52px 12px;background-repeat:repeat-x;background-position:center;opacity:.35}
+.hero::before{top:8px}.hero::after{bottom:8px}
+.hero h1{margin:6px 0 0;font-size:clamp(30px,5.4vw,46px);font-weight:900;letter-spacing:.02em;line-height:1.2}
+.hero p{max-width:780px;margin:12px auto 0;color:#e6e2ff;font-size:16px}
+.hero-badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.hero-badges span{padding:5px 13px;border:1px solid rgba(255,255,255,.45);border-radius:999px;
+  font-size:13px;font-weight:700;background:rgba(255,255,255,.1)}
+
+.steps{margin-top:18px;padding:18px 22px;border-left:6px solid var(--steps-line);
+  border-radius:14px;background:var(--steps-bg);color:var(--steps-ink);text-align:center}
+.steps h2{margin:0 0 8px;font-size:17px;font-weight:900}
+.steps ol{margin:0;padding:0;list-style:none;font-size:15px}
+.steps li+li{margin-top:3px}
+
+/* sections */
+.section{margin-top:30px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.section h2{margin:0;font-size:22px;font-weight:900;line-height:1.3}
+.section-note{margin:4px 0 0;color:var(--muted);font-size:14px}
+
+/* filters */
+.filter-grid{display:flex;flex-wrap:wrap;gap:9px;padding:12px;
+  border-radius:18px;background:var(--chip)}
+.filter-btn{flex:1 1 130px;border:2px solid transparent;border-radius:12px;background:var(--card);color:var(--ink);
+  padding:9px 6px;font-weight:800;line-height:1.35;font-size:14.5px;
+  transition:transform .15s ease,border-color .15s ease}
+.filter-btn small{display:block;margin-top:1px;color:var(--muted);font-size:11.5px;font-weight:700}
+.filter-btn:hover{transform:translateY(-1px)}
+.filter-btn.active{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;
+  box-shadow:0 10px 22px rgba(225,29,99,.28)}
+.filter-btn.active small{color:#ffe4ef}
+
+/* toolbar */
+.toolbar{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.search-wrap{position:relative;flex:1 1 260px}
+.search-wrap span{position:absolute;left:15px;top:50%;transform:translateY(-50%);pointer-events:none}
+.search-input{width:100%;min-height:48px;padding:10px 16px 10px 44px;border:2px solid var(--line);
+  border-radius:999px;background:var(--card);color:var(--ink)}
+.search-input::placeholder{color:var(--muted)}
+.result-count{color:var(--muted);font-size:14px;font-weight:700;white-space:nowrap}
+.random-btn{border:0;border-radius:999px;padding:11px 22px;color:#fff;font-weight:900;font-size:15.5px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  box-shadow:0 12px 26px rgba(225,29,99,.28);transition:transform .15s ease}
+.random-btn:hover{transform:translateY(-1px)}
+.random-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* cards */
+.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.mode-card{position:relative;min-height:132px;padding:15px 16px;border:2px solid var(--line);
+  border-radius:16px;background:var(--card);color:var(--ink);text-align:left;
+  transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
+.mode-card:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(11,18,32,.12)}
+.mode-card.selected{border-color:var(--accent);background:var(--soft);
+  box-shadow:0 14px 28px rgba(225,29,99,.16)}
+.mode-card.selected::after{content:"✓ 已選";position:absolute;top:11px;right:12px;
+  padding:2px 9px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:900}
+.card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-right:52px}
+.card-num{font-size:12px;font-weight:900;color:var(--muted)}
+.card-cat{font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;color:#fff}
+.card-cmd{display:block;margin-top:8px;font-size:17px;font-weight:700;color:var(--accent2)}
+@media (prefers-color-scheme: dark){.card-cmd{color:#c4b5fd}}
+.card-title{display:block;margin-top:1px;font-size:16.5px;font-weight:900}
+.card-desc{display:block;margin-top:4px;color:var(--muted);font-size:13.5px;line-height:1.55}
+.card-ratio{display:inline-block;margin-top:9px;padding:2px 10px;border:1px solid var(--line);
+  border-radius:999px;font-size:12px;font-weight:800;color:var(--muted)}
+.empty{margin-top:16px;padding:34px 20px;border:2px dashed var(--line);border-radius:16px;
+  text-align:center;color:var(--muted)}
+.empty button{margin-top:12px;border:0;border-radius:999px;padding:9px 20px;font-weight:900;
+  background:var(--chip);color:var(--ink)}
+
+/* output */
+.output{margin-top:30px;border:2px solid var(--line);border-radius:20px;padding:22px;background:var(--card)}
+.output-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.output-title{margin:0;font-size:20px;font-weight:900;line-height:1.35}
+.output-title .mono{color:var(--accent)}
+.output-meta{margin-top:7px;display:flex;gap:7px;flex-wrap:wrap}
+.output-meta span{padding:3px 11px;border-radius:999px;background:var(--chip);
+  font-size:12.5px;font-weight:800;color:var(--muted)}
+.subject-row{display:grid;grid-template-columns:1fr auto;gap:12px;margin-top:18px;align-items:end}
+.field label{display:block;font-size:14px;font-weight:900;margin-bottom:6px}
+.field small{display:block;margin-top:5px;color:var(--muted);font-size:12.5px}
+.subject-input{width:100%;min-height:48px;padding:10px 15px;border:2px solid var(--line);
+  border-radius:13px;background:var(--card);color:var(--ink)}
+.ratio-group{display:flex;border:2px solid var(--line);border-radius:13px;overflow:hidden}
+.ratio-btn{border:0;background:var(--card);color:var(--muted);padding:10px 12px;font-weight:900;min-height:48px;white-space:nowrap}
+.ratio-btn.active{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff}
+.prompt-box{width:100%;margin-top:16px;min-height:340px;padding:16px;border:2px solid var(--line);
+  border-radius:15px;background:var(--chip);color:var(--ink);font-size:15px;line-height:1.75;resize:vertical}
+.prompt-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-top:7px;color:var(--muted);font-size:12.5px}
+.action-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-top:14px}
+.copy-btn{border:0;border-radius:999px;padding:12px 18px;color:#fff;font-weight:900;font-size:16px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  box-shadow:0 12px 26px rgba(225,29,99,.28);transition:transform .15s ease}
+.copy-btn:hover{transform:translateY(-1px)}
+.ghost-btn{border:2px solid var(--line);border-radius:999px;padding:11px 14px;font-weight:900;
+  background:var(--card);color:var(--ink)}
+.ghost-btn:hover{border-color:var(--accent)}
+.open-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.open-row a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;
+  color:#fff;font-weight:900;text-decoration:none;font-size:15.5px}
+.open-row a:hover{filter:brightness(1.12)}
+
+/* notes / footer */
+.note{margin-top:26px;padding:17px 20px;border-left:6px solid var(--note-line);border-radius:14px;
+  background:var(--note-bg);color:var(--note-ink);font-size:14.5px}
+.note h2{margin:0 0 7px;font-size:16px;font-weight:900}
+.note ul{margin:0;padding-left:20px}
+.note li+li{margin-top:4px}
+.note a{color:inherit;font-weight:800}
+footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,80px);z-index:50;padding:12px 24px;border-radius:999px;
+  background:var(--navy);color:#fff;font-weight:900;font-size:15px;opacity:0;pointer-events:none;
+  transition:transform .25s ease,opacity .25s ease;box-shadow:0 16px 36px rgba(0,0,0,.35);
+  max-width:calc(100vw - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+@media (max-width:860px){
+  .mode-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .filter-btn{flex:0 1 calc(33.333% - 6px)}
+  .panel{padding:16px 14px;border-radius:18px}
+  .page{padding:16px 10px 44px}
+  .mode-grid{grid-template-columns:1fr}
+  .mode-card{min-height:0}
+  .subject-row{grid-template-columns:1fr}
+  .ratio-group{width:100%}
+  .ratio-btn{flex:1}
+  .action-row{grid-template-columns:1fr 1fr}
+  .copy-btn{grid-column:1/-1}
+  .open-row{grid-template-columns:1fr}
+  .hero{padding:34px 16px 30px}
+  .brand-sub{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <p class="brand-title">🎬 AI 影片指令大師 122</p>
+      <p class="brand-sub">122 個影片提示詞縮寫 · 十二組分類 · 一鍵展開完整提示詞</p>
+    </div>
+    <nav class="top-actions" aria-label="開啟 AI 影片工具">
+      <a class="open-btn open-flow" href="https://flow.google.com/" target="_blank" rel="noopener">開啟 Google Flow ↗</a>
+      <a class="open-btn open-gemini" href="https://gemini.google.com/" target="_blank" rel="noopener">開啟 Gemini ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <div class="panel">
+    <section class="hero">
+      <h1>🎬 AI 影片指令大師 122</h1>
+      <p>把 122 個熱門 AI 影片指令縮寫，依「電影鏡頭、運鏡、動作、光影、風景、都市、人物、日常、科技、產品、動畫風格、特效疊加」十二組整理。點任一指令，就展開可直接貼到 Google Flow／Gemini 等 AI 影片工具的完整繁體中文提示詞，含主體、場景、鏡頭、光影與 0–8 秒時間分段；「🎨 動畫風格」組另含畫風材質與筆觸，同一角色場景換十種畫風可做系列影片；「✨ 特效疊加」組另含疊加方式與圖層時序，照片環繞、玻璃面板、拼貼版面、留言框直接疊上主體影片，並含「光速擺桌」——一張成品照逆向生成空桌自動擺滿的廣告動畫，與「無人機建樓」——一張大樓照片生成無人機穿梭未完工骨架、樓層外牆逐片組裝成完整高樓的廣告影片；「🎞️ 運鏡移動」組新增急推變焦、高空俯衝特寫、環繞上升、貼地疾衝上揚、反向環繞、鐘擺弧線六種電影運鏡，同一角色同一場景只換鏡頭運動，可逐支生成做系列對照。</p>
+      <div class="hero-badges">
+        <span>122 指令</span><span>十二組分類</span><span>中英搜尋</span>
+        <span>🎲 隨機抽籤</span><span>自訂主體</span><span>一鍵複製</span>
+      </div>
+    </section>
+
+    <section class="steps" aria-label="三步驟必勝法">
+      <h2>🏆 3 步驟必勝法</h2>
+      <ol>
+        <li><strong>① 選指令或抽籤</strong>：用分類篩選／搜尋挑一個，或按 🎲 隨機抽籤找靈感。</li>
+        <li><strong>② 補自訂主體</strong>：填入你的主角、產品或場景主體，提示詞會自動併入。</li>
+        <li><strong>③ 複製貼上生成</strong>：一鍵複製，貼到 Google Flow／Gemini 等 AI 影片工具即可生成。</li>
+      </ol>
+    </section>
+
+    <section class="section" aria-label="分類篩選">
+      <div class="section-head">
+        <div>
+          <h2>🗂️ 十二組分類</h2>
+          <p class="section-note">點分類只看該組指令（「🎞️ 運鏡移動」16 個：#11–#20 與 #117–#122、「✨ 特效疊加」6 個、其餘十組各 10 個）；「全部」顯示 122 個。</p>
+        </div>
+      </div>
+      <div class="filter-grid" id="filterGrid" role="group" aria-label="指令分類"></div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span aria-hidden="true">🔍</span>
+          <input class="search-input" id="searchInput" type="search"
+            placeholder="搜尋指令：droneshot、空拍、慢動作、咖啡、產品、黏土、留言框、光速擺桌、無人機建樓、急推變焦、俯衝、鐘擺…"
+            aria-label="搜尋指令（中英文皆可）" />
+        </div>
+        <span class="result-count" id="resultCount" aria-live="polite"></span>
+        <button class="random-btn" id="randomBtn" type="button">🎲 隨機抽籤</button>
+      </div>
+
+      <div class="mode-grid" id="modeGrid"></div>
+      <div class="empty" id="emptyState" hidden>
+        <p style="margin:0;font-weight:800">找不到符合的指令，換個關鍵字試試。</p>
+        <button type="button" id="clearSearchBtn">清除搜尋與篩選</button>
+      </div>
+    </section>
+
+    <section class="output" id="outputSection" aria-label="完整提示詞">
+      <div class="output-head">
+        <div>
+          <h2 class="output-title" id="outputTitle"></h2>
+          <div class="output-meta" id="outputMeta"></div>
+        </div>
+      </div>
+
+      <div class="subject-row">
+        <div class="field">
+          <label for="subjectInput">✏️ 自訂主體（選填，會併入提示詞）</label>
+          <input class="subject-input" id="subjectInput" type="text"
+            placeholder="例：一位穿紅色外套的登山客／一杯冒熱氣的拿鐵／一隻橘貓" />
+          <small>留空則使用該指令的預設主體。</small>
+        </div>
+        <div class="field">
+          <label>畫面比例</label>
+          <div class="ratio-group" role="group" aria-label="畫面比例">
+            <button type="button" class="ratio-btn active" data-ratio="auto">依建議</button>
+            <button type="button" class="ratio-btn" data-ratio="16:9">16:9 橫式</button>
+            <button type="button" class="ratio-btn" data-ratio="9:16">9:16 直式</button>
+          </div>
+        </div>
+      </div>
+
+      <textarea class="prompt-box" id="promptBox" aria-label="完整 AI 影片提示詞（可直接編輯）"></textarea>
+      <div class="prompt-foot">
+        <span>提示詞可直接在框內微調；切換指令、主體或比例會重新產生。</span>
+        <span id="charCount"></span>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="copy-btn" id="copyBtn">📋 一鍵複製提示詞</button>
+        <button type="button" class="ghost-btn" id="downloadBtn">⬇️ Download .txt</button>
+        <button type="button" class="ghost-btn" id="resetBtn">↺ Reset</button>
+      </div>
+      <div class="open-row">
+        <a class="open-flow" href="https://flow.google.com/" target="_blank" rel="noopener">🎬 開啟 Google Flow ↗</a>
+        <a class="open-gemini" href="https://gemini.google.com/" target="_blank" rel="noopener">✨ 開啟 Gemini ↗</a>
+      </div>
+    </section>
+
+    <section class="note" aria-label="重要說明與來源">
+      <h2>📌 使用前請先知道</h2>
+      <ul>
+        <li><strong>斜線字不是平台原生指令</strong>：<span class="mono">/droneshot</span> 這類寫法只是提示詞縮寫，Google Flow／Gemini 並沒有這些原生指令；請複製本頁展開的<strong>完整提示詞</strong>貼上，才會有效。</li>
+        <li><strong>清單為依分類重構，非原圖逐字</strong>：原圖字體太小無法逐字讀出全部 100 個，本頁保留已辨識的十組分類與每組範例（如 <span class="mono">/droneshot</span>、<span class="mono">/panleft</span>、<span class="mono">/slowmotion</span>、<span class="mono">/goldenhour</span>、<span class="mono">/mountainview</span>、<span class="mono">/cityscape</span>、<span class="mono">/walking</span>、<span class="mono">/morningroutine</span>、<span class="mono">/screenrecord</span>、<span class="mono">/productshot</span>），其餘依各分類常識補齊展開。</li>
+        <li><strong>「🎨 動畫風格」組為依示範重構，非作者原文</strong>：該 Reel 同一角色場景換十種畫風，提示詞需留言領取、貼文無全文；本頁 10 個指令依示範畫風展開重構，斜線字同樣不是平台原生指令。十個指令預設同一主體與場景，只換畫風材質與筆觸，可逐支生成做成系列影片對照；做系列時建議十支統一同一畫面比例與角色設定。</li>
+        <li><strong>「✨ 特效疊加」組原為 Arcads 平台指令，此處重構為通用影片提示詞</strong>：<span class="mono">/orbit</span>、<span class="mono">/glasswidgets</span>、<span class="mono">/whitecollage</span>、<span class="mono">/commentbox</span> 原是 Arcads 平台內的 <span class="mono">/effects</span> 特效指令示範（完整指南需留言領取、貼文無全文），斜線字不是 Google Flow／Gemini 等其他平台的原生指令；本頁依示範效果展開重構為通用提示詞，含疊加方式、圖層遮擋與 0–8 秒時序。注意運鏡組也有一個 <span class="mono">/orbit</span>（#17 環繞運鏡，鏡頭繞主體），與特效組 #111（照片繞主體）不同，搜尋時兩者都會出現。含文字的特效（玻璃面板、拼貼、留言框）已要求繁體中文逐字正確；若工具生字不穩，建議減少文字量或先生成無字版再後製加字。</li>
+        <li><strong><span class="mono">/speedsterset</span>「光速擺桌」為依示範重構，非作者原文</strong>：該 Reel 示範一張成品美食照逆向生成餐桌自動擺設的廣告動畫（空桌→盤子漣漪浮現→主菜配菜 materialize→餐具滑入定位→杯子出現注滿飲品→食用花落下點綴→定格與參考照一致），原提示詞需留言領取、貼文無全文；本頁依示範流程展開重構，斜線字同樣不是平台原生指令。使用時請先上傳一張成品照作參考圖（最終畫面），主體可換成產品照或桌面場景。</li>
+        <li><strong><span class="mono">/dronebuild</span>「無人機建樓」為依示範重構，非作者原文</strong>：該 Reel 示範以一張大樓照片生成 AI 廣告影片（原示範寫作 <span class="mono">/drone-build</span>：無人機穿梭未完工混凝土骨架、上升樓梯、穿越空房大窗、陽台俯瞰城市，最後拉遠看樓層、陽台與外牆逐片組裝成完整高樓定格），原提示詞需留言領取、貼文無全文；本頁依示範流程展開重構，斜線字同樣不是平台原生指令。使用時請先上傳一張大樓照片作參考圖（最終完整高樓畫面），主體可換成飯店、辦公大樓、教會建築或校舍。</li>
+        <li><strong>運鏡移動組新增 6 指令（#117–#122）為依公開清單重構，非作者原文</strong>：該 Reel 以同一角色、同一場景示範 12 種電影運鏡，說明欄完整列出清單；其中 Follow 跟拍、Dolly Out 拉遠、Close-Up 特寫、Dolly In 推近、FPV 穿梭、Crane 搖臂等概念，本頁既有指令已涵蓋、不重複新增，本次只加入未涵蓋的 <span class="mono">/snapzoom</span> 急推變焦、<span class="mono">/overheadive</span> 高空俯衝特寫、<span class="mono">/risingspiral</span> 環繞上升、<span class="mono">/groundskim</span> 貼地疾衝上揚、<span class="mono">/countermotion</span> 反向環繞、<span class="mono">/pendulumswing</span> 鐘擺弧線。六支預設同一角色、同一場景、同一光線，只換鏡頭運動，可逐支生成做系列對照（建議六支統一畫面比例與角色設定）；斜線字同樣不是平台原生指令，請複製展開的完整提示詞使用。</li>
+        <li><strong>來源</strong>：Infinity Digitals（@infinity_digitals_official）2026-11-26 IG 圖文「100 Viral AI VIDEO COMMANDS — Create Stunning Videos in Seconds in Google Flow and Gemini」，<a href="https://www.instagram.com/p/DgO_AWKo5vl/" target="_blank" rel="noopener">原始貼文 ↗</a>；動畫風格組來源：Zoey（@itszoeyskye）2026-12-15 Reel「10 Viral Animation Styles」，<a href="https://www.instagram.com/reel/Dg95RpWyIfx/" target="_blank" rel="noopener">原始 Reel ↗</a>；特效疊加組來源：Jenna（@jenna.nea）2026-11-11 Reel，Arcads 平台 <span class="mono">/effects</span> 指令示範（指南需留言領取），<a href="https://www.instagram.com/reel/DfnCiOkRGOH/" target="_blank" rel="noopener">原始 Reel ↗</a>；光速擺桌來源：Pierce（@mondesirelabs.ai）2026-12-14 Reel「One photo, one command, a full AI commercial」（提示詞需留言領取），<a href="https://www.instagram.com/reel/Dg8sUIvhHPV/" target="_blank" rel="noopener">原始 Reel ↗</a>；無人機建樓來源：Pierce（@mondesirelabs.ai）2026-11-17 Reel，<span class="mono">/drone-build</span> 一張大樓照片生成 AI 廣告影片（提示詞需留言領取），<a href="https://www.instagram.com/reel/Df2N4L2MMWF/" target="_blank" rel="noopener">原始 Reel ↗</a>；運鏡移動組新增 6 指令來源：Samir（@ahmadiesamir）2026-11-07 Reel，同一角色同一場景 12 種電影運鏡（說明欄完整列出清單），<a href="https://www.instagram.com/reel/DfcExL2Oh2B/" target="_blank" rel="noopener">原始 Reel ↗</a>。</li>
+        <li>生成效果依工具與模型而異；若主體變形，可加強「全程一致」描述，或先用參考圖再生成影片。</li>
+      </ul>
+    </section>
+
+    <footer>
+      AI 影片指令大師 122 · 選指令 → 補主體 → 複製貼到 Google Flow／Gemini 生成 8 秒短片
+    </footer>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* 資料欄位：[指令, 中文名, 說明, 預設主體, 場景, 鏡頭/運鏡, 光影, 核心動作, 建議比例, 畫風材質與筆觸（動畫/特效組）或運鏡 0–8 秒分段（#117–#122）, 指定編號（選填）] */
+var CATS = [
+{ id:"cinema", icon:"🎥", name:"電影鏡頭", color:"#2563eb", items:[
+["droneshot","空拍俯瞰","無人機高空俯瞰，氣勢開場","一位站在海岸礁岩上的旅人","遼闊海岸與層層浪花，遠山環抱","無人機空拍：由高空緩緩下降並前推，逐漸靠近主體","清晨柔和天光，海面泛著細碎金光","鏡頭穿越薄霧下降，旅人張開雙臂迎向大海","16:9"],
+["closeup","臉部特寫","淺景深特寫，情緒拉滿","一位眼神堅定的年輕女性","窗邊室內，背景虛化的書架與綠植","85mm 人像鏡頭特寫，淺景深，焦點鎖定雙眼","窗邊自然側光，皮膚質感細膩真實","她緩緩抬眼看向鏡頭，嘴角浮現淡淡微笑","9:16"],
+["wideangle","廣角全景","大場面全景，交代環境","一支登山隊伍","高山稜線與雲海，遠處雪峰連綿","廣角鏡頭全景，緩慢橫移掃過整片山景","高山正午清透陽光，空氣通透","隊伍沿稜線前行，旗幟在風中飄揚","16:9"],
+["lowangle","低角度仰拍","仰拍顯高大，英雄氣場","一位穿長風衣的主角","城市高樓之間的街道","低角度仰拍，鏡頭貼近地面緩緩上搖","逆光勾勒輪廓，天空明亮","主角大步走向鏡頭，風衣下襬隨風揚起","9:16"],
+["highangle","高角度俯拍","俯視全貌，秩序之美","一張佈置精緻的餐桌","明亮餐廳的木質桌面","正上方俯拍，緩慢旋轉下降","柔和均勻的自然光，無強烈陰影","雙手入鏡擺放餐盤與花束，畫面逐漸完整","9:16"],
+["overtheshoulder","過肩鏡頭","對話感強，代入視角","兩位面對面交談的朋友","溫馨咖啡館靠窗座位","過肩鏡頭：越過一人的肩膀拍向對方，緩慢推近","午后暖陽斜射，蒸氣在光中浮動","對方笑著點頭，舉起咖啡杯輕碰","16:9"],
+["pov","第一人稱視角","身歷其境，沉浸體驗","一雙推開木門的手","山中小木屋門口，門外是森林小徑","第一人稱 POV，手持自然微晃前進","門外陽光灑入，室內外明暗對比","推開門走出木屋，深吸一口氣望向森林","9:16"],
+["tracking","側面跟拍","平行跟隨，速度感十足","一位騎單車的少年","沿河自行車道，兩旁綠樹成蔭","側面平行跟拍，與主體保持等速移動","午後陽光穿過樹葉形成光斑","少年踩踏加速，髮絲與衣角隨風飄動","16:9"],
+["dollyzoom","滑軌變焦","背景拉伸，眩暈張力","一位站在走廊盡頭的人","長長的復古走廊，兩側掛滿畫作","Dolly Zoom：鏡頭前推同時變焦拉遠，背景誇張拉伸","走廊盡頭一束強光，氛圍緊張","主角停下腳步回頭，表情由平靜轉為驚訝","16:9"],
+["craneshot","吊臂升鏡","由低升高的揭示鏡頭","一座燈火通明的教堂","黃昏小鎮廣場，人群聚集","吊臂鏡頭：由人群高度緩緩升至高空全景","黃昏暖光與教堂燈火交相輝映","鏡頭升高，廣場與鐘樓全貌逐漸展開","16:9"]
+]},
+{ id:"movement", icon:"🎞️", name:"運鏡移動", color:"#0891b2", items:[
+["panleft","向左搖鏡","鏡頭左搖，掃視場景","一片向日葵花田","夏日田野，遠處有白色風車","固定機位向左平穩搖鏡，速度均勻","盛夏陽光，花瓣透亮","花田隨風起伏，鏡頭掃向風車方向","16:9"],
+["panright","向右搖鏡","鏡頭右搖，帶出新景","一條蜿蜒的山間溪流","翠綠山谷，溪水清澈見底","固定機位向右平穩搖鏡","林間斑駁光影，水面閃爍","溪水潺潺流動，蝴蝶掠過水面","16:9"],
+["tiltup","向上仰搖","由下而上，顯現高度","一棵百年老榕樹","廟埕廣場，樹冠遮天","鏡頭由樹幹基部緩緩上仰至樹冠","陽光穿過葉隙灑下光束","鳥群自枝頭驚起，飛向天空","9:16"],
+["tiltdown","向下俯搖","由上而下，落點主體","一座山頂觀景台","雲霧繚繞的山巔","鏡頭由天空雲層緩緩下俯至觀景台","雲層透出的柔和天光","雲霧散開，觀景台上的人影逐漸清晰","16:9"],
+["zoomin","緩慢推近","聚焦細節，情緒遞進","一朵含苞待放的玫瑰","花園清晨，露珠點綴","緩慢光學變焦推近至花苞特寫","清晨柔光，露珠晶瑩","花苞在鏡頭前緩緩綻放","9:16"],
+["zoomout","緩慢拉遠","由小見大，揭示全貌","一盞亮著的街燈","入夜的老街巷口","緩慢變焦拉遠，由街燈擴展至整條街道","街燈暖黃光暈，夜色漸濃","行人陸續走入畫面，街道熱鬧起來","16:9"],
+["orbit","環繞運鏡","360 度環繞主體","一尊精緻的陶瓷茶壺","深色桌面，煙霧繚繞","鏡頭以主體為圓心平穩環繞一圈","側面柔光勾勒器物曲線","茶壺壺嘴冒出裊裊熱氣，釉色流轉","9:16"],
+["dollyin","前推滑軌","滑軌前進，穿越空間","一條掛滿燈串的市集走道","夜市攤位之間，人潮熙攘","滑軌平穩前推，穿越人群與燈串","燈串暖光與攤位燈火交織","鏡頭穿過人群，停在熱氣騰騰的小吃攤前","9:16"],
+["handheld","手持紀實","輕微晃動，真實臨場","一位逛傳統市場的阿嬤","清晨市場，攤位蔬果繽紛","手持跟拍，自然呼吸感微晃","清晨斜陽穿入市場棚頂","阿嬤挑選番茄與攤販寒暄，笑聲自然","9:16"],
+["whippan","快速甩鏡","甩鏡轉場，節奏明快","兩處對比鮮明的場景","白天辦公室與夜晚派對現場","快速甩鏡轉場，動態模糊銜接兩景","由冷白光瞬間切換至彩色派對光","主角一個轉身，場景由辦公室甩變派對","9:16"],
+["snapzoom","急推變焦","遠景瞬間急推至臉部特寫，衝擊感強（Snap Zoom）","一位穿米白色風衣、揹棕色斜揹包的年輕女性旅人，長髮束起（六支運鏡共用同一角色設定；主體可換，但做系列對照時請六支統一）","黃昏的海岸步道：步道左側是草坡與野花、右側是海面與礁岩，遠處一座白色燈塔，步道向燈塔方向延伸（六支運鏡共用同一場景）","Snap Zoom 急推變焦：先以廣角遠景交代海岸步道與燈塔，主角位於畫面中央偏右；隨後在約 0.4 秒內以光學變焦急速推近至主角臉部特寫（不是剪接跳切，推近過程中背景景物連續放大、帶輕微動態模糊），落點後穩定停留在特寫，焦點鎖定雙眼，不再推拉","黃昏黃金時刻的暖金側逆光，髮絲與風衣邊緣透光，海面泛金色波光，天空由暖橘漸層至淡藍；六支運鏡的光線方向與色溫保持一致","主角沿步道前行後停步回頭看向鏡頭，表情由平靜轉為堅定微笑，急推落點正好對上她的眼神","9:16","・0–2 秒：廣角建立——遠景交代海岸步道、草坡、海面與遠處燈塔，主角沿步道前行，身影在畫面中偏小，黃昏金光鋪滿場景。\n・2–3 秒：蓄勢停步——主角停下腳步、緩緩回頭看向鏡頭，鏡頭短暫穩定不動，讓觀眾目光落在她身上。\n・3–3.4 秒：急推變焦——約 0.4 秒內光學變焦急速推近，步道、野花與燈塔在背景連續放大掠過，帶輕微動態模糊，但畫面不跳切、不閃爍。\n・3.4–6 秒：特寫落點——精準停在主角臉部特寫，焦點鎖定雙眼；她表情由平靜轉為堅定微笑，髮絲被海風輕拂，背景燈塔虛化成暖色光暈。\n・6–8 秒：特寫收尾——維持臉部特寫不推不拉，她輕輕點頭微笑，停留一拍作結尾，方便剪輯銜接或疊加字卡。",117],
+["overheadive","高空俯衝特寫","由高空俯瞰急速俯衝至主角特寫（Overhead Dive）","一位穿米白色風衣、揹棕色斜揹包的年輕女性旅人，長髮束起（六支運鏡共用同一角色設定；主體可換，但做系列對照時請六支統一）","黃昏的海岸步道：步道左側是草坡與野花、右側是海面與礁岩，遠處一座白色燈塔，步道向燈塔方向延伸（六支運鏡共用同一場景）","高空俯衝：開場為正上方高空俯瞰（top-down），海岸步道、草坡、海面與燈塔如地圖般展開，主角只是步道上的小小身影；鏡頭隨即沿斜線急速俯衝下降、同時逐漸抬平視角衝向主角，接近時平滑減速，最後穩穩落點在主角臉部／上半身特寫，全程一鏡到底、不跳剪、不撞向主角","黃昏黃金時刻的暖金側逆光，髮絲與風衣邊緣透光，海面泛金色波光，天空由暖橘漸層至淡藍；六支運鏡的光線方向與色溫保持一致","主角沿步道前行，鏡頭俯衝接近時她抬頭看向鏡頭，微笑揮手","16:9","・0–2 秒：高空俯瞰建立——正上方俯瞰整段海岸：步道如一條線劃過草坡與海面之間，燈塔在遠處，主角是步道上移動的小小身影，構圖如空拍地圖。\n・2–5 秒：急速俯衝——鏡頭沿斜線加速俯衝下降並逐漸抬平視角，步道、野花、礁岩與海浪在畫面邊緣快速放大掠過，帶自然動態模糊與風切速度感，但畫面穩定不翻滾。\n・5–6.5 秒：減速落點——接近主角時平滑減速，視角由俯視轉為平視，精準停在主角臉部／上半身特寫，焦點鎖定雙眼。\n・6.5–8 秒：特寫收尾——主角抬頭微笑揮手，髮絲與風衣被海風輕拂，背景燈塔與海面柔和虛化，停留一拍作結尾。",118],
+["risingspiral","環繞上升","環繞主角同時螺旋上升，由平視升至俯瞰全景（Rising Spiral）","一位穿米白色風衣、揹棕色斜揹包的年輕女性旅人，長髮束起（六支運鏡共用同一角色設定；主體可換，但做系列對照時請六支統一）","黃昏的海岸步道：步道左側是草坡與野花、右側是海面與礁岩，遠處一座白色燈塔，步道向燈塔方向延伸（六支運鏡共用同一場景）","環繞上升：鏡頭以主角為圓心，由平視近景開始環繞，同時穩定螺旋上升並逐漸拉開距離，環繞約 270–360 度，結束在高處俯瞰主角與整段海岸步道、燈塔全景；環繞與上升速度均勻，水平線保持平穩，不傾斜失控、不忽快忽慢","黃昏黃金時刻的暖金側逆光，髮絲與風衣邊緣透光，海面泛金色波光，天空由暖橘漸層至淡藍；六支運鏡的光線方向與色溫保持一致","主角站在步道中央緩緩轉身、張開雙臂，目光跟隨鏡頭，風衣下襬與髮絲隨海風飄動","9:16","・0–2 秒：平視近景建立——鏡頭在主角正前方平視近景，她站在步道中央微笑，背景是海面與燈塔，黃昏金光勾勒輪廓。\n・2–5 秒：環繞螺旋上升——鏡頭以主角為圓心環繞並穩定上升、逐漸拉開，背景依序流轉過海面、礁岩、草坡野花與燈塔；主角緩緩轉身張開雙臂，始終保持在畫面中央。\n・5–7 秒：升至高處——鏡頭升至高處轉為俯瞰角度，主角身影逐漸變小，整段海岸步道與燈塔全貌展開，構圖開闊。\n・7–8 秒：俯瞰全景定格——停在高處俯瞰全景，主角在步道中央張開雙臂成為畫面焦點，停留一拍作結尾。",119],
+["groundskim","貼地疾衝上揚","貼地疾衝掠過地面後上揚，揭示主角與全景（Ground Skim）","一位穿米白色風衣、揹棕色斜揹包的年輕女性旅人，長髮束起（六支運鏡共用同一角色設定；主體可換，但做系列對照時請六支統一）","黃昏的海岸步道：步道左側是草坡與野花、右側是海面與礁岩，遠處一座白色燈塔，步道向燈塔方向延伸（六支運鏡共用同一場景）","貼地疾衝上揚：鏡頭貼近地面（約腳踝高度）沿步道疾衝前進，掠過石板、野花與草葉前景，速度感強但畫面穩定不跳動；接近主角時順勢上揚抬升，由低角度掠過主角身側，最後升至中高處揭示主角、海岸與燈塔全景，一鏡到底、不跳剪","黃昏黃金時刻的暖金側逆光，髮絲與風衣邊緣透光，海面泛金色波光，天空由暖橘漸層至淡藍；六支運鏡的光線方向與色溫保持一致","主角迎面沿步道走來，鏡頭掠過她身側時她回頭微笑，風衣下襬被氣流揚起","16:9","・0–2 秒：貼地起步——鏡頭貼近步道地面加速前進，石板紋理、野花與草葉在畫面下方快速掠過，遠處主角身影逐漸接近，燈塔在背景。\n・2–4.5 秒：貼地疾衝——保持腳踝高度疾衝，前景花草帶動態模糊掠過兩側，速度感強烈但鏡頭穩定，焦點逐漸鎖定迎面走來的主角。\n・4.5–6.5 秒：上揚掠過主角——接近主角時鏡頭順勢上揚抬升，由低角度掠過她身側；她回頭微笑，風衣下襬與髮絲被氣流揚起，黃昏逆光透亮。\n・6.5–8 秒：升至全景定格——鏡頭升至中高處揭示主角、海岸步道、海面與燈塔全景，速度緩下穩穩停住，停留一拍作結尾。",120],
+["countermotion","反向環繞","主角與鏡頭反向運動，背景流轉張力強（Counter Motion）","一位穿米白色風衣、揹棕色斜揹包的年輕女性旅人，長髮束起（六支運鏡共用同一角色設定；主體可換，但做系列對照時請六支統一）","黃昏的海岸步道：步道左側是草坡與野花、右側是海面與礁岩，遠處一座白色燈塔，步道向燈塔方向延伸（六支運鏡共用同一場景）","反向環繞：主角沿步道向畫面右方穩定前行，鏡頭同時以主角為中心向相反方向（逆時針）環繞移動，兩者反向交錯，使背景的海面、草坡與燈塔快速流轉；主角始終保持在畫面中央、大小穩定，焦點不離主角，環繞約 180–270 度後回到正面","黃昏黃金時刻的暖金側逆光，髮絲與風衣邊緣透光，海面泛金色波光，天空由暖橘漸層至淡藍；六支運鏡的光線方向與色溫保持一致","主角步伐穩定地前行並看向鏡頭，表情自信微笑；她的行進方向與鏡頭環繞方向相反，背景反向流動形成對比張力","16:9","・0–2 秒：正面建立行進方向——正面中景，主角沿步道向畫面右方前行並看向鏡頭，背景海面與燈塔清晰，先讓觀眾看清她的行進方向。\n・2–5 秒：反向環繞——鏡頭以主角為中心逆時針環繞，與她的行進方向相反交錯；背景依序流轉過草坡野花、步道、礁岩與海面，流轉速度逐漸加快，但主角始終居中、大小穩定、焦點清晰。\n・5–7 秒：環繞至側後方再回正面——鏡頭繞至主角側後方，燈塔與夕陽在背景劃過，隨後繼續環繞回到她的正面，背景流轉逐漸放緩。\n・7–8 秒：正面收尾——回到正面中景，主角停步微笑看向鏡頭，背景穩定下來，停留一拍作結尾。",121],
+["pendulumswing","鐘擺弧線","鏡頭如鐘擺左右弧線擺盪，夢幻律動感（Pendulum Swing）","一位穿米白色風衣、揹棕色斜揹包的年輕女性旅人，長髮束起（六支運鏡共用同一角色設定；主體可換，但做系列對照時請六支統一）","黃昏的海岸步道：步道左側是草坡與野花、右側是海面與礁岩，遠處一座白色燈塔，步道向燈塔方向延伸（六支運鏡共用同一場景）","鐘擺弧線：鏡頭以主角為中心，在她正前方如鐘擺般左右弧線擺盪（左—中—右—中），擺盪同時輕微升降，弧線平滑連續、節奏如呼吸；主角保持在畫面中央，背景燈塔與海面隨擺盪左右推移，水平線只輕微傾斜、不翻滾不暈眩","黃昏黃金時刻的暖金側逆光，髮絲與風衣邊緣透光，海面泛金色波光，天空由暖橘漸層至淡藍；六支運鏡的光線方向與色溫保持一致","主角站在步道中央，隨鏡頭擺盪節奏輕輕左右搖擺，閉眼感受海風後睜眼微笑，髮絲與風衣下襬隨風飄動","9:16","・0–2 秒：中央正面建立——鏡頭在主角正前方中央平視中景，她站在步道中央微笑，背景是海面與燈塔，畫面先穩定一拍。\n・2–4 秒：向左弧線擺盪——鏡頭如鐘擺沿弧線平滑擺向主角左前方約 45 度並輕微升高，背景燈塔與海面隨之推移，主角始終居中。\n・4–6 秒：擺回中央再向右——鏡頭沿弧線擺回中央、再繼續擺向右前方約 45 度並輕微降低，節奏如呼吸般連續；主角閉眼輕輕搖擺感受海風。\n・6–8 秒：回到中央停穩——鏡頭擺回中央正面緩緩停穩，主角睜眼微笑看向鏡頭，停留一拍作結尾，方便剪輯銜接。",122]
+]},
+{ id:"action", icon:"⚡", name:"動作動態", color:"#d97706", items:[
+["slowmotion","慢動作","高速攝影，凝結瞬間","一位躍起扣籃的籃球員","室內球場，聚光燈下","慢動作 240fps 質感，側面跟拍","球場強光，汗珠在空中閃爍","球員騰空躍起，球緩緩旋轉入框","9:16"],
+["timelapse","縮時攝影","時光飛逝，雲卷雲舒","一座城市的天際線","高樓林立的都市全景","固定機位縮時，雲層快速流動","由清晨到黃昏的光影變化","車流化作光帶，雲影掠過大樓","16:9"],
+["hyperlapse","移動縮時","邊走邊縮時，穿越城市","一條熱鬧的商業街","商店招牌林立的徒步區","移動縮時：鏡頭穩定前進，人群快速流動","傍晚霓虹逐漸亮起","鏡頭穿越人潮，招牌燈光接連亮起","9:16"],
+["speedramp","變速剪輯","快慢交替，節奏張力","一位滑板少年","滑板公園的碗池邊緣","變速效果：起跳加速、空中慢動作、落地恢復正常","午後逆光，塵土飛揚","少年躍起翻板，空中凝滯後穩穩落地","9:16"],
+["bullettime","子彈時間","時間凍結，環繞瞬間","一位躲避水球的女孩","夏日草地，水花四濺","子彈時間：動作凍結，鏡頭環繞主體一圈","夏日強光，水珠晶瑩剔透","水球在空中爆開，水珠凝結成環","16:9"],
+["splashmotion","水花飛濺","液體動態，感官衝擊","一顆落入水中的草莓","深色背景的水缸特寫","高速攝影捕捉水花，微距特寫","側面硬光，水花邊緣透亮","草莓落水激起皇冠狀水花，氣泡上升","9:16"],
+["jumpcut","跳接節奏","跳躍剪輯，活潑俏皮","一位換裝的年輕人","簡潔的臥室白牆前","固定機位跳接，每拍切換一套造型","明亮均勻的室內光","隨音樂節拍瞬間換裝，動作俐落","9:16"],
+["spinning","旋轉動態","旋轉裙襬，動感唯美","一位穿長裙的舞者","空曠的海邊棧道","鏡頭環繞並跟隨旋轉，裙襬飛揚","黃昏逆光，裙襬透光","舞者連續旋轉，長髮與裙襬畫出圓弧","9:16"],
+["falling","墜落視角","自由落體，刺激俯衝","一片飄落的楓葉","秋日楓林上空","鏡頭跟隨楓葉翻滾墜落，時快時慢","秋日暖陽，葉片透紅","楓葉翻轉飄落，最後輕觸溪面泛起漣漪","9:16"],
+["chase","追逐奔跑","緊張追逐，腎上腺素","一位抱著麵包逃跑的男孩","歐洲老城石板巷弄","手持追拍，快速跟隨轉彎","午後斜陽，巷弄明暗交錯","男孩靈活穿梭攤位與人群，回頭偷笑","16:9"]
+]},
+{ id:"light", icon:"🌅", name:"光影氛圍", color:"#db2777", items:[
+["goldenhour","黃金時刻","日落前金光，溫暖浪漫","一對牽手散步的情侶","金色麥田邊的小徑","緩慢跟拍，逆光剪影與髮絲光","黃金時刻暖金光，長影拖曳","情侶相視而笑，麥浪在風中起伏","16:9"],
+["bluehour","藍調時刻","日落後藍調，靜謐深邃","一座亮起燈火的港灣","漁港碼頭，船隻停泊","緩慢橫移，捕捉天色漸變","藍調天空與暖黃燈火對比","漁船燈火逐一亮起，倒映水面","16:9"],
+["neonlights","霓虹光影","霓虹招牌，賽博氛圍","一位撐傘走過的路人","雨後霓虹街道，招牌林立","低角度跟拍，地面倒影入鏡","粉藍霓虹光映照濕潤路面","路人走過霓虹倒影，水窪泛起漣漪","9:16"],
+["moonlight","月光夜色","皎潔月光，清冷詩意","一隻坐在屋頂的貓","老屋瓦頂，遠山與明月","緩慢推近，月亮與貓同框","清冷月光，銀色輪廓光","貓抬頭望月，尾巴輕輕擺動","16:9"],
+["foggy","霧氣瀰漫","雲霧繚繞，神秘朦朧","一位提燈走在林間的人","霧氣瀰漫的杉木森林","緩慢前推，霧氣在鏡頭前流動","霧中透出的微弱天光與燈火","人影自霧中浮現，燈光暈開一圈光暈","16:9"],
+["backlight","逆光剪影","強逆光，剪影戲劇感","一位站在窗前拉小提琴的人","落地窗前的空曠房間","固定機位，剪影構圖","強烈逆光，人物成黑色剪影","琴弓起落，塵埃在光束中飛舞","9:16"],
+["candlelight","燭光搖曳","燭火暖光，溫馨親密","一桌燭光晚餐","昏暗餐廳，燭台與酒杯","緩慢環繞餐桌，淺景深","燭光搖曳，暖色光暈","燭火輕晃，酒杯相碰映出火光","16:9"],
+["rainynight","雨夜反光","雨夜街道，倒影如鏡","一位在騎樓下等雨停的人","雨夜城市街道，車燈流動","固定機位，雨絲與倒影同框","車燈與招牌在濕路面拉出光帶","雨滴落入水窪，倒影碎裂又重組","9:16"],
+["sunrise","日出破曉","旭日東昇，希望之光","一位站在山頂迎接日出的人","高山之巔，雲海翻騰","緩慢拉遠，太陽躍出雲海","破曉金光逐漸染亮雲海","太陽躍升，人影張開雙臂迎光","16:9"],
+["spotlight","舞台聚光","聚光燈下，萬眾矚目","一位站在舞台中央的歌手","演唱會舞台，煙霧瀰漫","由觀眾席緩緩推近至舞台","一束聚光燈穿透煙霧","歌手舉起麥克風，燈光隨節奏閃爍","16:9"]
+]},
+{ id:"nature", icon:"🏔️", name:"風景自然", color:"#0d9488", items:[
+["mountainview","山景壯闊","群山連綿，心曠神怡","連綿的青翠山巒","台灣高山稜線與雲海","空拍緩慢前推，穿越雲層","清晨陽光灑落山脊","雲海流動，山脊線逐漸清晰","16:9"],
+["oceanwaves","海浪拍岸","浪花層層，療癒節奏","拍打礁岩的海浪","東海岸礁岩與湛藍海面","低角度固定，浪花撲向鏡頭","正午陽光，海水透亮","巨浪拍碎成白色泡沫，緩緩退去","9:16"],
+["forest","森林秘境","林間光束，芬多精滿滿","高聳的檜木森林","雲霧山林步道","緩慢前推穿越林間","陽光穿透樹冠形成光柱","光柱中塵埃飛舞，鳥鳴氛圍","16:9"],
+["waterfall","瀑布飛瀉","飛瀑直下，氣勢磅礴","一座多層瀑布","翠綠峽谷，水潭清澈","由下而上緩緩仰搖","水霧中透出彩虹微光","瀑布沖入水潭，霧氣升騰","9:16"],
+["desert","沙漠沙丘","沙丘曲線，孤寂壯美","連綿的金色沙丘","無邊沙漠，遠處駝隊","空拍沿沙丘脊線滑行","低角度夕陽，沙丘明暗分明","風吹沙粒如煙，駝隊緩緩前行","16:9"],
+["lake","湖泊倒影","鏡面湖面，天地對稱","平靜如鏡的高山湖泊","群山環抱，倒影完整","緩慢橫移，倒影與實景對稱","清晨無風，湖面如鏡","一隻水鳥掠過，漣漪打破倒影","16:9"],
+["cherryblossom","櫻花紛飛","落櫻繽紛，浪漫春日","盛開的櫻花大道","櫻花樹下長椅與小徑","緩慢前推，花瓣飄落入鏡","春日柔光，花瓣透粉","一陣風吹起櫻吹雪，覆滿小徑","9:16"],
+["autumnleaves","秋葉飄落","楓紅層層，秋意濃","火紅的楓樹林","山間步道，落葉鋪地","跟隨落葉緩緩下降","秋日暖陽，葉片金紅","楓葉旋轉飄落，腳步踏過沙沙作響","9:16"],
+["snowfall","雪花紛飛","銀白世界，靜謐純淨","一座被雪覆蓋的小木屋","雪原與松林，煙囪冒煙","緩慢推近木屋，雪花飄落","冬日灰藍天光，窗內暖黃燈火","雪花紛飛，煙囪炊煙裊裊上升","16:9"],
+["starrynight","星空銀河","銀河橫空，宇宙浩瀚","橫跨夜空的銀河","高山營地，帳篷微光","固定機位縮時，星辰緩緩移動","星光與帳篷暖光對比","銀河緩緩移轉，流星劃過夜空","16:9"]
+]},
+{ id:"city", icon:"🌆", name:"都市城市", color:"#7c3aed", items:[
+["cityscape","城市全景","天際線全景，都市脈動","繁華都市的天際線","河岸對岸眺望市中心","空拍緩慢橫移掃過天際線","黃昏藍調，萬家燈火初上","大樓燈光逐漸亮起，車流如織","16:9"],
+["streetnight","夜市街道","夜市人潮，煙火氣","熱鬧的夜市街道","攤位燈火與人潮","手持前進穿越夜市","攤位暖光與蒸氣交織","人群摩肩接踵，小吃香氣氛圍","9:16"],
+["skyscraper","摩天大樓","仰望高樓，壓迫美感","聳入雲端的大樓群","市中心十字路口","低角度仰拍緩緩上搖","玻璃帷幕反射藍天白雲","雲層自大樓之間快速流過","9:16"],
+["subway","地鐵月台","列車進站，都市節奏","駛入月台的地鐵列車","現代化地鐵站月台","固定機位，列車由遠而近","站內明亮燈光，車窗光影流動","列車呼嘯進站停穩，車門開啟","16:9"],
+["bridge","大橋跨江","橋樑曲線，連接兩岸","一座跨江斜張橋","江面寬闊，兩岸城市","空拍沿橋面滑行前推","夕陽餘暉灑落江面","車流在橋上流動，江水波光粼粼","16:9"],
+["oldtown","老街風情","懷舊老街，時光痕跡","紅磚拱廊的老街","百年老街，招牌林立","緩慢前推，兩側拱廊延伸","午後斜陽穿入拱廊","老人搖扇、孩童奔跑，生活氣息","9:16"],
+["market","傳統市場","市場百態，新鮮熱鬧","蔬果繽紛的市場攤位","清晨傳統市場","手持橫移掃過攤位","清晨天光，蔬果色彩飽滿","攤販吆喝、顧客挑選，熱氣蒸騰","9:16"],
+["traffic","車流光軌","長曝光軌，流光溢彩","車水馬龍的幹道","高架橋俯瞰十字路口","固定機位長曝光縮時","紅白車燈拉出光軌","光軌交織流動，城市永不停歇","16:9"],
+["rooftop","屋頂天際","屋頂視角，城市之巔","站在屋頂邊緣眺望的人","高樓屋頂，城市全景在腳下","環繞運鏡，城市背景流轉","黃昏逆光，髮絲飛揚","主角張開雙臂，城市燈火漸亮","9:16"],
+["alley","巷弄探幽","窄巷深處，探索感","一條掛滿植栽的窄巷","老城區巷弄，貓咪出沒","緩慢前推深入巷弄","巷口天光與陰影對比","貓咪自牆頭躍下，消失在巷尾","9:16"]
+]},
+{ id:"people", icon:"🚶", name:"人物動作", color:"#ea580c", items:[
+["walking","自信行走","大步行走，氣場全開","一位穿著俐落的主角","城市街道，行人背景虛化","正面跟拍後退，主角走向鏡頭","午後陽光，輪廓清晰","主角自信大步前行，目光堅定","9:16"],
+["running","奔跑衝刺","全力奔跑，汗水飛揚","一位晨跑的運動員","河濱跑道，清晨薄霧","側面跟拍，速度感十足","清晨金光，汗珠閃爍","運動員加速衝刺，呼吸節奏強勁","16:9"],
+["dancing","街舞律動","舞步俐落，節奏感強","一位街舞舞者","塗鴉牆前的空地","環繞運鏡跟隨舞步","午後硬光，影子清晰","舞者地板動作接定格，俐落收尾","9:16"],
+["smiling","回眸微笑","回頭一笑，感染力強","一位長髮女孩","開滿花的草地","緩慢推近至臉部特寫","逆光髮絲光，笑容明亮","女孩回眸微笑，髮絲隨風揚起","9:16"],
+["jumping","跳躍定格","躍起瞬間，活力四射","一群跳躍的年輕人","海邊沙灘，藍天白雲","低角度慢動作捕捉躍起","夏日強光，色彩鮮明","眾人同時躍起，笑聲與浪花齊飛","9:16"],
+["cycling","騎車兜風","騎行鄉間，自由自在","一位騎單車的旅人","稻田間的鄉間小路","空拍跟隨，稻浪兩側展開","夕陽暖光，長影相隨","旅人張開一隻手感受微風","16:9"],
+["singing","深情演唱","閉眼演唱，情感投入","一位抱吉他的歌手","小型舞台，暖色燈光","緩慢推近至臉部與吉他","舞台暖光，氛圍親密","歌手閉眼彈唱，手指撥動琴弦","9:16"],
+["playingpiano","彈奏鋼琴","指尖琴鍵，優雅專注","一位彈奏平台鋼琴的人","落地窗旁的音樂廳","由琴鍵特寫緩緩上搖至側臉","窗邊自然光，黑白琴鍵分明","手指流暢跳躍，琴蓋映出倒影","16:9"],
+["waving","揮手道別","揮手告別，溫情滿滿","一位在月台揮手的人","火車站月台，列車緩行","固定機位，列車帶動前景","黃昏暖光，氛圍懷舊","主角揮手微笑，列車緩緩駛離","16:9"],
+["hugging","溫暖擁抱","久別重逢，擁抱瞬間","久別重逢的兩位朋友","機場入境大廳","緩慢環繞擁抱的兩人","明亮天光，情感真摯","兩人相視而笑，緊緊擁抱","9:16"]
+]},
+{ id:"daily", icon:"☕", name:"生活日常", color:"#65a30d", items:[
+["morningroutine","晨間日常","起床梳洗，開啟一天","一位剛起床伸懶腰的人","陽光灑入的臥室與廚房","跟拍由臥室移動至廚房","清晨柔光，窗簾透亮","拉開窗簾、沖杯咖啡，迎接晨光","9:16"],
+["coffee","手沖咖啡","注水萃取，香氣四溢","一組手沖咖啡器具","木質桌面，咖啡豆散落","微距特寫跟隨水流","窗邊側光，蒸氣裊裊","熱水螺旋注入，咖啡粉膨脹冒泡","9:16"],
+["cooking","下廚料理","鍋氣十足，食慾大開","一口熱炒的鐵鍋","家庭廚房，食材備齊","俯拍與側拍交替，聚焦鍋中","爐火暖光，油光閃爍","食材下鍋翻炒，火焰竄起香氣四溢","9:16"],
+["reading","靜心閱讀","翻書時光，歲月靜好","一位靠窗閱讀的人","窗邊沙發，茶杯冒熱氣","緩慢推近書頁與側臉","午后斜陽，塵埃微光","手指翻過書頁，嘴角微微上揚","9:16"],
+["workspace","工作桌面","桌面佈置，效率美學","一張整潔的工作桌","筆電、筆記與綠植的桌面","俯拍緩緩旋轉下降","明亮均勻的自然光","雙手敲打鍵盤，咖啡杯輕放一旁","16:9"],
+["gardening","園藝澆花","澆花修剪，療癒日常","一位澆花的園丁","陽台花園，花草繁盛","跟拍水壺與花朵特寫","清晨陽光，水珠晶瑩","水流灑落花瓣，蝴蝶翩然飛過","9:16"],
+["petcat","貓咪日常","貓咪伸懶腰，萌力全開","一隻橘色虎斑貓","陽光灑落的窗台","低角度特寫，貼近貓咪","暖陽勾勒毛髮光暈","貓咪伸懶腰打哈欠，瞇眼曬太陽","9:16"],
+["familymeal","家人共餐","圍桌吃飯，溫馨團聚","一家人圍坐的餐桌","溫暖的家庭餐廳","緩慢環繞餐桌一圈","吊燈暖光，菜餚熱氣騰騰","家人夾菜談笑，孩童開心舉杯","16:9"],
+["rainywindow","雨窗凝望","雨滴滑落，思緒萬千","一扇佈滿雨滴的窗","窗外模糊的城市燈火","特寫雨滴，焦點緩緩轉移","室內暖光與窗外冷光對比","雨滴匯聚滑落，燈火化作光暈","9:16"],
+["bedtime","睡前放鬆","點香薰、讀書，晚安儀式","一位睡前閱讀的人","昏黃床頭燈的臥室","緩慢推近，氛圍寧靜","床頭燈暖黃光暈","合上書本、關燈，月光灑入房間","9:16"]
+]},
+{ id:"tech", icon:"🤖", name:"科技數位", color:"#4f46e5", items:[
+["screenrecord","螢幕操作","介面操作，教學演示","一台顯示剪輯軟體的螢幕","整潔桌面，螢幕為主角","緩慢推近螢幕，游標移動","螢幕光映照桌面","游標拖曳時間軸，影片預覽播放","16:9"],
+["smartphone","手機特寫","手機登場，質感拉滿","一支懸浮旋轉的智慧型手機","深色背景，光束環繞","環繞運鏡，螢幕內容流轉","邊緣光勾勒機身曲線","手機緩緩旋轉，螢幕亮起展示介面","9:16"],
+["hologram","全息投影","全息影像，未來感","一座全息地球投影","高科技會議室","環繞全息投影，數據浮動","藍色全息光暈","地球緩緩旋轉，數據標籤逐一浮現","16:9"],
+["robot","機器人互動","人機互動，溫暖科技","一台可愛的服務機器人","明亮的未來咖啡館","跟拍機器人移動送餐","明亮均勻的科技感光線","機器人遞上咖啡，眼睛顯示笑臉","9:16"],
+["aiassistant","AI 助理介面","語音助理，智慧生活","一個發光的 AI 助理光球","智慧家庭客廳","推近光球，介面元素浮現","柔和藍紫光暈","光球隨語音律動，燈光自動調暗","9:16"],
+["coding","程式碼流","代碼滾動，工程師日常","滿屏程式碼的螢幕","深夜辦公桌，檯燈微光","緩慢橫移掃過螢幕","螢幕冷光映照臉龐","程式碼快速滾動，游標閃爍運行成功","16:9"],
+["vrheadset","VR 體驗","戴上頭顯，進入虛擬","一位戴 VR 頭顯的人","客廳，虛擬世界疊加呈現","環繞運鏡，虛擬元素環繞","現實暖光與虛擬霓虹交織","主角伸手觸碰虛擬星球，驚嘆表情","9:16"],
+["dataflow","數據流動","數據粒子，資訊之河","流動的數據粒子光帶","深色數位空間","鏡頭穿越粒子光帶前進","藍青色粒子光芒","粒子匯聚成圖表，又散作星河","16:9"],
+["circuit","電路微距","晶片電路，精密之美","一塊精密的電路板","微距世界，元件如城市","微距滑行穿越電路板","側面硬光，焊點閃爍","鏡頭掠過晶片與電容，燈號閃爍","16:9"],
+["rocketlaunch","火箭升空","火箭發射，震撼升空","一枚升空的火箭","發射場，煙霧瀰漫","跟拍火箭上升，雲層穿越","尾焰強光照亮煙霧","火箭點火升空，衝破雲層留尾跡","9:16"]
+]},
+{ id:"product", icon:"🛍️", name:"產品品牌", color:"#be123c", items:[
+["productshot","產品主視覺","英雄鏡頭，產品登場","一款精緻的產品","簡潔影棚背景，檯座陳列","緩慢推近並環繞產品","影棚柔光，質感高級","產品緩緩旋轉，光影流轉凸顯細節","9:16"],
+["unboxing","開箱體驗","拆封驚喜，第一印象","一雙打開包裝盒的手","明亮桌面，包裝精緻","俯拍開箱全過程","明亮自然光，色彩鮮明","撕開封條、掀開盒蓋，產品亮相","9:16"],
+["productrotate","360 度旋轉","全方位展示產品","一款旋轉展示的產品","純色背景，轉盤陳列","固定機位，產品 360 度旋轉","均勻棚燈，無死角","產品勻速旋轉，每個角度清晰呈現","9:16"],
+["lifestyleproduct","情境使用","融入生活，情境行銷","使用產品的人物","真實生活場景，溫馨自然","跟拍使用過程，特寫產品","生活化自然光","主角自然使用產品，露出滿意微笑","9:16"],
+["foodcommercial","美食廣告","垂涎欲滴，食慾爆發","一顆爆漿的漢堡","深色背景，食材飛舞","慢動作，食材層層落下組裝","戲劇化側光，油光誘人","食材空中組裝，起司緩緩融化拉絲","9:16"],
+["skincare","保養品廣告","水潤質地，肌膚光澤","一瓶精華液與水珠","水面與花瓣的佈景","微距特寫，滴管滴落精華","清透水光，晶瑩剔透","精華滴落泛起漣漪，水珠滑落瓶身","9:16"],
+["sneaker","球鞋廣告","球鞋登場，動感十足","一雙懸浮的限量球鞋","街頭塗鴉背景，煙霧效果","環繞加慢動作，鞋帶飄動","強烈對比光，色彩炸裂","球鞋旋轉落地，塵土與光效迸發","9:16"],
+["watch","手錶特寫","機械之美，匠心工藝","一支精密機械手錶","深色絨布，微距世界","微距滑行掃過錶盤與機芯","側面硬光，金屬光澤","秒針跳動，齒輪與擺輪精密運轉","9:16"],
+["carcommercial","汽車廣告","汽車馳騁，速度美學","一輛流線型跑車","海岸公路，夕陽背景","低角度跟拍，輪胎與車身特寫","夕陽金光灑落車身曲線","跑車加速過彎，尾燈拉出光帶","16:9"],
+["brandlogo","Logo 揭幕","品牌標誌，華麗登場","一個品牌標誌","深色舞台，粒子匯聚","緩慢推近，粒子匯聚成形","金色粒子光芒，儀式感","粒子匯聚成 Logo，光芒綻放定格","16:9"]
+]},
+{ id:"animation", icon:"🎨", name:"動畫風格", color:"#c026d3", items:[
+["neonlines","霓虹線條發光描邊","純黑底霓虹描邊，流光線條","一位背著黃色小背包、穿紅色連帽外套的小女孩，身旁跟著一隻白貓","陽光灑落的山坡小徑，路旁有大樹與野花，遠處一座小木屋","平穩側面跟拍，與主體等速平移，線條光暈不閃爍跳動","純黑背景，青藍與桃紅霓虹光暈，邊緣發光如光纖","小女孩沿小徑輕快前行並揮手，白貓小跑跟隨；霓虹線條隨步伐流動發光，腳步落點泛起光圈漣漪","9:16","全畫面只以發光霓虹線條勾勒角色與場景輪廓，線條粗細有致、帶柔和光暈，內部大面積留黑不填色；樹、花、小木屋同為霓虹描邊，整體如夜間光繪與賽博招牌的結合"],
+["crayondrawing","蠟筆童趣手繪","蠟筆粗筆觸，兒童畫天真感","一位背著黃色小背包、穿紅色連帽外套的小女孩，身旁跟著一隻白貓","陽光灑落的山坡小徑，路旁有大樹與野花，遠處一座小木屋","平穩側面跟拍，畫面保留手繪紙張的輕微呼吸感","明亮平塗色彩，紙面紋理透出，色彩鮮明飽和","小女孩蹦蹦跳跳沿小徑前行、開心揮手，白貓小跑跟隨；花朵與太陽以蠟筆線條輕輕抖動，像兒童畫活了過來","9:16","粗糙蠟筆筆觸與明顯紙紋，線條手繪抖動、塗色偶爾超出輪廓，顏色為鮮明的兒童原色；造型簡化圓潤、天真童趣，保留未塗滿的留白筆觸"],
+["pixar3d","皮克斯柔和 3D","圓潤柔和的 3D 動畫電影質感","一位背著黃色小背包、穿紅色連帽外套的小女孩，身旁跟著一隻白貓","陽光灑落的山坡小徑，路旁有大樹與野花，遠處一座小木屋","電影感側面跟拍，淺景深，焦點鎖定小女孩與白貓","柔和電影三點打光，暖陽與天空漫射光，皮膚與毛髮透光細膩","小女孩沿小徑輕快前行、回頭揮手微笑，白貓小跑跟隨、尾巴高高翹起，表情生動誇張但自然","16:9","柔和圓潤的現代 3D 動畫電影質感（皮克斯式）：角色比例略誇張、大眼睛、細膩皮膚與毛髮材質、布料柔軟垂墜；場景如精緻動畫電影場景，色彩溫暖乾淨"],
+["sandanimation","沙畫質感","透光沙粒作畫，顆粒流動變形","一位背著黃色小背包、穿紅色連帽外套的小女孩，身旁跟著一隻白貓","陽光灑落的山坡小徑，路旁有大樹與野花，遠處一座小木屋","固定俯拍透光沙畫台，緩慢推近，沙粒流動清晰可見","透光台暖黃背光，沙粒明暗形成剪影層次","沙粒被無形的手指劃開流動，小女孩與白貓的剪影沿小徑前行、揮手，樹與小木屋隨沙流緩緩變形重組","9:16","以細沙在透光玻璃上作畫的沙畫質感：單色暖沙、顆粒感明顯，輪廓由沙的厚薄與明暗構成，邊緣帶手指劃過的痕跡；畫面轉換靠沙粒流動變形，不出現寫實材質"],
+["needlefelt","羊毛氈定格","羊毛氈玩偶，手工定格溫暖感","一位背著黃色小背包、穿紅色連帽外套的小女孩，身旁跟著一隻白貓","陽光灑落的山坡小徑，路旁有大樹與野花，遠處一座小木屋","平穩側面跟拍，定格動畫的逐格節奏，輕微手工微跳","柔和窗邊自然光，羊毛纖維邊緣透出絨毛光暈","羊毛氈小女孩一格一格沿小徑前行、揮手，白貓玩偶小跑跟隨，耳朵與尾巴隨步伐輕晃","9:16","針氈羊毛玩偶質感：全身與場景皆為羊毛纖維，表面絨毛蓬鬆、可見手工戳刺痕跡與縫線，樹、花、小木屋同為羊毛氈手工模型；定格逐格拍攝，動作帶手工微跳的溫暖感"],
+["tintoy","復古鐵皮玩具","上鍊鐵皮玩具，機械步態懷舊","一位背著黃色小背包、穿紅色連帽外套的小女孩，身旁跟著一隻白貓","陽光灑落的山坡小徑，路旁有大樹與野花，遠處一座小木屋","平穩側面跟拍，略低角度凸顯玩具的金屬光澤","復古舞台暖光，鐵皮印刷圖案與金屬邊緣反光","鐵皮小女孩背後發條鑰匙緩緩轉動，以機械式步態沿小徑前行、揮手，白貓鐵皮玩具一跳一跳跟隨","9:16","復古上鍊鐵皮玩具質感：薄鐵皮印刷圖案、鉚釘與折邊接縫、邊緣輕微掉漆磨損，背後有轉動的發條鑰匙；造型如 1950 年代收藏玩具，動作帶機械頓挫感"],
+["fairytaleanime","童話動畫","手繪水彩童話，溫暖治癒","一位背著黃色小背包、穿紅色連帽外套的小女孩，身旁跟著一隻白貓","陽光灑落的山坡小徑，路旁有大樹與野花，遠處一座小木屋","緩慢側面跟拍，偶爾帶到天空與樹冠，節奏悠然","午后柔和陽光，水彩漸層天空，雲朵蓬鬆透亮","小女孩沿小徑輕快前行、揮手，白貓小跑跟隨；微風吹動草浪與花瓣，樹葉沙沙作響","16:9","溫暖手繪童話動畫：水彩手繪背景、柔和線條與粉彩色調，角色造型簡潔親切，草地、樹木與小木屋帶水彩暈染筆觸，整體如繪本活了過來，治癒懷舊"],
+["cinematic3d","電影級寫實 3D","寫實 CG 電影，毛髮皮膚逼真","一位背著黃色小背包、穿紅色連帽外套的小女孩，身旁跟著一隻白貓","陽光灑落的山坡小徑，路旁有大樹與野花，遠處一座小木屋","電影鏡頭側面跟拍，淺景深與自然動態模糊，運鏡沉穩","電影級側逆光與體積光，髮絲與貓毛邊緣透光，色調如院線電影","小女孩沿小徑自然前行、回頭揮手，白貓小跑跟隨，衣料與毛髮隨風真實擺動，表情細膩","16:9","電影級寫實 3D（CG 電影質感）：逼真皮膚、毛髮與布料材質，物理正確的光影與景深，場景細節如實拍電影；角色造型仍保留動畫式親和比例，不落入恐怖谷"],
+["rubberhose","1930 年代黑白卡通","橡皮管四肢，復古黑白膠片","一位背著黃色小背包、穿紅色連帽外套的小女孩，身旁跟著一隻白貓","陽光灑落的山坡小徑，路旁有大樹與野花，遠處一座小木屋","平穩側面跟拍，配合爵士節奏的彈跳步伐","高對比黑白畫面，老膠片噪點、劃痕與輕微閃爍","小女孩以橡皮管式彈跳步沿小徑前行、誇張揮手，白貓四肢如橡皮管般彎曲小跑，樹與花隨節奏左右搖擺","9:16","1930 年代黑白卡通（橡皮管動畫）風格：四肢如橡皮管般柔軟彎曲、白色手套、大而圓的眼睛、誇張彈跳步態；全黑白、老膠片劃痕與噪點，背景簡化如早期卡通佈景"],
+["claymation","黏土定格動畫","黏土手工塑形，指紋定格感","一位背著黃色小背包、穿紅色連帽外套的小女孩，身旁跟著一隻白貓","陽光灑落的山坡小徑，路旁有大樹與野花，遠處一座小木屋","平穩側面跟拍，定格逐格節奏，手工場景微晃","柔和棚燈，黏土表面啞光，手工場景投下真實陰影","黏土小女孩一格一格沿小徑前行、揮手，表情誇張生動；黏土白貓小跑跟隨，尾巴逐格擺動","9:16","黏土定格動畫質感：角色與場景全由彩色黏土手工塑形，表面可見指紋與塑形痕跡、邊緣不完全平整；逐格定格拍攝，動作帶手工微跳，色彩鮮明如兒童黏土作品"]
+]},
+{ id:"effects", icon:"✨", name:"特效疊加", color:"#059669", items:[
+["orbit","照片軌道環繞","照片繞主體軌道環繞，如行星環","一位站在畫面中央、微笑揮手的年輕創作者","簡潔明亮的攝影棚或生活場景，背景略虛化，中央留足空間讓照片環繞（也可換成健行山景、教會活動現場等回顧場景）","鏡頭固定或極緩慢推近，主體始終位於畫面中央；照片以主體為圓心做 3D 軌道環繞，遠近大小自然變化","明亮均勻的主光，照片邊緣帶柔和陰影與輕微光暈，立體感明確","6–8 張白色邊框的拍立得風格照片（旅行或活動回顧照片）由畫面四周飛入，繞主體形成一圈傾斜約 15 度的軌道環，勻速旋轉一整圈；照片始終朝向鏡頭、內容清晰可辨，最後緩緩定格成環，主體開心揮手","9:16","照片圖層疊加在主體影片之上：照片經過主體前方時短暫遮擋、繞到後方時被主體遮擋，景深遮擋關係正確，不穿幫、不長時間遮住臉部；照片邊框為白色拍立得樣式，照片內容不變形、不閃爍，軌道環整體如行星環般穩定旋轉"],
+["glasswidgets","玻璃面板 UI 疊加","未來感毛玻璃面板浮現，數據資訊一目了然","一位對鏡頭講解的教學者或創作者，位置偏左","現代簡潔的室內或辦公空間，背景略虛化，畫面右側與周圍留出面板浮現的空間","固定中景或緩慢推近，主體不被面板遮擋；面板以輕微彈跳與漂浮感依序進場","柔和主光，玻璃面板半透明毛玻璃質感，細白邊框、圓角，帶微光反射與柔和陰影","三塊玻璃面板依序彈入：標題卡、數據圖表卡、清單卡；數字與進度條以動畫增長，主體抬手指向面板講解，最後面板輕微漂浮定格，主體微笑收尾","9:16","毛玻璃 UI 圖層疊加在影片之上，面板不遮住主體臉部；面板文字使用以下繁體中文（生成前可自行替換成你的標題與數據）：標題卡「今日重點」、數據卡「完成率 86%」附上升的長條圖、清單卡三項短句「第一步 準備」「第二步 執行」「第三步 完成」；圖示簡潔、字體清晰無襯線，文字逐字正確，不出現亂碼、假字或多餘英文"],
+["whitecollage","黑白拼貼版面","白底黑白拼貼圖文版面，雜誌編輯感","一位站在畫面中央、保持彩色的主角人物，微笑揮手","純白編輯版面背景，周圍將貼上黑白照片小圖、撕紙邊、膠帶、塗鴉箭頭與短標籤","固定正面鏡頭，版面元素依序飛入拼貼，鏡頭輕微推近至雜誌封面式構圖","平面設計式均勻光，黑白元素高對比，主體膚色與服裝保持自然彩色，與黑白拼貼形成跳色對比","黑白小照片一張張貼上拼貼牆，膠帶與貼紙點綴，粗黑標題字逐字出現；主體在中央揮手微笑，最後定格成雜誌封面式圖文版面","9:16","圖文拼貼圖層疊加在白色版面之上，拼貼元素不遮住主體臉部；標題使用以下繁體中文大字（生成前可自行替換）：主標「精彩回顧」、副標「一起走過的日子」，短標籤如「回憶」「日常」「出發」；字體為粗黑體、逐字正確清晰，不出現亂碼、假字或多餘英文，撕紙邊與膠帶質感真實"],
+["commentbox","留言框疊加","YouTube 風留言框疊加，互動提問感","一位對鏡頭說話的創作者，看向留言框並笑著回應","簡潔明亮的室內背景，主體偏上，畫面下方留出留言框滑入的空間","固定中景，留言框由下方滑入並輕微彈跳定格，主體目光與手勢指向留言框","明亮均勻的主光，留言框白底、圓角、柔和陰影，質感如影音平台留言卡片","留言框滑入定格，頭像、暱稱與留言文字依序出現，按讚數字跳動增加；主體指著留言框笑著回應，第二則留言接著浮現，結尾停在提問留言，方便觀眾互動","9:16","影音平台風格留言卡圖層疊加在影片下方，不遮住主體臉部，不出現任何平台商標 Logo；留言卡內容使用以下繁體中文（生成前可自行替換）：圓形頭像、暱稱「@觀眾小明」、時間「2 小時前」、留言「這支影片太實用了，謝謝分享！」，下方有按讚與回覆圖示及數字；文字逐字正確清晰，不出現亂碼、假字或多餘英文"],
+["speedsterset","光速擺桌","空桌自動擺滿，一張成品照逆向生成廣告動畫","一張已擺設完成的美食餐桌成品照，作為最終畫面參考圖：主菜、配菜、餐具、水晶杯與食用花點綴一應俱全（主體可換：也可換成產品照，如保養品、球鞋、香水，或桌面場景，如書桌、化妝台、產品陳列檯面）","乾淨明亮的白色桌面／白桌空景，背景簡潔，桌面位置、角度與透視與參考照完全相同（換主體時同步換成對應的桌面／檯面場景）","固定鏡頭全程不動：機位、焦段、構圖與參考照一致，不推拉、不搖移、不環繞、不變焦，讓物件自己依序進場就位","明亮均勻的廣告棚燈或自然窗光，光線方向、色溫與陰影與參考照一致，食物色澤鮮明誘人、器物質感清晰","物件依序自動就位：空桌→盤子以水波漣漪浮現→主菜與配菜 materialize 顯現→刀叉餐具滑入定位→水晶杯出現並注滿飲品→食用花瓣緩緩落下點綴→全部定格，與參考照完全一致","9:16","以參考照為最終畫面的逆向生成：開場是與參考照同機位的空桌，參考照中的每個物件依序自動就位，最後一幀與參考照構圖、位置、大小、顏色完全一致；全程無人手、無人物進場，物件不增不減、不變形、不閃爍，出現方式乾淨俐落如廣告特效"],
+["dronebuild","無人機建樓","無人機穿梭未完工混凝土骨架，樓層陽台外牆逐片組裝成完整高樓","一張大樓外觀照片，作為最終完整高樓的參考圖：樓層數、窗格、陽台與外牆材質清楚可辨（主體可換：也可換成飯店、辦公大樓、住宅大樓、教會建築或校舍照片）","城市中的未完工高樓工地：裸露的混凝土柱樑與樓板骨架、未完工樓梯、空房與大窗、尚未完工的陽台，周邊是街道與城市天際線","FPV 無人機一鏡到底：貼近骨架靈活穿梭、沿樓梯上升、穿越空房大窗、掠過陽台後快速拉遠至建築全景，運鏡流暢不卡頓、無跳剪感","清晨或黃金時刻的通透陽光，混凝土骨架帶清晰陰影，城市背景明亮，組裝完成後外牆與玻璃反射暖金天光","無人機穿梭未完工混凝土骨架→沿樓梯上升→穿越空房大窗→陽台俯瞰城市→鏡頭拉遠，樓層、陽台、外牆與玻璃逐片飛入組裝→定格成與參考照一致的完整高樓","16:9","建築組裝特效：一鏡到底的 FPV 穿越後，樓層、陽台、外牆面板與玻璃窗逐片由空中飛入、精準卡入骨架定位，組裝順序由下而上、由內而外，乾淨俐落如廣告特效；組裝全程建築比例、柱距與樓層高度不變，不變形、不閃爍、不穿幫"]
+]}
+];
+
+/* 展開為扁平清單，編號 1–122（運鏡移動新增 #117–#122 以指定編號接續，其餘編號不變） */
+var ITEMS = [];
+var autoNo = 1;
+CATS.forEach(function(cat){
+cat.items.forEach(function(raw){
+ITEMS.push({
+no: raw[10] || autoNo, catId: cat.id, catName: cat.name, catIcon: cat.icon, color: cat.color,
+cmd: raw[0], title: raw[1], desc: raw[2], subject: raw[3], scene: raw[4],
+camera: raw[5], light: raw[6], action: raw[7], ratio: raw[8], style: raw[9] || ""
+});
+if (!raw[10]) autoNo++;
+});
+});
+ITEMS.sort(function(a, b){ return a.no - b.no;});
+
+var state = { cat: "all", query: "", selectedNo: 1, ratio: "auto"};
+
+var filterGrid = document.getElementById("filterGrid");
+var modeGrid = document.getElementById("modeGrid");
+var searchInput = document.getElementById("searchInput");
+var resultCount = document.getElementById("resultCount");
+var randomBtn = document.getElementById("randomBtn");
+var emptyState = document.getElementById("emptyState");
+var subjectInput = document.getElementById("subjectInput");
+var promptBox = document.getElementById("promptBox");
+var outputTitle = document.getElementById("outputTitle");
+var outputMeta = document.getElementById("outputMeta");
+var charCount = document.getElementById("charCount");
+var toast = document.getElementById("toast");
+var toastTimer = null;
+
+function showToast(msg){
+toast.textContent = msg;
+toast.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ toast.classList.remove("show");}, 2400);
+}
+function esc(s){
+return String(s).replace(/[&<>"']/g, function(c){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+});
+}
+function filteredItems(){
+var q = state.query.trim().toLowerCase();
+return ITEMS.filter(function(it){
+if (state.cat!== "all" && it.catId!== state.cat) return false;
+if (!q) return true;
+var hay = ("/" + it.cmd + " " + it.cmd + " " + it.title + " " + it.desc + " " +
+it.catName + " " + it.subject + " " + it.scene + " " + it.style).toLowerCase();
+return q.split(/\s+/).every(function(w){ return hay.indexOf(w)!== -1;});
+});
+}
+function selectedItem(){
+for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].no === state.selectedNo) return ITEMS[i];
+return ITEMS[0];
+}
+
+function renderFilters(){
+var html = '<button type="button" class="filter-btn' + (state.cat === "all"? " active": "") +
+'" data-cat="all">🌐 全部<small>' + ITEMS.length + ' 個指令</small></button>';
+CATS.forEach(function(cat){
+var nos = ITEMS.filter(function(it){ return it.catId === cat.id;})
+.map(function(it){ return it.no;}).sort(function(a, b){ return a - b;});
+var ranges = [], rangeStart = nos[0], prev = nos[0];
+for (var i = 1; i < nos.length; i++) {
+if (nos[i] === prev + 1) { prev = nos[i];}
+else { ranges.push(rangeStart === prev? "" + rangeStart: rangeStart + "–" + prev); rangeStart = prev = nos[i];}
+}
+ranges.push(rangeStart === prev? "" + rangeStart: rangeStart + "–" + prev);
+html += '<button type="button" class="filter-btn' + (state.cat === cat.id? " active": "") +
+'" data-cat="' + cat.id + '">' + cat.icon + " " + esc(cat.name) +
+"<small>" + ranges.join("、") + " · " + nos.length + " 個</small></button>";
+});
+filterGrid.innerHTML = html;
+Array.prototype.forEach.call(filterGrid.querySelectorAll(".filter-btn"), function(btn){
+btn.addEventListener("click", function(){
+state.cat = btn.getAttribute("data-cat");
+renderFilters(); renderGrid();
+});
+});
+}
+
+function renderGrid(){
+var list = filteredItems();
+resultCount.textContent = "共 " + list.length + " 個指令";
+randomBtn.disabled = list.length === 0;
+emptyState.hidden = list.length!== 0;
+modeGrid.innerHTML = list.map(function(it){
+return '<button type="button" class="mode-card' + (it.no === state.selectedNo? " selected": "") +
+'" data-no="' + it.no + '" aria-pressed="' + (it.no === state.selectedNo) + '">' +
+'<span class="card-top"><span class="card-num">#' + it.no + '</span>' +
+'<span class="card-cat" style="background:' + it.color + '">' + it.catIcon + " " + esc(it.catName) + "</span></span>" +
+'<span class="card-cmd mono">/' + esc(it.cmd) + "</span>" +
+'<span class="card-title">' + esc(it.title) + "</span>" +
+'<span class="card-desc">' + esc(it.desc) + "</span>" +
+'<span class="card-ratio">建議 ' + it.ratio + "</span></button>";
+}).join("");
+Array.prototype.forEach.call(modeGrid.querySelectorAll(".mode-card"), function(card){
+card.addEventListener("click", function(){
+selectItem(parseInt(card.getAttribute("data-no"), 10), true);
+});
+});
+}
+
+function buildPrompt(it){
+var custom = subjectInput.value.trim();
+var subject = custom || it.subject;
+var ratio = state.ratio === "auto"? it.ratio: state.ratio;
+var ratioNote = ratio === "9:16"
+? "9:16 直式（適合 Reels／Shorts／TikTok）"
+: "16:9 橫式（適合 YouTube／簡報／電視）";
+if (["snapzoom","overheadive","risingspiral","groundskim","countermotion","pendulumswing"].indexOf(it.cmd)!== -1) {
+return [
+"請生成一段 8 秒、電影感寫實風格的 AI 影片，運鏡為「" + it.title + "」——" + it.desc + "。",
+"（指令代號 /" + it.cmd + "「" + it.title + "」僅為縮寫標籤，不是 Google Flow／Gemini 等平台的原生指令；本提示詞依 Samir（@ahmadiesamir）2026-11-07 Reel 公開列出的 12 種電影運鏡清單重構，非原作者原文。原清單中 Follow 跟拍、Dolly Out 拉遠、Close-Up 特寫、Dolly In 推近、FPV 穿梭、Crane 搖臂等概念已有其他指令涵蓋，本支只專注此一種運鏡。請依以下完整描述生成）",
+"",
+"\u3010同一角色、同一場景\u3011主體：" + subject + "。場景：" + it.scene + "。若要做運鏡系列對照，六支（急推變焦、高空俯衝特寫、環繞上升、貼地疾衝上揚、反向環繞、鐘擺弧線）請使用完全相同的角色造型、場景、光線方向與走位起訖點，只換鏡頭運動；若工具支援參考圖／首幀，請六支共用同一張角色與場景參考圖。",
+"\u3010鏡頭運動\u3011" + it.camera + "。",
+"\u3010光影與色彩\u3011" + it.light + "。",
+"\u3010核心動作\u3011" + it.action + "。",
+"",
+"\u3010時間分段：0–8 秒\u3011",
+it.style,
+"",
+"\u3010角色與場景一致性\u3011",
+"・主角的臉型、髮型、服裝、配色、揹包與比例全程一致，不變形、不閃爍、不多手多指；動作自然連續，不跳格、不瞬移。",
+"・場景地標位置全程一致：步道走向、草坡與野花、海面與礁岩、白色燈塔的相對位置不漂移、不增減，透視與光影方向不跳動。",
+"・鏡頭運動全程平滑連續、一鏡到底（急推變焦的快速推近是變焦而非剪接跳切），不卡頓、不翻滾、不穿牆穿地、不撞向主角；速度變化有加速與減速的自然曲線，落點穩定不晃動。",
+"・背景景物的動態模糊自然，焦點始終落在主角（特寫落點鎖定雙眼），不忽焦、不長時間失焦。",
+"",
+"\u3010畫質要求\u3011",
+"・高解析電影感細節、真實物理與光影、自然的動態模糊與景深，整體如專業電影運鏡示範片段。",
+"・除主體本身既有標誌外，畫面不新增文字、浮水印或商標（運鏡名稱字卡請後製疊加）。",
+"・若工具支援聲音：加入海風、海浪與腳步等自然環境音，音量適中、不蓋過畫面；俯衝與疾衝段可帶輕微風切聲強化速度感。",
+"",
+"\u3010畫面比例\u3011本支建議 " + it.ratio + "；16:9 橫式適合 YouTube／簡報呈現完整場景與運鏡軌跡，9:16 直式適合 Reels／Shorts 強調主角與衝擊感。做六支運鏡系列對照時，建議六支統一同一比例。本次請選 " + ratio + "（" + ratioNote + "）。"
+].join("\n");
+}
+if (it.cmd === "dronebuild") {
+return [
+"請生成一段 8 秒的 AI 廣告影片，特效為「無人機建樓」——" + it.desc + "。",
+"（指令代號 /dronebuild「無人機建樓」僅為縮寫標籤，不是 Google Flow／Gemini 等平台的原生指令；本提示詞依 Pierce（@mondesirelabs.ai）2026-11-17 Reel 示範（原示範寫作 /drone-build）流程重構，非原作者原文，原提示詞需留言領取。請依以下完整描述生成）",
+"",
+"\u3010參考照（最終畫面）\u3011請以我上傳的參考照為最終畫面：" + subject + "。影片最後定格的完整高樓，必須與參考照的樓層數、建築比例、窗格排列、陽台位置、外牆材質與顏色完全一致，像參考照中的大樓被拆解回未完工骨架後，再逐片組裝完成。",
+"\u3010主體與場景\u3011" + it.scene + "。開場的未完工骨架，柱距、樓層高度與整體量體須與參考照的完整高樓對應，讓觀眾一眼認出是同一棟建築的施工狀態。",
+"\u3010鏡頭運動\u3011" + it.camera + "。全程為無人機第一人稱 FPV 視角，無人機本體不入鏡；速度有快有慢、轉彎帶自然傾斜與動態模糊，但不晃動失控、不撞牆穿幫。",
+"\u3010光影與色彩\u3011" + it.light + "。室內空房與樓梯間保留自然的明暗過渡，穿越窗戶時曝光平滑調整，不爆白、不死黑。",
+"\u3010組裝特效方式\u3011" + it.style + "。",
+"",
+"\u3010無人機穿越與組裝：0–8 秒時間分段\u3011",
+"・0–1.5 秒：穿梭混凝土骨架——鏡頭以 FPV 視角貼近未完工高樓，靈活穿梭在裸露的混凝土柱、樑與樓板之間，掠過鋼筋與模板邊緣，城市街道在骨架縫隙間若隱若現，建立「未完工」的空間感。",
+"・1.5–3 秒：上升樓梯——鏡頭轉入樓梯間，沿未完工的混凝土樓梯螺旋上升，貼著扶手預留孔與牆面掠過，光線由樓層開口一層層灑入，速度感逐漸加快。",
+"・3–4.5 秒：穿越空房大窗——鏡頭衝入一間空房，掠過裸露牆面與地面，筆直穿越整面大窗的開口飛出建築（只穿過窗洞、不穿牆），室內暗部與室外明亮天光平滑過渡。",
+"・4.5–6 秒：陽台俯瞰城市——鏡頭沿尚未完工的陽台邊緣滑行，短暫俯瞰下方街道、車流與城市天際線，陽台欄杆與外牆尚在骨架狀態；隨後鏡頭開始快速向後拉遠，建築全貌逐漸進入畫面。",
+"・6–7.5 秒：拉遠逐片組裝——鏡頭拉遠至可看見整棟建築的距離，樓層、陽台、外牆面板與玻璃窗逐片由空中飛入、精準卡入混凝土骨架定位，組裝由下而上、由內而外依序完成，節奏明快但每一片的就位都清晰可辨，伴隨輕微的光澤掃過新裝上的外牆。",
+"・7.5–8 秒：完整高樓定格——組裝完成，鏡頭穩穩停在與參考照相同的角度，完整高樓在陽光下定格，玻璃反射天光；停留一拍讓觀眾看清成品，結尾留白方便剪輯銜接或疊加品牌字卡。",
+"",
+"\u3010建築一致性\u3011",
+"・同一棟建築全程一致：樓層數、柱距、樓層高度、窗格排列、陽台位置、外牆材質與顏色，從骨架到組裝完成都與參考照對應，不增減樓層、不變形、不閃爍、不穿幫。",
+"・組裝的每一片樓層、陽台、外牆與玻璃，飛入後精準定位便不再移動；不出現多餘的建材碎片、漂浮雜物或重複組裝。",
+"・工地場景乾淨安全：不出現人物、工人或危險施工畫面；塔吊、鷹架若出現須保持靜止且不遮擋主建築，組裝完成後不留在完整高樓畫面中。",
+"・周邊城市、街道與天空背景全程穩定，透視與光影方向一致，不跳動、不變形。",
+"",
+"\u3010換主體用法（其他建築）\u3011",
+"・換飯店／辦公大樓：參考照換成該建築外觀照，穿越路線不變（骨架→樓梯→空房大窗→陽台→拉遠組裝），組裝元件改為該建築的樓層、玻璃帷幕與招牌位置（招牌文字請後製疊加，避免生字錯誤）。",
+"・換教會建築／校舍：參考照換成教堂或校舍照片，骨架改為對應的柱樑結構，組裝元件改為屋頂、鐘塔或拱窗、牆面與窗戶，最後定格與參考照一致。",
+"・若工具支援首幀／尾幀或參考圖，請把大樓照片設為尾幀／參考圖，並要求開場為同量體的未完工骨架；若不支援，請在提示詞中逐項列明樓層數、外牆顏色、窗格與陽台樣式。",
+"",
+"\u3010畫質要求\u3011",
+"・高解析廣告質感，混凝土、玻璃與金屬材質細節清晰，FPV 運鏡流暢如專業無人機廣告拍攝，整體如建商或建築品牌的形象廣告。",
+"・畫面不新增文字、浮水印或商標（品牌字卡與建案名稱請後製疊加）。",
+"・若工具支援聲音：加入俐落的廣告配樂與細微的風切聲、組裝卡入的輕脆音效，音量適中、不蓋過畫面。",
+"",
+"\u3010畫面比例\u3011建議 16:9 橫式（適合 YouTube／建案廣告／簡報）；直式投放可用 9:16（適合 Reels／Shorts），但參考照與影片比例須一致，避免建築比例與組裝位置跑掉。本次請選 " + ratio + "（" + ratioNote + "）。"
+].join("\n");
+}
+if (it.cmd === "speedsterset") {
+return [
+"請生成一段 8 秒的 AI 廣告影片，特效為「光速擺桌」——" + it.desc + "。",
+"（指令代號 /speedsterset「光速擺桌」僅為縮寫標籤，不是 Google Flow／Gemini 等平台的原生指令；本提示詞依 Pierce（@mondesirelabs.ai）Reel 示範流程重構，非原作者原文，原提示詞需留言領取。請依以下完整描述生成）",
+"",
+"\u3010參考照（最終畫面）\u3011請以我上傳的參考照為最終畫面：" + subject + "。影片最後定格的一幀，必須與參考照的構圖、物件位置、大小、顏色與光影完全一致，像參考照被逆向拆解後重新組裝完成。",
+"\u3010場景\u3011" + it.scene,
+"\u3010鏡頭／運鏡\u3011" + it.camera + "。",
+"\u3010光影與色彩\u3011" + it.light + "。",
+"",
+"\u3010物件依序自動就位：0–8 秒時間分段\u3011",
+"・0–1 秒：空桌建立——畫面是與參考照同機位的乾淨空桌（白桌空景），桌面空無一物，背景與光線已與參考照一致，靜候一拍建立期待感。",
+"・1–2 秒：盤子漣漪浮現——主餐盤如水波漣漪般在桌面中央浮現成形，漣漪由中心向外擴散後消退，盤子穩穩落在參考照中的位置；若有配菜小盤，緊接著以同樣方式浮現就位。",
+"・2–3.5 秒：主菜與配菜 materialize——主菜在盤中由模糊到清晰地顯現（materialize），配菜依序在各自盤中或位置顯現，食材色澤、份量與擺盤與參考照一致，熱氣輕輕升起。",
+"・3.5–4.5 秒：餐具滑入定位——刀、叉、湯匙（或筷子）由畫面兩側平滑滑入桌面，精準停在參考照中的位置與角度，滑動乾淨俐落、不碰撞、不彈跳。",
+"・4.5–6 秒：杯子出現並注滿飲品——水晶杯（或參考照中的杯具）在定位浮現，飲品如被無形之手注入般由杯底緩緩上升注滿，液面平穩、氣泡或冰塊細節自然，杯壁凝結細小水珠。",
+"・6–7 秒：食用花落下點綴——食用花瓣（或參考照中的點綴元素）自上方緩緩飄落，輕落在主菜與桌面上作最後點綴，落點與參考照一致，不遮擋主菜主體。",
+"・7–8 秒：定格——所有物件全部就位，畫面完全靜止定格，與參考照一模一樣；停留一拍讓觀眾看清成品，結尾留白方便剪輯銜接或疊加品牌字卡。",
+"",
+"\u3010物件一致性\u3011",
+"・每個物件的形狀、顏色、材質、大小、位置與角度全程與參考照一致，不增不減、不變形、不閃爍、不穿幫；物件出現後不再移動。",
+"・全程無人手、無人物、無額外道具進場；所有就位動作如廣告特效般自動完成，節奏明快但每個物件的出現都清晰可辨。",
+"・桌面與背景全程穩定不晃動，陰影隨物件出現自然生成，方向與參考照一致。",
+"",
+"\u3010換主體用法（產品／桌面場景）\u3011",
+"・換產品廣告：參考照換成產品成品照（如保養品、香水、球鞋、3C 產品與配件陳列），時序改為底座／托盤浮現→產品主體 materialize→配件滑入定位→包裝盒或說明卡就位→花瓣或光塵點綴→定格與參考照一致。",
+"・換桌面場景：參考照換成書桌、化妝台、辦公桌或廚房檯面成品照，物件依「大到小、主到次」依序就位，最後定格與參考照一致。",
+"・若工具支援首幀／尾幀或參考圖，請把成品照設為尾幀／參考圖，並要求開場為同機位空桌；若不支援，請在提示詞中逐項列明每個物件的名稱、位置與出現順序。",
+"",
+"\u3010畫質要求\u3011",
+"・高解析廣告質感，食物／產品細節清晰，材質反光與陰影真實，整體如專業餐飲或產品廣告。",
+"・畫面不新增文字、浮水印或商標（品牌字卡請後製疊加）。",
+"・若工具支援聲音：加入輕快的廣告配樂與細微的物件就位音效（如輕脆的餐具聲、注水聲），音量適中、不蓋過畫面。",
+"",
+"\u3010畫面比例\u3011建議 9:16 直式（適合 Reels／Shorts 廣告）；橫式產品廣告可用 16:9，但參考照與影片比例須一致，避免物件位置跑掉。本次請選 " + ratio + "（" + ratioNote + "）。"
+].join("\n");
+}
+if (it.catId === "effects") {
+return [
+"請生成一段 8 秒的 AI 影片，特效為「" + it.title + "」——" + it.desc + "。",
+"（指令代號 /" + it.cmd + "「" + it.title + "」原為 Arcads 平台 /effects 指令示範，本提示詞依示範效果重構為通用影片提示詞、非原作者原文；斜線字不是 Google Flow／Gemini 等其他平台的原生指令，請依以下完整描述生成）",
+"",
+"\u3010主體\u3011" + subject,
+"\u3010場景\u3011" + it.scene,
+"\u3010特效疊加方式\u3011" + it.style,
+"\u3010鏡頭／運鏡\u3011" + it.camera,
+"\u3010光影與色彩\u3011" + it.light,
+"",
+"\u3010時間分段\u3011",
+"・0–2 秒：建立畫面——" + subject + "清晰入鏡，特效元素開始進場，場景氛圍確立。",
+"・2–5 秒：核心特效——" + it.action + "，運鏡流暢穩定，焦點不離主體與特效圖層。",
+"・5–8 秒：收尾定格——特效完整呈現並定格，主體表情與手勢自然收束，停留在最具記憶點的畫面，結尾留白方便剪輯銜接。",
+"",
+"\u3010角色與圖層一致性\u3011",
+"・主體的外觀、髮型、服裝、配色與比例全程一致，不變形、不閃爍、不多手多指。",
+"・疊加圖層的位置、大小與前後遮擋關係穩定正確，不穿幫、不抖動、不長時間遮住主體臉部。",
+"",
+"\u3010文字正確性\u3011",
+"・畫面中所有文字一律使用繁體中文，逐字正確、清晰可讀，不出現亂碼、假字、簡體字或多餘英文。",
+"・若工具的文字生成不穩定，請減少文字量、只保留標題短句，或先生成無字版再後製加字。",
+"",
+"\u3010畫質要求\u3011",
+"・高解析細節，圖層邊緣乾淨，陰影與光暈自然，整體如專業剪輯的動態圖文特效。",
+"・除特效設計內的圖文外，畫面不新增浮水印或商標。",
+"・若工具支援聲音：加入與場景相符的自然環境音或輕快配樂，音量適中、不蓋過畫面。",
+"",
+"\u3010畫面比例\u3011" + ratioNote + "；若工具可選擇比例，請選 " + ratio + "。"
+].join("\n");
+}
+if (it.style) {
+return [
+"請生成一段 8 秒的 AI 動畫影片，畫風為「" + it.title + "」。",
+"（指令代號 /" + it.cmd + "「" + it.title + "」僅為縮寫標籤、非平台原生指令，請依以下完整描述生成；本提示詞為依示範畫風重構，非原作者原文）",
+"",
+"\u3010主體\u3011" + subject,
+"\u3010場景\u3011" + it.scene,
+"\u3010畫風材質與筆觸\u3011" + it.style,
+"\u3010鏡頭／運鏡\u3011" + it.camera,
+"\u3010光影與色彩\u3011" + it.light,
+"",
+"\u3010時間分段\u3011",
+"・0–2 秒：建立畫面——" + subject + "清晰入鏡，「" + it.title + "」的材質與筆觸一眼可辨，場景氛圍確立。",
+"・2–5 秒：核心動作——" + it.action + "，運鏡流暢穩定，焦點不離主體。",
+"・5–8 秒：收尾定格——動作自然收束，停留在最能展現此畫風的畫面，結尾留白方便剪輯銜接。",
+"",
+"\u3010角色一致性\u3011",
+"・角色的髮型、服裝、配色、比例與標誌性配件全程一致，不變形、不閃爍、不多手多指；材質與筆觸全程統一，不跳回寫實或其他畫風。",
+"・同一場景換風格可做系列影片：若工具支援參考圖／首幀，請以同一張角色設定圖與同一場景、同一走位，只換畫風材質與筆觸，逐支生成十種風格對照。",
+"",
+"\u3010畫質要求\u3011",
+"・高解析細節，材質紋理清晰，動作節奏符合此畫風的特性。",
+"・除主體本身既有標誌外，畫面不新增文字、浮水印或商標。",
+"・若工具支援聲音：加入與畫風相符的配樂或自然環境音，音量適中、不蓋過畫面。",
+"",
+"\u3010畫面比例\u3011" + ratioNote + "；若工具可選擇比例，請選 " + ratio + "。做十種風格系列時，建議十支統一同一比例。"
+].join("\n");
+}
+return [
+"請生成一段 8 秒、電影感寫實風格的 AI 影片。",
+"（指令代號 /" + it.cmd + "「" + it.title + "」僅為縮寫標籤，請依以下完整描述生成）",
+"",
+"\u3010主體\u3011" + subject,
+"\u3010場景\u3011" + it.scene,
+"\u3010鏡頭／運鏡\u3011" + it.camera,
+"\u3010光影氛圍\u3011" + it.light,
+"",
+"\u3010時間分段\u3011",
+"・0–2 秒：建立畫面——" + subject + "清晰入鏡，場景與光影氛圍確立，動作蓄勢待發。",
+"・2–5 秒：核心動作——" + it.action + "，運鏡保持流暢穩定，焦點不離主體。",
+"・5–8 秒：收尾定格——動作自然收束，停留在最具記憶點的畫面，結尾留白方便剪輯銜接。",
+"",
+"\u3010畫質與一致性要求\u3011",
+"・高解析細節、真實物理與光影、自然的動態模糊與景深。",
+"・主體的外觀、服裝、顏色與比例全程一致，不變形、不閃爍、不多手多指。",
+"・除主體本身既有標誌外，畫面不新增文字、浮水印或商標。",
+"・若工具支援聲音：加入與場景相符的自然環境音，音量適中、不蓋過畫面。",
+"",
+"\u3010畫面比例\u3011" + ratioNote + "；若工具可選擇比例，請選 " + ratio + "。"
+].join("\n");
+}
+
+function renderOutput(){
+var it = selectedItem();
+outputTitle.innerHTML = "#" + it.no + ' <span class="mono">/' + esc(it.cmd) + "</span> " + esc(it.title);
+var ratio = state.ratio === "auto"? it.ratio: state.ratio;
+outputMeta.innerHTML =
+"<span>" + it.catIcon + " " + esc(it.catName) + "</span>" +
+"<span>" + esc(it.desc) + "</span>" +
+"<span>比例 " + ratio + (state.ratio === "auto"? "（建議）": "（自選）") + "</span>" +
+"<span>8 秒</span>";
+promptBox.value = buildPrompt(it);
+charCount.textContent = "共 " + promptBox.value.length + " 字";
+}
+
+function selectItem(no, scroll){
+state.selectedNo = no;
+renderGrid(); renderOutput();
+if (scroll) {
+document.getElementById("outputSection").scrollIntoView({ behavior: "smooth", block: "start"});
+}
+}
+
+searchInput.addEventListener("input", function(){
+state.query = searchInput.value;
+renderGrid();
+});
+document.getElementById("clearSearchBtn").addEventListener("click", function(){
+state.query = ""; state.cat = "all"; searchInput.value = "";
+renderFilters(); renderGrid();
+});
+randomBtn.addEventListener("click", function(){
+var list = filteredItems();
+if (!list.length) return;
+var pool = list.length > 1? list.filter(function(it){ return it.no!== state.selectedNo;}): list;
+var pick = pool[Math.floor(Math.random() * pool.length)];
+selectItem(pick.no, true);
+showToast("🎲 抽到 #" + pick.no + " /" + pick.cmd + "「" + pick.title + "」");
+});
+subjectInput.addEventListener("input", renderOutput);
+Array.prototype.forEach.call(document.querySelectorAll(".ratio-btn"), function(btn){
+btn.addEventListener("click", function(){
+state.ratio = btn.getAttribute("data-ratio");
+Array.prototype.forEach.call(document.querySelectorAll(".ratio-btn"), function(b){
+b.classList.toggle("active", b === btn);
+});
+renderOutput();
+});
+});
+promptBox.addEventListener("input", function(){
+charCount.textContent = "共 " + promptBox.value.length + " 字";
+});
+
+document.getElementById("copyBtn").addEventListener("click", function(){
+var text = promptBox.value;
+function done(){ showToast("✅ 已複製提示詞，貼到 Google Flow／Gemini 即可生成");}
+function fallback(){
+promptBox.focus(); promptBox.select();
+try {
+if (document.execCommand("copy")) { done(); return;}
+} catch (e) { /* fall through */}
+showToast("⚠️ 複製失敗，請長按提示詞框手動複製");
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(done, fallback);
+} else { fallback();}
+});
+
+document.getElementById("downloadBtn").addEventListener("click", function(){
+var it = selectedItem();
+var blob = new Blob([promptBox.value + "\n"], { type: "text/plain;charset=utf-8"});
+var url = URL.createObjectURL(blob);
+var a = document.createElement("a");
+a.href = url;
+a.download = "ai-video-" + it.no + "-" + it.cmd + ".txt";
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+setTimeout(function(){ URL.revokeObjectURL(url);}, 1000);
+showToast("⬇️ 已下載 " + a.download);
+});
+
+document.getElementById("resetBtn").addEventListener("click", function(){
+state = { cat: "all", query: "", selectedNo: 1, ratio: "auto"};
+searchInput.value = "";
+subjectInput.value = "";
+Array.prototype.forEach.call(document.querySelectorAll(".ratio-btn"), function(b){
+b.classList.toggle("active", b.getAttribute("data-ratio") === "auto");
+});
+renderFilters(); renderGrid(); renderOutput();
+showToast("↺ 已重設：全部 122 個指令");
+});
+
+renderFilters();
+renderGrid();
+renderOutput();
+</script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

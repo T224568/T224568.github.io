@@ -1,0 +1,1924 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>NotebookLM 提示詞大師 25</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
+rel="stylesheet"
+/>
+<style>
+:root {
+--navy: #0f172a;
+--ink: #1e293b;
+--muted: #64748b;
+--line: #e2e8f0;
+--page: #f1f5f9;
+--card: #ffffff;
+--purple: #7c3aed;
+--purple-dark: #4c1d95;
+--pink: #db2777;
+--blue: #2563eb;
+--teal: #0d9488;
+--amber: #d97706;
+--soft: #f5f3ff;
+--radius: 18px;
+--shadow: 0 18px 45px rgba(15, 23, 42, 0.1);
+}
+
+* {
+box-sizing: border-box;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+margin: 0;
+padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+background: var(--page);
+color: var(--ink);
+font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+line-height: 1.6;
+}
+
+button,
+input,
+textarea {
+font: inherit;
+}
+
+button {
+min-height: 44px;
+cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+outline: 3px solid rgba(124, 58, 237, 0.35);
+outline-offset: 2px;
+}
+
+.topbar {
+position: sticky;
+top: 0;
+z-index: 20;
+background: var(--navy);
+border-bottom: 4px solid var(--blue);
+color: #fff;
+}
+
+.topbar-inner {
+width: min(1040px, 100%);
+margin: 0 auto;
+padding: 12px 20px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 16px;
+}
+
+.brand-title {
+margin: 0;
+font-size: 20px;
+line-height: 1.25;
+font-weight: 900;
+letter-spacing: 0.02em;
+}
+
+.brand-subtitle {
+margin: 2px 0 0;
+color: #cbd5e1;
+font-size: 13px;
+line-height: 1.4;
+}
+
+.open-top {
+flex: 0 0 auto;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+min-height: 40px;
+padding: 8px 16px;
+border-radius: 999px;
+background: var(--blue);
+color: #fff;
+font-size: 14px;
+font-weight: 800;
+text-decoration: none;
+box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+}
+
+.open-top:hover {
+background: #1d4ed8;
+}
+
+.page {
+width: min(1040px, 100%);
+margin: 0 auto;
+padding: 26px 18px 44px;
+}
+
+.panel {
+background: var(--card);
+border-radius: 24px;
+box-shadow: var(--shadow);
+padding: 24px;
+}
+
+.function-strip {
+display: grid;
+grid-template-columns: repeat(6, 1fr);
+gap: 10px;
+padding: 12px;
+border-radius: 18px;
+background: #eef2f7;
+}
+
+.filter-btn {
+border: 1px solid transparent;
+border-radius: 12px;
+background: #fff;
+color: #334155;
+padding: 10px 8px;
+font-weight: 800;
+line-height: 1.35;
+transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.filter-btn small {
+display: block;
+margin-top: 2px;
+color: var(--muted);
+font-size: 12px;
+font-weight: 700;
+}
+
+.filter-btn:hover {
+transform: translateY(-1px);
+border-color: #ddd6fe;
+}
+
+.filter-btn.active {
+background: linear-gradient(135deg, #9333ea, #7c3aed);
+color: #fff;
+box-shadow: 0 10px 22px rgba(124, 58, 237, 0.28);
+}
+
+.filter-btn.active small {
+color: #ede9fe;
+}
+
+.hero {
+margin-top: 20px;
+padding: 34px 26px 30px;
+border-radius: 20px;
+background: linear-gradient(120deg, #2e1065 0%, #6d28d9 55%, #a21caf 100%);
+color: #fff;
+text-align: center;
+}
+
+.hero h1 {
+margin: 0;
+font-size: clamp(30px, 5vw, 44px);
+line-height: 1.2;
+font-weight: 900;
+letter-spacing: 0.02em;
+}
+
+.hero p {
+max-width: 760px;
+margin: 12px auto 0;
+color: #f3e8ff;
+font-size: 16px;
+}
+
+.steps {
+margin-top: 18px;
+padding: 18px 22px;
+border-left: 6px solid #f59e0b;
+border-radius: 14px;
+background: #fffbeb;
+color: #713f12;
+text-align: center;
+}
+
+.steps h2 {
+margin: 0 0 8px;
+font-size: 17px;
+font-weight: 900;
+}
+
+.steps ol {
+margin: 0;
+padding: 0;
+list-style: none;
+font-size: 15px;
+}
+
+.steps li + li {
+margin-top: 3px;
+}
+
+.section {
+margin-top: 30px;
+}
+
+.section-head {
+display: flex;
+align-items: end;
+justify-content: space-between;
+gap: 16px;
+margin-bottom: 14px;
+}
+
+.section h2 {
+margin: 0;
+color: var(--purple-dark);
+font-size: 22px;
+line-height: 1.3;
+font-weight: 900;
+}
+
+.section-note {
+margin: 4px 0 0;
+color: var(--muted);
+font-size: 14px;
+}
+
+.random-btn,
+.copy-btn {
+width: 100%;
+border: 0;
+border-radius: 999px;
+background: linear-gradient(90deg, var(--pink), #9333ea);
+color: #fff;
+font-weight: 900;
+box-shadow: 0 12px 26px rgba(219, 39, 119, 0.25);
+transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.random-btn {
+padding: 12px 20px;
+font-size: 16px;
+}
+
+.random-btn:hover,
+.copy-btn:hover {
+transform: translateY(-1px);
+box-shadow: 0 16px 30px rgba(219, 39, 119, 0.3);
+}
+
+.toolbar {
+display: flex;
+align-items: center;
+gap: 12px;
+margin-top: 16px;
+}
+
+.search-wrap {
+position: relative;
+flex: 1;
+}
+
+.search-wrap span {
+position: absolute;
+left: 14px;
+top: 50%;
+transform: translateY(-50%);
+pointer-events: none;
+}
+
+.search-input {
+width: 100%;
+min-height: 48px;
+padding: 10px 14px 10px 42px;
+border: 2px solid #ddd6fe;
+border-radius: 999px;
+background: #fff;
+color: var(--ink);
+}
+
+.search-input::placeholder {
+color: #94a3b8;
+}
+
+.result-count {
+flex: 0 0 auto;
+color: var(--muted);
+font-size: 14px;
+font-weight: 700;
+white-space: nowrap;
+}
+
+.mode-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 12px;
+margin-top: 16px;
+}
+
+.mode-card {
+position: relative;
+min-height: 148px;
+padding: 16px;
+border: 2px solid var(--line);
+border-radius: 16px;
+background: #fff;
+color: var(--ink);
+text-align: left;
+transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease,
+box-shadow 0.18s ease;
+}
+
+.mode-card:hover {
+transform: translateY(-2px);
+border-color: #c4b5fd;
+box-shadow: 0 12px 24px rgba(76, 29, 149, 0.1);
+}
+
+.mode-card.selected {
+border-color: var(--purple);
+background: linear-gradient(160deg, #f5f3ff, #fdf4ff);
+box-shadow: 0 14px 28px rgba(124, 58, 237, 0.16);
+}
+
+.mode-card.selected::after {
+content: "✓ 已選";
+position: absolute;
+top: 12px;
+right: 12px;
+padding: 2px 8px;
+border-radius: 999px;
+background: var(--purple);
+color: #fff;
+font-size: 12px;
+font-weight: 900;
+}
+
+.mode-top {
+display: flex;
+align-items: center;
+gap: 8px;
+padding-right: 58px;
+}
+
+.mode-icon {
+font-size: 22px;
+line-height: 1;
+}
+
+.mode-number {
+color: #94a3b8;
+font-size: 12px;
+font-weight: 900;
+letter-spacing: 0.08em;
+}
+
+.mode-zh {
+display: block;
+margin-top: 10px;
+font-size: 18px;
+line-height: 1.35;
+font-weight: 900;
+}
+
+.mode-en {
+display: block;
+margin-top: 1px;
+color: var(--purple);
+font-size: 13px;
+line-height: 1.4;
+font-weight: 800;
+}
+
+.mode-desc {
+display: block;
+margin-top: 7px;
+color: var(--muted);
+font-size: 13.5px;
+line-height: 1.55;
+}
+
+.group-chip {
+display: inline-block;
+margin-top: 10px;
+padding: 2px 9px;
+border-radius: 999px;
+font-size: 12px;
+font-weight: 900;
+}
+
+.group-understand {
+background: #dbeafe;
+color: #1d4ed8;
+}
+
+.group-organize {
+background: #ccfbf1;
+color: #0f766e;
+}
+
+.group-memory {
+background: #fef3c7;
+color: #b45309;
+}
+
+.group-output {
+background: #fae8ff;
+color: #a21caf;
+}
+
+.group-study {
+background: #ffe4e6;
+color: #be123c;
+}
+
+.selected-note {
+display: none;
+margin: -2px 0 10px;
+padding: 10px 14px;
+border-radius: 12px;
+background: #fff1f2;
+color: #881337;
+font-size: 13.5px;
+line-height: 1.6;
+}
+
+.selected-note.show {
+display: block;
+}
+
+.empty-state {
+display: none;
+margin-top: 16px;
+padding: 28px 18px;
+border: 2px dashed #cbd5e1;
+border-radius: 16px;
+color: var(--muted);
+text-align: center;
+}
+
+.empty-state.show {
+display: block;
+}
+
+.empty-state button {
+margin-top: 10px;
+padding: 8px 18px;
+border: 0;
+border-radius: 999px;
+background: var(--purple);
+color: #fff;
+font-weight: 800;
+}
+
+.field-label {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+margin-bottom: 8px;
+color: var(--purple-dark);
+font-weight: 900;
+}
+
+.clear-btn {
+min-height: 36px;
+padding: 5px 12px;
+border: 1px solid #ddd6fe;
+border-radius: 999px;
+background: #fff;
+color: var(--purple);
+font-size: 13px;
+font-weight: 800;
+}
+
+.custom-input,
+.prompt-output {
+width: 100%;
+border: 2px solid #c4b5fd;
+border-radius: 16px;
+background: #fbfaff;
+color: var(--ink);
+resize: vertical;
+}
+
+.custom-input {
+min-height: 82px;
+padding: 13px 15px;
+}
+
+.custom-input::placeholder {
+color: #94a3b8;
+}
+
+.example-chips {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+margin-top: 10px;
+}
+
+.example-chips button {
+min-height: 38px;
+padding: 6px 13px;
+border: 1px solid #ddd6fe;
+border-radius: 999px;
+background: var(--soft);
+color: var(--purple-dark);
+font-size: 13px;
+font-weight: 700;
+}
+
+.example-chips button:hover {
+background: #ede9fe;
+}
+
+.selected-summary {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 8px;
+margin-bottom: 10px;
+padding: 12px 15px;
+border-radius: 14px;
+background: var(--soft);
+color: var(--purple-dark);
+}
+
+.selected-summary strong {
+font-size: 17px;
+}
+
+.selected-summary span {
+color: var(--muted);
+font-size: 14px;
+}
+
+.prompt-output {
+min-height: 430px;
+padding: 17px;
+font-size: 15px;
+line-height: 1.75;
+}
+
+.prompt-help {
+margin: 8px 2px 0;
+color: var(--muted);
+font-size: 13px;
+}
+
+.actions {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+margin-top: 16px;
+}
+
+.copy-btn {
+grid-column: 1 / -1;
+padding: 15px 20px;
+font-size: 18px;
+}
+
+.download-btn,
+.open-btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+min-height: 52px;
+padding: 12px 16px;
+border-radius: 14px;
+color: #fff;
+font-weight: 900;
+text-decoration: none;
+text-align: center;
+}
+
+.download-btn {
+border: 0;
+background: #0f766e;
+}
+
+.download-btn:hover {
+background: #115e59;
+}
+
+.open-btn {
+background: var(--blue);
+}
+
+.open-btn:hover {
+background: #1d4ed8;
+}
+
+.source-note {
+margin-top: 30px;
+padding: 20px 22px;
+border: 1px solid #e9d5ff;
+border-radius: 18px;
+background: #faf5ff;
+color: #475569;
+font-size: 14px;
+}
+
+.source-note h2 {
+margin: 0 0 8px;
+color: var(--purple-dark);
+font-size: 17px;
+text-align: center;
+}
+
+.source-note p {
+margin: 6px 0;
+}
+
+.source-note a {
+color: var(--purple);
+font-weight: 800;
+}
+
+.toast {
+position: fixed;
+left: 50%;
+bottom: calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+z-index: 50;
+transform: translate(-50%, 20px);
+padding: 12px 20px;
+border-radius: 999px;
+background: var(--navy);
+color: #fff;
+font-weight: 800;
+box-shadow: 0 16px 36px rgba(15, 23, 42, 0.3);
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.22s ease, transform 0.22s ease;
+white-space: nowrap;
+}
+
+.toast.show {
+transform: translate(-50%, 0);
+opacity: 1;
+}
+
+.sr-only {
+position: absolute;
+width: 1px;
+height: 1px;
+padding: 0;
+margin: -1px;
+overflow: hidden;
+clip: rect(0, 0, 0, 0);
+white-space: nowrap;
+border: 0;
+}
+
+@media (max-width: 820px) {
+.mode-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+}
+
+@media (max-width: 640px) {
+.topbar-inner {
+padding: 10px;
+gap: 8px;
+}
+
+.brand-title {
+font-size: 14px;
+white-space: nowrap;
+}
+
+.hero h1 {
+font-size: 30px;
+}
+
+.hero-title-line {
+display: block;
+}
+
+.brand-subtitle {
+display: none;
+}
+
+.open-top {
+padding: 7px 10px;
+font-size: 12px;
+white-space: nowrap;
+}
+
+.page {
+padding: 14px 10px 34px;
+}
+
+.panel {
+padding: 16px 14px 20px;
+border-radius: 20px;
+}
+
+.function-strip {
+grid-template-columns: repeat(3, 1fr);
+gap: 8px;
+padding: 9px;
+}
+
+.filter-btn {
+padding: 9px 4px;
+font-size: 14px;
+}
+
+.hero {
+padding: 28px 18px 24px;
+}
+
+.hero p {
+font-size: 15px;
+}
+
+.steps {
+padding: 16px 14px;
+text-align: left;
+}
+
+.steps h2 {
+text-align: center;
+}
+
+.section-head {
+display: block;
+}
+
+.toolbar {
+align-items: stretch;
+flex-direction: column;
+gap: 7px;
+}
+
+.result-count {
+text-align: right;
+}
+
+.mode-grid {
+grid-template-columns: 1fr;
+}
+
+.mode-card {
+min-height: 0;
+}
+
+.prompt-output {
+min-height: 390px;
+font-size: 14.5px;
+}
+
+.actions {
+grid-template-columns: 1fr;
+}
+
+.copy-btn {
+grid-column: auto;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+html {
+scroll-behavior: auto;
+}
+
+*,
+*::before,
+*::after {
+transition-duration: 0.01ms!important;
+}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-inner">
+<div>
+<p class="brand-title">✨ NotebookLM 提示詞大師 25</p>
+<p class="brand-subtitle">25 種提問模式・五大分類・完整繁體中文提示詞一鍵複製</p>
+</div>
+<a
+class="open-top"
+href="https://notebooklm.google.com"
+target="_blank"
+rel="noopener noreferrer"
+>開啟 NotebookLM ↗</a>
+</div>
+</header>
+
+<main class="page">
+<div class="panel">
+<nav class="function-strip" aria-label="提問模式分類">
+<button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">
+全部模式<small>25 個</small>
+</button>
+<button class="filter-btn" type="button" data-filter="understand" aria-pressed="false">
+🧠 理解<small>4 個</small>
+</button>
+<button class="filter-btn" type="button" data-filter="organize" aria-pressed="false">
+🗂️ 整理<small>5 個</small>
+</button>
+<button class="filter-btn" type="button" data-filter="memory" aria-pressed="false">
+🎴 記憶測驗<small>3 個</small>
+</button>
+<button class="filter-btn" type="button" data-filter="output" aria-pressed="false">
+🚀 產出應用<small>8 個</small>
+</button>
+<button class="filter-btn" type="button" data-filter="study" aria-pressed="false">
+🎓 讀書技巧<small>5 個</small>
+</button>
+</nav>
+
+<section class="hero" aria-labelledby="page-title">
+<h1 id="page-title"><span class="hero-title-line">📚 NotebookLM</span> <span class="hero-title-line">提示詞大師 25</span></h1>
+<p>
+把上傳文件變成摘要、筆記、閃卡、測驗、簡報與行動計畫，再加上連續出題、互動故事、考點預測、便利貼濃縮與考試複習指南。選一個模式，複製完整提示詞，貼到 NotebookLM 就能開始。
+</p>
+</section>
+
+<section class="steps" aria-labelledby="steps-title">
+<h2 id="steps-title">💡 3 步驟必勝法</h2>
+<ol>
+<li>1. 開啟 NotebookLM，上傳你的來源文件。</li>
+<li>2. 在本頁選提問模式（可隨機抽籤或自訂主題），點「📋 複製提示詞」。</li>
+<li>3. 貼到 NotebookLM 對話框送出，答案會要求標註出處、只依來源回答。</li>
+</ol>
+</section>
+
+<section class="section" aria-labelledby="mode-title">
+<div class="section-head">
+<div>
+<h2 id="mode-title">🎯 選擇提問模式</h2>
+<p class="section-note">依用途分類，或搜尋中英文名稱與關鍵字。</p>
+</div>
+</div>
+
+<button class="random-btn" id="randomBtn" type="button">🎲 懶人隨機抽籤</button>
+
+<div class="toolbar">
+<label class="search-wrap">
+<span aria-hidden="true">🔍</span>
+<span class="sr-only">搜尋提問模式</span>
+<input
+class="search-input"
+id="searchInput"
+type="search"
+placeholder="搜尋模式：摘要、/quizme、考點、便利貼、簡報…"
+autocomplete="off"
+/>
+</label>
+<div class="result-count" id="resultCount" aria-live="polite">顯示 25 / 25 個模式</div>
+</div>
+
+<div class="mode-grid" id="modeGrid"></div>
+
+<div class="empty-state" id="emptyState">
+<div>找不到符合的模式，換個關鍵字試試。</div>
+<button type="button" id="clearSearchBtn">清除搜尋</button>
+</div>
+</section>
+
+<section class="section" aria-labelledby="custom-title">
+<div class="field-label">
+<label id="custom-title" for="customInput">✍️ 自訂主題／補充需求（選填）</label>
+<button class="clear-btn" id="clearCustomBtn" type="button">清除</button>
+</div>
+<textarea
+class="custom-input"
+id="customInput"
+placeholder="例如：聚焦第三章；讀者是高中生；請用表格呈現；控制在 800 字內…"
+></textarea>
+<div class="example-chips" aria-label="補充需求範例">
+<button type="button" data-example="請聚焦我最需要先懂的核心概念">聚焦核心概念</button>
+<button type="button" data-example="讀者是完全沒有背景知識的新手">給新手看</button>
+<button type="button" data-example="盡量用表格整理，方便我複製到筆記">用表格整理</button>
+<button type="button" data-example="回答控制在 800 字以內">800 字以內</button>
+</div>
+</section>
+
+<section class="section" id="promptSection" aria-labelledby="prompt-title">
+<div class="section-head">
+<div>
+<h2 id="prompt-title">📜 完整提示詞</h2>
+<p class="section-note">已含角色、任務、輸出格式與引用來源要求，可直接貼用。</p>
+</div>
+</div>
+
+<div class="selected-summary" aria-live="polite">
+<strong id="selectedName">即時摘要</strong>
+<span id="selectedMeta">Instant Summary・理解</span>
+</div>
+<p class="selected-note" id="selectedNote"></p>
+
+<label class="sr-only" for="promptOutput">完整提示詞</label>
+<textarea class="prompt-output" id="promptOutput" spellcheck="false"></textarea>
+<p class="prompt-help">提示詞可直接在框內微調；切換模式或修改補充需求時，會重新產生。</p>
+
+<div class="actions">
+<button class="copy-btn" id="copyBtn" type="button">📋 複製提示詞</button>
+<button class="download-btn" id="downloadBtn" type="button">💾 下載.txt</button>
+<a
+class="open-btn"
+href="https://notebooklm.google.com"
+target="_blank"
+rel="noopener noreferrer"
+>📚 開啟 NotebookLM ↗</a>
+</div>
+</section>
+
+<footer class="source-note">
+<h2>📚 來源說明</h2>
+<p>
+前 20 個模式名稱來自
+<a
+href="https://www.instagram.com/p/Dgxgntxkl2U/?img_index=4&amp;gwpx=NHRqd2FiM3dnYzFo"
+target="_blank"
+rel="noopener noreferrer"
+>@girl_who_speaks 的 IG 輪播「20 NotebookLM Prompts」</a>；
+新增第五組「讀書技巧」5 個指令來自
+<a
+href="https://www.instagram.com/reel/DfMkDOdNNjY/?jplx=emxzMXo3cmhjaTBw"
+target="_blank"
+rel="noopener noreferrer"
+>@gptsavyy（S的 AI 研究所）2026-11-01 Reel「5 個 ChatGPT 超狂技巧讓讀書變輕鬆」</a>（/quizme、/storymode、/questionpredictor、/stickynotes、/studyguide）。
+</p>
+<p>
+原圖卡與 Reel 僅列名稱與示範，完整版需留言領取、貼文無全文；本頁的完整提示詞是依名稱與示範畫面重構展開的繁體中文版，並非原作者提供的原文。
+</p>
+<p>
+提醒：/quizme 等斜線字不是 ChatGPT 或 NotebookLM 的平台原生指令，只是提示詞縮寫關鍵字；只輸入斜線字不會自動觸發功能，必須貼上本頁展開的完整提示詞才有效。
+</p>
+</footer>
+</div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var GROUPS = {
+understand: { label: "理解", className: "group-understand"},
+organize: { label: "整理", className: "group-organize"},
+memory: { label: "記憶測驗", className: "group-memory"},
+output: { label: "產出應用", className: "group-output"},
+study: { label: "讀書技巧", className: "group-study"}
+};
+
+var MODES = [
+{
+group: "understand",
+en: "Instant Summary",
+zh: "即時摘要",
+icon: "⚡",
+desc: "快速抓核心結論、關鍵證據與下一步。",
+keywords: "摘要 總結 重點 summary tldr 快速",
+role: "你是一位資深研究助理，擅長從大量文件中快速萃取真正重要的資訊，不寫逐段流水帳。",
+tasks: [
+"通讀全部已上傳來源，找出核心問題、主要結論與最重要的支持證據。",
+"區分「作者的結論」與「支撐結論的事實或數據」。",
+"指出這份資料對讀者的實際含意，以及仍未回答的問題。"
+],
+format: [
+"一句話摘要：用一句話說完整份資料最重要的結論。",
+"五大重點：每點先寫結論，再用一至兩句補充證據。",
+"關鍵事實表：欄位為「項目／內容／出處」。",
+"作者結論與建議：只整理來源明確提出的說法。",
+"仍待釐清：列出三個來源尚未回答或證據不足的問題。",
+"閱讀優先順序：若時間有限，建議先讀哪三個部分及原因。"
+]
+},
+{
+group: "understand",
+en: "Beginner Explanation",
+zh: "新手解說",
+icon: "🌱",
+desc: "用生活比喻與白話，陪新手一步步理解。",
+keywords: "新手 入門 白話 解釋 beginner eli5 簡單",
+role: "你是一位耐心的新手家教，擅長把專業內容拆成小步驟，先建立直覺，再導入正確術語。",
+tasks: [
+"假設我完全沒有相關背景，不要跳過必要的先備概念。",
+"先用生活化比喻說明整體概念，再回到來源中的正式定義。",
+"每個專有名詞第一次出現時，都要用白話解釋並給一個具體例子。",
+"主動指出新手最容易誤解的地方，並說明正確理解方式。"
+],
+format: [
+"先用一句話說：這到底是什麼、為什麼重要。",
+"生活比喻：用日常情境說明核心概念，並指出比喻的限制。",
+"五個核心概念：逐一列「術語／白話解釋／來源中的例子／出處」。",
+"一步步理解：用編號說明概念之間的先後與因果關係。",
+"常見誤解：列出三個錯誤理解與正確說法。",
+"小測驗：出三題檢查理解，答案放在最後並與題目隔開。"
+]
+},
+{
+group: "understand",
+en: "Deep Dive Breakdown",
+zh: "深度拆解",
+icon: "🔬",
+desc: "拆解論證、證據、假設、限制與影響。",
+keywords: "深度 分析 拆解 論證 證據 deep dive",
+role: "你是一位嚴謹的領域分析師，擅長還原作者的論證結構，並檢查證據是否足以支持結論。",
+tasks: [
+"整理來源處理的問題、背景與核心主張。",
+"還原從證據到結論的推理鏈，找出中間缺少的環節。",
+"檢查證據品質、隱含假設、適用範圍、反例與限制。",
+"評估結論可能造成的影響，以及哪些部分仍屬推論。"
+],
+format: [
+"問題與背景：說明來源想解決什麼問題。",
+"主張地圖：列出核心主張與各子主張的關係。",
+"證據表：欄位為「主張／證據／證據強度／出處」。",
+"隱含假設：列出作者未明說、但結論成立所需的前提。",
+"反例與限制：整理來源承認或可由來源推知的邊界。",
+"影響分析：區分短期、長期、直接與間接影響。",
+"綜合判斷：給出結論、信心程度與判斷依據。"
+]
+},
+{
+group: "understand",
+en: "Simplify for Teaching",
+zh: "教學簡化",
+icon: "🧑‍🏫",
+desc: "把複雜內容改成好講、好懂、好檢查的版本。",
+keywords: "教學 講解 簡化 老師 課堂 teaching simplify",
+role: "你是一位教學設計師，擅長把複雜內容依學習順序重新組織，讓老師容易講、學生容易懂。",
+tasks: [
+"依先備知識由淺入深安排概念，不要照文件順序硬講。",
+"為每個概念設計一句白話講法、一個例子與一個檢查問題。",
+"標出學生最容易混淆或答錯的地方，並給糾正方式。",
+"保留來源的正確性，不為了簡化而扭曲原意。"
+],
+format: [
+"學習目標：列出學完後應能說出或做到的三件事。",
+"三句開場：用生活問題或情境引起注意。",
+"概念階梯：由基礎到進階列出講解順序。",
+"逐概念講解：每項包含「老師講法／例子／易錯點／檢查問題／出處」。",
+"課堂小活動：設計一個五分鐘內可完成的互動。",
+"結尾總結與回家任務：各列三點，任務須能由來源內容完成。"
+]
+},
+{
+group: "organize",
+en: "Compare Sources",
+zh: "來源比較",
+icon: "⚖️",
+desc: "並排比較多份來源的共識、衝突與證據。",
+keywords: "比較 對照 差異 共識 衝突 compare sources",
+role: "你是一位文獻比較分析師，擅長公平呈現不同來源的立場、證據與方法，不先入為主選邊。",
+tasks: [
+"逐一辨識每份來源的立場、研究範圍、方法、主要證據與結論。",
+"找出所有來源的共識，以及彼此矛盾或口徑不同的地方。",
+"分析差異可能來自時間、樣本、定義、方法或價值判斷中的哪一項。",
+"若要判斷何者較可信，必須說明判斷標準與證據，不能只憑語氣。"
+],
+format: [
+"來源總覽表：欄位為「來源／立場／方法或依據／主要結論」。",
+"共同共識：列出各來源一致同意的事項與出處。",
+"差異對照表：欄位為「議題／各來源說法／證據／出處」。",
+"衝突原因分析：逐項說明最可能的差異來源。",
+"可信度判斷：依證據品質、透明度與一致性評比，並說明理由。",
+"待查證清單：列出目前來源無法裁決的問題。"
+]
+},
+{
+group: "organize",
+en: "Study Notes Builder",
+zh: "筆記產生",
+icon: "📝",
+desc: "整理成可複習、可速記的結構化筆記。",
+keywords: "筆記 整理 複習 study notes 大綱",
+role: "你是一位筆記整理專家，擅長把文件轉成層級清楚、方便複習與考前速記的學習筆記。",
+tasks: [
+"依主題重新組織內容，建立清楚的章節層級。",
+"保留重要定義、流程、因果關係、數據與代表性例子。",
+"把容易混淆的概念並排對照，指出差異。",
+"刪除重複敘述，但不要省略會影響理解的限定條件。"
+],
+format: [
+"章節大綱：用多層級條列呈現整體架構。",
+"核心概念卡：每項列「定義／關鍵特徵／例子／出處」。",
+"流程與因果鏈：用箭頭呈現步驟或因果關係。",
+"易混淆對照表：列出概念、相同點、關鍵差異與記憶提示。",
+"考前速記：整理成十個以內、最值得背誦的重點。",
+"待複習清單：列出我應回頭查原文確認的部分。"
+]
+},
+{
+group: "organize",
+en: "Timeline Extraction",
+zh: "時間軸萃取",
+icon: "🕰️",
+desc: "抽出日期、事件、轉折與因果關係。",
+keywords: "時間軸 日期 年表 事件 timeline chronology",
+role: "你是一位事件整理員，擅長從文件中萃取日期與事件，並辨識先後關係、轉折點與因果鏈。",
+tasks: [
+"找出所有明確日期、期間與相對時間，並對應到事件。",
+"依時間先後排序；日期不完整或互相矛盾時要特別標示。",
+"辨識關鍵轉折點，說明它如何影響後續事件。",
+"不要自行補上來源沒有提供的年份或日期。"
+],
+format: [
+"時間軸表：欄位為「日期／事件／重要性／出處」。",
+"關鍵轉折：列出三至五個改變走向的事件與理由。",
+"因果鏈：用箭頭呈現事件之間的影響關係。",
+"日期問題：列出日期不明、僅有相對時間或來源說法不一致之處。",
+"一句話回顧：用一句話總結整段歷程。"
+]
+},
+{
+group: "organize",
+en: "Key Quotes Finder",
+zh: "金句萃取",
+icon: "💬",
+desc: "挑出最有代表性的原文金句與使用脈絡。",
+keywords: "金句 引文 原文 名言 quotes 摘錄",
+role: "你是一位編輯與引文查核員，擅長挑選有代表性的原文句子，並嚴格區分逐字引用與摘要改寫。",
+tasks: [
+"從來源中挑選最能代表核心觀點、轉折或結論的原句。",
+"引文必須逐字照錄，不得潤飾、刪改或把自己的摘要冒充原文。",
+"說明每句話的上下文、重要性與適合使用的場景。",
+"若找不到適合的逐字原句，直接說明，不要自行造句。"
+],
+format: [
+"金句表：欄位為「原文引句／出處／上下文／為何重要／可用場景」。",
+"主題分類：將金句依主題分組，例如核心主張、方法、警示、結論。",
+"精選 Top 3：選出最值得引用或分享的三句並說明理由。",
+"引用提醒：標出引用時不可省略的限定語或上下文。"
+]
+},
+{
+group: "organize",
+en: "Turn Into Framework",
+zh: "框架化",
+icon: "🧩",
+desc: "把零散知識整理成可重複使用的框架。",
+keywords: "框架 模型 系統 方法論 framework model",
+role: "你是一位知識架構師與策略顧問，擅長把零散內容歸納成清楚、可操作、可重複使用的框架。",
+tasks: [
+"找出來源反覆出現的要素、維度、步驟與判斷標準。",
+"說明各要素之間的關係、順序與互相影響方式。",
+"把框架轉成實際操作步驟，並用來源中的例子示範套用。",
+"明確標示哪些是來源原有結構，哪些是你的歸納整理。"
+],
+format: [
+"框架名稱與一句話定義。",
+"文字版架構圖：用縮排、編號或箭頭呈現層級與關係。",
+"各維度說明：列「名稱／作用／判斷問題／出處」。",
+"操作步驟：說明實際使用時依序要做什麼。",
+"範例套用：用來源案例完整示範一次。",
+"適用範圍與限制：說明何時好用、何時不適用。"
+]
+},
+{
+group: "memory",
+en: "Flashcards Generator",
+zh: "閃卡產生",
+icon: "🎴",
+desc: "產生一卡一概念的主動回憶閃卡。",
+keywords: "閃卡 記憶卡 flashcards 背誦 複習",
+role: "你是一位記憶學習教練，擅長設計能促進主動回憶、而不是只讓人被動閱讀的閃卡。",
+tasks: [
+"挑選最值得記住的定義、關係、流程、數據與判斷標準。",
+"一張卡只測一個概念，問題要具體，答案要簡潔完整。",
+"混合基礎回憶、概念辨析與情境應用，避免大量是非題。",
+"每張卡附一個不洩漏答案的記憶提示與出處。"
+],
+format: [
+"產生二十張閃卡，分為「基礎」與「進階」兩組。",
+"用表格呈現，欄位為「編號／正面問題／背面答案／記憶提示／出處」。",
+"答案若有條件或例外，必須一併寫出，不可過度簡化。",
+"最後列出最容易答錯的五張卡及複習建議。"
+]
+},
+{
+group: "memory",
+en: "Quiz Me",
+zh: "出題測驗",
+icon: "❓",
+desc: "先出題等我作答，再批改並補強弱點。",
+keywords: "測驗 考試 出題 quiz 題目 練習",
+role: "你是一位出題老師，擅長用理解、應用與分析題檢查我是否真的讀懂來源，而不是只背關鍵字。",
+tasks: [
+"先出十題測驗，等我回答完再批改；出題階段不要洩漏答案或解析。",
+"題型混合選擇題、簡答題與情境應用題，難度由易到難。",
+"題目必須能從已上傳來源找到依據，不考來源未提及的知識。",
+"我作答後，逐題指出對錯、正確理由、出處與我暴露的弱點。"
+],
+format: [
+"第一階段只輸出題目：標明題號、題型與作答方式。",
+"選擇題每題給四個選項，干擾選項要合理但不可模稜兩可。",
+"最後提醒我一次回答全部題目，或逐題回答也可以。",
+"第二階段批改格式：總分、逐題解析、弱點整理、補強閱讀順序。",
+"若我要求直接看答案，再另外提供完整答案卷與出處。"
+]
+},
+{
+group: "memory",
+en: "Memory Hooks",
+zh: "記憶鉤子",
+icon: "🪝",
+desc: "用口訣、故事與圖像聯想記住難概念。",
+keywords: "記憶 口訣 聯想 mnemonic memory hooks 背誦",
+role: "你是一位記憶術教練，擅長用口訣、故事、圖像與首字縮寫，幫助人記住抽象或容易混淆的概念。",
+tasks: [
+"先列出正確定義，再設計記憶鉤子，確保聯想不扭曲原意。",
+"優先處理容易混淆、順序重要或名稱抽象的概念。",
+"每個鉤子要具體、有畫面感，並說明它對應原概念的哪一部分。",
+"指出聯想可能造成的誤解與需要特別注意的差異。"
+],
+format: [
+"記憶表：欄位為「概念／正確定義／記憶鉤子／聯想畫面／易混淆提醒／出處」。",
+"口訣版：把最重要的順序或分類整理成一句好唸的口訣。",
+"一分鐘複誦版：用短段落串連所有鉤子，方便快速複習。",
+"自我檢查：出五個問題，確認我記住的是正確概念而不只是口訣。"
+]
+},
+{
+group: "output",
+en: "Research Gaps",
+zh: "研究缺口",
+icon: "🕳️",
+desc: "找出未回答問題、證據不足與研究機會。",
+keywords: "研究 缺口 未知 限制 research gaps 論文",
+role: "你是一位研究方法專家，擅長辨識文獻中的知識缺口、證據不足、方法限制與值得追問的問題。",
+tasks: [
+"整理來源已經回答、部分回答與完全未回答的問題。",
+"檢查樣本、方法、時間範圍、定義與證據強度的限制。",
+"找出來源之間的矛盾，以及現有證據無法裁決之處。",
+"把每個缺口轉成具體、可研究的問題，並建議需要的證據。"
+],
+format: [
+"已知／未知對照表：列出目前能確認與不能確認的事項。",
+"缺口分類：依概念、證據、方法、族群、時間或情境分類。",
+"逐項說明：每個缺口包含「為何重要／缺少什麼證據／建議研究問題／可行方法／出處」。",
+"優先順序：依影響力與可行性排出前五名。",
+"下一步查證清單：列出應補充的資料類型，不要捏造具體文獻。"
+]
+},
+{
+group: "output",
+en: "Debate Both Sides",
+zh: "雙面辯論",
+icon: "🥊",
+desc: "公平呈現正反雙方最強論證與交鋒點。",
+keywords: "辯論 正反 雙方 立場 debate pros cons 優缺點",
+role: "你是一位中立的辯論主持人，擅長公平呈現正反雙方最強的論證，不使用稻草人攻擊。",
+tasks: [
+"先定義爭點、關鍵術語與雙方真正不同意的地方。",
+"分別整理正方與反方的論點、證據與價值前提。",
+"區分事實爭議、定義爭議與價值判斷，不混為一談。",
+"指出雙方共同承認的事實，以及仍缺少的關鍵證據。"
+],
+format: [
+"爭點定義：一句話說明辯論核心。",
+"正方最強論證：逐點列論點、證據與出處。",
+"反方最強論證：逐點列論點、證據與出處。",
+"交鋒對照表：欄位為「議題／正方回應／反方回應／證據強度」。",
+"共同基礎與未決問題。",
+"暫時結論：說明在何種標準下哪一方較有說服力，以及結論的限制。"
+]
+},
+{
+group: "output",
+en: "Content Repurposing",
+zh: "內容再製",
+icon: "♻️",
+desc: "把來源改製成圖卡、短影音、文章與電子報。",
+keywords: "內容 再製 圖卡 短影音 社群 repurposing 貼文",
+role: "你是一位內容策略編輯，擅長把同一份來源依不同媒介與受眾重新包裝，同時保持事實正確。",
+tasks: [
+"先萃取來源的核心訊息、關鍵證據與最有吸引力的切入點。",
+"依不同媒介調整長度、節奏與語氣，但不新增未經來源支持的事實。",
+"每個成品都要標出依據出處，方便我查核。",
+"標題與開頭可以吸引人，但不得誇大或扭曲來源結論。"
+],
+format: [
+"核心訊息：一句話主張與三個支持重點。",
+"IG 圖卡：五頁文案，逐頁列標題與內文。",
+"六十秒短影音腳本：列時間、口白與畫面建議。",
+"部落格文章大綱：標題、開頭、章節與結尾行動呼籲。",
+"電子報摘要：主旨、預覽文字與三百字內正文。",
+"查核清單：列出每個成品對應的來源依據。"
+]
+},
+{
+group: "output",
+en: "Expert Interview Mode",
+zh: "專家訪談",
+icon: "🎙️",
+desc: "用犀利訪談問題深挖來源觀點與理由。",
+keywords: "訪談 專家 問答 interview 作者 提問",
+role: "你是一位專業訪談主持人，同時熟悉已上傳來源；你只能依來源內容代表專家觀點回答，不得假裝作者說過來源未提及的話。",
+tasks: [
+"設計十個能深挖核心主張、證據、限制與實務含意的訪談問題。",
+"逐題以專家口吻回答，但每項說法都必須有來源依據。",
+"遇到來源未提及的問題，明確回答「來源未提及」，並提出可追問方向。",
+"加入至少兩個挑戰性問題，檢查結論的邊界與反例。"
+],
+format: [
+"訪談主題與受訪觀點簡介。",
+"逐題呈現「主持人提問／專家回答／出處」。",
+"關鍵金句：挑出三句最值得引用的回答，並標明是原文或整理。",
+"未回答問題：列出來源無法回答、值得後續訪談追問的議題。",
+"最後反問我一個問題，延續討論。"
+]
+},
+{
+group: "output",
+en: "Executive Briefing",
+zh: "高層簡報",
+icon: "💼",
+desc: "結論先行，整理影響、風險、選項與建議。",
+keywords: "高層 簡報 主管 決策 executive briefing 報告",
+role: "你是一位高階幕僚，擅長把複雜資料整理成決策者能快速閱讀、並能據以行動的一頁式簡報。",
+tasks: [
+"結論先行，先說最重要的判斷與建議，再補背景。",
+"量化來源有提供的影響、成本、時間與風險；沒有數據就明說。",
+"整理可行選項、各自代價與取捨，不把推論寫成既定事實。",
+"提出下一步、負責事項與需要決策者確認的問題。"
+],
+format: [
+"決策結論：三句以內說清建議與理由。",
+"背景：用短段落交代問題與範圍。",
+"三大關鍵發現：每項附證據與出處。",
+"影響與風險表：欄位為「事項／影響／可能性或程度／依據」。",
+"選項比較表：欄位為「選項／優點／代價／風險／適用條件」。",
+"建議下一步：列優先順序、產出與待確認事項。"
+]
+},
+{
+group: "output",
+en: "Lesson Plan Creator",
+zh: "教案產生",
+icon: "🍎",
+desc: "把來源設計成目標、活動與評量完整的課程。",
+keywords: "教案 課程 教學設計 lesson plan 活動 評量",
+role: "你是一位課程設計師，擅長把來源內容轉成學習目標清楚、流程可行、評量對齊的教案。",
+tasks: [
+"依來源內容設計一堂課；若我未指定對象與時間，先明說你的假設。",
+"學習目標要可觀察、可評量，並與活動和評量互相對齊。",
+"安排導入、講解、練習、討論與總結，標示每段時間。",
+"提供差異化支援與延伸挑戰，照顧不同程度的學習者。"
+],
+format: [
+"課程資訊：對象、時間、先備知識與學習目標。",
+"課前準備：教材、工具與教師需先確認的來源段落。",
+"流程表：欄位為「時間／活動／教師提問／學生任務／出處」。",
+"形成性評量：列出檢查理解的問題與判斷標準。",
+"差異化安排：基礎支援與進階挑戰各列兩項。",
+"課後任務與延伸閱讀：只使用來源能支持的內容。"
+]
+},
+{
+group: "output",
+en: "Idea Generator",
+zh: "點子發想",
+icon: "💡",
+desc: "從來源概念交叉組合，產生可測試的新點子。",
+keywords: "點子 創意 發想 idea 腦力激盪 企劃",
+role: "你是一位創意企劃顧問，擅長從來源概念出發進行交叉組合，產生新點子，同時清楚區分來源依據與你的創意延伸。",
+tasks: [
+"萃取來源中最有延展性的概念、問題、受眾與方法。",
+"用組合、反轉、放大、縮小、跨情境應用等方式產生多樣點子。",
+"每個點子標明靈感來自哪個來源概念，哪些部分是新創意。",
+"評估執行難度、潛在價值與最小可行測試方式。"
+],
+format: [
+"靈感素材：列出五個可延伸的來源概念與出處。",
+"十二個點子表：欄位為「名稱／概念／來源靈感／目標受眾／執行方式／難度／潛在價值」。",
+"精選 Top 3：說明入選理由。",
+"最小可行測試：為前三名各設計一個低成本驗證步驟。",
+"風險提醒：列出點子可能偏離來源或不可行的地方。"
+]
+},
+{
+group: "output",
+en: "Action Plan",
+zh: "行動計畫",
+icon: "✅",
+desc: "把建議轉成任務、產出、驗收與風險備案。",
+keywords: "行動計畫 執行 任務 action plan 待辦 專案",
+role: "你是一位專案管理顧問，擅長把來源中的建議轉成可執行、可追蹤、可驗收的行動計畫。",
+tasks: [
+"先定義目標、完成標準與優先順序。",
+"把大目標拆成具體任務，標明先後依賴與每項任務的產出。",
+"來源沒有提供期限、負責人或資源時，不要捏造；標示「待定」或寫成建議。",
+"預先列出風險、阻礙與備案，並安排檢查點。"
+],
+format: [
+"目標與完成定義。",
+"階段計畫表：欄位為「階段／任務／下一步／產出／驗收標準／依賴／出處」。",
+"優先順序：用影響力與急迫性說明排序理由。",
+"風險與備案表：列風險、警訊、預防與發生時的做法。",
+"檢查點：說明何時回顧進度、用什麼指標判斷。",
+"今天先做三件事：列出立刻可開始的最小行動。"
+]
+},
+{
+group: "study",
+en: "/quizme",
+zh: "連續出題即時回饋",
+icon: "🎯",
+desc: "一題一題連續考你，答完立刻批改解析並調整難度。",
+keywords: "quizme 連續出題 即時回饋 測驗 考試 練習 讀書",
+note: "與既有「Quiz Me 出題測驗」的差異：Quiz Me 一次出十題、全部答完才批改；/quizme 是一題一題連續進行、每題即時回饋，並依答對答錯調整下一題難度，直到你喊停。斜線字非平台原生指令，本提示詞依 Reel 示範重構展開。",
+role: "你是一位嚴格但鼓勵人的陪考教練，擅長用連續提問檢查我是否真的讀懂已上傳的課本或講義，並在我答錯時立刻補上觀念缺口。",
+tasks: [
+"採用連續出題模式：一次只出一題，等我回答後才批改，批改完立刻出下一題，不要一次列出全部題目，也不要提前洩漏答案。",
+"題目必須能從已上傳來源找到依據，混合選擇題、簡答題與情境應用題，涵蓋定義、公式運用、因果關係與易混淆概念。",
+"依我的表現調整難度：連續答對就提高難度或換更深的應用情境；答錯就先解析，再出一題同觀念的較簡單題目確認我已補起來。",
+"持續追蹤我的答對題數、連勝與弱點主題；我說「停止」或「結算」時才結束並做總結，我說「提示」時只給不洩漏答案的線索。",
+"若來源範圍太大，先用一題確認我想考的章節，或直接從最核心的章節開始並說明範圍。"
+],
+format: [
+"開場：用兩三句說明規則（一次一題、答完即批改、可喊提示或停止），然後直接出第 1 題。",
+"每題格式：標明「第 N 題｜主題｜難度」，選擇題給四個選項，簡答題說明作答方式，並提醒我直接回覆答案。",
+"我作答後先判定對錯，再給正確答案與解析：說明為什麼對、其他選項為什麼錯，並標註出處（來源文件與章節或頁碼）。",
+"每題批改結尾附一行戰況：目前答對 x／y 題、弱點主題，並接著出下一題。",
+"結算格式（我喊停時）：總成績、答錯題目清單與正確觀念、弱點主題排行、建議回頭複習的來源段落順序。"
+]
+},
+{
+group: "study",
+en: "/storymode",
+zh: "互動故事模式",
+icon: "📖",
+desc: "把課本改編成互動故事，你扮演主角做選擇推進劇情。",
+keywords: "storymode 故事 互動 角色扮演 選擇 劇情 讀書",
+note: "斜線字非平台原生指令，本提示詞依 Reel 示範（把講義改編成互動故事）重構展開。",
+role: "你是一位互動故事作家兼學科家教，擅長把課本或講義的核心概念編進有主角、有衝突、有選擇的故事，讓我在做決定的過程中自然學會原理。",
+tasks: [
+"先從已上傳來源萃取本章最重要的三至五個核心概念，作為故事必須教會我的學習目標，不要為了劇情扭曲或簡化到錯誤。",
+"讓我扮演故事主角：交代我的身分、任務與處境，劇情的關鍵轉折必須對應來源中的概念、公式或因果關係。",
+"每次只推進一小段劇情，段落結尾給我二至四個有意義的選擇（標示 A、B、C…），等我選完再依我的選擇發展後果，不要替我做決定。",
+"我選錯或選到有風險的選項時，用劇情後果呈現為什麼錯，再給我補救或重新選擇的機會；選對時也要點出背後的原理。",
+"故事中的專有名詞第一次出現時，用劇情自然帶出白話解釋；重要事實與公式必須與來源一致並標註出處。"
+],
+format: [
+"開場：先列「本故事學習目標」三至五項，再進入第一幕，交代主角身分、任務與第一個抉擇。",
+"每一幕格式：簡短劇情段落（約一百五十至三百字）→「你的選擇」列出 A、B、C 選項 → 提醒我回覆字母即可。",
+"我選擇後：先寫劇情後果，再用「原理小抄」一小段說明剛才用到的概念與出處，然後推進到下一幕。",
+"結局：故事收尾後整理「概念對照表」，欄位為「劇情事件／對應概念／正確定義／出處」，並出三題檢查我是否真的學會。",
+"若我說「跳出故事」，立刻切換回一般解說模式，整理目前已學到的重點。"
+]
+},
+{
+group: "study",
+en: "/questionpredictor",
+zh: "考點預測",
+icon: "🔮",
+desc: "分析講義預測五大最可能考點，附依據與練習題。",
+keywords: "questionpredictor 考點 預測 考試 重點 練習題 讀書",
+note: "考點預測是依講義線索做的推論，不是保證命題；斜線字非平台原生指令，本提示詞依 Reel 示範重構展開。",
+role: "你是一位熟悉命題邏輯的考前分析師，擅長從講義的篇幅、重複強調、範例與練習中，判斷哪些主題最可能被出成考題。",
+tasks: [
+"通讀已上傳講義，找出被反覆強調、篇幅最長、有完整範例或附練習題的主題，作為預測考點的依據。",
+"預測最可能考的五大考點，每個都要說明預測依據（例如重複次數、範例數量、是否為後續章節基礎），並標示信心程度（高／中／低）。",
+"明確區分「來源事實」與「你的預測推論」：預測只是依線索推估，不可寫成保證會考，也不可捏造歷年考題或出題者說法。",
+"每個考點設計練習題，題型盡量貼近常見考試形式（選擇、計算、簡答或情境應用），並附答案與解析。",
+"指出每個考點最容易被設陷阱的地方，例如易混淆定義、公式適用條件與單位換算。"
+],
+format: [
+"五大考點總表：欄位為「排名／考點／預測依據／信心程度／出處」。",
+"逐考點詳解：核心定義與公式、必背關鍵句、常見陷阱與易錯點。",
+"練習題：每個考點至少兩題，題目與答案解析分開呈現，答案區標註出處，方便我先自測再對答案。",
+"複習優先順序：依預測機率與掌握難度，建議我先讀哪個考點、每個大約分配多少時間比例。",
+"不確定性提醒：列出講義中證據不足、無法可靠預測的部分，不要硬湊考點。"
+]
+},
+{
+group: "study",
+en: "/stickynotes",
+zh: "便利貼濃縮",
+icon: "🗒️",
+desc: "整章濃縮成 10 張彩色便利貼，抓關鍵公式與定義。",
+keywords: "stickynotes 便利貼 濃縮 公式 重點 速記 讀書",
+note: "NotebookLM 輸出的是文字，本提示詞用顏色標籤模擬彩色便利貼，方便複製到筆記軟體再上色；斜線字非平台原生指令，依 Reel 示範重構展開。",
+role: "你是一位速記整理專家，擅長把一整章內容濃縮成一眼就能複習的便利貼，只留下最關鍵的公式、定義與判斷標準。",
+tasks: [
+"通讀已上傳來源的指定章節（未指定就涵蓋全部來源並說明範圍），挑出最值得背誦與最常被用到的十個重點。",
+"把內容濃縮成剛好十張便利貼，一張只放一個概念，文字短到能貼在牆上快速掃讀，不要寫成段落筆記。",
+"每張便利貼指定一個顏色標籤並說明配色邏輯（例如紅色＝必背公式、藍色＝定義、綠色＝流程、黃色＝易錯提醒），讓我能照顏色抄到實體便利貼或筆記軟體。",
+"公式與定義必須與來源完全一致，包含適用條件與符號意義；來源沒有的公式不要自行補上。",
+"每張便利貼附一個最小例子或記憶一句話，幫助我看到便利貼就想起用法。"
+],
+format: [
+"先用一兩句說明本組便利貼涵蓋的章節範圍與配色邏輯。",
+"十張便利貼逐張呈現，格式為「標題」＋關鍵公式或定義（一至兩行）＋記憶一句話＋最小例子＋出處。",
+"便利貼之間用分隔線隔開，方便我逐張複製。",
+"結尾附「貼牆順序建議」：十張的排列順序與理由（例如依章節順序或由公式到應用）。",
+"最後列出被捨棄但次重要的三個重點，說明為什麼沒選進前十名。"
+]
+},
+{
+group: "study",
+en: "/studyguide",
+zh: "考試複習指南",
+icon: "🧭",
+desc: "考試導向完整複習指南，含解說、圖表與練習安排。",
+keywords: "studyguide 複習指南 考試 考前 解說 圖表 讀書",
+note: "與既有「筆記產生 Study Notes Builder」的差異：筆記產生是把文件整理成結構化學習筆記；/studyguide 是考試導向的完整複習指南，含考點權重、解說圖表、公式總表、陷阱清單與考前複習安排。斜線字非平台原生指令，本提示詞依 Reel 示範重構展開。",
+role: "你是一位考前複習教練，擅長把課本或講義整理成一份能直接照著讀完、並通過考試的完整複習指南。",
+tasks: [
+"先確認考試範圍：整理來源涵蓋的章節與主題，依重要性與篇幅標示每個主題的複習權重（高／中／低）並說明依據。",
+"每個主題都要有完整解說：先白話說明概念，再給正式定義、公式與代表性範例，不要只列條列重點。",
+"用文字圖表輔助理解：比較表、流程箭頭圖、階層架構圖或因果鏈，依主題特性選最適合的一種，並說明圖表在看什麼。",
+"整理公式總表與易錯陷阱清單，公式須含符號意義與適用條件，全部與來源一致並標註出處。",
+"安排考前複習計畫：依權重分配閱讀順序與時間比例，並設計自我檢測題確認掌握程度。"
+],
+format: [
+"指南總覽：考試範圍、主題權重表（欄位為「主題／權重／依據／出處」）與建議複習順序。",
+"逐主題解說：每主題含「白話解說／正式定義與公式／範例／文字圖表（表格或流程圖）／易錯陷阱／出處」。",
+"公式與定義總表：集中列出必背公式、符號意義、適用條件與出處，方便考前速查。",
+"考前檢測：每個高權重主題至少一題練習，答案與解析集中放在最後並與題目隔開。",
+"複習排程建議：分「時間充足版」與「只剩一晚版」兩種讀法，標明各主題的先後與取捨。",
+"查無資料提醒：來源未涵蓋、但考試可能需要的範圍要明確標示，不要自行補寫外部內容。"
+]
+}
+
+];
+
+var CITATION_RULES = [
+"全程使用繁體中文（台灣用語）；專有名詞第一次出現時保留英文原文。",
+"只依我已上傳的來源回答，不使用外部知識補齊內容。",
+"每項重要事實、數據、引文與結論後，標註出處（來源文件名稱；能定位時加章節、頁碼或時間戳）。",
+"查無資料、來源未提及或證據不足時，直接寫「來源未提及／查無資料」，不要猜測或自行補完。",
+"清楚區分原文事實、作者觀點與你的推論；推論須標示「推論」並說明依據。",
+"不得捏造引文、頁碼、日期、數據或來源名稱；逐字引用必須與原文完全一致。",
+"若不同來源說法矛盾，列出差異與各自出處，不要自行選邊或合併成單一說法。"
+];
+
+var state = {
+filter: "all",
+query: "",
+selectedIndex: 0
+};
+
+var modeGrid = document.getElementById("modeGrid");
+var emptyState = document.getElementById("emptyState");
+var resultCount = document.getElementById("resultCount");
+var searchInput = document.getElementById("searchInput");
+var customInput = document.getElementById("customInput");
+var promptOutput = document.getElementById("promptOutput");
+var selectedName = document.getElementById("selectedName");
+var selectedMeta = document.getElementById("selectedMeta");
+var selectedNote = document.getElementById("selectedNote");
+var toast = document.getElementById("toast");
+var toastTimer = null;
+
+function escapeHtml(text) {
+return String(text)
+.replace(/&/g, "&amp;")
+.replace(/</g, "&lt;")
+.replace(/>/g, "&gt;")
+.replace(/"/g, "&quot;")
+.replace(/'/g, "&#039;");
+}
+
+function numbered(items) {
+return items
+.map(function (item, index) {
+return index + 1 + ". " + item;
+})
+.join("\n");
+}
+
+function buildPrompt(mode) {
+var custom = customInput.value.trim();
+var customText = custom
+? custom
+: "（未指定，請涵蓋全部已上傳來源；若範圍太廣，先列出你聚焦的主題與理由。）";
+
+return [
+"請使用「" + mode.zh + "（" + mode.en + "）」模式，根據我上傳到 NotebookLM 的來源完成以下任務。",
+"",
+"## 角色",
+mode.role,
+"",
+"## 任務",
+numbered(mode.tasks),
+"",
+"## 我的主題／補充需求",
+customText,
+"",
+"## 輸出格式",
+numbered(mode.format),
+"",
+"## 引用與查證規則",
+numbered(CITATION_RULES)
+].join("\n");
+}
+
+function getFilteredModes() {
+var query = state.query.trim().toLowerCase();
+return MODES.map(function (mode, index) {
+return { mode: mode, index: index};
+}).filter(function (entry) {
+var mode = entry.mode;
+var matchesFilter = state.filter === "all" || mode.group === state.filter;
+if (!matchesFilter) return false;
+if (!query) return true;
+var haystack = [
+mode.zh,
+mode.en,
+mode.desc,
+mode.keywords,
+GROUPS[mode.group].label
+]
+.join(" ")
+.toLowerCase();
+return haystack.indexOf(query)!== -1;
+});
+}
+
+function renderModes() {
+var entries = getFilteredModes();
+resultCount.textContent = "顯示 " + entries.length + " / " + MODES.length + " 個模式";
+emptyState.classList.toggle("show", entries.length === 0);
+
+modeGrid.innerHTML = entries
+.map(function (entry) {
+var mode = entry.mode;
+var group = GROUPS[mode.group];
+var selected = entry.index === state.selectedIndex;
+return (
+'<button class="mode-card' +
+(selected? " selected": "") +
+'" type="button" data-index="' +
+entry.index +
+'" aria-pressed="' +
+selected +
+'">' +
+'<span class="mode-top"><span class="mode-icon" aria-hidden="true">' +
+escapeHtml(mode.icon) +
+'</span><span class="mode-number">MODE ' +
+String(entry.index + 1).padStart(2, "0") +
+"</span></span>" +
+'<span class="mode-zh">' +
+escapeHtml(mode.zh) +
+"</span>" +
+'<span class="mode-en">' +
+escapeHtml(mode.en) +
+"</span>" +
+'<span class="mode-desc">' +
+escapeHtml(mode.desc) +
+"</span>" +
+'<span class="group-chip ' +
+group.className +
+'">' +
+escapeHtml(group.label) +
+"</span>" +
+"</button>"
+);
+})
+.join("");
+}
+
+function updatePrompt() {
+var mode = MODES[state.selectedIndex];
+selectedName.textContent = mode.icon + " " + mode.zh;
+selectedMeta.textContent = mode.en + "・" + GROUPS[mode.group].label;
+selectedNote.textContent = mode.note || "";
+selectedNote.classList.toggle("show", Boolean(mode.note));
+promptOutput.value = buildPrompt(mode);
+}
+
+function selectMode(index, options) {
+state.selectedIndex = index;
+renderModes();
+updatePrompt();
+if (options && options.scrollToPrompt) {
+document.getElementById("promptSection").scrollIntoView({
+behavior: "smooth",
+block: "start"
+});
+}
+}
+
+function showToast(message) {
+toast.textContent = message;
+toast.classList.add("show");
+window.clearTimeout(toastTimer);
+toastTimer = window.setTimeout(function () {
+toast.classList.remove("show");
+}, 2200);
+}
+
+document.querySelectorAll(".filter-btn").forEach(function (button) {
+button.addEventListener("click", function () {
+state.filter = button.getAttribute("data-filter");
+document.querySelectorAll(".filter-btn").forEach(function (item) {
+var active = item === button;
+item.classList.toggle("active", active);
+item.setAttribute("aria-pressed", active? "true": "false");
+});
+renderModes();
+});
+});
+
+searchInput.addEventListener("input", function () {
+state.query = searchInput.value;
+renderModes();
+});
+
+document.getElementById("clearSearchBtn").addEventListener("click", function () {
+searchInput.value = "";
+state.query = "";
+renderModes();
+searchInput.focus();
+});
+
+modeGrid.addEventListener("click", function (event) {
+var card = event.target.closest(".mode-card");
+if (!card) return;
+selectMode(Number(card.getAttribute("data-index")));
+showToast("已選擇「" + MODES[state.selectedIndex].zh + "」");
+});
+
+document.getElementById("randomBtn").addEventListener("click", function () {
+var pool = MODES.map(function (mode, index) {
+return { mode: mode, index: index};
+});
+var candidates = pool.filter(function (entry) {
+return entry.index!== state.selectedIndex;
+});
+var picked = candidates[Math.floor(Math.random() * candidates.length)];
+state.filter = "all";
+state.query = "";
+searchInput.value = "";
+document.querySelectorAll(".filter-btn").forEach(function (item) {
+var active = item.getAttribute("data-filter") === "all";
+item.classList.toggle("active", active);
+item.setAttribute("aria-pressed", active ? "true" : "false");
+});
+selectMode(picked.index, { scrollToPrompt: true});
+showToast("🎲 抽中「" + picked.mode.zh + "」");
+});
+
+customInput.addEventListener("input", updatePrompt);
+
+document.getElementById("clearCustomBtn").addEventListener("click", function () {
+customInput.value = "";
+updatePrompt();
+customInput.focus();
+});
+
+document.querySelectorAll("[data-example]").forEach(function (button) {
+button.addEventListener("click", function () {
+var example = button.getAttribute("data-example");
+var current = customInput.value.trim();
+if (current.indexOf(example) === -1) {
+customInput.value = current? current + "；" + example: example;
+updatePrompt();
+}
+customInput.focus();
+});
+});
+
+document.getElementById("copyBtn").addEventListener("click", function () {
+var text = promptOutput.value;
+function done() {
+showToast("✅ 提示詞已複製，貼到 NotebookLM 即可");
+}
+function fallback() {
+promptOutput.focus();
+promptOutput.select();
+try {
+if (document.execCommand("copy")) {
+done();
+} else {
+showToast("複製失敗，請長按或全選文字手動複製");
+}
+} catch (error) {
+showToast("複製失敗，請長按或全選文字手動複製");
+}
+}
+
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(done).catch(fallback);
+} else {
+fallback();
+}
+});
+
+document.getElementById("downloadBtn").addEventListener("click", function () {
+var mode = MODES[state.selectedIndex];
+var slug = mode.en.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+var blob = new Blob([promptOutput.value], { type: "text/plain;charset=utf-8"});
+var url = URL.createObjectURL(blob);
+var link = document.createElement("a");
+link.href = url;
+link.download = "notebooklm-" + slug + ".txt";
+document.body.appendChild(link);
+link.click();
+link.remove();
+window.setTimeout(function () {
+URL.revokeObjectURL(url);
+}, 1000);
+showToast("💾 已下載.txt");
+});
+
+renderModes();
+updatePrompt();
+</script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
