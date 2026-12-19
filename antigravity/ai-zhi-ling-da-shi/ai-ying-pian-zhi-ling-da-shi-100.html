@@ -185,11 +185,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 
 /* notes / footer */
 .note{margin-top:26px;padding:17px 20px;border-left:6px solid var(--note-line);border-radius:14px;
-  background:var(--note-bg);color:var(--note-ink);font-size:14.5px}
+  background:var(--note-bg);color:var(--note-ink);font-size:14.5px;min-width:0;overflow-wrap:anywhere}
 .note h2{margin:0 0 7px;font-size:16px;font-weight:900}
 .note ul{margin:0;padding-left:20px}
+.note li{min-width:0;overflow-wrap:anywhere;word-break:break-word}
 .note li+li{margin-top:4px}
-.note a{color:inherit;font-weight:800}
+.note .mono{overflow-wrap:anywhere;word-break:break-word}
+.note a{color:inherit;font-weight:800;overflow-wrap:anywhere}
 footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
 
 .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -575,7 +577,9 @@ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
 });
 }
 function filteredItems(){
-var q = state.query.trim().toLowerCase();
+var raw = state.query.trim().toLowerCase();
+var q = raw.replace(/^\/+/, "");
+if (q === "drone-build") q = "dronebuild";
 return ITEMS.filter(function(it){
 if (state.cat!== "all" && it.catId!== state.cat) return false;
 if (!q) return true;

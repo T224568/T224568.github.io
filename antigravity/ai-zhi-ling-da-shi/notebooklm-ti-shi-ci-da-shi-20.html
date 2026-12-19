@@ -629,6 +629,8 @@ border-radius: 18px;
 background: #faf5ff;
 color: #475569;
 font-size: 14px;
+min-width: 0;
+overflow-wrap: anywhere;
 }
 
 .source-note h2 {
@@ -640,6 +642,9 @@ text-align: center;
 
 .source-note p {
 margin: 6px 0;
+min-width: 0;
+overflow-wrap: anywhere;
+word-break: break-word;
 }
 
 .source-note a {
@@ -1622,7 +1627,7 @@ numbered(CITATION_RULES)
 }
 
 function getFilteredModes() {
-var query = state.query.trim().toLowerCase();
+var query = state.query.trim().toLowerCase().replace(/^\/+/, "");
 return MODES.map(function (mode, index) {
 return { mode: mode, index: index};
 }).filter(function (entry) {

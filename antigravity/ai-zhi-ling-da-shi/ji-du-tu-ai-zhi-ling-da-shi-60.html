@@ -213,12 +213,12 @@ b.onclick=function(){state.cat=b.getAttribute("data-cat");renderFilters();render
 });
 }
 function visible(){
-var q=state.q.trim().toLowerCase();
+var q=state.q.trim().toLowerCase().replace(/^\/+/,"");
 return DATA.map(function(d,i){return i}).filter(function(i){
 var d=DATA[i];
 if(state.cat!=="all"&&d[0]!==state.cat)return false;
 if(!q)return true;
-return (d[1]+" "+d[2]+" "+d[3]+" "+CATS[d[0]]).toLowerCase().indexOf(q)>=0;
+return ("/"+d[1]+" "+d[1]+" "+d[2]+" "+d[3]+" "+CATS[d[0]]).toLowerCase().indexOf(q)>=0;
 });
 }
 function renderGrid(){
