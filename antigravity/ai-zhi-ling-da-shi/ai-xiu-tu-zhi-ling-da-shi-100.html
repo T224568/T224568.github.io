@@ -12,9 +12,9 @@
 <style>
 *{box-sizing:border-box}
 :root{
---navy:#0e1628; --ink:#1e293b; --muted:#64748b; --line:#e2e8f0;
---purple:#7c3aed; --purple-d:#4c1d95; --pink:#db2777;
---bg:#eef1f6; --card:#fff; --soft:#f5f3ff;
+--navy:#0f172a; --ink:#1e293b; --muted:#475569; --line:#e2e8f0;
+--accent:#1e3a8a; --accent-d:#0f172a; --rust:#b45309;
+--bg:#f6f5f0; --card:#ffffff; --soft:#f1f5f9;
 }
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -22,108 +22,124 @@ font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-ser
 padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-button,a,input,textarea{min-height:40px}
-:focus-visible{outline:3px solid #c4b5fd;outline-offset:2px}
+button,a,input,textarea{min-height:44px}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
 
-/* ── 頂欄（比照參考頁） ── */
-header{background:var(--navy);border-bottom:3px solid #1d4ed8;color:#fff}
-.head-in{max-width:960px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+/* ── 頂欄 ── */
+header{background:var(--navy);border-bottom:3px solid #b45309;color:#fff}
+.head-in{max-width:1040px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
 .head-in h1{font-size:19px;margin:0;font-weight:900;letter-spacing:.02em}
-.head-in p{margin:2px 0 0;font-size:12.5px;color:#cbd5e1}
+.head-in p{margin:4px 0 0;font-size:12.5px;color:#cbd5e1;line-height:1.5}
 .head-link{flex:none;display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;
-background:#1d4ed8;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700}
-.head-link:hover{background:#2563eb}
+background:#334155;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;border:1px solid #475569}
+.head-link:hover{background:#475569}
 
-main{max-width:960px;margin:0 auto;padding:22px 14px 34px}
-.sheet{background:var(--card);border-radius:16px;box-shadow:0 6px 28px rgba(15,23,42,.10);padding:22px 22px 26px}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 40px}
+.sheet{background:var(--card);border-radius:16px;border:1px solid var(--line);box-shadow:0 4px 20px rgba(15,23,42,.06);padding:24px 24px 28px;min-width:0}
 
 /* ── 功能列 ── */
-.funcbar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:#eef2f7;border-radius:14px;padding:12px}
-.funcbar button,.funcbar a{border:0;border-radius:10px;background:#fff;color:#334155;font-weight:700;font-size:14px;
-padding:12px 8px;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.35}
-.funcbar .on{background:linear-gradient(135deg,#9333ea,#7c3aed);color:#fff}
-.funcbar button:hover,.funcbar a:hover{filter:brightness(.97)}
+.funcbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;background:#f1f5f9;border-radius:12px;padding:10px;border:1px solid var(--line)}
+.funcbar button,.funcbar a{border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-weight:700;font-size:14px;
+padding:10px 12px;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.35;transition:background .15s,border-color .15s}
+.funcbar .on{background:var(--navy);border-color:var(--navy);color:#fff}
+.funcbar button:hover,.funcbar a:hover{border-color:#94a3b8;background:#f8fafc}
+.funcbar .on:hover{background:#1e293b}
 
-/* ── 紫色主標 ── */
-.hero{margin-top:16px;border-radius:14px;color:#fff;text-align:center;padding:26px 22px 24px;
-background:linear-gradient(120deg,#2e1065 0%,#6d28d9 55%,#a21caf 100%)}
-.hero h2{margin:0;font-size:clamp(24px,5vw,32px);font-weight:900;letter-spacing:.02em}
-.hero p{margin:10px auto 0;max-width:720px;font-size:14.5px;line-height:1.75;color:#ede9fe}
+/* ── 編輯級主標 ── */
+.hero{margin-top:18px;border-radius:14px;color:#fff;text-align:left;padding:24px 24px 20px;
+background:#0f172a;border-left:6px solid #b45309}
+.hero h2{margin:0;font-size:clamp(22px,4.5vw,30px);font-weight:900;letter-spacing:.02em}
+.hero .hero-sub{margin:10px 0 0;font-size:15px;line-height:1.7;color:#e2e8f0}
+.hero details.more-info{margin-top:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:10px 14px}
+.hero details.more-info summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#fcd34d;list-style:none}
+.hero details.more-info summary::-webkit-details-marker{display:none}
+.hero details.more-info p{margin:10px 0 0;font-size:13.5px;line-height:1.75;color:#cbd5e1}
 
 /* ── 3 步驟 ── */
-.steps{margin-top:16px;background:#fffbeb;border-left:5px solid #f59e0b;border-radius:10px;
-padding:16px 20px 14px;text-align:center}
+.steps{margin-top:16px;background:#fffbeb;border:1px solid #fde68a;border-left:5px solid #d97706;border-radius:10px;
+padding:16px 20px;text-align:left;min-width:0;overflow-wrap:anywhere}
 .steps h3{margin:0 0 8px;font-size:15.5px;color:#92400e}
-.steps ol{margin:0;padding:0;list-style:none;font-size:14.5px;line-height:1.9;color:#57534e}
-.steps b{color:#1e293b}
+.steps ol{margin:0;padding:0;list-style:none;font-size:14.5px;line-height:1.8;color:#44403c}
+.steps ol li{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.steps ol li+li{margin-top:4px}
+.steps b{color:#1c1917}
+.steps code{font-family:"JetBrains Mono",monospace;font-size:13px;background:rgba(217,119,6,.10);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.steps details.more-info{margin-top:10px;padding-top:10px;border-top:1px dashed #fcd34d}
+.steps details.more-info summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#b45309}
+.steps details.more-info .detail-body{margin-top:8px;font-size:13.5px;line-height:1.75;color:#57534e}
 
 /* ── 選擇區 ── */
-.panel{margin-top:18px;border:1.5px solid #e9d5ff;border-radius:14px;padding:20px}
-.panel>h3{margin:0 0 14px;font-size:17px;color:var(--purple-d)}
-.random{width:100%;border:0;border-radius:999px;padding:14px;color:#fff;font-size:16px;font-weight:900;
-background:linear-gradient(90deg,#e11d63,#9333ea);box-shadow:0 6px 18px rgba(190,24,93,.28)}
+.panel{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff;min-width:0}
+.panel>h3{margin:0 0 14px;font-size:17px;color:var(--navy)}
+.random{width:100%;border:0;border-radius:10px;padding:13px 16px;color:#fff;font-size:15.5px;font-weight:800;
+background:#b45309;transition:background .15s,transform .1s}
+.random:hover{background:#92400e}
 .random:active{transform:scale(.99)}
-.searchrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.searchrow input{flex:1 1 220px;border:1.5px solid #d8b4fe;border-radius:10px;padding:11px 14px;font-size:15px;background:#fff}
+.searchrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.searchrow input{flex:1 1 240px;border:1.5px solid #cbd5e1;border-radius:10px;padding:11px 14px;font-size:15px;background:#fff;color:var(--ink)}
+.searchrow input:focus{border-color:var(--accent)}
 .count{display:flex;align-items:center;font-size:13.5px;color:var(--muted);font-weight:700;padding:0 4px}
-.cats{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
-.cat{border:1.5px solid #e9d5ff;background:#fff;color:var(--purple);border-radius:10px;
-padding:10px 14px;font-weight:700;font-size:14px;line-height:1.3}
-.cat small{display:block;font-size:11px;font-weight:500;color:#a78bfa}
-.cat.on{background:linear-gradient(135deg,#9333ea,#7c3aed);border-color:transparent;color:#fff}
-.cat.on small{color:#e9d5ff}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cat{border:1px solid #cbd5e1;background:#f8fafc;color:var(--ink);border-radius:10px;
+padding:8px 13px;font-weight:700;font-size:13.5px;line-height:1.3;transition:all .15s}
+.cat small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.cat:hover{border-color:#64748b;background:#fff}
+.cat.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.cat.on small{color:#cbd5e1}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;margin-top:16px}
-.kw{min-width:0;overflow:hidden;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 13px;line-height:1.45}
-.kw:hover{border-color:#c4b5fd;background:var(--soft)}
-.kw .code{overflow-wrap:anywhere;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;color:var(--purple);word-break:break-all}
-.kw .zh{display:block;font-size:15px;font-weight:700;margin-top:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:10px;margin-top:16px}
+.kw{min-width:0;overflow:hidden;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 13px;line-height:1.45;transition:border-color .15s,background .15s}
+.kw:hover{border-color:#94a3b8;background:#f8fafc}
+.kw .code{display:block;overflow-wrap:break-word;word-break:normal;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;color:var(--accent)}
+.kw .zh{display:block;font-size:15px;font-weight:700;margin-top:4px;color:var(--ink)}
 .kw .tag{display:inline-block;max-width:100%;margin-top:7px;font-size:11.5px;font-weight:700;color:#fff;border-radius:999px;padding:2px 9px;line-height:1.5}
-.kw.sel{border-color:var(--purple);background:var(--soft);box-shadow:0 0 0 2px #ddd6fe inset}
+.kw.sel{border-color:var(--accent);background:#eff6ff;box-shadow:0 0 0 2px #bfdbfe inset}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:28px 10px;font-size:14.5px;line-height:1.8}
 
 /* ── 自訂＋提示詞 ── */
-.field-label{display:block;margin:20px 0 8px;font-weight:700;font-size:14.5px;text-align:center}
-.field-label span{color:var(--muted);font-weight:500;font-size:13px}
-textarea{width:100%;border:1.5px solid #a855f7;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.75;background:#fdfaff;color:var(--ink);resize:vertical}
-#custom{min-height:64px}
-#prompt{min-height:210px;background:#faf5ff}
-.selbar{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:14px}
-.selbar .code{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--purple);font-size:16px}
-.selbar .zh{font-weight:900;font-size:16px}
+.field-label{display:block;margin:20px 0 8px;font-weight:700;font-size:14.5px;text-align:left;color:var(--ink)}
+.field-label span{display:block;margin-top:4px;color:var(--muted);font-weight:400;font-size:13px;line-height:1.6}
+textarea{width:100%;border:1.5px solid #cbd5e1;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.75;background:#f8fafc;color:var(--ink);resize:vertical}
+textarea:focus{border-color:var(--accent);background:#fff}
+#custom{min-height:64px;background:#fff}
+#prompt{min-height:220px;background:#f8fafc}
+.selbar{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-start;font-size:14px;padding:12px 14px;background:#f8fafc;border:1px solid var(--line);border-radius:10px}
+.selbar .code{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--accent);font-size:15.5px}
+.selbar .zh{font-weight:900;font-size:15.5px}
 .selbar .tag{font-size:12px;font-weight:700;color:#fff;border-radius:999px;padding:3px 10px;text-align:center;line-height:1.5}
-.copy{width:100%;margin-top:16px;border:0;border-radius:12px;padding:16px;color:#fff;font-size:17px;font-weight:900;
-background:linear-gradient(90deg,#e11d63,#9333ea);box-shadow:0 8px 20px rgba(190,24,93,.28)}
+.copy{width:100%;margin-top:16px;border:0;border-radius:12px;padding:15px;color:#fff;font-size:16.5px;font-weight:900;
+background:var(--navy);box-shadow:0 4px 14px rgba(15,23,42,.18);transition:background .15s,transform .1s}
+.copy:hover{background:#1e293b}
 .copy:active{transform:scale(.99)}
-.openrow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-.openrow a{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:15px;
-color:#fff;text-decoration:none;font-weight:900;font-size:16px}
-.open-gemini{background:#2563eb}.open-gpt{background:#059669}
+.openrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.openrow a{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:14px;
+color:#fff;text-decoration:none;font-weight:800;font-size:15.5px}
+.open-gemini{background:#1d4ed8}.open-gpt{background:#047857}
 .openrow a:hover{filter:brightness(1.07)}
 
 /* ── 來源說明 ── */
-.source{margin-top:18px;border:1.5px solid #e9d5ff;border-radius:14px;padding:20px}
-.source h3{margin:0 0 12px;text-align:center;font-size:15.5px;color:var(--purple-d)}
-.source-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.source-card{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;font-size:13.5px;line-height:1.75;color:#475569}
-.source-card b{display:block;font-size:14px;margin-bottom:4px}
-.source-card a{color:var(--purple);font-weight:700;word-break:break-all}
+.source{margin-top:20px;border:1px solid var(--line);border-radius:14px;padding:20px;background:#fafaf9;min-width:0}
+.source h3{margin:0 0 14px;text-align:left;font-size:16px;color:var(--navy)}
+.source-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;min-width:0}
+.source-card{min-width:0;overflow-wrap:anywhere;word-break:break-word;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:left;font-size:13.5px;line-height:1.7;color:#475569}
+.source-card b{display:block;font-size:14px;margin-bottom:6px}
+.source-card a{color:var(--accent);font-weight:700;word-break:break-all;display:inline-block;margin-top:6px}
 
 /* ── 底部工具列 ── */
-.toolbar{margin-top:18px;background:#fff;border-radius:14px;box-shadow:0 6px 28px rgba(15,23,42,.10);padding:16px}
+.toolbar{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 16px rgba(15,23,42,.06);padding:16px}
 .toolbar .row1{display:flex;gap:10px;flex-wrap:wrap}
 .toolbar button{border:0;border-radius:10px;padding:12px 18px;font-weight:800;font-size:14.5px}
 .tb-copy{background:#1d4ed8;color:#fff}.tb-dl{background:#0f766e;color:#fff}
 .tb-reset{background:#fff;border:1.5px solid var(--line)!important;color:#334155}
-.toolbar hr{border:0;border-top:1.5px dashed var(--line);margin:16px 0}
+.toolbar hr{border:0;border-top:1px dashed var(--line);margin:14px 0}
 .toolbar .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .toolbar .row2 a{display:flex;align-items:center;justify-content:center;border-radius:10px;padding:14px;
-color:#fff;text-decoration:none;font-weight:900;font-size:15.5px}
-footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8;padding:18px 10px 4px}
+color:#fff;text-decoration:none;font-weight:800;font-size:15.5px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8;padding:18px 10px 4px;overflow-wrap:anywhere}
 
 .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-transform:translate(-50%,16px);background:#0e1628;color:#fff;font-weight:700;font-size:14.5px;
-padding:13px 20px;border-radius:16px;line-height:1.6;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+transform:translate(-50%,16px);background:#0f172a;color:#fff;font-weight:700;font-size:14.5px;
+padding:13px 20px;border-radius:14px;line-height:1.6;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
 @media (max-width:640px){
@@ -131,9 +147,11 @@ padding:13px 20px;border-radius:16px;line-height:1.6;opacity:0;pointer-events:no
 .funcbar{grid-template-columns:1fr 1fr}
 .panel,.source{padding:16px 14px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.source-grid{grid-template-columns:1fr}
 .openrow,.toolbar .row2{grid-template-columns:1fr}
-.head-in{padding:12px 16px}
+.head-in{padding:12px 16px;flex-wrap:wrap}
 .head-link{padding:8px 12px;font-size:12.5px}
+.hero{padding:18px 16px}
 }
 </style>
 </head>
@@ -153,44 +171,57 @@ padding:13px 20px;border-radius:16px;line-height:1.6;opacity:0;pointer-events:no
 <div class="sheet">
 
 <nav class="funcbar" aria-label="功能列">
-<button type="button" class="on" id="fn-all">🔥 287 款修圖／社群／紳士／修飾／家庭／設計／海報／角度／修復／特效／節慶／風景／秘碼／影片指令</button>
+<button type="button" class="on" id="fn-all">🌐 全部 287 指令</button>
 <button type="button" id="fn-random">🎲 懶人隨機抽籤</button>
 <button type="button" id="fn-copy">📋 一鍵複製指令</button>
-<a href="#open-ai">✨ 開啟 Gemini／ChatGPT</a>
+<a href="#open-ai">✨ 開啟 AI 工具</a>
 </nav>
 
 <section class="hero">
 <h2>🛠️ AI 修圖指令大師 287</h2>
-<p>人像質感・膚質修整・季節節慶・膠片復古・光線氛圍・背景處理・畫質修復・場景人像・用途導向・社群內容・經典紳士・構圖修飾・家庭趣味・設計藝術・電影海報・鏡頭角度・實用修復・能量特效・教會節慶・電影風景・秘碼風格・汽車電影廣告／動態特效<br>
-點一個關鍵字，自動展開成完整繁體中文提示詞：修圖類含風格、光線、背景、色調；社群類產出貼文圖、文案、標籤組、雜誌海報與動漫版，另含社群趣味 4 指令（3D IG 主頁模型人物走出畫面、iPhone 來電畫面、剪貼簿拼貼貼紙裝飾、SZA SOS 專輯封面風跳水板面對海洋，保留人物身分五官與服裝、介面文字繁體正確、不捏造帳號數據）；紳士類把同一張臉放進五種經典紳士場景（圖書館、遊艇、辦公室、雨夜經典車、地標）；構圖修飾類調整取景、留白、直式畫面與身分鎖定，可疊加在其他風格指令之後使用（例如先選風格，再加 /emptyspace /identitylock）；家庭趣味類把家庭與寵物照片變成三代全家福、節日卡片、超級英雄海報、黏土定格場景與寵物老闆，另含微縮小人 2 指令（/tinybakers 微縮烘焙師在食物上以梯子鷹架施工淋醬撒料、/tinyworkers 微縮工人修繕／裝飾任何主體，原主體保留、微縮人物比例與陰影光線一致、動作分工清楚），生成後可再要求動畫化；設計藝術類把照片與產品轉成素描、炭筆、插畫、像素藝術、產品／T恤／Logo 樣機、品牌識別、室內外渲染、房間改造、珠寶與美妝廣告攝影、戲劇光影、黃昏與雨天場景、手機桌布，另含品牌產品視覺 4 指令（極簡廣告海報、產品重力墜落加冰塊水花、紙藝場景世界、多格輪播版面，產品外觀與品牌文字保留正確、不捏造商標）與爆款設計 15 指令（爆炸分解圖、等角 3D 插畫、產品主圖攝影、多階段同框、真實尺寸對比、材質置換、立體書插畫、黏土模型、霓虹燈牌、地圖插畫、公仔收藏版、剖面切開、組裝說明圖、天氣變化、老化變換，產品／主體外觀保留、標註繁體中文正確、不捏造規格數據）與藝術人像 6 指令（黑白動漫素描與真人並置、塗鴉熊牆前奔跑、畫自己的巨幅壁畫、花卉顏料潑灑環繞、戲曲花旦華麗頭飾、緋紅漢服撐紅傘，保留人物身分五官、服裝場景光影融合、藝術元素不遮臉）與飲品廣告 3 指令（咖啡館生活美學場景、食材爆炸飛散動態、原料剖開展露分層懸浮，產品／飲品外觀與標籤保留、廣告光影、飛散／懸浮物理感真實）與色彩人像 4 指令（坐在巨型咖啡杯把手明黃背景、芥末黃時尚人像、柑橘色背景撞色穿搭、水彩臉龐融城市黃昏天際線，保留人物身分五官、色彩與服裝場景融合、水彩與城市元素不遮臉）與海報升級 1 指令（/posterupgrade 海報升級法五步驟：主體放大、背後色塊、標題手寫字＋陰影、顆粒＋陰影、全圖紙紋覆蓋，原海報主體與標題文字保留正確、版面層級分明）與數位邀請函 1 指令（/digitalinvite 彩繪信封緞帶開啟、花與海場景、倒數與行程版面、手機直式，繁體中文姓名日期地點欄位正確、可換婚禮／教會活動／生日主題）；電影海報類把人像做成雙重曝光、美學海報、眼神戲劇化特寫與火焰光影海報；鏡頭角度類改變同一主體的拍攝角度與構圖（空拍俯視、低角度、背影、逆光剪影、鏡面倒影、框中框、俯拍平鋪、追焦動態模糊等），可與風格指令疊加使用（例如先選 /goldenhour，再加 /backview /silhouette）；實用修復類解決日常照片問題（移除背景路人、暗照片修光、把自拍放進指定景點、凌亂房間整潔預覽、童年照重現成人版），另含照片急救 5 指令（/deblur 模糊變清晰、/colorize 黑白照自然上色、/openeyes 閉眼自然睜開、/fixhair 炸毛修順、/restorephoto 老照片修復破損褪色刮痕，保留人物身分五官、修復範圍與不更動部分明確、不過度美顏）；能量特效類加上電影感能量特效（黑豹守護獸加煙霧能量、全身藍焰能量包覆、分身列隊共 5 人、科幻 HUD 掃描介面，特效與光線自然融合、保留人物身分五官，HUD 一律正確繁體中文且不捏造真實生物數據）；教會節慶類以人物照片＋教會 logo 生成跨年／聖誕／新年禮拜主視覺（紫色舞台敬拜風、復古跨年風、黑金之夜、金色午夜時鐘，保留人物身分五官、logo 不重繪、繁體中文活動名／日期／經文欄位文字正確、版面層級分明）；電影風景類把場景做成電影感風景大片（夕陽剪影、黃金時刻人像、城市天際線空拍、山岳空拍、海灘俯瞰、雨夜街道、銀河星空、月亮特寫、瀑布長曝、森林光束、沙漠丘陵、雪山之巔、海浪定格、村莊晨光、寺廟雲霧、火車旅途、野生動物特寫、公路旅行、節慶燈火、自創風格範本，場景光線鏡頭氛圍完整、可換地點主體、附早安圖留白建議）；秘碼風格類以一個關鍵字切換照片風格（雜誌編輯、奢華質感、素人真實感、自拍感、專業頭像、原始真實未修、微距特寫、夜景攝影、閃光燈直打、情緒氛圍、極簡風、時尚大片、美食攝影、高端產品圖、工作桌場景、水彩風、漫畫風、貼紙風、資訊圖表、前後對比，另含生圖代碼 16 指令（/proshot 專業棚拍、/splashshot 水花飛濺、/macrodetail 微距細節、/lifestyle 生活情境、/cleanroom 乾淨房間、/relight 重新打光、/upscale4k 4K 放大修復、/outfitgrid 穿搭九宮格、/xray X 光透視、/3drender 3D 渲染、/actionfigure 公仔模型、/magazinecoverpro 雜誌封面生圖代碼版（原 /magazinecover 已收錄、避重複改名）、/adposter 廣告海報、/droneview 無人機視角、/fisheye 魚眼鏡頭、/explodedview 爆炸分解圖），保留主體身分、風格光影構圖完整、繁體文字正確）；汽車類展開為含鏡頭運動與時序分段的 AI 影片提示詞</p>
+<p class="hero-sub">涵蓋 22 大分類：人像、社群、紳士、構圖修飾、家庭趣味、設計藝術、電影海報、鏡頭角度、實用修復、能量特效、教會節慶、電影風景、秘碼風格與汽車影片提示詞。點任一關鍵字即展開完整繁體中文提示詞（已內建鎖定五官身分、寫實紋理與不捏造資料約束）。</p>
+<details class="more-info">
+<summary>📖 查看 22 大分類與各指令詳細說明（點此展開）</summary>
+<p>人像質感・膚質修整・季節節慶・膠片復古・光線氛圍・背景處理・畫質修復・場景人像・用途導向・社群內容・經典紳士・構圖修飾・家庭趣味・設計藝術・電影海報・鏡頭角度・實用修復・能量特效・教會節慶・電影風景・秘碼風格・汽車電影廣告／動態特效。<br>
+社群趣味 4 指令（3D IG 主頁、iPhone 來電、剪貼簿拼貼、SZA 跳水板）；紳士類 5 種經典場景；構圖修飾與鏡頭角度可疊加在風格指令之後；家庭趣味含微縮小人 2 指令，生成後可再動畫化；設計藝術含品牌產品 4、爆款設計 15、藝術人像 6、飲品廣告 3、色彩人像 4、海報升級與數位邀請函；實用修復含照片急救 5 指令；秘碼風格含生圖代碼 16 指令；汽車類展開為含鏡頭運動與時序分段的 AI 影片提示詞。</p>
+</details>
 </section>
 
 <section class="steps">
 <h3>💡 AI 修圖 3 步驟必勝法：</h3>
 <ol>
-<li>1. 修圖、<b>社群內容、經典紳士、構圖修飾、家庭趣味、設計藝術、電影海報、鏡頭角度、實用修復、能量特效、教會節慶、電影風景與秘碼風格類</b>點擊下方「<b>開啟 Gemini</b>」或「<b>開啟 ChatGPT</b>」附圖上傳照片（社群趣味 4 指令請上傳人物清晰照片，/insta3d、/slidetoanswer 如需顯示帳號名稱、來電者名稱或時間請寫在自訂補充，未寫明不捏造帳號數據與電話號碼，/scrapbookcollage 如需手寫標題與日期請寫在自訂補充；/generations 可一次上傳多張不同世代照片；微縮小人 2 指令請上傳主體清楚完整的照片，/tinybakers 上傳食物照、/tinyworkers 上傳想修繕／裝飾的任何主體照，如需指定小人數量、施工位置或裝飾內容請寫在自訂補充；/recreate 需同時上傳童年照與現在照片兩張，/teleport 請在自訂補充寫明想去的景點；照片急救 5 指令請上傳原圖（/colorize、/restorephoto 建議上傳掃描或翻拍清楚的老照片原圖，/openeyes 團體照請在自訂補充指定閉眼的人物，/colorize、/restorephoto 如已知服裝顏色、年代或破損處細節請寫在自訂補充）；品牌產品 4 指令請上傳產品正面清楚、標籤可讀的照片，/carouselart 如需指定每格文案請寫在自訂補充；爆款設計 15 指令請上傳主體清楚完整的照片，/exploded、/crackedopen、/assemblyguide 如需指定零件或步驟標註、/sizecompare 如需標示實際尺寸，請在自訂補充寫明，未寫明的規格不要讓模型捏造；藝術人像 6 指令請上傳人物清晰、最好半身或全身的照片，/operaqueen、/crimsonhanfu 會換上戲曲／漢服造型但保留同一張臉，如需指定服裝顏色、場景或姿勢請寫在自訂補充；飲品廣告 3 指令請上傳飲品／產品正面清楚、標籤可讀的照片，/explosion、/ingredientsexposed 如需指定飛散或分層的食材請寫在自訂補充，未寫明的原料不要讓模型捏造；色彩人像 4 指令請上傳人物清晰、最好半身或全身的照片，/mustardmode、/citrusframe 會換上芥末黃／撞色造型但保留同一張臉，/soulscape 如需指定城市意象請寫在自訂補充；海報升級 /posterupgrade 請上傳原海報／圖卡，標題文字會逐字保留，如需換色塊形狀或顏色請寫在自訂補充；數位邀請函 /digitalinvite 可上傳新人／主角照片或不附照片，請在自訂補充寫明主題（婚禮／教會活動／生日）、姓名、日期時間、地點與行程，未寫明的欄位不要讓模型捏造；能量特效 4 指令請上傳人物清晰、最好半身或全身的照片，/clones 需全身或半身以便列隊，/scan 如需指定 HUD 標籤文字請寫在自訂補充；教會節慶 4 指令請同時上傳人物照片＋教會 logo 兩張圖，並在自訂補充寫明節慶（跨年／聖誕／新年）、活動名、日期時間與經文，未寫明的欄位不要讓模型捏造；電影風景 20 指令請上傳場景／人物照片，或不附照片直接在自訂補充寫明地點與主體（如「合歡山清晨雲海」），/yourownstyle 請寫明地點＋時段＋氛圍＋主體；秘碼風格 36 指令請上傳想換風格的照片，/infographic 請在自訂補充寫明標題與重點內容、/beforeafter 寫明對比主題；生圖代碼 16 指令請上傳主體清楚的照片，/outfitgrid 如需指定每格穿搭、/magazinecoverpro 刊名與封面標題、/adposter 主標題與賣點、/xray／/explodedview 標註部位或零件、/cleanroom 保留的家具、/relight 想要的光線方向，請寫在自訂補充，未寫明的數據、品牌與文字不要讓模型捏造）；<b>汽車電影廣告類</b>改開 AI 影片模型（圖生影片），上傳一張汽車照片。</li>
-<li>2. 在本頁選擇修圖情境（可隨機抽籤或自訂內容）；<b>社群趣味類先確認介面文字</b>，例如 /insta3d 帳號名稱與簡介、/slidetoanswer 來電者名稱、/scrapbookcollage 手寫標題與日期，未提供的帳號數據與電話號碼不要讓模型捏造；<b>構圖修飾類可疊加在其他風格指令之後</b>，例如先選 /goldenhour 或 /gentleman，再加 /emptyspace /identitylock；<b>家庭趣味類生成後可再要求動畫化</b>，把成品圖交給 AI 影片模型讓它動起來；<b>微縮小人先確認施工分工</b>，例如 /tinybakers 淋醬或撒料位置、/tinyworkers 修繕或裝飾的部位，未指定的小人數量與動作由模型依主體合理安排；<b>鏡頭角度類可與風格指令疊加</b>，例如先選 /goldenhour 或 /travelcinematic，再加 /backview /silhouette 改變拍攝角度；<b>實用修復類先確認修復範圍</b>，例如 /nostrangers 先想好哪些人要保留、/teleport 在自訂補充寫明景點、/recreate 同時上傳童年照與現在照片；<b>照片急救類先確認修復範圍與已知資訊</b>，例如 /colorize 已知服裝顏色、/restorephoto 保留黑白或泛黃、/openeyes 指定人物與視線方向、/deblur 優先救清晰的區域；<b>品牌產品類先確認版面文字</b>，例如 /minimalposter 主標題、/carouselart 每格文案，未提供的口號、價格與功效不要讓模型自行捏造；<b>爆款設計類先確認標註內容</b>，例如 /exploded 零件名稱、/assemblyguide 步驟文字、/mapview 地名、/neonsign 燈牌文字，未提供的規格、尺寸與數據一律省略不捏造；<b>藝術人像類先確認造型</b>，例如 /operaqueen 頭飾配色、/crimsonhanfu 漢服與紅傘、/graffitibear 塗鴉牆配色，臉部一律保留本人；<b>飲品廣告類先確認食材</b>，例如 /explosion 飛散食材、/ingredientsexposed 分層原料與剖開方式，未提供的原料、功效與價格不要讓模型捏造；<b>色彩人像類先確認色彩</b>，例如 /miniwonder 杯色與服裝撞色、/mustardmode 芥末黃深淺、/citrusframe 撞色服裝顏色、/soulscape 城市意象，臉部一律保留本人；<b>海報升級先確認版面</b>，例如 /posterupgrade 色塊形狀顏色、標題手寫風格，原標題文字逐字保留；<b>數位邀請函先確認欄位</b>，例如 /digitalinvite 主題、姓名、日期時間、地點、倒數與行程，未提供的欄位直接省略不捏造；<b>能量特效類先確認特效強度</b>，例如 /panther 黑豹在左或右、/blueflame 藍焰強弱、/clones 分身姿勢、/scan HUD 標籤文字，生物數據欄位只用示意不捏造真實數值；<b>教會節慶類先確認文字欄位</b>，例如活動名、日期時間、經文與 logo 位置，未提供的欄位直接省略不捏造；<b>電影風景類先確認地點主體</b>，例如 /cityskylinedrone 城市、/milkyway 地點、/yourownstyle 地點＋時段＋氛圍＋主體，早安圖版在自訂補充寫明標題文字；<b>秘碼風格類先確認風格方向</b>，例如 /editorial 標題、/infographic 重點內容、/beforeafter 對比主題、/comic 對話文字；<b>生圖代碼類先確認版面與標註</b>，例如 /outfitgrid 每格穿搭、/magazinecoverpro 刊名與封面標題、/adposter 主標題賣點、/xray 與 /explodedview 標註文字、/upscale4k 只放大修復不換臉，未提供的數據、品牌與文字不要讓模型捏造。選好後點「<b>📋 複製修圖指令</b>」。</li>
-<li>3. 貼上直接送出！修圖指令已加入「<b>鎖定五官身分、寫實皮膚紋理、拒絕 AI 假磨皮</b>」；社群指令已加入「<b>保留主體、不遮擋臉部、繁體中文文字正確、不捏造價格與聯絡方式</b>」，社群趣味指令另加「<b>保留人物身分五官與服裝、介面文字繁體正確、不捏造帳號數據與電話號碼</b>」；紳士指令已加入「<b>同一張臉、服裝場景光影、寫實皮膚紋理</b>」；修飾指令已加入「<b>可疊加使用、保留人物身分、取景不裁頭</b>」；家庭指令已加入「<b>每位家人身分五官保留、光線色調統一、繁體中文文字正確、生成後可再動畫化</b>」，微縮小人指令另加「<b>原主體保留、微縮人物比例一致、陰影光線與原照一致、動作分工清楚</b>」；設計指令已加入「<b>保留主體身分／產品外形、材質筆觸細節、繁體中文文字正確、不捏造品牌與價格</b>」；品牌產品指令另加「<b>產品外觀與原有品牌文字正確保留、不重繪或捏造商標、版面層級與廣告光影</b>」；爆款設計指令另加「<b>產品／主體外觀保留、標註文字繁體中文正確、不捏造規格數據</b>」；藝術人像指令另加「<b>保留人物身分五官、服裝場景光影融合、藝術元素不遮臉</b>」；飲品廣告指令另加「<b>產品／飲品外觀與標籤保留、廣告光影、飛散／懸浮物理感</b>」；色彩人像指令另加「<b>保留人物身分五官、色彩與服裝場景融合、膚色不被背景染色、水彩與城市元素不遮臉</b>」；海報升級指令另加「<b>原海報主體與標題文字保留正確、五步驟依序、版面層級分明</b>」；數位邀請函指令另加「<b>繁體中文姓名日期地點欄位正確、倒數與行程版面、手機直式、不捏造欄位</b>」；電影海報指令已加入「<b>保留人物身分五官、海報版面與光影、繁體中文標題文字正確、不捏造品牌</b>」；鏡頭角度指令已加入「<b>可與風格指令疊加、保留主體身分、角度改變但主體不變形</b>」；實用修復指令已加入「<b>保留主體身分五官、修復範圍與不更動部分明確、補景與光影自然銜接</b>」，照片急救指令另加「<b>只修指定問題、不過度美顏、不捏造看不清的細節與文字</b>」；能量特效指令已加入「<b>保留人物身分五官、特效與光線融合、HUD 繁體中文文字正確、不捏造真實生物數據</b>」；教會節慶指令已加入「<b>保留人物身分五官、logo 不重繪、繁體中文活動名／日期／經文文字正確、版面層級分明</b>」；電影風景指令已加入「<b>場景光線鏡頭氛圍、可換地點主體、早安圖留白、招牌文字不捏造</b>」；秘碼風格指令已加入「<b>保留主體身分、風格光影構圖、繁體文字正確、不捏造數據</b>」，生圖代碼指令另加「<b>保留主體身分與外形、棚拍／水花／微距／透視／3D／公仔等效果光影物理真實、標註與版面文字繁體正確、不捏造規格數據</b>」；汽車影片指令已加入「<b>車型顏色不變、鏡頭運動、時序分段</b>」等專業約束。</li>
+<li><b>1. 上傳照片：</b>點下方「開啟 Gemini」或「開啟 ChatGPT」附上照片（汽車影片類改開 AI 影片模型；教會節慶需附人物照＋logo；/recreate 附童年＋現在照）。</li>
+<li><b>2. 挑選並複製指令：</b>搜尋關鍵字（支援含 <code>/</code> 與別名如 <code>/blueprint</code>、<code>/sketch</code>、<code>/bokeh</code>、<code>/portrait</code>、<code>/action</code>、<code>/frame</code>、<code>/pan</code>）或隨機抽籤，必要時填寫「自訂補充」，點「📋 複製指令」。</li>
+<li><b>3. 貼上送出：</b>所有提示詞已內建鎖定五官身分、寫實皮膚紋理、繁體中文無錯字與不捏造數據等防翻車約束，送出即可生成。</li>
 </ol>
+<details class="more-info">
+<summary>📌 查看各分類上傳與自訂填寫細節</summary>
+<div class="detail-body">
+• <b>社群趣味</b>：/insta3d、/slidetoanswer、/scrapbookcollage 如需帳號名、來電者、標題日期請寫在自訂補充，未寫明不捏造數據。<br>
+• <b>疊加類（構圖修飾／鏡頭角度）</b>：可先選 /goldenhour 等風格生成後，再疊加 /emptyspace、/identitylock、/backview、/silhouette。<br>
+• <b>實用修復／照片急救</b>：/teleport 請寫明景點；/openeyes 請指定人物；/colorize 已知顏色可寫在自訂補充；老照片預設不上色不現代化。<br>
+• <b>教會節慶／數位邀請函／海報／爆款設計</b>：活動名、日期、經文、標註零件或規格請寫在自訂補充，未寫明的欄位一律省略不捏造。
+</div>
+</details>
 </section>
 
 <section class="panel" id="picker">
-<h3>🎯 選擇修圖／社群／紳士／修飾／家庭／設計／海報／角度／修復／特效／節慶／風景／秘碼／影片功能模式</h3>
+<h3>🎯 選擇指令模式（22 大分類・287 筆）</h3>
 <button type="button" class="random" id="btn-random">🎲 懶人隨機抽籤</button>
 
 <div class="searchrow">
-<input type="search" id="search" placeholder="🔍 搜尋關鍵字或中文，如 goldenhour、黃金、背景、post、貼文、海報、動漫、insta3d、IG主頁走出畫面、slidetoanswer、來電畫面、scrapbookcollage、剪貼簿拼貼、貼紙裝飾、sza、跳水板海洋、社群趣味、gentleman、紳士、西裝、遊艇、地標、emptyspace、留白、identitylock、鎖定、直式、特寫、generations、全家福、holidaycard、節日卡、superhero、超級英雄、黏土、petboss、寵物、tinybakers、微縮烘焙師、tinyworkers、微縮工人、微縮小人、梯子鷹架、sketchstyle、素描、炭筆、pixelart、像素、mockup、樣機、brandidentity、品牌、interiorrender、室內、roommakeover、房間改造、jewelryshot、珠寶、wallpaper、桌布、minimalposter、極簡海報、gravitydrop、重力墜落、冰塊水花、paperworld、紙藝場景、carouselart、多格輪播、品牌產品、exploded、爆炸分解圖、isometric、等角3D、packshot、產品主圖、timelapse、多階段同框、sizecompare、尺寸對比、materialsswap、材質置換、popup、立體書、claymodel、黏土模型、neonsign、霓虹燈牌、mapview、地圖插畫、toyversion、公仔收藏、crackedopen、剖面切開、assemblyguide、組裝說明、weatherchange、天氣變化、agingeffect、老化變換、爆款設計、sketchsyn、動漫素描並置、graffitibear、塗鴉熊、muralselfportrait、巨幅壁畫、paintbloom、花卉顏料潑灑、operaqueen、戲曲花旦、crimsonhanfu、緋紅漢服紅傘、藝術人像、lifestylecafeaesthetic、咖啡館生活美學、explosion、食材爆炸飛散、ingredientsexposed、原料剖開展露、分層懸浮、飲品廣告、miniwonder、巨型咖啡杯把手、明黃背景、mustardmode、芥末黃時尚、citrusframe、柑橘色背景、撞色穿搭、soulscape、水彩臉龐、城市黃昏天際線、色彩人像、posterupgrade、海報升級、主體放大、背後色塊、紙紋覆蓋、digitalinvite、數位邀請函、彩繪信封、緞帶開啟、倒數行程、doubleexposure、雙重曝光、imagineposter、美學海報、expressiveeyes、眼神特寫、firelighting、火焰光影、電影海報、aerial、空拍、lowangle、低角度、backview、背影、silhouette、剪影、reflection、倒影、frameinframe、框中框、flatlay、平鋪、panshot、追焦、skyview、仰望天空、鏡頭角度、nostrangers、去路人、fixlighting、修光、teleport、瞬移景點、declutter、房間整理、recreate、重現童年、實用修復、deblur、模糊變清晰、colorize、黑白上色、openeyes、閉眼睜開、fixhair、炸毛修順、restorephoto、老照片修復、照片急救、panther、黑豹守護獸、blueflame、藍焰、clones、分身列隊、scan、HUD掃描、能量特效、purplestage、紫色舞台敬拜、retroturn、復古跨年、goldnight、黑金之夜、goldclock、金色午夜時鐘、教會節慶、跨年主視覺、sunsetsilhouette、夕陽剪影、goldenhourportrait、黃金時刻人像、cityskylinedrone、城市天際線空拍、mountainaerial、山岳空拍、beachtopview、海灘俯瞰、rainystreet、雨夜街道、milkyway、銀河星空、mooncloseup、月亮特寫、waterfall、瀑布長曝、forestlight、森林光束、desertdunes、沙漠丘陵、snowpeak、雪山之巔、oceanwave、海浪定格、villagedawn、村莊晨光、templemist、寺廟雲霧、trainjourney、火車旅途、wildlife、野生動物、roadtrip、公路旅行、festivallights、節慶燈火、yourownstyle、自創風格、電影風景、editorial、雜誌編輯風、luxury、奢華質感、ugc、素人真實感、selfie、自拍感、headshot、專業頭像、rawphoto、原始真實未修、macro、微距特寫、nightphoto、夜景攝影、flash、閃光燈直打、moody、情緒氛圍、minimal、極簡風、fashion、時尚大片、foodphoto、美食攝影、productpremium、高端產品圖、workspace、工作桌場景、watercolor、水彩風、comic、漫畫風、sticker、貼紙風、infographic、資訊圖表、beforeafter、前後對比、proshot、專業棚拍、splashshot、水花飛濺、macrodetail、微距細節、lifestyle、生活情境、cleanroom、乾淨房間、relight、重新打光、upscale4k、4K放大修復、outfitgrid、穿搭九宮格、xray、X光透視、3drender、3D渲染、actionfigure、公仔模型、magazinecover、magazinecoverpro、雜誌封面、adposter、廣告海報、droneview、無人機視角、fisheye、魚眼鏡頭、explodedview、爆炸分解圖、生圖代碼、秘碼風格、汽車…" aria-label="搜尋關鍵字">
+<input type="search" id="search" placeholder="🔍 搜尋中英文關鍵字（含 / 前綴與別名），如 /goldenhour、黃金、/blueprint、/sketch、教會、修圖…" aria-label="搜尋關鍵字">
 <span class="count" id="count"></span>
 </div>
 
 <div class="cats" id="cats" role="group" aria-label="二十二分類篩選"></div>
 <div class="grid" id="grid"></div>
 
-<label class="field-label" for="custom">✏️ 自訂補充描述 <span>（選填，會併入提示詞；例：保留原服裝、背景換成台北夜景、社群貼文標題與 CTA、IG 主頁帳號名稱寫明、來電者名稱寫明、剪貼簿手寫標題與日期寫明、跳水板改黃昏背影、留白在上方放早安標題、直式 9:16、全家福背景換客廳、節日卡祝福改新年快樂、超級英雄披風改紅色、寵物西裝改深藍色、微縮烘焙師淋巧克力醬撒開心果、微縮工人幫鋼琴拋光上蠟、素描改黑白、T恤底色改白色、室內改北歐風、桌布上方留白放早安標題、極簡海報主標題改「清涼一夏」、重力墜落背景改品牌紅、紙藝場景改海島世界、輪播每格文案依序寫明、爆炸圖標註零件名稱、等角圖改直式、產品主圖改情境背景、多階段改四格、尺寸對比加手掌參照並寫明實際尺寸、材質換成原木、立體書改節慶主題、黏土模型加底座名牌、霓虹燈牌文字改「平安喜樂」、地圖標註地名依序寫明、公仔盒裝改收藏展示櫃、剖面標註內層名稱、組裝圖改六步驟、天氣改四季同框、老化改十年後版本、動漫素描改左素描右真人、花旦頭飾改藍金配色、漢服撐紅傘站古橋、咖啡館改窗邊晨光加書本筆電、爆炸飛散食材寫明草莓薄荷冰塊、原料分層依序寫明咖啡豆牛奶焦糖、巨型咖啡杯改白色配寶藍穿搭、芥末黃西裝全身、柑橘背景配紫色穿搭加圓形框、水彩臉龐融台北黃昏天際線、海報升級色塊改拱門奶油白、標題改毛筆手寫、數位邀請函主題改教會活動並寫明姓名日期地點行程、雙重曝光疊入健行山景、海報主標題改「平安喜樂」、眼神改溫柔堅定、火焰改金色火星、空拍改直式 9:16、剪影保留夕陽天空、平鋪背景改木桌、追焦主體保持清晰、去路人保留右邊兩位家人、修光保留夕陽氛圍、瞬移去馬丘比丘、房間整理保留原家具只收雜物、重現童年保留原站位、模糊只救臉部背景保留散景、黑白上色洋裝是紅色、閉眼只修右邊第二位看鏡頭、炸毛只收飛絲保留蓬鬆、老照片保留黑白去除邊框、黑豹站右後方煙霧改紫色、藍焰減弱不要遮臉、分身改一字排開、HUD 標籤改「身分確認中」、跨年禮拜 12月31日晚上8點經文寫明、聖誕禮拜改紅金配色、logo 放右上角、夕陽剪影換海邊牽手、銀河地點改合歡山加帳篷、電影風景上方留白放早安標題、資訊圖表標題與重點依序寫明、前後對比改房間整理、貼紙描邊改粉紅、專業棚拍背景改深灰、水花飛濺背景改品牌藍、微距細節特寫花蕊水珠、生活情境改晨間咖啡、乾淨房間保留原家具、重新打光改黃昏窗光、4K放大只修清晰不換臉、穿搭九宮格每格服裝依序寫明、X光透視標註部位寫明、3D渲染改黏土質感、公仔模型加收藏盒裝、雜誌封面刊名與封面標題寫明、廣告海報主標題與賣點寫明、無人機視角俯瞰健行步道、魚眼鏡頭臉部不變形、爆炸分解圖零件標註依序寫明、影片改直式 9:16、車色改珍珠白）</span></label>
+<label class="field-label" for="custom">✏️ 自訂補充描述 <span>選填，會自動併入提示詞（例：保留原服裝、背景換台北夜景、直式 9:16、早安標題放上方留白、活動名與日期時間、標註零件名稱或景點等；未提供的數據、品牌與價格不會捏造）。</span></label>
 <textarea id="custom" rows="2" placeholder="想再指定什麼？寫在這裡，複製時會自動加進指令…"></textarea>
 
 <div class="selbar" id="selbar" aria-live="polite"></div>
-<label class="field-label" for="prompt">📜 完整修圖／社群／紳士／修飾／家庭／設計／海報／角度／修復／特效／節慶／風景／秘碼／影片提示詞（點擊下方按鈕一鍵複製）：</label>
+<label class="field-label" for="prompt">📜 完整提示詞預覽（點擊下方按鈕一鍵複製）：</label>
 <textarea id="prompt" readonly rows="9"></textarea>
 
 <button type="button" class="copy" id="btn-copy">📋 複製修圖指令</button>
@@ -616,24 +647,49 @@ var CATS = [
 ]}
 ];
 
+var ALIASES = {
+"blueprint": "blueprintart",
+"sketch": "sketchstyle",
+"bokeh": "portraitbokeh",
+"portrait": "portraitshot",
+"action": "actionshot",
+"frame": "frameinframe",
+"pan": "panshot"
+};
+var REVERSE_ALIASES = {};
+Object.keys(ALIASES).forEach(function(k){
+var target = ALIASES[k];
+if(!REVERSE_ALIASES[target]) REVERSE_ALIASES[target] = [];
+REVERSE_ALIASES[target].push(k);
+});
+
 var ALL = [];
 CATS.forEach(function(c){ c.items.forEach(function(it){
-ALL.push({kw:it[0], zh:it[1], style:it[2], light:it[3], bg:it[4], tone:it[5], swap:it[6]||"",
+var al = REVERSE_ALIASES[it[0]] || [];
+ALL.push({kw:it[0], zh:it[1], style:it[2], light:it[3], bg:it[4], tone:it[5], swap:it[6]||"", aliases:al.join(" "),
 video:c.id==="carad", social:c.id==="social", gentleman:c.id==="gentleman", modifier:c.id==="modifier", family:c.id==="family", design:c.id==="design", cinemaposter:c.id==="cinemaposter", cameraangle:c.id==="cameraangle", repair:c.id==="repair", energy:c.id==="energy", church:c.id==="church", cinemascene:c.id==="cinemascene", secret:c.id==="secretstyle", cat:c.id, catName:c.name, icon:c.icon, color:c.color});
 });});
 
 var state = { cat:"all", q:"", sel:null};
 var $ = function(id){ return document.getElementById(id);};
 
-function findKw(kw){ for(var i=0;i<ALL.length;i++) if(ALL[i].kw===kw) return ALL[i]; return ALL[0];}
+function findKw(kw){
+var clean = (kw||"").replace(/^\/+/, "").toLowerCase();
+var mapped = ALIASES[clean] || clean;
+for(var i=0;i<ALL.length;i++) if(ALL[i].kw.toLowerCase()===mapped) return ALL[i];
+return ALL[0];
+}
 state.sel = findKw("goldenhour");
 
 function visible(){
-var q = state.q.trim().toLowerCase();
+var raw = state.q.trim().toLowerCase();
+var q = raw.replace(/^\/+/, "");
+var mapped = ALIASES[q] || "";
 return ALL.filter(function(x){
 if(state.cat!=="all" && x.cat!==state.cat) return false;
 if(!q) return true;
-return (x.kw+" "+x.zh+" "+x.catName+" "+x.style+" "+x.light+" "+x.bg+" "+x.tone+" "+x.swap).toLowerCase().indexOf(q)>-1;
+if(mapped && x.kw.toLowerCase()===mapped) return true;
+return ("/"+x.kw+" "+x.kw+" "+x.zh+" "+x.catName+" "+x.style+" "+x.light+" "+x.bg+" "+x.tone+" "+x.swap+" "+x.aliases).toLowerCase().indexOf(q)>-1;
 });
 }
 
