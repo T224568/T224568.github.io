@@ -320,6 +320,7 @@
       flex: 1;
       min-height: 160px;
       overflow-y: auto;
+      overflow-anchor: none;
     }
     .wf-piano {
       position: relative;
@@ -337,9 +338,18 @@
       font-size: 0.82rem;
       color: var(--muted);
       margin-bottom: 8px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      height: 22px;
+      overflow: hidden;
       gap: 8px;
     }
+    .wf-legend > span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    #wfActiveText { flex-shrink: 0; }
     #pdf-view {
       flex-direction: column;
       align-items: center;
@@ -458,7 +468,7 @@
   <main>
     <section id="playerCard" class="player-card">
       <div class="compact-bar">
-        <audio id="bgmPlayer" controls preload="metadata" src="Suno20261117.mp3?v=20261225_25"></audio>
+        <audio id="bgmPlayer" controls preload="metadata" src="Suno20261117.mp3?v=20261225_22"></audio>
       </div>
       <div id="seekChips" class="seek-chips"></div>
 
@@ -467,8 +477,8 @@
           <button class="speed-btn" data-rate="0.5">0.5x</button>
           <button class="speed-btn" data-rate="0.75">0.75x</button>
           <button class="speed-btn active" data-rate="1">1.0x</button>
-          <a class="btn primary" href="Suno20261117.pdf?v=20261225_25" target="_blank" rel="noopener">下載 PDF</a>
-          <a class="btn" href="Suno20261117.musicxml?v=20261225_25" download>MusicXML</a>
+          <a class="btn primary" href="Suno20261117.pdf?v=20261225_22" target="_blank" rel="noopener">下載 PDF</a>
+          <a class="btn" href="Suno20261117.musicxml?v=20261225_22" download>MusicXML</a>
           
         </div>
         <div class="practice-bar">
@@ -1022,7 +1032,8 @@
       const names = [];
       for (const [m, cls] of nowActive) { const k = wfKeyMap.get(m); if (k) { k.classList.remove('active-L', 'active-R'); k.classList.add(cls); } names.push(midiName(m)); }
       wfPrevActive = new Set(nowActive.keys());
-      wfActiveText.textContent = names.length ? names.slice(0, 6).join(' · ') : '—';
+      const nextActiveStr = names.length ? names.slice(0, 6).join(' · ') : '—';
+      if (wfActiveText.textContent !== nextActiveStr) wfActiveText.textContent = nextActiveStr;
     }
 
     // --- 簡譜生成（含每小節和弦標記）+ 同步 + 下載 ---
@@ -1165,7 +1176,7 @@
     // --- PDF 載入 ---
     function loadPdf() {
       pdfLoaded = true;
-      const pdfUrl = 'Suno20261117.pdf?v=20261225_25';
+      const pdfUrl = 'Suno20261117.pdf?v=20261225_22';
       const statusEl = document.getElementById('pdf-status');
       if (!window.pdfjsLib) return;
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -1197,7 +1208,7 @@
         osmd = new opensheetmusicdisplay.OpenSheetMusicDisplay('osmd-container', {
           autoResize: true, followCursor: false, drawTitle: true, drawingParameters: 'compacttight'
         });
-        await osmd.load('Suno20261117.musicxml?v=20261225_25');
+        await osmd.load('Suno20261117.musicxml?v=20261225_22');
         osmd.render();
         osmd.cursor.show();
 
@@ -1230,9 +1241,16 @@
       if (rect.width === 0 && rect.height === 0) return;
       if (scoreView.classList.contains('split-scroll')) {
         const vRect = scoreView.getBoundingClientRect();
-        if (rect.top < vRect.top + 8 || rect.bottom > vRect.bottom - 12) {
-          lastScrollMs = now;
-          scoreView.scrollTo({ top: Math.max(0, scoreView.scrollTop + (rect.top - vRect.top) - 20), behavior: 'auto' });
+        const fits = rect.height <= vRect.height - 32;
+        const needScroll = fits
+          ? (rect.top < vRect.top + 8 || rect.bottom > vRect.bottom - 12)
+          : (rect.top < vRect.top - 10 || rect.top > vRect.bottom - 48);
+        if (needScroll) {
+          const targetTop = Math.max(0, scoreView.scrollTop + (rect.top - vRect.top) - 24);
+          if (Math.abs(targetTop - scoreView.scrollTop) >= 12) {
+            lastScrollMs = now;
+            scoreView.scrollTo({ top: targetTop, behavior: 'auto' });
+          }
         }
       } else {
         const headerEl = document.querySelector('header');
