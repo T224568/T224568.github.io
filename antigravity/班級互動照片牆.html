@@ -1359,6 +1359,10 @@ button:disabled { background: #ccc; cursor: not-allowed; }
 
     <!-- 📍 點我上課打卡（已移除） -->
 
+    <button onclick="openExternalView('view-smart-life-ai')"
+            class="home-full-width-btn"
+            style="background: linear-gradient(135deg, #065f46 0%, #059669 50%, #10b981 100%); color:#ffffff; box-shadow: 0 4px 15px rgba(16,185,129,0.38); font-size:17px; font-weight:900; margin-bottom: 10px;">📱 手機學 AI 生活更輕鬆（聊天健康・拍藥袋防詐・做圖卡・寫成歌）</button>
+
     <button onclick="openExternalView('view-news-generator')"
             class="home-full-width-btn"
             style="background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%); color:#ffffff; box-shadow: 0 4px 12px rgba(30,41,59,0.35); font-size:17px; margin-bottom: 10px;">📰 24小時世界新聞精準指令產生器</button>
@@ -7229,6 +7233,175 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
     </div>
 </div>
 
+<!-- ========================================== -->
+<!-- 🌟 手機學 AI 生活更輕鬆（4堂實戰課程單元） -->
+<!-- ========================================== -->
+<div id="view-smart-life-ai" class="view-section container" style="max-width: 960px;">
+    <button class="back-btn" onclick="switchView('view-upload')" style="margin-bottom: 20px;">回首頁</button>
+    <div style="clear: both;"></div>
+
+    <div style="background: linear-gradient(135deg, #065f46, #059669, #10b981); color: #fff; border-radius: 18px; padding: 22px; margin-bottom: 18px; box-shadow: 0 8px 22px rgba(5,150,105,0.28); text-align: left;">
+        <div style="font-size: 13px; font-weight: bold; color: #d1fae5; margin-bottom: 6px;">生活實戰 4 單元｜用手機就能學會 AI</div>
+        <h2 style="margin: 0 0 8px 0; font-size: 24px; color: #fff;">📱 手機學 AI 生活更輕鬆</h2>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.6; opacity: 0.96;">從「聊天問健康、拍照看藥袋與防詐、說話畫圖卡」到「一句話唱成歌」，4 堂課每堂都能立刻操作並帶走一件專屬作品！</p>
+    </div>
+
+    <!-- 4堂課分頁切換列 -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; margin-bottom: 18px;">
+        <button type="button" id="sl-tab-1" onclick="switchSmartLifeLesson(1)" style="padding: 11px 10px; border-radius: 12px; border: 2px solid #059669; background: #059669; color: #fff; font-weight: 900; font-size: 14px; cursor: pointer;">1️⃣ 第一堂：聊天健康管家</button>
+        <button type="button" id="sl-tab-2" onclick="switchSmartLifeLesson(2)" style="padding: 11px 10px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; color: #334155; font-weight: 900; font-size: 14px; cursor: pointer;">2️⃣ 第二堂：拍照翻譯＆防詐</button>
+        <button type="button" id="sl-tab-3" onclick="switchSmartLifeLesson(3)" style="padding: 11px 10px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; color: #334155; font-weight: 900; font-size: 14px; cursor: pointer;">3️⃣ 第三堂：一句話做圖插畫</button>
+        <button type="button" id="sl-tab-4" onclick="switchSmartLifeLesson(4)" style="padding: 11px 10px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; color: #334155; font-weight: 900; font-size: 14px; cursor: pointer;">4️⃣ 第四堂：目標寫成歌＆識詐</button>
+    </div>
+
+    <!-- 第一堂 -->
+    <div id="sl-lesson-1" class="sl-lesson-panel" style="text-align: left;">
+        <div style="background: #fff; border: 1.5px solid #a7f3d0; border-radius: 16px; padding: 18px; margin-bottom: 16px;">
+            <h3 style="margin: 0 0 8px 0; color: #065f46; font-size: 18px;">💧 任務一：請 AI 設計個人化「喝水・散步・伸展」健康提醒</h3>
+            <p style="margin: 0 0 12px 0; font-size: 14px; color: #475569;">打開 ChatGPT 或 Gemini，除了用打字，也可以按「麥克風 🎙️」直接用講的！先用下方產生專屬健康作息表指令：</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 12px;">
+                <div>
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #065f46; margin-bottom: 4px;">最想培養的健康習慣：</label>
+                    <select id="sl1-habit" onchange="updateSmartLife1()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #6ee7b7; font-weight: bold; background: #ecfdf5;">
+                        <option value="每天定時喝水 2000cc ＋ 飯後散步 20 分鐘">💧 定時喝水 ＋ 飯後散步</option>
+                        <option value="早起伸展拉筋 10 分鐘 ＋ 下午護眼休息">🧘 早起伸展 ＋ 護眼休息</option>
+                        <option value="三餐均衡飲食提醒 ＋ 睡前放鬆助眠">🌙 飲食均衡 ＋ 睡前放鬆</option>
+                        <option value="膝蓋與肌力保養運動 ＋ 每日量血壓記錄">🦵 肌力保養 ＋ 量血壓提醒</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #065f46; margin-bottom: 4px;">希望 AI 用什麼語氣提醒？</label>
+                    <select id="sl1-tone" onchange="updateSmartLife1()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #6ee7b7; font-weight: bold; background: #ecfdf5;">
+                        <option value="像貼心又幽默的孫子/家人，講話溫暖鼓勵">🥰 貼心溫暖家人語氣</option>
+                        <option value="像親切專業的家醫科醫師，簡單好懂不囉嗦">🩺 親切專業醫師語氣</option>
+                        <option value="像活力滿滿的晨間健身教練，簡短有力">💪 活力健身教練語氣</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #065f46; margin-bottom: 4px;">起床與就寢時間：</label>
+                    <input type="text" id="sl1-time" value="早上 7:00 起床，晚上 10:30 睡覺" oninput="updateSmartLife1()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #6ee7b7; font-weight: bold; box-sizing: border-box;">
+                </div>
+            </div>
+            <div class="prompt-text" id="prompt-sl1" style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 13px; font-size: 14.5px; line-height: 1.7; white-space: pre-wrap; margin-bottom: 12px;"></div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-sl1')" style="background: #059669; flex: 1; min-width: 170px; color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer;">📋 複製 健康提醒指令</button>
+                <a href="https://chatgpt.com/" target="_blank" rel="noopener" style="background: #10a37f; color: #fff; padding: 12px 16px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 14px;">💬 開啟 ChatGPT</a>
+                <a href="https://gemini.google.com/" target="_blank" rel="noopener" style="background: #1e1f20; color: #fff; padding: 12px 16px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 14px;">✨ 開啟 Gemini</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 第二堂 -->
+    <div id="sl-lesson-2" class="sl-lesson-panel" style="display: none; text-align: left;">
+        <div style="background: #fff; border: 1.5px solid #bae6fd; border-radius: 16px; padding: 18px; margin-bottom: 16px;">
+            <h3 style="margin: 0 0 8px 0; color: #0369a1; font-size: 18px;">📸 任務 A：拍藥袋、冰箱食材或說明書，請 AI 白話說明</h3>
+            <div style="margin-bottom: 10px;">
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #0369a1; margin-bottom: 4px;">選擇您要拍照提問的物品：</label>
+                <select id="sl2-item" onchange="updateSmartLife2()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #7dd3fc; font-weight: bold; background: #f0f9ff;">
+                    <option value="drug">💊 醫院藥袋 / 保健食品罐（用途、吃法、注意事項）</option>
+                    <option value="fridge">🥬 冰箱現有食材（幫我變出 2 道簡單家常菜）</option>
+                    <option value="label">🥫 食品營養標示 / 成分表（糖分鈉含量會不會太高？）</option>
+                    <option value="manual">🌏 日文 / 英文電器或伴手禮包裝（白話翻譯怎麼用）</option>
+                </select>
+            </div>
+            <div class="prompt-text" id="prompt-sl2-photo" style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 13px; font-size: 14.5px; line-height: 1.7; white-space: pre-wrap; margin-bottom: 12px;"></div>
+            <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-sl2-photo')" style="background: #0284c7; color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer; width: 100%;">📋 複製 拍照白話解讀指令</button>
+        </div>
+
+        <div style="background: #fff; border: 1.5px solid #fecaca; border-radius: 16px; padding: 18px;">
+            <h3 style="margin: 0 0 8px 0; color: #b91c1c; font-size: 18px;">🛡️ 任務 B：截圖查證可疑的健康廣告／假訊息</h3>
+            <p style="margin: 0 0 10px 0; font-size: 14px; color: #475569;">看到「三天降血糖、神效消結節、限時免費領取」的廣告先別急著買！截圖上傳給 AI 加上這段指令：</p>
+            <div class="prompt-text" id="prompt-sl2-scam" style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 13px; font-size: 14.5px; line-height: 1.7; white-space: pre-wrap; margin-bottom: 12px;">請幫我把關這張健康廣告或訊息截圖：
+1. 檢查裡面有沒有「誇大療效、假冒名醫、製造恐慌、限時搶購」等常見詐騙或違規話術。
+2. 用白話告訴我：這則資訊可信嗎？哪裡最可疑？
+3. 提醒我正確安全的查證管道。</div>
+            <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-sl2-scam')" style="background: #dc2626; color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer; width: 100%;">📋 複製 可疑廣告防詐查證指令</button>
+        </div>
+    </div>
+
+    <!-- 第三堂 -->
+    <div id="sl-lesson-3" class="sl-lesson-panel" style="display: none; text-align: left;">
+        <div style="background: #fff; border: 1.5px solid #fed7aa; border-radius: 16px; padding: 18px; margin-bottom: 16px;">
+            <h3 style="margin: 0 0 8px 0; color: #c2410c; font-size: 18px;">🖼️ 任務 A：一句話做出專屬祝福圖卡（還能微調修改）</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 12px;">
+                <div>
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #9a3412; margin-bottom: 4px;">圖卡風格：</label>
+                    <select id="sl3-style" onchange="updateSmartLife3()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fdba74; font-weight: bold; background: #fff7ed;">
+                        <option value="溫暖手繪水彩插畫風">🎨 溫暖手繪水彩風</option>
+                        <option value="可愛立體粘土卡通插畫風">🧸 可愛卡通插畫風</option>
+                        <option value="清新日系攝影搭配柔和晨光">☀️ 清新日系晨光風</option>
+                        <option value="典雅國畫花鳥搭配金邊字卡">🌸 典雅國畫花鳥風</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #9a3412; margin-bottom: 4px;">圖卡主題畫面：</label>
+                    <input type="text" id="sl3-topic" value="公園晨光下盛開的向日葵與飛舞蝴蝶" oninput="updateSmartLife3()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fdba74; font-weight: bold; box-sizing: border-box;">
+                </div>
+                <div>
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #9a3412; margin-bottom: 4px;">圖上想放的繁體字：</label>
+                    <input type="text" id="sl3-text" value="早安吉祥，平安健康！" oninput="updateSmartLife3()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fdba74; font-weight: bold; box-sizing: border-box;">
+                </div>
+            </div>
+            <div class="prompt-text" id="prompt-sl3-card" style="background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px; padding: 13px; font-size: 14.5px; line-height: 1.7; white-space: pre-wrap; margin-bottom: 10px;"></div>
+            <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-sl3-card')" style="background: #ea580c; color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer; width: 100%;">📋 複製 一句話做圖卡指令</button>
+            <div style="margin-top: 10px; background: #fffbeb; border-radius: 8px; padding: 10px 12px; font-size: 13px; color: #92400e;">
+                💡 <b>改圖小撇步</b>：圖片生出來後如果想微調，只要接著對 AI 說：「<b>把背景改成藍天白雲，文字字體再放大一點</b>」就能直接修改！
+            </div>
+        </div>
+
+        <div style="background: #fff; border: 1.5px solid #e9d5ff; border-radius: 16px; padding: 18px;">
+            <h3 style="margin: 0 0 8px 0; color: #7e22ce; font-size: 18px;">✨ 任務 B：把生活照片變成「水彩 / 卡通插畫」</h3>
+            <div style="margin-bottom: 10px;">
+                <select id="sl3-photo-style" onchange="updateSmartLife3()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #d8b4fe; font-weight: bold; background: #faf5ff;">
+                    <option value="溫暖療癒的手繪水彩畫風格，色彩透明柔和">🎨 溫暖手繪水彩畫</option>
+                    <option value="可愛親切的吉卜力動畫插畫風格，陽光溫暖">🎬 吉卜力可愛動畫風</option>
+                    <option value="活潑討喜的 3D 皮克斯卡通公仔風格">🧸 3D 卡通插畫風</option>
+                    <option value="文青感十足的色鉛筆素描插畫風">✏️ 柔和色鉛筆插畫風</option>
+                </select>
+            </div>
+            <div class="prompt-text" id="prompt-sl3-photo" style="background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 10px; padding: 13px; font-size: 14.5px; line-height: 1.7; white-space: pre-wrap; margin-bottom: 12px;"></div>
+            <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-sl3-photo')" style="background: #9333ea; color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer; width: 100%;">📋 複製 照片變插畫指令</button>
+        </div>
+    </div>
+
+    <!-- 第四堂 -->
+    <div id="sl-lesson-4" class="sl-lesson-panel" style="display: none; text-align: left;">
+        <div style="background: #fff; border: 1.5px solid #fbcfe8; border-radius: 16px; padding: 18px; margin-bottom: 16px;">
+            <h3 style="margin: 0 0 8px 0; color: #be185d; font-size: 18px;">🎵 任務 A：用 Suno 把健康小目標寫成歌</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 12px;">
+                <div>
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #9d174d; margin-bottom: 4px;">我的健康小目標：</label>
+                    <input type="text" id="sl4-goal" value="每天喝水兩千cc，公園散步笑嘻嘻，早睡早起身體好" oninput="updateSmartLife4()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #f9a8d4; font-weight: bold; box-sizing: border-box;">
+                </div>
+                <div>
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #9d174d; margin-bottom: 4px;">音樂曲風：</label>
+                    <select id="sl4-genre" onchange="updateSmartLife4()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #f9a8d4; font-weight: bold; background: #fdf2f8;">
+                        <option value="輕快溫暖的民謠吉他合唱（Acoustic Folk, Warm, Cheerful）">🎸 輕快溫暖民謠風</option>
+                        <option value="活力節奏的廣場健康操舞曲（Upbeat Pop, Happy, Energetic）">💃 活力健康操舞曲</option>
+                        <option value="懷舊復古的華語／台語溫情老歌（Retro Ballad, Nostalgic, Piano）">📻 懷舊溫情老歌風</option>
+                        <option value="輕鬆爵士咖啡廳小品（Relaxing Jazz, Bossa Nova, Cozy）">☕ 輕鬆爵士咖啡風</option>
+                    </select>
+                </div>
+            </div>
+            <div class="prompt-text" id="prompt-sl4-song" style="background: #fdf2f8; border: 1px solid #fbcfe8; border-radius: 10px; padding: 13px; font-size: 14.5px; line-height: 1.7; white-space: pre-wrap; margin-bottom: 12px;"></div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-sl4-song')" style="background: #db2777; flex: 1; min-width: 170px; color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer;">📋 複製 寫歌指令（先請 Gemini 寫詞再貼 Suno）</button>
+                <a href="https://suno.com/" target="_blank" rel="noopener" style="background: #1e1f20; color: #fff; padding: 12px 18px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 14px;">🎶 開啟 Suno 作曲</a>
+            </div>
+        </div>
+
+        <div style="background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 16px; padding: 18px;">
+            <h3 style="margin: 0 0 10px 0; color: #b45309; font-size: 18px;">🛡️ 任務 B：分享到 LINE 前，必學辨識 AI 詐騙 4 招</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; font-size: 14px; color: #1e293b; line-height: 1.6;">
+                <div style="background:#fff; padding:10px 12px; border-radius:10px; border:1px solid #fde68a;"><b>1. 聲音像親友借錢</b><br>AI 可複製聲音！接到急用錢電話先掛斷，打原本的電話或問「只有我們知道的小問題」。</div>
+                <div style="background:#fff; padding:10px 12px; border-radius:10px; border:1px solid #fde68a;"><b>2. 假名人／假醫師影片</b><br>AI 換臉嘴型會微卡、眼神不自然；名人醫師不會私訊加 LINE 賣藥或帶你投資。</div>
+                <div style="background:#fff; padding:10px 12px; border-radius:10px; border:1px solid #fde68a;"><b>3. 限時神效廣告</b><br>寫著「三天根治、最後一天免費」的一頁式網頁，先截圖丟給 AI 幫你查證。</div>
+                <div style="background:#fff; padding:10px 12px; border-radius:10px; border:1px solid #fde68a;"><b>4. 分享作品保隱私</b><br>把自製歌曲與圖卡分享到 LINE 群組超棒！但合照若含他人，記得先問過對方同意。</div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div id="view-history" class="view-section container" style="max-width: 800px;">
     <button class="back-btn" onclick="switchView('view-upload')">回首頁</button>
     <h2 style="margin-top:30px;">📚 歷史作品館</h2>
@@ -11709,6 +11882,9 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
         } else if (viewId === 'view-9206') {
             switchView('view-9206');
             update9206Prompt();
+        } else if (viewId === 'view-smart-life-ai') {
+            switchView('view-smart-life-ai');
+            initSmartLifeView();
         } else {
             switchView(viewId);
         }
@@ -17633,11 +17809,85 @@ window.addEventListener('pageshow', (event) => {
         el.innerText = `請讓這張繪本插畫動起來，保持原本的童話插畫畫風、色彩與主角外觀不變。\n畫面動態：${motion}。\n鏡頭運鏡：${camera}。\n整體節奏柔和溫暖、動畫流暢自然，宛如電影級的繪本動畫短片。`;
     }
 
+    // === 手機學 AI 生活更輕鬆 (4堂實戰單元) 控制邏輯 ===
+    function initSmartLifeView() {
+        switchSmartLifeLesson(1);
+        updateSmartLife1();
+        updateSmartLife2();
+        updateSmartLife3();
+        updateSmartLife4();
+    }
+
+    function switchSmartLifeLesson(num) {
+        document.querySelectorAll('.sl-lesson-panel').forEach((el, idx) => {
+            el.style.display = (idx + 1 === num) ? 'block' : 'none';
+        });
+        [1, 2, 3, 4].forEach(i => {
+            const btn = document.getElementById('sl-tab-' + i);
+            if (!btn) return;
+            if (i === num) {
+                btn.style.background = '#059669';
+                btn.style.borderColor = '#059669';
+                btn.style.color = '#fff';
+            } else {
+                btn.style.background = '#fff';
+                btn.style.borderColor = '#cbd5e1';
+                btn.style.color = '#334155';
+            }
+        });
+    }
+
+    function updateSmartLife1() {
+        const el = document.getElementById('prompt-sl1');
+        if (!el) return;
+        const habit = document.getElementById('sl1-habit')?.value || '';
+        const tone = document.getElementById('sl1-tone')?.value || '';
+        const time = (document.getElementById('sl1-time')?.value || '').trim() || '早上 7:00 起床，晚上 10:30 睡覺';
+        el.innerText = `請當我的生活健康小管家，用「${tone}」跟我說話。\n我的作息是：${time}。\n我想養成的習慣是：${habit}。\n請幫我設計一張「超簡單、好執行的一日提醒時間表」，每個時段加上一句鼓勵我的溫暖短句，字體排版清楚好讀。`;
+    }
+
+    function updateSmartLife2() {
+        const el = document.getElementById('prompt-sl2-photo');
+        if (!el) return;
+        const item = document.getElementById('sl2-item')?.value || 'drug';
+        const map = {
+            drug: '請看我拍的這張藥袋或保健品照片，用台灣長輩聽得懂的白話文告訴我：\n1. 這包藥／保健品主要是做什麼的？\n2. 什麼時候吃、每次吃幾顆？（飯前還是飯後？）\n3. 有沒有什麼特別需要注意或不能一起吃的食物？\n（最後也提醒我：若有疑問仍要詢問醫師或藥師）',
+            fridge: '請看我拍的冰箱／食材照片，幫我認出裡面有哪些材料。\n請用這些現有材料，設計 2 道「少油少鹽、15分鐘內可以上桌」的簡單家常菜食譜，步驟寫得清楚好做！',
+            label: '請看這張食品包裝的營養標示與成分表，用白話幫我健檢：\n1. 它的糖分、鈉含量或油脂會不會太高？\n2. 適合每天吃嗎？一次建議吃多少比較健康？',
+            manual: '請幫我把這張外文說明書或包裝上的文字，翻譯成繁體中文，並用「步驟一、步驟二、步驟三」條列告訴我怎麼操作使用，重點字幫我標出來。'
+        };
+        el.innerText = map[item] || map.drug;
+    }
+
+    function updateSmartLife3() {
+        const cardEl = document.getElementById('prompt-sl3-card');
+        if (cardEl) {
+            const style = document.getElementById('sl3-style')?.value || '溫暖手繪水彩插畫風';
+            const topic = (document.getElementById('sl3-topic')?.value || '').trim() || '晨光與向日葵';
+            const text = (document.getElementById('sl3-text')?.value || '').trim() || '早安吉祥，平安健康！';
+            cardEl.innerText = `請幫我畫一張 9:16 直式問候圖卡。\n畫面內容：${topic}。\n畫風：${style}，色彩明亮溫暖、構圖乾淨有留白。\n請在留白處用清晰好看的繁體中文寫上：「${text}」，文字務必正確無錯字。`;
+        }
+        const photoEl = document.getElementById('prompt-sl3-photo');
+        if (photoEl) {
+            const pStyle = document.getElementById('sl3-photo-style')?.value || '溫暖療癒的手繪水彩畫風格';
+            photoEl.innerText = `請參考我上傳的這張照片，保留照片中人物的神韻、笑容與主要場景，把整張照片轉換成「${pStyle}」。\n畫面溫暖柔和、色彩自然有藝術感。`;
+        }
+    }
+
+    function updateSmartLife4() {
+        const el = document.getElementById('prompt-sl4-song');
+        if (!el) return;
+        const goal = (document.getElementById('sl4-goal')?.value || '').trim() || '每天喝水散步身體好';
+        const genre = document.getElementById('sl4-genre')?.value || '';
+        el.innerText = `我想用 Suno AI 做一首屬於自己的「健康主題曲」！\n我的健康小目標：${goal}。\n想要的曲風：${genre}。\n請幫我：\n1. 寫一首輕快好記、朗朗上口的繁體中文短歌詞（約 8～12 句，含副歌）。\n2. 給一段可以直接貼進 Suno「Style of Music」欄位的英文風格標籤。`;
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         update9101Prompt();
         update9107Prompt();
         update9205Prompt();
         update9206Prompt();
+        initSmartLifeView();
     });
 
 </script>
