@@ -932,9 +932,11 @@
       if (showWf) {
         waterfallView.style.display = 'block';
         waterfallView.style.marginBottom = isCombined ? '8px' : '0';
-        wfCanvas.style.height = isCombined ? '145px' : '340px';
-        const keyH = isCombined ? 62 : 80;
-        const bKeyH = isCombined ? 38 : 48;
+        const tallScreen = window.innerHeight >= 760;
+        const wfH = isCombined ? (tallScreen ? 250 : 185) : 420;
+        wfCanvas.style.height = wfH + 'px';
+        const keyH = isCombined ? (tallScreen ? 74 : 64) : 84;
+        const bKeyH = isCombined ? (tallScreen ? 44 : 38) : 50;
         if (!wfBuilt) { wfBuilt = true; wfKeyGeo = buildPianoDOM(wfPiano, wfKeyMap, isBlack, keyH, bKeyH, onUserPlayedMidi); }
         wfPiano.style.height = (keyH + 2) + 'px';
         resizeWfCanvas();
