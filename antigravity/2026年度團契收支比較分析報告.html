@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 年度團契收支比較分析報告｜長青樂活＆手機班</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    @page { size: A4 portrait; margin: 14mm; }
+    :root { --bg: #f5f4ef; --card: #ffffff; --text: #1c2420; --muted: #647068; --border: #e2e0d6; --pri: #1b6b4a; --h2: #1e40af; --pos: #15803d; --neg: #b91c1c; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; padding: 20px 16px 48px; }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    h1 { margin: 0; font-size: 1.5rem; }
+    .sub { color: var(--muted); font-size: 0.86rem; margin-top: 4px; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn { padding: 8px 13px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); font-size: 0.85rem; font-weight: 600; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .btn:hover { border-color: var(--pri); color: var(--pri); background: #e8f3ee; }
+    .btn-pri { background: var(--pri); color: #fff; border-color: var(--pri); }
+    .btn-pri:hover { background: #145339; color: #fff; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .kpi .lbl { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .kpi .val { font-size: 1.38rem; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi .hint { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+    .pos { color: var(--pos); font-weight: 700; }
+    .neg { color: var(--neg); font-weight: 700; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
+    h2 { margin: 0 0 12px; font-size: 1.05rem; border-left: 4px solid var(--pri); padding-left: 10px; }
+    .charts-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .chart-box { position: relative; height: 260px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #efede5; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; font-weight: 600; }
+    th { background: #f8f7f2; color: #36403a; font-weight: 700; }
+    tr.hi td { background: #faf9f4; font-weight: 700; }
+    ul.insights { margin: 0; padding-left: 20px; }
+    ul.insights li { margin-bottom: 8px; }
+    @media (max-width: 780px) { .charts-2 { grid-template-columns: 1fr; } }
+    @media print { body { background: #fff; padding: 0; } .toolbar { display: none !important; } .card, .kpi { box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>2026 年度團契收支比較分析報告</h1>
+        <div class="sub">分析範圍：長青樂活（99筆）＋ 手機班（45筆）｜同步時間：2026-12-26 05:39</div>
+      </div>
+      <div class="toolbar">
+        <a class="btn" href="./團契收支互動儀表板.html">← 返回互動儀表板</a>
+        <a class="btn" href="./2026年度長青樂活與手機班會計報告.html">📋 年會會計報告</a>
+        <a class="btn" href="./2026年度團契收支比較分析報告.pdf" download>📄 下載 PDF</a>
+        <button class="btn btn-pri" onclick="window.print()">🖨️ 列印 / 存 PDF</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi"><div class="lbl">全體合計現有餘額</div><div class="val">NT$ 5,158</div><div class="hint">銀行 11,953 ｜ 零用金 -6,795</div></div>
+      <div class="kpi"><div class="lbl">樂活報名費自給率</div><div class="val">51.1%</div><div class="hint">報名費 135,600 ÷ 支出 265,523</div></div>
+      <div class="kpi"><div class="lbl">手機班報名費自給率</div><div class="val">60.4%</div><div class="hint">報名費 142,800 ÷ 支出 236,425</div></div>
+      <div class="kpi"><div class="lbl">下半年整體支出變動</div><div class="val"><span class="neg">+102,842 (+51.5%)</span></div><div class="hint">H1 199,553 → H2 302,395</div></div>
+    </section>
+
+    <section class="charts-2">
+      <div class="card" style="margin-bottom:0;">
+        <h2>團契 × 上下半年收支對比</h2>
+        <div class="chart-box"><canvas id="cGroupHalf"></canvas></div>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <h2>兩團契支出結構佔比</h2>
+        <div class="chart-box"><canvas id="cCostMix"></canvas></div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:16px;">
+      <h2>一、團契橫向對比（長青樂活 vs 手機班｜2026 全年度）</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>比較指標</th><th>長青樂活</th><th>手機班</th><th>全體合計</th></tr></thead>
+          <tbody>
+            <tr class="hi"><td>總收入（含補助/結存/利息）</td><td>NT$ 353,806</td><td>NT$ 153,300</td><td>NT$ 507,106</td></tr>
+            <tr><td>　├ 活動報名費</td><td>NT$ 135,600</td><td>NT$ 142,800</td><td>NT$ 278,400</td></tr>
+            <tr><td>　├ 特別奉獻</td><td>NT$ 20,000</td><td>NT$ 10,500</td><td>NT$ 30,500</td></tr>
+            <tr><td>　└ 上年結存／補助／利息</td><td>NT$ 198,206</td><td>NT$ 0</td><td>NT$ 198,206</td></tr>
+            <tr class="hi"><td>總支出</td><td>NT$ 265,523</td><td>NT$ 236,425</td><td>NT$ 501,948</td></tr>
+            <tr><td>　├ 餐飲費（佔該團契支出）</td><td>NT$ 161,120 (60.7%)</td><td>NT$ 155,425 (65.7%)</td><td>NT$ 316,545 (63.1%)</td></tr>
+            <tr><td>　├ 講師費（佔該團契支出）</td><td>NT$ 86,000 (32.4%)</td><td>NT$ 81,000 (34.3%)</td><td>NT$ 167,000 (33.3%)</td></tr>
+            <tr><td>　└ 文具、教材</td><td>NT$ 18,403 (6.9%)</td><td>NT$ 0 (0.0%)</td><td>NT$ 18,403 (3.7%)</td></tr>
+            <tr class="hi"><td>年度淨收支</td><td class="pos">+88,283</td><td class="neg">-83,125</td><td class="pos">+5,158</td></tr>
+            <tr><td>報名費對支出自給率</td><td>51.1%</td><td>60.4%</td><td>55.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>二、時期縱向對比（上半年 1–6月 vs 下半年 7–12月）</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>團契／項目</th><th>上半年 (H1)</th><th>下半年 (H2)</th><th>下半年增減</th></tr></thead>
+          <tbody>
+            <tr class="hi"><td>長青樂活｜總收入</td><td>NT$ 183,018</td><td>NT$ 170,788</td><td><span class="neg">-12,230 (-6.7%)</span></td></tr>
+            <tr><td>長青樂活｜總支出</td><td>NT$ 113,373</td><td>NT$ 152,150</td><td><span class="neg">+38,777 (+34.2%)</span></td></tr>
+            <tr><td>長青樂活｜餐飲／講師</td><td>72,305 / 32,000</td><td>88,815 / 54,000</td><td>餐飲 <span class="neg">+16,510 (+22.8%)</span></td></tr>
+            <tr class="hi"><td>手機班｜總收入</td><td>NT$ 65,800</td><td>NT$ 87,500</td><td><span class="pos">+21,700 (+33.0%)</span></td></tr>
+            <tr><td>手機班｜總支出</td><td>NT$ 86,180</td><td>NT$ 150,245</td><td><span class="neg">+64,065 (+74.3%)</span></td></tr>
+            <tr><td>手機班｜餐飲／講師</td><td>56,180 / 30,000</td><td>99,245 / 51,000</td><td>講師 <span class="neg">+21,000 (+70.0%)</span></td></tr>
+            <tr class="hi"><td>全體合計｜淨收支</td><td>NT$ 49,265</td><td>NT$ -44,107</td><td><span class="neg">-93,372 (-189.5%)</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>三、關鍵數據觀察與財務備忘</h2>
+      <ul class="insights">
+        <li><strong>自給率與補助依賴</strong>：2026 全體活動報名費合計 <strong>NT$ 278,400</strong>，覆蓋全體總支出 <strong>55.5%</strong>（樂活 51.1%、手機班 60.4%），差額主要由教會補助款（150,000）與特別奉獻（30,500）支應。</li>
+        <li><strong>下半年支出成長主因</strong>：全體下半年支出較上半年增加 <strong>+102,842</strong>（其中手機班講師費由 H1 30,000 增至 H2 51,000，且兩班年底各有 25,000 餐費外燴）。</li>
+        <li><strong>現金帳戶現況</strong>：目前總餘額 <strong>NT$ 5,158</strong>（銀行 11,953、零用金 -6,795）；零用金為負數，請留意後續撥補或核對代墊款項。</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    const D = {"p_h1": {"count": 21, "inc": 65800.0, "exp": 86180.0, "net": -20380.0, "reg": 55800.0, "don": 10000.0, "other_inc": 0.0, "food": 56180.0, "lec": 30000.0, "mat": 0, "cov": 64.74820143884892}, "p_h2": {"count": 24, "inc": 87500.0, "exp": 150245.0, "net": -62745.0, "reg": 87000.0, "don": 500.0, "other_inc": 0.0, "food": 99245.0, "lec": 51000.0, "mat": 0, "cov": 57.90542114546241}, "l_h1": {"count": 50, "inc": 183018.0, "exp": 113373.0, "net": 69645.0, "reg": 70000.0, "don": 15000.0, "other_inc": 98018.0, "food": 72305.0, "lec": 32000.0, "mat": 9068.0, "cov": 61.743095798823354}, "l_h2": {"count": 49, "inc": 170788.0, "exp": 152150.0, "net": 18638.0, "reg": 65600.0, "don": 5000.0, "other_inc": 100188.0, "food": 88815.0, "lec": 54000.0, "mat": 9335.0, "cov": 43.115346697338154}, "p_tot": {"count": 45, "inc": 153300.0, "exp": 236425.0, "net": -83125.0, "reg": 142800.0, "don": 10500.0, "other_inc": 0.0, "food": 155425.0, "lec": 81000.0, "mat": 0, "cov": 60.399703923019985}, "l_tot": {"count": 99, "inc": 353806.0, "exp": 265523.0, "net": 88283.0, "reg": 135600.0, "don": 20000.0, "other_inc": 198206.0, "food": 161120.0, "lec": 86000.0, "mat": 18403.0, "cov": 51.06902226925728}};
+    new Chart(document.getElementById("cGroupHalf"), {
+      type: "bar",
+      data: {
+        labels: ["樂活 H1", "樂活 H2", "手機班 H1", "手機班 H2"],
+        datasets: [
+          { label: "收入", data: [D.l_h1.inc, D.l_h2.inc, D.p_h1.inc, D.p_h2.inc], backgroundColor: "#1b6b4a", borderRadius: 4 },
+          { label: "支出", data: [D.l_h1.exp, D.l_h2.exp, D.p_h1.exp, D.p_h2.exp], backgroundColor: "#dc2626", borderRadius: 4 }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false, scales: { y: { ticks: { callback: v => v.toLocaleString() } } } }
+    });
+
+    new Chart(document.getElementById("cCostMix"), {
+      type: "bar",
+      data: {
+        labels: ["長青樂活", "手機班"],
+        datasets: [
+          { label: "餐飲", data: [D.l_tot.food, D.p_tot.food], backgroundColor: "#1b6b4a" },
+          { label: "講師費", data: [D.l_tot.lec, D.p_tot.lec], backgroundColor: "#2e8b57" },
+          { label: "文具、教材", data: [D.l_tot.mat, D.p_tot.mat], backgroundColor: "#d97706" }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { x: { stacked: true }, y: { stacked: true, ticks: { callback: v => v.toLocaleString() } } }
+      }
+    });
+  </script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
