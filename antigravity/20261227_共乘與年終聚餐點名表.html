@@ -357,6 +357,18 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .phone-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-top: 2px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 1px 0;
+    }
+    .phone-link:hover { text-decoration: underline; }
     .btn-excused {
       width: 44px;
       border: none;
@@ -540,6 +552,10 @@
         <label for="newNote">備註（選填）</label>
         <input id="newNote" type="text" placeholder="例：眷屬、臨時搭便車" />
       </div>
+      <div class="field">
+        <label for="newPhone">手機（選填）</label>
+        <input id="newPhone" type="tel" placeholder="例：0912-345678" />
+      </div>
       <label class="check-row">
         <input id="newCarpool" type="checkbox" />
         <span>需從南門教會共乘計程車（12:00 集合）</span>
@@ -566,47 +582,47 @@
   // 依據 12/27 年終聚餐報名名單（38人）與 12:00 共乘接龍（18人）建立
   const BASE_MEMBERS = [
     // 🚕 教會共乘組（18 位，依共乘接龍順序）
-    { id: "p25", name: "戴任寬", group: "教會共乘組", role: "共乘 #1", carpool: true, carpoolOrder: 1 },
-    { id: "p09", name: "蔡淑蘭", group: "教會共乘組", role: "共乘 #2", carpool: true, carpoolOrder: 2 },
-    { id: "p26", name: "薛伯讚", group: "教會共乘組", role: "共乘 #3", carpool: true, carpoolOrder: 3 },
-    { id: "p01", name: "吳惠玉", group: "教會共乘組", role: "共乘 #4", carpool: true, carpoolOrder: 4 },
-    { id: "p22", name: "胡忠民", group: "教會共乘組", role: "共乘 #5", carpool: true, carpoolOrder: 5 },
-    { id: "p15", name: "董惠美", group: "教會共乘組", role: "共乘 #6", carpool: true, carpoolOrder: 6 },
-    { id: "p36", name: "楊嘉欣", group: "教會共乘組", role: "共乘 #7", carpool: true, carpoolOrder: 7 },
-    { id: "p11", name: "謝雅媖", group: "教會共乘組", role: "共乘 #8", carpool: true, carpoolOrder: 8 },
-    { id: "p05", name: "張慧瑜", group: "教會共乘組", role: "共乘 #9（暫訂，視開會時間）", carpool: true, carpoolOrder: 9, tentative: true },
-    { id: "p07", name: "陳温良", group: "教會共乘組", role: "共乘 #10（溫良）", carpool: true, carpoolOrder: 10 },
-    { id: "p06", name: "李慧娟", group: "教會共乘組", role: "共乘 #11", carpool: true, carpoolOrder: 11 },
-    { id: "p14", name: "張藝芬", group: "教會共乘組", role: "共乘 #12", carpool: true, carpoolOrder: 12 },
-    { id: "p08", name: "馮曉玲", group: "教會共乘組", role: "共乘 #13", carpool: true, carpoolOrder: 13 },
+    { id: "p25", name: "戴任寬", group: "教會共乘組", role: "共乘 #1", carpool: true, carpoolOrder: 1, phone: "0921-588876" },
+    { id: "p09", name: "蔡淑蘭", group: "教會共乘組", role: "共乘 #2", carpool: true, carpoolOrder: 2, phone: "0928-808576" },
+    { id: "p26", name: "薛伯讚", group: "教會共乘組", role: "共乘 #3", carpool: true, carpoolOrder: 3, phone: "0936-344401" },
+    { id: "p01", name: "吳惠玉", group: "教會共乘組", role: "共乘 #4", carpool: true, carpoolOrder: 4, phone: "0930-763006" },
+    { id: "p22", name: "胡忠民", group: "教會共乘組", role: "共乘 #5", carpool: true, carpoolOrder: 5, phone: "0955-463120" },
+    { id: "p15", name: "董惠美", group: "教會共乘組", role: "共乘 #6", carpool: true, carpoolOrder: 6, phone: "0922-249315" },
+    { id: "p36", name: "楊嘉欣", group: "教會共乘組", role: "共乘 #7", carpool: true, carpoolOrder: 7, phone: "0939-363081" },
+    { id: "p11", name: "謝雅媖", group: "教會共乘組", role: "共乘 #8", carpool: true, carpoolOrder: 8, phone: "0928-606635" },
+    { id: "p05", name: "張慧瑜", group: "教會共乘組", role: "共乘 #9（暫訂，視開會時間）", carpool: true, carpoolOrder: 9, tentative: true, phone: "0922-418932" },
+    { id: "p07", name: "陳温良", group: "教會共乘組", role: "共乘 #10（溫良）", carpool: true, carpoolOrder: 10, phone: "0937-876810" },
+    { id: "p06", name: "李慧娟", group: "教會共乘組", role: "共乘 #11", carpool: true, carpoolOrder: 11, phone: "0938-026668" },
+    { id: "p14", name: "張藝芬", group: "教會共乘組", role: "共乘 #12", carpool: true, carpoolOrder: 12, phone: "0952-491776" },
+    { id: "p08", name: "馮曉玲", group: "教會共乘組", role: "共乘 #13", carpool: true, carpoolOrder: 13, phone: "0953-001952" },
     { id: "p35", name: "賴昕佑", group: "教會共乘組", role: "共乘 #14", carpool: true, carpoolOrder: 14 },
-    { id: "p30", name: "李主樂", group: "教會共乘組", role: "共乘 #15", carpool: true, carpoolOrder: 15 },
+    { id: "p30", name: "李主樂", group: "教會共乘組", role: "共乘 #15", carpool: true, carpoolOrder: 15, phone: "0911-009697" },
     { id: "p31", name: "鄭恩函", group: "教會共乘組", role: "共乘 #16", carpool: true, carpoolOrder: 16 },
-    { id: "p29", name: "黃仰慧", group: "教會共乘組", role: "共乘 #17", carpool: true, carpoolOrder: 17 },
-    { id: "p28", name: "林恩慈", group: "教會共乘組", role: "共乘 #18", carpool: true, carpoolOrder: 18 },
+    { id: "p29", name: "黃仰慧", group: "教會共乘組", role: "共乘 #17", carpool: true, carpoolOrder: 17, phone: "0987-654063" },
+    { id: "p28", name: "林恩慈", group: "教會共乘組", role: "共乘 #18", carpool: true, carpoolOrder: 18, phone: "0986-480347" },
 
     // 🚇 自行前往組（15 位隊員與樂團成員）
-    { id: "p02", name: "李雪琍", group: "自行前往組", role: "聚餐 #2", carpool: false },
-    { id: "p04", name: "洪錦華", group: "自行前往組", role: "聚餐 #4", carpool: false },
-    { id: "p10", name: "鄭安柔", group: "自行前往組", role: "聚餐 #10", carpool: false },
-    { id: "p12", name: "林純純", group: "自行前往組", role: "聚餐 #12", carpool: false },
-    { id: "p16", name: "王怡婷", group: "自行前往組", role: "聚餐 #16", carpool: false },
-    { id: "p17", name: "程筱雯", group: "自行前往組", role: "聚餐 #17", carpool: false },
-    { id: "p18", name: "呂錫懷", group: "自行前往組", role: "聚餐 #18", carpool: false },
-    { id: "p19", name: "陳奕恩", group: "自行前往組", role: "聚餐 #19", carpool: false },
+    { id: "p02", name: "李雪琍", group: "自行前往組", role: "聚餐 #2", carpool: false, phone: "0917-225563" },
+    { id: "p04", name: "洪錦華", group: "自行前往組", role: "聚餐 #4", carpool: false, phone: "0972-331630" },
+    { id: "p10", name: "鄭安柔", group: "自行前往組", role: "聚餐 #10", carpool: false, phone: "0905-561443" },
+    { id: "p12", name: "林純純", group: "自行前往組", role: "聚餐 #12", carpool: false, phone: "0933-122686" },
+    { id: "p16", name: "王怡婷", group: "自行前往組", role: "聚餐 #16", carpool: false, phone: "0936-191208" },
+    { id: "p17", name: "程筱雯", group: "自行前往組", role: "聚餐 #17", carpool: false, phone: "0935-337543" },
+    { id: "p18", name: "呂錫懷", group: "自行前往組", role: "聚餐 #18", carpool: false, phone: "0933-070754" },
+    { id: "p19", name: "陳奕恩", group: "自行前往組", role: "聚餐 #19", carpool: false, phone: "0905-980251" },
     { id: "p20", name: "黃冠庭", group: "自行前往組", role: "聚餐 #20", carpool: false },
-    { id: "p21", name: "賴銘恩", group: "自行前往組", role: "聚餐 #21", carpool: false },
-    { id: "p23", name: "陳寶獅", group: "自行前往組", role: "聚餐 #23", carpool: false },
-    { id: "p24", name: "鄭哲政", group: "自行前往組", role: "聚餐 #24", carpool: false },
+    { id: "p21", name: "賴銘恩", group: "自行前往組", role: "聚餐 #21", carpool: false, phone: "0935-220366" },
+    { id: "p23", name: "陳寶獅", group: "自行前往組", role: "聚餐 #23", carpool: false, phone: "0925-702817" },
+    { id: "p24", name: "鄭哲政", group: "自行前往組", role: "聚餐 #24", carpool: false, phone: "0936-341958" },
     { id: "p32", name: "胡恩祈", group: "自行前往組", role: "聚餐 #32", carpool: false },
-    { id: "p33", name: "梁芸瑄", group: "自行前往組", role: "聚餐 #33", carpool: false },
-    { id: "p34", name: "劉庭碩", group: "自行前往組", role: "聚餐 #34", carpool: false },
+    { id: "p33", name: "梁芸瑄", group: "自行前往組", role: "聚餐 #33", carpool: false, phone: "0928-806050" },
+    { id: "p34", name: "劉庭碩", group: "自行前往組", role: "聚餐 #34", carpool: false, phone: "0972-331652" },
 
     // 🙏 牧長、幹事與眷屬（5 位）
-    { id: "p27", name: "杜崇信 牧師", group: "牧長幹事與眷屬", role: "聚餐 #27", carpool: false },
-    { id: "p13", name: "林慈韻 牧師娘", group: "牧長幹事與眷屬", role: "聚餐 #13", carpool: false },
-    { id: "p37", name: "陳盛昌幹事", group: "牧長幹事與眷屬", role: "聚餐 #37", carpool: false },
-    { id: "p38", name: "黃詩涵幹事", group: "牧長幹事與眷屬", role: "聚餐 #38", carpool: false },
+    { id: "p27", name: "杜崇信 牧師", group: "牧長幹事與眷屬", role: "聚餐 #27", carpool: false, phone: "0953-305900" },
+    { id: "p13", name: "林慈韻 牧師娘", group: "牧長幹事與眷屬", role: "聚餐 #13", carpool: false, phone: "0953-307900" },
+    { id: "p37", name: "陳盛昌幹事", group: "牧長幹事與眷屬", role: "聚餐 #37", carpool: false, phone: "0930-988100" },
+    { id: "p38", name: "黃詩涵幹事", group: "牧長幹事與眷屬", role: "聚餐 #38", carpool: false, phone: "0963-297662" },
     { id: "p03", name: "李雪琍的女兒", group: "牧長幹事與眷屬", role: "聚餐 #3（眷屬）", carpool: false }
   ];
 
@@ -797,7 +813,7 @@
         if (m.group !== g.id) return false;
         if (missingOnly && getStatus(m.id) !== "missing") return false;
         if (q) {
-          const hay = (m.name + " " + m.group + " " + (m.role || "")).toLowerCase();
+          const hay = (m.name + " " + m.group + " " + (m.role || "") + " " + (m.phone || "")).toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -818,14 +834,16 @@
             const st = getStatus(m.id);
             const cls = st === "present" ? "st-present" : (st === "excused" ? "st-excused" : "");
             const icon = st === "present" ? "✅" : (st === "excused" ? "🕒" : "⬜");
+            const phoneDigits = m.phone ? m.phone.replace(/\D/g, "") : "";
             return `<div class="member-card ${cls}">
-              <button class="member-main" onclick="togglePresent('${m.id}')">
+              <div class="member-main" role="button" tabindex="0" onclick="togglePresent('${m.id}')">
                 <span class="st-icon">${icon}</span>
                 <span class="member-info">
                   <div class="member-name">${escapeHtml(m.name)}</div>
                   ${m.role ? `<div class="member-role">${escapeHtml(m.role)}</div>` : ""}
+                  ${m.phone ? `<a class="phone-link" href="tel:${phoneDigits}" onclick="event.stopPropagation()">📞 ${escapeHtml(m.phone)}</a>` : ""}
                 </span>
-              </button>
+              </div>
               <button class="btn-excused" title="標記晚到或暫訂" onclick="toggleExcused('${m.id}', event)">🕒</button>
             </div>`;
           }).join("")}
@@ -904,6 +922,7 @@
   function openAddMemberModal() {
     document.getElementById("newName").value = "";
     document.getElementById("newNote").value = "";
+    document.getElementById("newPhone").value = "";
     const sess = activeSession();
     const isCarpool = sess && sess.scope === "carpool";
     document.getElementById("newGroup").value = isCarpool ? "教會共乘組" : "自行前往組";
@@ -920,6 +939,7 @@
     const name = document.getElementById("newName").value.trim();
     let group = document.getElementById("newGroup").value;
     const role = document.getElementById("newNote").value.trim();
+    const phone = document.getElementById("newPhone").value.trim();
     const carpool = document.getElementById("newCarpool").checked;
     if (!name) {
       alert("請輸入姓名");
@@ -929,7 +949,7 @@
       group = "教會共乘組";
     }
     const id = "c_" + Date.now();
-    state.customMembers.push({ id, name, group, role, carpool });
+    state.customMembers.push({ id, name, group, role, phone, carpool });
     if (!state.attendance[state.activeSessionId]) state.attendance[state.activeSessionId] = {};
     state.attendance[state.activeSessionId][id] = "present";
     saveState();
