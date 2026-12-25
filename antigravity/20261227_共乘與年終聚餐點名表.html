@@ -484,7 +484,7 @@
     <div class="header-top">
       <div class="header-title-wrap">
         <h1>2026/12/27 共乘與年終聚餐｜臨時點名表</h1>
-        <div class="subtitle">海霸王中山店 12:20（共乘 12:00 南門教會集合・共 <span id="hdrTotal">38</span> 位報名）</div>
+        <div class="subtitle">海霸王中山店 8樓 12:30 開席（共乘 12:00 教會集合・共 <span id="hdrTotal">38</span> 位報名）</div>
       </div>
       <button class="btn-header" onclick="openAddMemberModal()">＋ 臨時加人</button>
     </div>
@@ -612,7 +612,7 @@
 
   const DEFAULT_SESSIONS = [
     { id: "s_carpool", name: "🚕 12:00 教會共乘", scope: "carpool" },
-    { id: "s_dinner", name: "🍽️ 12:20 海霸王聚餐", scope: "all" }
+    { id: "s_dinner", name: "🍽️ 12:30 海霸王聚餐", scope: "all" }
   ];
 
   let state = loadState();
@@ -625,6 +625,11 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.sessions) && parsed.attendance) {
+          parsed.sessions.forEach(s => {
+            if (s.id === "s_dinner" && s.name === "🍽️ 12:20 海霸王聚餐") {
+              s.name = "🍽️ 12:30 海霸王聚餐";
+            }
+          });
           return {
             sessions: parsed.sessions,
             activeSessionId: parsed.activeSessionId || parsed.sessions[0].id,
@@ -752,12 +757,12 @@
       const estAll = Math.ceil(members.length / 4);
       const estNow = p > 0 ? Math.ceil(p / 4) : 0;
       banner.innerHTML = `
-        <div><strong>📍 12:00 南門教會集合共乘</strong>｜含 1 位暫訂（張慧瑜）</div>
-        <div class="taxi-pill">🚕 已到 ${p} 人（需 ${estNow} 台）／總計 ${members.length} 人（約 ${estAll} 台車）</div>
+        <div><strong>📍 12:00 教會大門口集合（先上洗手間）</strong>｜12:05 步行至「重慶南路三段巷口大馬路邊」分批上車（車程約 17～20 分）</div>
+        <div class="taxi-pill">🚕 已到 ${p} 人（需 ${estNow} 台）／總計 ${members.length} 人（約 ${estAll} 台車・每車 4 人）</div>
       `;
     } else {
       banner.innerHTML = `
-        <div><strong>📍 海霸王中山店</strong>（臺北市中山區中山北路三段59號）｜<strong>12:20 開席</strong></div>
+        <div><strong>📍 海霸王中山店 8 樓</strong>（中山北路三段59號）｜<strong>12:25 抵達・12:30 開席</strong></div>
         <div class="taxi-pill">👥 共報名 ${members.length} 人（共乘 ${allMembers().filter(x => x.carpool).length} 人）</div>
       `;
     }
@@ -801,7 +806,7 @@
 
       const allInGroup = members.filter(m => m.group === g.id);
       const arrivedInGroup = allInGroup.filter(m => getStatus(m.id) === "present").length;
-      const note = g.id === "教會共乘組" ? "12:00 教會集合叫車" : (g.id === "自行前往組" ? "12:20 海霸王中山店會合" : "");
+      const note = g.id === "教會共乘組" ? "12:00 教會集合・12:05 巷口大馬路分批上車" : (g.id === "自行前往組" ? "12:30 海霸王中山店 8 樓開席" : "");
 
       html += `<section class="group-block">
         <div class="group-header">
