@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Antigravity 資安檢查清單（2026-12-16 實測健檢版）</title>
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --surface-muted: #f1f0ec;
+      --border: #e4e2dc;
+      --border-strong: #cfc9be;
+      --text: #1c1b18;
+      --text-muted: #5c5850;
+      --text-subtle: #827c72;
+      --accent: #1d4ed8;
+      --accent-soft: #eff4ff;
+      --pass-bg: #ecfdf5;
+      --pass-text: #047857;
+      --pass-border: #a7f3d0;
+      --fail-bg: #fef2f2;
+      --fail-text: #b91c1c;
+      --fail-border: #fecaca;
+      --warn-bg: #fffbeb;
+      --warn-text: #b45309;
+      --warn-border: #fde68a;
+      --manual-bg: #f3f4f6;
+      --manual-text: #374151;
+      --manual-border: #d1d5db;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 16px 64px;
+    }
+
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 24px 20px;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .stat-fail .stat-value { color: var(--fail-text); }
+    .stat-warn .stat-value { color: var(--warn-text); }
+    .stat-pass .stat-value { color: var(--pass-text); }
+    .stat-done .stat-value { color: var(--accent); }
+
+    .progress-wrap {
+      margin-top: 14px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .action-card {
+      background: var(--surface);
+      border: 1px solid var(--fail-border);
+      border-left: 4px solid var(--fail-text);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+
+    .action-card h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: var(--fail-text);
+    }
+
+    .action-card ol {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14px;
+    }
+
+    .action-card li + li {
+      margin-top: 6px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 10px;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .filter-group, .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 7px;
+      padding: 6px 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    button:hover {
+      background: var(--surface-muted);
+    }
+
+    button.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    button.primary:hover {
+      opacity: 0.92;
+      background: var(--accent);
+    }
+
+    .toast {
+      font-size: 12px;
+      color: var(--pass-text);
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    section.group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .group-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .group-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .group-count {
+      font-size: 12px;
+      color: var(--text-subtle);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 8px;
+      border-radius: 8px;
+      transition: background 0.12s;
+    }
+
+    .item:hover {
+      background: var(--surface-muted);
+    }
+
+    .item + .item {
+      border-top: 1px solid var(--border);
+    }
+
+    .item.hidden {
+      display: none;
+    }
+
+    .item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .item-label {
+      font-weight: 500;
+      cursor: pointer;
+      word-break: break-word;
+    }
+
+    .item.checked .item-label {
+      color: var(--text-muted);
+      text-decoration: line-through;
+      text-decoration-color: var(--border-strong);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-pass {
+      background: var(--pass-bg);
+      color: var(--pass-text);
+      border-color: var(--pass-border);
+    }
+
+    .badge-fail {
+      background: var(--fail-bg);
+      color: var(--fail-text);
+      border-color: var(--fail-border);
+    }
+
+    .badge-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .badge-manual {
+      background: var(--manual-bg);
+      color: var(--manual-text);
+      border-color: var(--manual-border);
+    }
+
+    .evidence {
+      margin-top: 5px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      word-break: break-all;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-subtle);
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      header.hero, section.group {
+        padding: 16px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+
+      .toolbar {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="eyebrow">2026-12-16 實測健檢報告</div>
+      <h1>Google Antigravity 資安檢查清單</h1>
+      <p class="subtitle">原則：讀取可、寫刪先問（比照 Muse 連接器規則）。勾選狀態自動儲存於瀏覽器 <code>localStorage</code>。</p>
+
+      <div class="stats-grid">
+        <div class="stat-card stat-fail">
+          <span class="stat-label">🔴 異常／高風險</span>
+          <span class="stat-value" id="statFail">0</span>
+        </div>
+        <div class="stat-card stat-warn">
+          <span class="stat-label">🟡 需留意</span>
+          <span class="stat-value" id="statWarn">0</span>
+        </div>
+        <div class="stat-card stat-pass">
+          <span class="stat-label">🟢 實測通過</span>
+          <span class="stat-value" id="statPass">0</span>
+        </div>
+        <div class="stat-card stat-done">
+          <span class="stat-label">✅ 已勾選進度</span>
+          <span class="stat-value" id="statDone">0 / 0</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <span>完成度</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="action-card">
+      <h2>立即處理優先順序（1 → 3）</h2>
+      <ol>
+        <li><strong>Settings → General → Global Permissions</strong>：將 Permission Preset 由 <code>AGENT_PERMISSION_PRESET_TURBO</code> 改回 <strong>Request Review</strong>，開啟終端沙盒（<code>enableTerminalSandbox = true</code>），並將 <code>browserJsExecutionPolicy</code> 改回 <strong>Ask</strong>。</li>
+        <li><strong>Settings → Projects → <code>20260530</code></strong>：刪除專案 <code>allow</code> 清單中的 <code>command(*)</code> 與 <code>read_url(*)</code>，並清理殘留的 <code>ARTIFACT_REVIEW_MODE_TURBO</code>。</li>
+        <li><strong>Settings → General → Allow / Ask / Deny</strong>：新增 Ask/Deny 規則（<code>command(rm *)</code>、<code>command(git push*)</code>、<code>command(sudo *)</code>、<code>command(firebase deploy*)</code>），並移除全域 <code>allow</code> 內的高危／一次性規則（<code>git push</code>、<code>firebase deploy</code>、<code>rm -rf</code>、<code>killall</code>、9 條 <code>unsandboxed(...)</code>）。</li>
+      </ol>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-group">
+        <button type="button" class="filter-btn active" data-filter="all">全部項目</button>
+        <button type="button" class="filter-btn" data-filter="todo">僅看需處理（🔴/🟡/⚪）</button>
+        <button type="button" class="filter-btn" data-filter="checked">僅看已勾選</button>
+      </div>
+      <div class="btn-group">
+        <span id="toast" class="toast">✓ 已複製 Markdown 狀態</span>
+        <button type="button" id="copyMdBtn" class="primary">複製 Markdown 狀態</button>
+        <button type="button" id="resetBtn">重設為實測狀態</button>
+      </div>
+    </div>
+
+    <main id="checklistRoot"></main>
+
+    <footer>
+      資料來源：2026-12-16 本機實測（<code>~/.gemini/config/config.json</code>、<code>mcp_config.json</code>、<code>projects/*.json</code>、<code>~/.zshrc</code>、<code>20260714Church</code> Git）
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "agy_security_checklist_20261216";
+
+    const CHECKLIST_DATA = [
+      {
+        id: "sec1",
+        title: "1. 權限預設（最重要）",
+        items: [
+          {
+            id: "1-1",
+            text: "Settings → General → Global Permissions → Permission Preset = Request Review（預設，沙盒內執行、沙盒外先問）",
+            status: "fail",
+            badge: "🔴 未通過",
+            evidence: "實測 <code>permissionPreset</code> 為 <code>AGENT_PERMISSION_PRESET_TURBO</code>；<code>enableTerminalSandbox = false</code>；<code>nonWorkspaceFileAccessPolicy = AGENT_SETTING_POLICY_ALLOW</code>。",
+            defaultChecked: false
+          },
+          {
+            id: "1-2",
+            text: "確認不是 Turbo（無沙盒、指令不問、完整檔案系統、MCP/網頁直接允許）",
+            status: "fail",
+            badge: "🔴 目前為 Turbo",
+            evidence: "實測全域正處於 <code>AGENT_PERMISSION_PRESET_TURBO</code>，建議立即切回 Request Review。",
+            defaultChecked: false
+          },
+          {
+            id: "1-3",
+            text: "Auto 僅在信任的專案使用（沙盒外指令自動判斷，危險才問）",
+            status: "warn",
+            badge: "🟡 需留意",
+            evidence: "全域 <code>autoExecutionPolicy = CASCADE_COMMANDS_AUTO_EXECUTION_EAGER</code>，且 <code>remoteControlEnabled = true</code>（沒用遠端控制建議關閉）。",
+            defaultChecked: false
+          }
+        ]
+      },
+      {
+        id: "sec2",
+        title: "2. 專案覆寫",
+        items: [
+          {
+            id: "2-1",
+            text: "Settings → Projects 逐一確認，沒有專案被單獨改成 Turbo",
+            status: "fail",
+            badge: "🔴 發現過寬覆寫",
+            evidence: "17 個專案 <code>permissionPreset</code> 雖為 <code>None</code>，但 <code>20260530</code>（<code>6688d166-...json</code>）在專案 <code>allow</code> 內含 <code>command(*)</code> 與 <code>read_url(*)</code>；另 <code>20260530</code>、<code>web</code>、<code>swarm/swarm_board</code>、<code>Outside of Project</code> 殘留 <code>artifactReviewMode: ARTIFACT_REVIEW_MODE_TURBO</code>。",
+            defaultChecked: false
+          },
+          {
+            id: "2-2",
+            text: "新專案維持 Inherit Global",
+            status: "pass",
+            badge: "🟢 實測通過",
+            evidence: "全部 17 個專案設定檔中皆無單獨覆寫 <code>permissionPreset</code>（皆為 <code>None</code>）。",
+            defaultChecked: true
+          }
+        ]
+      },
+      {
+        id: "sec3",
+        title: "3. Allow / Ask / Deny 規則",
+        items: [
+          {
+            id: "3-1",
+            text: "Allow 清單無過寬規則（如 command(*) 全允許）",
+            status: "warn",
+            badge: "🟡 全域乾淨／專案異常",
+            evidence: "全域 <code>allow</code>（218 條）無 <code>command(*)</code> 或 <code>read_url(*)</code>，但 <code>20260530</code> 專案層含 <code>command(*)</code> 與 <code>read_url(*)</code>；另有 7 條工作區外 <code>write_file(...)</code>（含 <code>Antigravity20615</code> 的 <code>write_file(/Users/jktai/.cursor/mcp.json)</code>）。",
+            defaultChecked: false
+          },
+          {
+            id: "3-2",
+            text: "危險指令加 Ask 或 Deny：rm、git push、sudo、部署/發布類指令",
+            status: "fail",
+            badge: "🔴 ask=0 / deny=0",
+            evidence: "實測全域與所有專案 <code>ask = 0</code>、<code>deny = 0</code>；反而在全域 <code>allow</code> 殘留 <code>command(git push origin master)</code>、<code>command(git push origin word-cloud)</code>、<code>command(firebase deploy)</code>、<code>command(rm -rf /tmp/dashi-ppt-skill)</code>、<code>command(killall Finder)</code>、<code>command(kill -9 ...)</code> 及 9 條 <code>unsandboxed(...)</code>。",
+            defaultChecked: false
+          },
+          {
+            id: "3-3",
+            text: "優先序 Deny > Ask > Allow，規則凌駕預設（含 Turbo）",
+            status: "manual",
+            badge: "⚪ 待設定驗證",
+            evidence: "待補齊 Ask / Deny 規則後，觸發測試指令確認先被攔截詢問。",
+            defaultChecked: false
+          }
+        ]
+      },
+      {
+        id: "sec4",
+        title: "4. MCP 與瀏覽器",
+        items: [
+          {
+            id: "4-1",
+            text: "MCP 伺服器只接可信來源，不用的移除",
+            status: "pass",
+            badge: "🟢 實測通過",
+            evidence: "<code>mcp_config.json</code> 僅啟用 2 個本機 MCP：<code>chrome-devtools-mcp</code> 與 <code>obsidian</code>（<code>mcpvault</code> 指向 <code>secondbrain</code>）；<code>netlify</code> 與 <code>concat</code> 皆已 <code>disabled: true</code>。",
+            defaultChecked: true
+          },
+          {
+            id: "4-2",
+            text: "網頁讀取維持 Ask（Request Review / Auto 預設）",
+            status: "fail",
+            badge: "🔴 瀏覽器 JS 為 Turbo",
+            evidence: "實測 <code>browserJsExecutionPolicy</code> 為 <code>BROWSER_JS_EXECUTION_POLICY_TURBO</code>，建議改回 Ask。",
+            defaultChecked: false
+          },
+          {
+            id: "4-3",
+            text: "瀏覽器登入狀態：確認 agent 可用的已登入網站範圍",
+            status: "manual",
+            badge: "⚪ 需人工確認",
+            evidence: "無法由設定檔直接判斷，請開啟 Antigravity 專用 Chrome Profile（<code>~/.gemini/antigravity-browser-profile</code>）檢查已登入網站。",
+            defaultChecked: false
+          }
+        ]
+      },
+      {
+        id: "sec5",
+        title: "5. CLI（agy）",
+        items: [
+          {
+            id: "5-1",
+            text: "未以 --dangerously-skip-permissions 啟動",
+            status: "pass",
+            badge: "🟢 實測通過",
+            evidence: "檢查 <code>~/.zshrc</code>：<code>alias agy</code> 指向 <code>agy-node</code>，未帶 <code>--dangerously-skip-permissions</code>（註：有重複 3 行相同 alias 可順手清理）。",
+            defaultChecked: true
+          },
+          {
+            id: "5-2",
+            text: "模式以 default / plan 最保守；accept-edits、auto 視專案信任度",
+            status: "pass",
+            badge: "🟢 實測通過",
+            evidence: "目前對話與預設 CLI 未強制跳過權限。",
+            defaultChecked: true
+          }
+        ]
+      },
+      {
+        id: "sec6",
+        title: "6. 帳號與金鑰",
+        items: [
+          {
+            id: "6-1",
+            text: "Google 帳號雙重驗證開啟",
+            status: "manual",
+            badge: "⚪ 需人工確認",
+            evidence: "請至 <a href=\"https://myaccount.google.com/security\" target=\"_blank\" rel=\"noopener noreferrer\">Google 帳戶安全性</a> 確認兩步驟驗證狀態。",
+            defaultChecked: false
+          },
+          {
+            id: "6-2",
+            text: "API 金鑰不寫進專案檔案；.env 不進版控",
+            status: "pass",
+            badge: "🟢 實測通過",
+            evidence: "<code>20260714Church/.gitignore</code> 已排除 <code>.env</code>、<code>*.key</code>、<code>credentials.*</code>；Git 追蹤檔掃描無金鑰外洩；本機憑證（<code>oauth_creds.json</code>、<code>youtube_client_secret.json</code>、<code>youtube_tokens/</code>）權限皆為 <code>600/700</code>。",
+            defaultChecked: true
+          },
+          {
+            id: "6-3",
+            text: "定期檢視第三方授權（Google 帳戶 → 第三方存取），移除不用的",
+            status: "manual",
+            badge: "⚪ 需人工確認",
+            evidence: "請至 <a href=\"https://myaccount.google.com/permissions\" target=\"_blank\" rel=\"noopener noreferrer\">Google 第三方應用程式與服務</a> 檢視並移除不再使用的授權。",
+            defaultChecked: false
+          }
+        ]
+      },
+      {
+        id: "sec7",
+        title: "7. 定期檢查",
+        items: [
+          {
+            id: "7-1",
+            text: "每月或大版本更新後重跑本清單",
+            status: "manual",
+            badge: "⚪ 定期排程",
+            evidence: "建議於每月 1 號或 Antigravity 大版本更新後執行本機設定健檢。",
+            defaultChecked: false
+          },
+          {
+            id: "7-2",
+            text: "出現陌生授權通知（如 Google 安全性快訊）先確認是否本人操作",
+            status: "manual",
+            badge: "⚪ 持續警覺",
+            evidence: "收到異常登入或 OAuth 授權通知時，先撤銷存取權並重設金鑰。",
+            defaultChecked: false
+          }
+        ]
+      }
+    ];
+
+    let currentFilter = "all";
+    let checkedMap = loadState();
+
+    function getDefaultState() {
+      const map = {};
+      for (const group of CHECKLIST_DATA) {
+        for (const item of group.items) {
+          map[item.id] = item.defaultChecked;
+        }
+      }
+      return map;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          return { ...getDefaultState(), ...JSON.parse(raw) };
+        }
+      } catch (_) {}
+      return getDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedMap));
+      } catch (_) {}
+    }
+
+    function badgeClass(status) {
+      if (status === "pass") return "badge-pass";
+      if (status === "fail") return "badge-fail";
+      if (status === "warn") return "badge-warn";
+      return "badge-manual";
+    }
+
+    function render() {
+      const root = document.getElementById("checklistRoot");
+      root.innerHTML = "";
+
+      let total = 0;
+      let done = 0;
+      let failCount = 0;
+      let warnCount = 0;
+      let passCount = 0;
+
+      for (const group of CHECKLIST_DATA) {
+        const section = document.createElement("section");
+        section.className = "group";
+
+        let groupTotal = group.items.length;
+        let groupDone = 0;
+        let visibleInGroup = 0;
+
+        const itemsFragment = document.createDocumentFragment();
+
+        for (const item of group.items) {
+          total += 1;
+          const isChecked = !!checkedMap[item.id];
+          if (isChecked) {
+            done += 1;
+            groupDone += 1;
+          }
+          if (item.status === "fail") failCount += 1;
+          else if (item.status === "warn") warnCount += 1;
+          else if (item.status === "pass") passCount += 1;
+
+          let visible = true;
+          if (currentFilter === "todo" && isChecked) visible = false;
+          if (currentFilter === "checked" && !isChecked) visible = false;
+          if (visible) visibleInGroup += 1;
+
+          const row = document.createElement("div");
+          row.className = "item" + (isChecked ? " checked" : "") + (visible ? "" : " hidden");
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.id = "cb-" + item.id;
+          cb.checked = isChecked;
+          cb.addEventListener("change", () => {
+            checkedMap[item.id] = cb.checked;
+            saveState();
+            render();
+          });
+
+          const body = document.createElement("div");
+          body.className = "item-body";
+
+          const top = document.createElement("div");
+          top.className = "item-top";
+
+          const label = document.createElement("label");
+          label.className = "item-label";
+          label.setAttribute("for", cb.id);
+          label.textContent = item.text;
+
+          const badge = document.createElement("span");
+          badge.className = "badge " + badgeClass(item.status);
+          badge.textContent = item.badge;
+
+          top.appendChild(label);
+          top.appendChild(badge);
+
+          const ev = document.createElement("div");
+          ev.className = "evidence";
+          ev.innerHTML = item.evidence;
+
+          body.appendChild(top);
+          body.appendChild(ev);
+
+          row.appendChild(cb);
+          row.appendChild(body);
+          itemsFragment.appendChild(row);
+        }
+
+        if (visibleInGroup === 0) {
+          section.style.display = "none";
+        }
+
+        const head = document.createElement("div");
+        head.className = "group-head";
+        head.innerHTML = `<h2 class="group-title">${group.title}</h2><span class="group-count">${groupDone} / ${groupTotal} 完成</span>`;
+
+        section.appendChild(head);
+        section.appendChild(itemsFragment);
+        root.appendChild(section);
+      }
+
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("statFail").textContent = failCount;
+      document.getElementById("statWarn").textContent = warnCount;
+      document.getElementById("statPass").textContent = passCount;
+      document.getElementById("statDone").textContent = `${done} / ${total}`;
+      document.getElementById("progressPct").textContent = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function buildMarkdownReport() {
+      const lines = [
+        "# Google Antigravity 資安檢查清單（2026-12-16 實測狀態）",
+        ""
+      ];
+      for (const group of CHECKLIST_DATA) {
+        lines.push(`## ${group.title}`);
+        for (const item of group.items) {
+          const mark = checkedMap[item.id] ? "x" : " ";
+          lines.push(`- [${mark}] ${item.text}（${item.badge}）`);
+        }
+        lines.push("");
+      }
+      return lines.join("\n");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    document.getElementById("copyMdBtn").addEventListener("click", async () => {
+      const md = buildMarkdownReport();
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(md);
+          showToast("✓ 已複製 Markdown 狀態");
+          return;
+        }
+      } catch (_) {}
+      const ta = document.createElement("textarea");
+      ta.value = md;
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("✓ 已複製 Markdown 狀態");
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      checkedMap = getDefaultState();
+      saveState();
+      render();
+      showToast("✓ 已重設為 2026-12-16 實測狀態");
+    });
+
+    render();
+  </script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

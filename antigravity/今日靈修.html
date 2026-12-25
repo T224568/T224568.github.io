@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>今日靈修</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --tag-bg: #eff6ff;
+      --table-stripe: #f8fafc;
+      --gold: #d97706;
+      --gold-bg: #fffbeb;
+      --purple: #7c3aed;
+      --purple-bg: #f5f3ff;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0f19;
+        --card: #151d2e;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #243048;
+        --accent: #60a5fa;
+        --accent-soft: rgba(96, 165, 250, 0.12);
+        --tag-bg: #1e293b;
+        --table-stripe: #111827;
+        --gold: #fbbf24;
+        --gold-bg: rgba(251, 191, 36, 0.12);
+        --purple: #a78bfa;
+        --purple-bg: rgba(167, 139, 250, 0.12);
+        --green: #34d399;
+        --green-bg: rgba(52, 211, 153, 0.12);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px 80px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    article {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 32px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+    }
+    .header-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+    .title-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+      margin: 0 0 12px;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .bible-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .bible-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      transition: all 0.2s ease;
+      border: 1px solid var(--border);
+    }
+    .bible-nav-link.link-77 {
+      color: #dc2626;
+      background: rgba(220, 38, 38, 0.08);
+      border-color: rgba(220, 38, 38, 0.28);
+    }
+    .bible-nav-link.link-200 {
+      color: var(--purple);
+      background: var(--purple-bg);
+      border-color: rgba(124, 58, 237, 0.28);
+    }
+    .bible-nav-link.link-psalms {
+      color: var(--green);
+      background: var(--green-bg);
+      border-color: rgba(16, 185, 129, 0.32);
+    }
+    .bible-nav-link:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    .devotion-links-box {
+      margin: 16px 0 24px;
+      padding: 14px 16px;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .devotion-links-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .devotion-links-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .devotion-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 9999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text) !important;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none !important;
+      transition: all 0.18s ease;
+    }
+    .devotion-link-pill:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent) !important;
+      transform: translateY(-1px);
+    }
+    .meta-quote {
+      margin: 6px 0 20px;
+      padding: 10px 16px;
+      background: var(--tag-bg);
+      border-left: 4px solid var(--accent);
+      color: var(--muted);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+    }
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 36px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 28px;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-size: 0.95rem;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+    }
+    th {
+      background: var(--tag-bg);
+      font-weight: 700;
+      color: var(--text);
+    }
+    tr:nth-child(even) { background: var(--table-stripe); }
+    .callout {
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin: 20px 0;
+      border: 1px solid var(--border);
+    }
+    .callout-blue { background: var(--accent-soft); border-color: var(--accent); }
+    .callout-gold { background: var(--gold-bg); border-color: var(--gold); }
+    .callout-purple { background: var(--purple-bg); border-color: var(--purple); }
+    .callout-green { background: var(--green-bg); border-color: var(--green); }
+    
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    ul, ol { padding-left: 24px; }
+    li { margin-bottom: 10px; }
+    blockquote {
+      margin: 16px 0;
+      padding: 10px 18px;
+      background: var(--tag-bg);
+      border-left: 4px solid var(--border);
+      color: var(--text);
+      font-style: italic;
+      border-radius: 0 8px 8px 0;
+    }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
+    a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    details {
+      background: var(--table-stripe);
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin: 14px 0;
+    }
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    summary:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <article>
+      <div class="header-badge">教會靈修 ｜ 六書合一</div>
+      <div class="title-bar">
+        <h1>今日靈修</h1>
+        <div class="bible-nav-links">
+          <a class="bible-nav-link link-77" href="bible_77_lessons_poster.html" target="_blank">📜 聖經 77 位人物的生命功課</a>
+          <a class="bible-nav-link link-200" href="bible_200_figures_poster.html" target="_blank">👑 聖經 200 位核心人物</a>
+          <a class="bible-nav-link link-psalms" href="psalms_power7.html" target="_blank" rel="noopener noreferrer" title="聖經最有力量 7 詩篇 × 19 大人生情境經文寶庫｜台漢・和合 (閻大衛)・和修三本對照">📖 7 詩篇 × 19 情境經文寶庫</a>
+        </div>
+      </div>
+      <div class="meta-quote">📅 靈修日期：2026-12-25（台北時間 GMT+8） ｜ 每日清晨自動抓取長老教會新眼光與大光五書最新信息</div>
+      <div class="meta-quote">📖 涵蓋經典：每日新眼光、荒漠甘泉、慕安德烈、信心的支票簿、司布真晨祭、司布真夜祭</div>
+      <div class="devotion-links-box">
+        <div class="devotion-links-title">🔗 每日靈修常用入口</div>
+        <div class="devotion-links-grid">
+          <a class="devotion-link-pill" href="https://reurl.cc/eM8QEW" target="_blank" rel="noopener noreferrer">📜 每日箴言</a>
+          <a class="devotion-link-pill" href="https://reurl.cc/8Dne77" target="_blank" rel="noopener noreferrer">🥛 心靈蜜豆奶</a>
+          <a class="devotion-link-pill" href="https://reurl.cc/3KLk9M" target="_blank" rel="noopener noreferrer">🎬 心靈蜜豆奶-YT</a>
+          <a class="devotion-link-pill" href="https://reurl.cc/4LmlKV" target="_blank" rel="noopener noreferrer">☀️ 恩典365</a>
+          <a class="devotion-link-pill" href="https://reurl.cc/o8dvll" target="_blank" rel="noopener noreferrer">🙏 禱告時光</a>
+        </div>
+      </div>
+
+      <h2>🌟 一、今日六書核心一覽表</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 8%;">序號</th>
+            <th style="width: 22%;">靈修書目</th>
+            <th style="width: 25%;">今日主題</th>
+            <th style="width: 18%;">經文出處</th>
+            <th style="width: 27%;">核心領受摘要</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align: center;">📰</td>
+            <td><strong>每日新眼光</strong></td>
+            <td>從心所欲，不踰矩</td>
+            <td><code>啟示錄20章1～10節</code></td>
+            <td>我現在的生活，是否正為所盼望的將來作預備？</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">1️⃣</td>
+            <td><strong>荒漠甘泉</strong></td>
+            <td>基督──我們的安慰者<br><small style="color:var(--muted);">Christ our Consolation</small></td>
+            <td><code>太一23</code></td>
+            <td>數年前，坊間發行過一張異於尋常的聖誕卡片，標題是：「假若基督沒來」。它源出於我們救主的一句話：「我若沒有來」（約15：22）。卡上...</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">2️⃣</td>
+            <td><strong>慕安德烈</strong></td>
+            <td>上帝的同在<br><small style="color:var(--muted);">THE ABIDING PRESENCE OF GOD</small></td>
+            <td><code>詩篇一四五：18</code></td>
+            <td>你渴望不間歇地親近上帝嗎？這兒有一個秘訣，就是禱告，不斷地禱告，你就會得到一個確據：「上帝親近那求告祂名的人。」禱告有一種奇妙的力...</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">3️⃣</td>
+            <td><strong>信心的支票簿</strong></td>
+            <td>主必再來<br><small style="color:var(--muted);">He Came; He Is Coming</small></td>
+            <td><code>使徒行傳一︰11</code></td>
+            <td>世人都慶祝聖誕節，記念耶穌第一次來到人間，讓我們把注意力轉向祂第二次的再來吧！祂第二次的再臨，必有如第一次一樣的確實。那謙卑服事的...</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">4️⃣</td>
+            <td><strong>司布真每日靈修(日)</strong></td>
+            <td>十二月二十五日<br><small style="color:var(--muted);">Morning, December 25</small></td>
+            <td><code>以賽亞書七：14</code></td>
+            <td>耶穌是耶和華道成肉身的具體彰顯，祂是我們的上帝，我們的主，我們的兄長，我們的朋友，祂配得我們永遠的敬拜與稱讚。祂的聖靈感孕，童女生...</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">5️⃣</td>
+            <td><strong>司布真每日靈修(夜)</strong></td>
+            <td>十二月二十五日<br><small style="color:var(--muted);">Evening, December 25</small></td>
+            <td><code>約伯記一：5</code></td>
+            <td>信徒今晚睡覺以前，應當為了自己，效法約伯獻上清晨之祭。在家人的歡聚中，人很容易就墜入罪惡的輕率中，忘記自己作基督徒的品行。這本是不...</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>🔑 二、今日共同主題脈絡（嚴格 1 對 1 對應）</h2>
+      <div class="callout callout-blue">
+        <ul style="margin: 0; padding-left: 20px;">
+          <li><strong>不妥協的忠誠</strong>（新眼光）—— 從心所欲，不踰矩：在世俗洪流中立定根基，活出分別為聖的生命。</li>
+          <li><strong>追求神之最好</strong>（荒漠甘泉）—— 基督──我們的安慰者：不滿足於少數成就，憑信心擊打得勝的箭，得著上帝最美旨意。</li>
+          <li><strong>君尊祭司職分</strong>（慕安德烈）—— 上帝的同在：體認聖潔國度子民身分，常在救主座前代求並事奉。</li>
+          <li><strong>高山平地之恩</strong>（信心的支票簿）—— 主必再來：不靠勢力，不靠才能，倚靠耶和華的靈，大山必化為平原。</li>
+          <li><strong>釋放受壓心靈</strong>（司布真晨祭）—— 十二月二十五日：基督的福音傳給謙卑貧窮人，醫好傷心者，報告被擄得釋放。</li>
+          <li><strong>主權憐憫安息</strong>（司布真夜祭）—— 十二月二十五日：在神絕對的憐憫與恩典中安歇，深信祂必恩待屬祂的兒女。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-purple">
+        <div class="callout-title" style="color: var(--purple);">🗝️ 一語貫穿金句</div>
+        <div style="font-size: 1.05rem; font-weight: 700; color: var(--purple);">「憑信心擊打得勝的箭，在黑暗處境守住忠誠；靠聖靈跨越大山阻礙，安歇於主永恆豐盛的恩典中。」</div>
+      </div>
+
+      <hr />
+
+      <h2>📖 三、六書完整信息與心靈祈禱</h2>
+
+      <!-- PCT -->
+      <h3>📰 每日新眼光 Daily New Eyes —— 從心所欲，不踰矩</h3>
+      <blockquote>
+        <strong>參考經文：</strong>啟示錄20章1～10節<br />
+        <strong>金句：</strong>那得以包括在頭一次復活中的人是聖潔有福的。第二次的死無權轄制他們；他們要作上帝和基督的祭司，要跟基督一同作王一千年。（啟示錄20章6節）
+      </blockquote>
+      <div style="white-space: pre-line; margin: 16px 0;">。第二次的死無權轄制他們；他們要作上帝和基督的祭司，要跟基督一同作王一千年。（啟示錄20章6節）
+2026年初，美伊戰爭引發荷莫茲海峽封鎖的能源危機，竟在台灣引起缺塑恐慌，突顯國人在日常生活中對塑膠製品的高度依賴。事實上，即使塑膠微粒對環境危害嚴重，我國政府也只是規範商店不得免費提供塑膠袋，並未全面限塑，以免引發民怨。這次的能源危機讓原本能免費或便宜取得的塑膠用品價格大漲，因此市場的攤商紛紛限量提供或酌收費用。消費者對此雖抱怨連連，卻也不得不接受，只好改變習慣。筆者已限塑生活多年，常去的商家過去或許會嫌我自備的容器收合麻煩，如今也都樂意接受這個「麻煩」，甚至還會「加量不加價」。可見，一件事要達到改變，需要外力介入。基督徒的成聖生命也是這樣，需要上帝的幫助。
+孔子說：「從心所欲，不踰矩。」這句話若套用在基督徒身上，可說是人願意遵行上帝旨意，凡事信靠順服、披戴基督，效法基督的樣式，以致就算隨自己心意，也不易做出犯罪的行為。基督徒生命的成聖之路，始於上帝在西奈山上賜下律法，並在基督的十字架上得完全。每年的聖誕節期，教會常被聖誕活動填滿，你是興奮又期待地迎接？或是帶著戰兢緊張的心情預備？聖誕節帶來撥雲見日的喜樂，其意義是黑暗與光明始終相依，但光明最後必勝過黑暗。啟示錄20章直指，聖徒最後「跟基督一同作王」了。這些人曾因識破撒但的迷惑，拒絕參與在由獸主導的權力結構中，遭受迫害仍堅忍到底。他們雖然喪失生命，但此刻他們正經歷復活，完全被平反，與基督一同作王。不只如此，經文強調他們是聖潔、有福的，是上帝和基督的祭司，祭司國度的預言在此終於圓滿。
+第6節提到聖徒頭一次復活和第二次的死，卻沒提及第二次復活。第一次的死是指肉體生命的死亡，第二次的死便是與魔鬼落入同樣的結局。所有人都會經歷一次的復活，但在頭一次復活中的聖徒不會經歷第二次死，因為他們的聖潔生命讓死亡的權勢無法轄制他們。經文指出，聖徒將要作上帝和基督的祭司，可見他們已經完全脫離獸的迷惑和轄制。然而第7節指出，一千年後，撒但要從囚禁中被釋放出來。即使世界經歷了基督與聖徒的千年治理，撒但被釋放後，仍迅速迷惑人來對抗基督。這提醒我們，真正的終局來到以前，我們仍需在恩典中降服於基督的治理，警醒操練靈性的品格，使我們在復活時得以跟基督一起作王，以至於成聖。即使在今天的混亂世局中，願我們也得享聖誕帶來的喜樂，在地如在天！</div>
+      <div class="callout callout-gold">
+        <div class="callout-title" style="color: var(--gold);">🤔 心靈默想</div>
+        <div>我現在的生活，是否正為所盼望的將來作預備？</div>
+      </div>
+      <div class="callout callout-green">
+        <div class="callout-title" style="color: var(--green);">🙏 誠心祈禱</div>
+        <div>全能的天父，感謝祢使我擁有美好可盼望的未來，願祢賜力量，使我在今生持守警醒與操練靈性。奉主的名求，阿們。</div>
+      </div>
+      <p>🔗 <a href="https://www.pct.org.tw/dailyneweyes.aspx?strDID=20261225" target="_blank">點此開啟台灣基督長老教會官方原文</a></p>
+
+      <hr />
+
+      <!-- 荒漠甘泉 -->
+      <h3>1️⃣ 荒漠甘泉 —— 基督──我們的安慰者 (Christ our Consolation)</h3>
+      <blockquote>人要稱祂的名為以馬內利。……就是上帝與我們同在。」（太一23）「祂名稱爲……和平的君。」（賽九6）</blockquote>
+      <div style="white-space: pre-line; margin: 16px 0;">數年前，坊間發行過一張異於尋常的聖誕卡片，標題是：「假若基督沒來」。它源出於我們救主的一句話：「我若沒有來」（約15：22）。卡上描述某個耶誕節早晨，有位牧師在書房裡睡了一會兒，夢見耶穌從未到過的一個世界。
+他在夢中環顧自己的家室，壁爐角落裡沒有長襪，沒有聖誕鈴或冬青花圈，沒有基督的安慰，喜悅和救贖。他走到大街，也看不到指向天國的教堂尖閣。他回來坐在書房裡，但每一本有關救主的書都不見了。
+門鈴響了，有個孩子來請他去看望那將斷氣的可憐母親。他急忙跟著那啼哭的孩子趕去，到了那裡，他坐下來說道：「我這兒有點東西能安慰你。」他打開聖經，想找一句熟悉的諾言，但聖經只寫到瑪拉基書，沒有福音，沒有希望和救世的諾言，他只能垂著頭和她一同在痛苦的絕望中哭泣。
+兩天後，他站在她棺材旁，主持葬儀，但是找不到安慰亡靈的唁詞，沒有光榮復活的字句，沒有敞開天堂的言語，只要「塵歸於塵，土歸於土」，和遙遙無期的永別。他終於明白「祂未曾來到」，於是淚如泉湧，在那悲哀的夢中痛苦起來。
+他突然驚醒，聽道他的唱班正在教堂裡歌唱，於是發出了一聲欣喜和讚美的歡呼。
+讓我們今天快樂歡欣，因爲「祂已來臨」。讓我們記得天使的通告：「我報給你們的大喜的信息，是關乎萬民的，因今天在大衛的城裡，爲你們生了救主，就是主基督。」（路二10~11）
+祂來使祂的祝福漫溢著遭受咒詛的所有地面。」
+願我們關心那些住在外邦區域的人民，他們沒有幸福的耶誕節。「你們去吃肥美的，喝甘甜的，有不能預備的，就分給他。」（尼八10）
+奉獻 Offering</div>
+      <details>
+        <summary>🔤 點擊展開英文原文 (English Original)</summary>
+        <blockquote style="margin-top:10px;">His name shall be called Emmanuel . . . God with us. (Matt. 1:23)</blockquote>
+        <div style="white-space: pre-line; font-size: 0.95rem; color: var(--muted); margin-top:8px;">A few years ago a striking Christmas card was published, with the title, "If Christ had not come." It was founded upon our Saviour's words, "If I had not come." The card represented a clergyman falling into a short sleep in his study on Christmas morning and dreaming of a world into which Jesus had never come.
+In his dream he found himself looking through his home, but there were no little stockings in the chimney corner, no Christmas bells or wreaths of holly, and no Christ to comfort, gladden and save. He walked out on the public street, but there was no church with its spire pointing to Heaven. He came back and sat down in his library, but every book about the Saviour had disappeared.
+A ring at the door-bell, and a messenger asked him to visit a poor dying mother. He hastened with, the weeping child and as he reached the home he sat down and said, "I have something here that will comfort you." He opened his Bible to look for a familiar promise, but it ended at Malachi, and there was no gospel and no promise of hope and salvation, and he could only bow his head and weep with her in bitter despair.
+Two days afterward he stood beside her coffin and conducted the funeral service, but there was no message of consolation, no word of a glorious resurrection, no open Heaven, but only "dust to dust, ashes to ashes," and one long eternal farewell. He realized at length that "He had not come," and burst into tears and bitter weeping in his sorrowful dream.
+Suddenly he woke with a start, and a great shout of joy and praise burst from his lips as he heard his choir singing in his church close by:
+"O come, all ye faithful, joyful and triumphant,
+O come ye, O come ye to Bethlehem;
+Come and behold Him, born the King of Angels,
+O come let us adore Him, Christ, the Lord."
+Let us be glad and rejoice today, because "He has come." And let us remember the annunciation of the angel, "Behold I bring you good tidings of great joy, which shall be to all people, for unto you is born this day in the city of David a Saviour, which is Christ the Lord." (Luke 2:10, 11).
+"He comes to make His blessing flow, Far as the curse is found."
+May our hearts go out to the people in heathen lands who have no blessed Christmas day. "Go your way, eat the fat, drink the sweet, and SEND PORTIONS TO THEM FOR WHOM NOTHING IS PREPARED." (Neh. 8:10).</div>
+      </details>
+      <p>🔗 <a href="https://www.glorypress.com/devotional/FaithAndLifeOneYearBook.asp?bid=1&rdate=12/25" target="_blank">點此開啟大光官方頁面</a></p>
+
+      <hr />
+
+      <!-- 慕安德烈 -->
+      <h3>2️⃣ 慕安德烈每日靈修 —— 上帝的同在 (THE ABIDING PRESENCE OF GOD)</h3>
+      <blockquote>凡求告耶和華的，就是誠心求告祂的，耶和華便與他們相近。」（詩篇一四五：18）</blockquote>
+      <div style="white-space: pre-line; margin: 16px 0;">你渴望不間歇地親近上帝嗎？這兒有一個秘訣，就是禱告，不斷地禱告，你就會得到一個確據：「上帝親近那求告祂名的人。」禱告有一種奇妙的力量，可以讓你親近上帝，與祂同在。上帝是全能且無所不在，祂樂意隨時與人有不間斷的溝通。
+你知道如何與上帝保持不間斷的溝通？答案很簡單。首先，要明白上帝就在你身旁，就在你心裡，你可以很自然地跟祂談話，隨時將自己的需要告訴祂。這就是禱告生活的秘訣，保羅說：「我晝夜切切的祈求。」（帖前三：10）
+如果你與上帝的關係，只是在有麻煩的時候，才來向祂禱告，那還不夠親密。真正的基督徒是每時每刻與主相親，「他們因祢的名終日歡樂。」（詩八九：16）父子之間的親情是綿延不斷的，禱告生活更是每日我們生活的一部份，如同呼吸、睡覺一樣，不可或缺。總之，屬靈生活的秘訣，就是兩項原則——完全地倚靠這位看不見的上帝，並且每時每刻宣告祂的同在。
+上帝永遠在你身旁，所以你可隨時求告祂的名，根據保羅所說：「應當一無掛慮，只要凡事藉著禱告、祈求和感謝，將你們所要的告訴上帝，上帝所賜出人意外的平安，必在基督耶穌裡保守你們的心懷意念。」（腓四：6∼7）記得兩件事：上帝永遠在你身旁，而且祂有豐盛的慈愛與恩典；此外，那軟弱無助、求告主名的，祂必垂聽並且回答。
+奉獻 Offering</div>
+      <details>
+        <summary>🔤 點擊展開英文原文 (English Original)</summary>
+        <blockquote style="margin-top:10px;"> ()</blockquote>
+        <div style="white-space: pre-line; font-size: 0.95rem; color: var(--muted); margin-top:8px;">You long to experience continually the nearness of God. Here is the secret: Pray, pray without ceasing. Then you will have the assurance: "The Lord is nigh unto all who call upon Him." Prayer has a wonderful power of helping us to draw near to God, and keeping us in His presence. God is everywhere, and as the Almighty One is ever ready and able to grant us unbroken fellowship with Him.
+Would you know the secret of always abiding in a state of prayerfulness ? The answer is clear. Realize first that God is near you, and within you, then you will feel how natural it is to talk with Him each moment about your needs and desires. This is the secret of the prayerful life, of which Paul writes: "Night and day praying exceedingly" (1 Thess. iii. 10). It is only when you live a life apart from God that you say: "I must take time, I must take trouble first of all to find God before I can pray." But to the true Christian, life is a constant abiding with the Father. "In Thy Name do they rejoice all the day" (Ps. Ixxxix. 16). The intercourse between the Father and His child should be contin¬uous. Even so prayer may become a daily life activity, like breath¬ing or sleeping, instead of something that is brought into use only once a day. The principle of complete dependence on the unseen God, and the holy habit of claiming His presence with us each moment of the day—this is the secret of a life of true godliness.
+God always near, so that you may call upon Him at all times. According to the word of St. Paul, you will be "anxious for nothing, but in everything by prayer and supplication let your requests be made known unto God, and the peace of God will guard your hearts and minds." Remember these two things: A God always near, with His infinite and abundant grace; and His child in utter weakness, calling upon One who will surely hear and answer.</div>
+      </details>
+      <p>🔗 <a href="https://www.glorypress.com/devotional/FaithAndLifeOneYearBook.asp?bid=2&rdate=12/25" target="_blank">點此開啟大光官方頁面</a></p>
+
+      <hr />
+
+      <!-- 信心的支票簿 -->
+      <h3>3️⃣ 信心的支票簿 —— 主必再來 (He Came; He Is Coming)</h3>
+      <blockquote>這離開你們被接升天的耶穌，你們見祂怎樣往天上去，祂還要怎樣來。」（使徒行傳一︰11）</blockquote>
+      <div style="white-space: pre-line; margin: 16px 0;">世人都慶祝聖誕節，記念耶穌第一次來到人間，讓我們把注意力轉向祂第二次的再來吧！祂第二次的再臨，必有如第一次一樣的確實。那謙卑服事的人必要於主再臨時，得到獎賞，那遭逼迫為主受苦的人，到時必要與主一同作王。
+這是我們榮耀的盼望，因為我們將分享這樣的喜樂。現在我們雖默默無聞地犧牲享受、服務眾人，但耶穌再臨時，我們的善行必要顯露，我們的忠信必得表揚。死去的聖徒也要復活；那為主殉道者，在上帝的國度，必如太陽般發光；信徒必要擦乾眼淚，結束悲哀受苦的日子，並要與主一同坐席，一同做王，做為他們堅毅卓絕，至死忠信的報償。
+喔，主要再來，祂就快要再來！祂已經在路上，祂的腳步聲，如銀鈴，如樂聲，讓我心雀躍不已──主啊，求祢快來！
+奉獻 Offering</div>
+      <details>
+        <summary>🔤 點擊展開英文原文 (English Original)</summary>
+        <blockquote style="margin-top:10px;">This same Jesus, which is taken up from you into heaven, shall so come in like manner as ye have seen Him go into heaven (Acts 1:11)</blockquote>
+        <div style="white-space: pre-line; font-size: 0.95rem; color: var(--muted); margin-top:8px;">Many are celebrating our LORD's first coming this day; let us turn our thoughts to the promise of His second coming. This is as sure as the first advent and derives a great measure of its certainty from it. He who came as a lowly man to serve will assuredly come to take the reward of His service. He who came to suffer will not be slow in coming to reign.
+This is our glorious hope, for we shall share His joy. Today we are in our concealment and humiliation, even as He was while here below; but when He cometh it will be our manifestation, even as it will be His revelation. Dead saints shall live at His appearing. The slandered and despised shall shine forth as the sun in the kingdom of their Father. Then shall the saints appear as kings and priests, and the days of their mourning shall be ended. The long rest and inconceivable splendor of the millennial reign will be an abundant recompense for the ages of witnessing and warring.
+Oh, that the LORD would come! He is coming! He is on the road and traveling quickly. The sound of His approach should be as music to our hearts! Ring out, ye bells of hope!</div>
+      </details>
+      <p>🔗 <a href="https://www.glorypress.com/devotional/FaithAndLifeOneYearBook.asp?bid=3&rdate=12/25" target="_blank">點此開啟大光官方頁面</a></p>
+
+      <hr />
+
+      <!-- 司布真晨 -->
+      <h3>4️⃣ 司布真每日靈修(日) —— 十二月二十五日 (Morning, December 25)</h3>
+      <blockquote>必有童女懷孕生子，給祂起名叫以馬內利。」（以賽亞書七：14）</blockquote>
+      <div style="white-space: pre-line; margin: 16px 0;">耶穌是耶和華道成肉身的具體彰顯，祂是我們的上帝，我們的主，我們的兄長，我們的朋友，祂配得我們永遠的敬拜與稱讚。祂的聖靈感孕，童女生子，是前所未聞的神蹟，將來也不會有這樣的奇事。
+耶和華在地上造了一件新事，就是女子護衛男子。」（耶卅一：22）由耶穌的出生，我們看到祂是百分之百的人，但卻不是從一般有血氣的凡人所生，祂乃是從聖靈懷孕，由童貞女馬利亞所生，所以祂完全沒有罪的遺傳，祂是源自於上帝，全然完全，毫無瑕疵。
+每個信徒都可學像耶穌基督，所以每個信徒都可稱為小基督，讓我們快樂地常思想救主榮耀的誕生吧！約兩千年前，天使不是半夜唱歌嗎？上帝不是在天空掛一顆星，指引博士尋找並獻上禮物嗎？牧羊人不也飛奔到馬槽搖籃邊，向救主俯伏敬拜嗎？
+願世人都息了手中的勞碌，同來歡欣敬拜救主的降生。「以馬內利」（上帝與人同在），正是這位奇妙救主的名字。想想哪，這位上帝居然可以住在我們心中，無論我們憂傷、快樂，無論我們順利或不如意，上帝都與我們同在，是我們最好的朋友，這樣的事實，不是我們一生極大的安慰？
+如今祂復活、升天，將來還要再來，這正我們的盼望，我們信仰所寄望的。願這位「以內馬利」的上帝，活潑地住在我們心中，成為我們時時刻刻親近的對象。
+奉獻 Offering</div>
+      <details>
+        <summary>🔤 點擊展開英文原文 (English Original)</summary>
+        <blockquote style="margin-top:10px;"> ()</blockquote>
+        <div style="white-space: pre-line; font-size: 0.95rem; color: var(--muted); margin-top:8px;"></div>
+      </details>
+      <p>🔗 <a href="https://www.glorypress.com/devotional/FaithAndLifeOneYearBook.asp?bid=4&rdate=12/25" target="_blank">點此開啟大光官方頁面</a></p>
+
+      <hr />
+
+      <!-- 司布真夜 -->
+      <h3>5️⃣ 司布真每日靈修(夜) —— 十二月二十五日 (Evening, December 25)</h3>
+      <blockquote>筵宴的日子過了，約伯打發人去叫他們自潔。他清早起來，按著他們眾人的數目獻燔祭。因為他說，恐怕我兒子犯了罪，心中棄掉上帝。約伯常常這樣行。（約伯記一：5）</blockquote>
+      <div style="white-space: pre-line; margin: 16px 0;">信徒今晚睡覺以前，應當為了自己，效法約伯獻上清晨之祭。在家人的歡聚中，人很容易就墜入罪惡的輕率中，忘記自己作基督徒的品行。這本是不應該的。只是筵樂的日子極少能成為自潔歡樂的日子，反倒常常墮落為不潔之荒宴。純淨聖潔的歡樂如同沐浴在伊甸中的河流。聖潔的感恩應該像憂傷一般的純淨。不幸的是，悲哀常常比歡樂更容易促使靈命成長。信徒啊，你今日犯了甚麼罪嗎？你是否忘記了上帝對你的呼召？你的言談是否充滿了無聊和放蕩的話？承認你的罪，並且快快獻祭吧！被殺羔羊的寶血能除罪污，洗淨無知和疏忽之罪的污穢。聖誕節日的最佳結束方法就是在清潔之泉洗淨自己，使自己煥然一新。信徒啊，每晚都當獻上這祭。能活在祭壇前是尊貴祭司的特權。罪惡雖多，也不至使你絕望。你若親近耶穌並承認自己的過犯，祢必將你良心中取死之工作洗淨。
+奉獻 Offering</div>
+      <details>
+        <summary>🔤 點擊展開英文原文 (English Original)</summary>
+        <blockquote style="margin-top:10px;"> ()</blockquote>
+        <div style="white-space: pre-line; font-size: 0.95rem; color: var(--muted); margin-top:8px;">Gladly I close this festive day,
+Grasping the altar's hallow'd horn;
+My slips and faults are washed away,
+The Lamb has all my trespass borne.</div>
+      </details>
+      <p>🔗 <a href="https://www.glorypress.com/devotional/FaithAndLifeOneYearBook.asp?bid=5&rdate=12/25" target="_blank">點此開啟大光官方頁面</a></p>
+
+    </article>
+  </div>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

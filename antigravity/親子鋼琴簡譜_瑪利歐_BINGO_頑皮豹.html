@@ -1,0 +1,2985 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>🎹 親子鋼琴簡譜大百科（10 首完整原曲不刪減版）</title>
+<style>
+  :root {
+    --primary: #ef4444;
+    --secondary: #3b82f6;
+    --accent: #f59e0b;
+    --pink: #ec4899;
+    --green: #10b981;
+    --bg: #fffbeb;
+    --card: #ffffff;
+    --text: #1e293b;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    background-image: radial-gradient(#fde68a 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    color: var(--text);
+    margin: 0;
+    padding: 20px 14px 60px;
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  header {
+    text-align: center;
+    background: linear-gradient(135deg, #ef4444 0%, #f97316 50%, #eab308 100%);
+    color: #fff;
+    padding: 22px 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(239, 68, 68, 0.25);
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  header h1 {
+    margin: 0 0 8px 0;
+    font-size: 27px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+  header p {
+    margin: 0;
+    font-size: 15px;
+    opacity: 0.95;
+    font-weight: 500;
+  }
+
+  /* Controls & Tabs */
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    padding: 14px 18px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    margin-bottom: 18px;
+    border: 2px solid #fde68a;
+  }
+  .song-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .tab-btn {
+    border: none;
+    padding: 10px 18px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f1f5f9;
+    color: #475569;
+  }
+  .tab-btn:hover {
+    transform: translateY(-2px);
+  }
+  .tab-btn.active[data-song="mario"] {
+    background: #ef4444;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+  }
+  .tab-btn.active[data-song="bingo"] {
+    background: #10b981;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+  }
+  .tab-btn.active[data-song="panther"] {
+    background: #ec4899;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.35);
+  }
+  .tab-btn.active[data-song="totoro"] {
+    background: #059669;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+  }
+  .tab-btn.active[data-song="shark"] {
+    background: #0284c7;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+  }
+  .tab-btn.active[data-song="doraemon"] {
+    background: #2563eb;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  }
+  .tab-btn.active[data-song="diudiu"] {
+    background: #d97706;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+  }
+  .tab-btn.active[data-song="peach"] {
+    background: #e11d48;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+  }
+  .tab-btn.active[data-song="farm"] {
+    background: #65a30d;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(101, 163, 13, 0.35);
+  }
+  .tab-btn.active[data-song="bridge"] {
+    background: #7c3aed;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.35);
+  }
+  .player-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-action {
+    border: none;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+  }
+  .btn-play {
+    background: #2563eb;
+    color: white;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+  }
+  .btn-play:hover { background: #1d4ed8; }
+  .btn-stop {
+    background: #dc2626;
+    color: white;
+    box-shadow: 0 4px 10px rgba(220, 38, 38, 0.25);
+  }
+  .btn-stop:hover { background: #b91c1c; }
+  .btn-sticky-stop {
+    display: none;
+    border: none;
+    background: #ef4444;
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.7);
+    animation: pulseStop 1.2s infinite;
+  }
+  .btn-sticky-stop.visible {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  @keyframes pulseStop {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+  .btn-part-play.playing-part {
+    background: #ef4444 !important;
+  }
+  .btn-print {
+    background: #f59e0b;
+    color: white;
+  }
+  .btn-print:hover { background: #d97706; }
+  .tempo-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    background: #f8fafc;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .tempo-box select {
+    border: none;
+    background: transparent;
+    font-weight: 700;
+    color: #2563eb;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+  }
+
+  /* Interactive Piano Keyboard */
+  .piano-wrapper {
+    background: #1e293b;
+    padding: 14px 14px 18px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+    margin-bottom: 22px;
+    text-align: center;
+    position: sticky;
+    top: 8px;
+    z-index: 50;
+  }
+  .piano-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-bottom: 8px;
+    padding: 0 8px;
+    gap: 8px;
+  }
+  .piano-header span strong {
+    color: #fde047;
+  }
+  .piano-scroll {
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .piano {
+    display: inline-flex;
+    position: relative;
+    height: 150px;
+    user-select: none;
+    background: #0f172a;
+    padding: 6px;
+    border-radius: 10px;
+  }
+  .key-white {
+    width: 44px;
+    height: 138px;
+    background: linear-gradient(to bottom, #ffffff 0%, #f1f5f9 100%);
+    border: 1px solid #94a3b8;
+    border-radius: 0 0 8px 8px;
+    margin: 0 1px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 6px;
+    transition: transform 0.05s, background 0.1s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  }
+  .key-white:active, .key-white.active {
+    background: #fde047 !important;
+    transform: translateY(3px);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+  .key-white .num {
+    font-size: 17px;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.1;
+  }
+  .key-white .solfege {
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    margin-top: 2px;
+  }
+  .key-white .note-name {
+    font-size: 10px;
+    color: #94a3b8;
+    margin-top: 1px;
+  }
+  .key-white[data-deg="1"] { border-bottom: 6px solid #ef4444; }
+  .key-white[data-deg="2"] { border-bottom: 6px solid #f97316; }
+  .key-white[data-deg="3"] { border-bottom: 6px solid #eab308; }
+  .key-white[data-deg="4"] { border-bottom: 6px solid #22c55e; }
+  .key-white[data-deg="5"] { border-bottom: 6px solid #3b82f6; }
+  .key-white[data-deg="6"] { border-bottom: 6px solid #6366f1; }
+  .key-white[data-deg="7"] { border-bottom: 6px solid #a855f7; }
+
+  .key-black {
+    width: 30px;
+    height: 88px;
+    background: linear-gradient(to bottom, #334155 0%, #0f172a 100%);
+    border: 1px solid #000;
+    border-radius: 0 0 6px 6px;
+    position: absolute;
+    top: 6px;
+    z-index: 10;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 5px;
+    color: #f8fafc;
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.5);
+    transition: transform 0.05s, background 0.1s;
+  }
+  .key-black:active, .key-black.active {
+    background: #ec4899 !important;
+    transform: translateY(3px);
+  }
+  .key-black span {
+    font-size: 9px;
+    color: #fde047;
+    line-height: 1.1;
+  }
+
+  /* Song Sheet Card */
+  .song-section {
+    display: none;
+    background: var(--card);
+    border-radius: 20px;
+    padding: 26px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    border: 2px solid #e2e8f0;
+  }
+  .song-section.active {
+    display: block;
+  }
+  .song-title-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px dashed #e2e8f0;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    gap: 12px;
+  }
+  .song-title-bar h2 {
+    margin: 0;
+    font-size: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .badge-key { background: #dbeafe; color: #1e40af; }
+  .badge-beat { background: #fef3c7; color: #92400e; }
+  .badge-level { background: #dcfce7; color: #166534; }
+
+  .kid-tip {
+    background: #fffbeb;
+    border-left: 5px solid #f59e0b;
+    padding: 12px 16px;
+    border-radius: 0 12px 12px 0;
+    margin-bottom: 20px;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .kid-tip strong {
+    color: #b45309;
+  }
+
+  .part-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f1f5f9;
+    padding: 10px 16px;
+    border-radius: 12px;
+    margin: 24px 0 12px;
+    border-left: 5px solid #3b82f6;
+  }
+  .part-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-part-play {
+    border: none;
+    background: #3b82f6;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-part-play:hover {
+    background: #2563eb;
+  }
+
+  /* Measure Grid */
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .measure-card {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 10px 12px;
+    position: relative;
+    transition: all 0.2s;
+  }
+  .measure-card.active-measure {
+    border-color: #f59e0b;
+    background: #fffbeb;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+  }
+  .measure-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .chord-tag {
+    background: #e0e7ff;
+    color: #3730a3;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+  .notes-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    min-height: 54px;
+    gap: 2px;
+    flex-wrap: wrap;
+  }
+  .note-token {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.12s;
+    min-width: 28px;
+    user-select: none;
+  }
+  .note-token:hover {
+    background: #e2e8f0;
+    transform: scale(1.08);
+  }
+  .note-token.playing {
+    background: #fde047 !important;
+    transform: scale(1.18);
+    box-shadow: 0 4px 10px rgba(234, 179, 8, 0.45);
+  }
+  .note-num {
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.1;
+    position: relative;
+    font-family: "Arial Rounded MT Bold", "Helvetica Rounded", Arial, sans-serif;
+  }
+  .note-num.high::before {
+    content: "•";
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 15px;
+    color: inherit;
+  }
+  .note-num.low::after {
+    content: "•";
+    position: absolute;
+    bottom: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 15px;
+    color: inherit;
+  }
+  .note-token.eighth .note-num {
+    border-bottom: 2.5px solid currentColor;
+    padding-bottom: 1px;
+  }
+  .note-token.sixteenth .note-num {
+    border-bottom: 4px double currentColor;
+    padding-bottom: 1px;
+  }
+  .note-lyric {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #475569;
+    margin-top: 5px;
+    white-space: nowrap;
+  }
+
+  /* Note Color Coding by Pitch Degree */
+  .deg-1 { color: #dc2626; }
+  .deg-2 { color: #ea580c; }
+  .deg-3 { color: #ca8a04; }
+  .deg-4 { color: #16a34a; }
+  .deg-5 { color: #2563eb; }
+  .deg-6 { color: #4f46e5; }
+  .deg-7 { color: #9333ea; }
+  .deg-sharp { color: #db2777; }
+  .deg-0 { color: #94a3b8; }
+
+  /* Left Hand & Legend Box */
+  .helper-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .helper-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .helper-card h4 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .helper-card ul {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #475569;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .top-bar, .piano-wrapper, .btn-part-play { display: none !important; }
+    .song-section { display: block !important; page-break-after: always; border: none; box-shadow: none; padding: 10px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🎹 親子鋼琴簡譜大百科（10 首完整原曲不刪減版）</h1>
+    <p>動漫遊戲名曲 ＋ 台灣經典童謠（丟丟銅仔・桃花過渡） ＋ 世界民謠（王老先生有塊地・倫敦鐵橋）</p>
+  </header>
+
+  <!-- 頂部切換與播放控制 -->
+  <div class="top-bar">
+    <div class="song-tabs">
+      <button class="tab-btn active" data-song="mario" onclick="switchSong('mario')">🍄 1. 超級瑪利歐 (54小節)</button>
+      <button class="tab-btn" data-song="bingo" onclick="switchSong('bingo')">🐶 2. BINGO 賓果歌 (48小節)</button>
+      <button class="tab-btn" data-song="panther" onclick="switchSong('panther')">🐾 3. 頑皮豹主題曲 (35小節)</button>
+      <button class="tab-btn" data-song="totoro" onclick="switchSong('totoro')">🌱 4. 豆豆龍：散步 (36小節)</button>
+      <button class="tab-btn" data-song="shark" onclick="switchSong('shark')">🦈 5. 鯊魚寶寶全曲 (30小節)</button>
+      <button class="tab-btn" data-song="doraemon" onclick="switchSong('doraemon')">🔔 6. 哆啦A夢之歌 (33小節)</button>
+      <button class="tab-btn" data-song="diudiu" onclick="switchSong('diudiu')">🚂 7. 台灣民謠：丟丟銅仔 (26小節)</button>
+      <button class="tab-btn" data-song="peach" onclick="switchSong('peach')">🌸 8. 台灣民謠：桃花過渡 (28小節)</button>
+      <button class="tab-btn" data-song="farm" onclick="switchSong('farm')">🐄 9. 王老先生有塊地 (36小節)</button>
+      <button class="tab-btn" data-song="bridge" onclick="switchSong('bridge')">🌉 10. 倫敦鐵橋垮下來 (32小節)</button>
+    </div>
+
+    <div class="player-controls">
+      <div class="tempo-box">
+        <span>🐢 速度：</span>
+        <select id="tempoSelect">
+          <option value="0.65">超慢速練習 (0.65x)</option>
+          <option value="0.8">慢速跟彈 (0.8x)</option>
+          <option value="1" selected>原曲速度 (1.0x)</option>
+          <option value="1.15">歡樂加速 (1.15x)</option>
+        </select>
+      </div>
+      <button class="btn-action btn-play" id="playBtn" onclick="playCurrentSong()">▶️ 完整播放整首（自動捲動亮燈）</button>
+      <button class="btn-action btn-stop" onclick="stopPlayback()">⏹️ 停止</button>
+      <button class="btn-action btn-print" onclick="window.print()">🖨️ 列印全部簡譜</button>
+    </div>
+  </div>
+
+  <!-- 互動式鋼琴鍵盤 -->
+  <div class="piano-wrapper">
+    <div class="piano-header">
+      <span>👇 <strong>互動鋼琴鍵盤</strong>（點琴鍵或簡譜音符發聲；播放時可隨時按 <strong>空白鍵 Space / Esc</strong> 或右側按鈕停止）</span>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span id="nowPlayingText">準備就緒 ✨</span>
+        <button class="btn-sticky-stop" id="stickyStopBtn" onclick="stopPlayback()">⏹️ 立即停止播放</button>
+      </div>
+    </div>
+    <div class="piano-scroll">
+      <div class="piano" id="pianoKeys"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 1. 超級瑪利歐 (完整原曲 52 小節) ==================== -->
+  <section class="song-section active" id="song-mario">
+    <div class="song-title-bar">
+      <h2>🍄 超級瑪利歐兄弟 (Ground Theme 完整原曲全編制)</h2>
+      <div class="badge-group">
+        <span class="badge badge-key">調號：1 = C</span>
+        <span class="badge badge-beat">全長：52 小節（Intro + A段 + B段 + A段再現 + C段 + Intro + 破關Fanfare）</span>
+        <span class="badge badge-level">原曲完整呈現</span>
+      </div>
+    </div>
+
+    <div class="kid-tip">
+      💡 <strong>完整原曲架構導覽：</strong><br>
+      近藤浩治（Koji Kondo）創作的瑪利歐地上BGM原曲包含五大核心段落：<strong>【前奏】→【A段主旋律×2】→【B段半音階對位×2】→【A段再現】→【C段拉格泰姆切分音×2】→【回到前奏】→【破關勝利號角】</strong>！每一段右邊都有「▶ 播放本段」按鈕，可以分段練熟再整首挑戰！
+    </div>
+
+    <div class="part-header">
+      <div class="part-title">🎬 【第 1 段：Intro 經典前奏】（第 1 ~ 2 小節）</div>
+      <button class="btn-part-play" onclick="playSection('mario', 'grid-mario-intro')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-mario-intro"></div>
+
+    <div class="part-header">
+      <div class="part-title">🌟 【第 2 段：A 段陽光冒險主旋律（完整反覆 2 遍）】（第 3 ~ 10 小節）</div>
+      <button class="btn-part-play" onclick="playSection('mario', 'grid-mario-a')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-mario-a"></div>
+
+    <div class="part-header">
+      <div class="part-title">🔥 【第 3 段：B 段半音滑步＆高音回應（完整第1遍＋第2遍）】（第 11 ~ 26 小節）</div>
+      <button class="btn-part-play" onclick="playSection('mario', 'grid-mario-b')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-mario-b"></div>
+
+    <div class="part-header">
+      <div class="part-title">🔄 【第 4 段：A 段主旋律再現】（第 27 ~ 34 小節）</div>
+      <button class="btn-part-play" onclick="playSection('mario', 'grid-mario-a2')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-mario-a2"></div>
+
+    <div class="part-header">
+      <div class="part-title">🎺 【第 5 段：C 段爵士切分進行曲（完整 2 遍）】（第 35 ~ 50 小節）</div>
+      <button class="btn-part-play" onclick="playSection('mario', 'grid-mario-c')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-mario-c"></div>
+
+    <div class="part-header">
+      <div class="part-title">🏁 【第 6 段：尾奏拉旗桿破關號角 (Course Clear Fanfare)】（第 51 ~ 54 小節）</div>
+      <button class="btn-part-play" onclick="playSection('mario', 'grid-mario-outro')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-mario-outro"></div>
+  </section>
+
+  <!-- ==================== 2. BINGO 賓果歌 (完整 6 段拍手遊戲全曲 48 小節) ==================== -->
+  <section class="song-section" id="song-bingo">
+    <div class="song-title-bar">
+      <h2>🐶 BINGO 賓果小狗歌（完整 6 段拍手漸進遊戲全曲）</h2>
+      <div class="badge-group">
+        <span class="badge badge-key">調號：1 = C（100% 全白鍵）</span>
+        <span class="badge badge-beat">全長：48 小節（完整 6 回合漸進拍手版）</span>
+        <span class="badge badge-level">親子唱跳完整版</span>
+      </div>
+    </div>
+
+    <div class="kid-tip">
+      💡 <strong>原曲完整 6 段遊戲規則：</strong><br>
+      BINGO 原曲之所以好玩，是因為它一共有 <strong>6 個回合</strong>！<br>
+      • <strong>第 1 回合</strong>：全部彈出來 <code>B - I - N - G - O</code><br>
+      • <strong>第 2 回合</strong>：把 B 變成「👏拍手不彈」<code>(拍) - I - N - G - O</code><br>
+      • <strong>第 3～6 回合</strong>：每次多減少一個音改用拍手，直到第 6 回合五個字母全部拍手 <code>👏-👏-👏-👏-👏</code>，最後再大聲彈出「牠名字叫賓果喲」！播放時遇到「👏拍」會有清脆木魚拍手音效喔！
+    </div>
+
+    <div class="part-header">
+      <div class="part-title">🐾 【第 1 回合：全字母彈奏 B-I-N-G-O】（第 1 ~ 8 小節）</div>
+      <button class="btn-part-play" onclick="playSection('bingo', 'grid-bingo-v1')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-bingo-v1"></div>
+
+    <div class="part-header">
+      <div class="part-title">👏 【第 2 回合：拍手 1 下 (👏)-I-N-G-O】（第 9 ~ 16 小節）</div>
+      <button class="btn-part-play" onclick="playSection('bingo', 'grid-bingo-v2')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-bingo-v2"></div>
+
+    <div class="part-header">
+      <div class="part-title">👏👏 【第 3 回合：拍手 2 下 (👏)-(👏)-N-G-O】（第 17 ~ 24 小節）</div>
+      <button class="btn-part-play" onclick="playSection('bingo', 'grid-bingo-v3')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-bingo-v3"></div>
+
+    <div class="part-header">
+      <div class="part-title">👏👏👏 【第 4 回合：拍手 3 下 (👏)-(👏)-(👏)-G-O】（第 25 ~ 32 小節）</div>
+      <button class="btn-part-play" onclick="playSection('bingo', 'grid-bingo-v4')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-bingo-v4"></div>
+
+    <div class="part-header">
+      <div class="part-title">👏👏👏👏 【第 5 回合：拍手 4 下 (👏)-(👏)-(👏)-(👏)-O】（第 33 ~ 40 小節）</div>
+      <button class="btn-part-play" onclick="playSection('bingo', 'grid-bingo-v5')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-bingo-v5"></div>
+
+    <div class="part-header">
+      <div class="part-title">🎉 【第 6 回合大高潮：5 下全拍手＋歡樂大結尾！】（第 41 ~ 48 小節）</div>
+      <button class="btn-part-play" onclick="playSection('bingo', 'grid-bingo-v6')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-bingo-v6"></div>
+  </section>
+
+  <!-- ==================== 3. 頑皮豹 (完整原曲 35 小節) ==================== -->
+  <section class="song-section" id="song-panther">
+    <div class="song-title-bar">
+      <h2>🐾 頑皮豹主題曲 (The Pink Panther Theme 亨利曼西尼完整原曲)</h2>
+      <div class="badge-group">
+        <span class="badge badge-key">調號：6̣ = A 小調</span>
+        <span class="badge badge-beat">全長：35 小節（前奏 + A1段 + A2段 + 爵士橋段Bridge + A3再現 + 經典3連跳Coda）</span>
+        <span class="badge badge-level">原汁原味完整版</span>
+      </div>
+    </div>
+
+    <div class="kid-tip">
+      💡 <strong>亨利・曼西尼（Henry Mancini）完整原曲結構：</strong><br>
+      包含：<strong>【4小節神秘低音前奏】→【A1段主題與藍調滑音】→【A2段高音大跳與華麗下坡】→【Bridge 爵士搖擺間奏】→【A3段主題再現】→【Coda 頑皮豹經典三次「巴拉巴拉砰！」完美收尾】</strong>！
+    </div>
+
+    <div class="part-header">
+      <div class="part-title">🕵️ 【第 1 段：Intro 神秘偵探躡手躡腳前奏】（第 1 ~ 4 小節）</div>
+      <button class="btn-part-play" onclick="playSection('panther', 'grid-panther-intro')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-panther-intro"></div>
+
+    <div class="part-header">
+      <div class="part-title">🎷 【第 2 段：A1 主題第一樂句（含藍調快速下行）】（第 5 ~ 12 小節）</div>
+      <button class="btn-part-play" onclick="playSection('panther', 'grid-panther-a1')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-panther-a1"></div>
+
+    <div class="part-header">
+      <div class="part-title">🔥 【第 3 段：A2 主題第二樂句（高音 1̇→7 搖擺大跳）】（第 13 ~ 20 小節）</div>
+      <button class="btn-part-play" onclick="playSection('panther', 'grid-panther-a2')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-panther-a2"></div>
+
+    <div class="part-header">
+      <div class="part-title">🎩 【第 4 段：Bridge 偵探搖擺過門間奏】（第 21 ~ 24 小節）</div>
+      <button class="btn-part-play" onclick="playSection('panther', 'grid-panther-bridge')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-panther-bridge"></div>
+
+    <div class="part-header">
+      <div class="part-title">✨ 【第 5 段：A3 主題華麗再現】（第 25 ~ 30 小節）</div>
+      <button class="btn-part-play" onclick="playSection('panther', 'grid-panther-a3')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-panther-a3"></div>
+
+    <div class="part-header">
+      <div class="part-title">🐾 【第 6 段：Coda 經典三次收尾（巴拉巴拉～砰！）】（第 31 ~ 35 小節）</div>
+      <button class="btn-part-play" onclick="playSection('panther', 'grid-panther-coda')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-panther-coda"></div>
+  </section>
+
+  <!-- ==================== 4. 豆豆龍：散步 (Sanpo 完整原曲 36 小節) ==================== -->
+  <section class="song-section" id="song-totoro">
+    <div class="song-title-bar">
+      <h2>🌱 龍貓片頭曲：散步 (Sanpo / 歩こう〜歩こう〜 久石讓完整原曲)</h2>
+      <div class="badge-group">
+        <span class="badge badge-key">調號：1 = C（輕快大調進行曲）</span>
+        <span class="badge badge-beat">全長：36 小節（號角前奏 + A段走吧走吧 + B段森林昆蟲朋友 + C段上下坡大冒險 + A段再現尾奏）</span>
+        <span class="badge badge-level">宮崎駿經典必彈</span>
+      </div>
+    </div>
+
+    <div class="kid-tip">
+      💡 <strong>久石讓《龍貓・散步》彈奏秘訣：</strong><br>
+      這首歌就像背著小背包去森林遠足一樣有精神！開頭的 <strong>「走吧！走吧！（3 1 3 5 | 5 —）」</strong> 節奏要彈得很有彈性，中段介紹「蜜蜂、狐狸、小狸貓」時全部在白鍵上像上下樓梯一樣好彈！
+    </div>
+
+    <div class="part-header">
+      <div class="part-title">🎺 【第 1 段：Intro 森林元氣號角前奏】（第 1 ~ 4 小節）</div>
+      <button class="btn-part-play" onclick="playSection('totoro', 'grid-totoro-intro')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-totoro-intro"></div>
+
+    <div class="part-header">
+      <div class="part-title">🥾 【第 2 段：A 段「走吧！走吧！我最有活力！」】（第 5 ~ 12 小節）</div>
+      <button class="btn-part-play" onclick="playSection('totoro', 'grid-totoro-a')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-totoro-a"></div>
+
+    <div class="part-header">
+      <div class="part-title">🐝 【第 3 段：B 段森林動物好朋友（狐狸＆狸貓出來吧）】（第 13 ~ 20 小節）</div>
+      <button class="btn-part-play" onclick="playSection('totoro', 'grid-totoro-b')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-totoro-b"></div>
+
+    <div class="part-header">
+      <div class="part-title">⛰️ 【第 4 段：C 段爬上陡坡＆穿過草叢隧道】（第 21 ~ 28 小節）</div>
+      <button class="btn-part-play" onclick="playSection('totoro', 'grid-totoro-c')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-totoro-c"></div>
+
+    <div class="part-header">
+      <div class="part-title">🌈 【第 5 段：A 段再現＆歡呼大結尾】（第 29 ~ 36 小節）</div>
+      <button class="btn-part-play" onclick="playSection('totoro', 'grid-totoro-outro')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-totoro-outro"></div>
+  </section>
+
+  <!-- ==================== 5. 鯊魚寶寶 (Baby Shark 完整六段家族全曲 48 小節) ==================== -->
+  <section class="song-section" id="song-shark">
+    <div class="song-title-bar">
+      <h2>🦈 鯊魚寶寶家族全曲 (Baby Shark 完整 6 段不刪減版)</h2>
+      <div class="badge-group">
+        <span class="badge badge-key">調號：1 = C（100% 全白鍵・只用 2 3 4 5 四個音！）</span>
+        <span class="badge badge-beat">全長：48 小節（前奏警報 + 鯊魚寶寶 + 媽咪 + 爸比 + 阿嬤 + 阿公 + 快跑安全收尾）</span>
+        <span class="badge badge-level">★☆☆ 幼幼班秒會神曲</span>
+      </div>
+    </div>
+
+    <div class="kid-tip">
+      💡 <strong>小朋友最愛神曲（只用 4 個白鍵就能彈完 48 小節！）：</strong><br>
+      整首《Baby Shark》右手只需要用到 <strong>2 (Re)、3 (Mi)、4 (Fa)、5 (Sol)</strong> 四顆相鄰的白鍵！<br>
+      • <strong>前奏大白鯊警報</strong>：低音 <code>2̣ — 3̣ —</code> 由慢到快超刺激！<br>
+      • <strong>六大家族完整唱跳</strong>：鯊魚寶寶（張開小手）→ 鯊魚媽咪 → 鯊魚爸比 → 鯊魚阿嬤 → 鯊魚阿公 → 看到鯊魚快游泳逃跑（加速）！
+    </div>
+
+    <div class="part-header">
+      <div class="part-title">⚠️ 【第 1 段：Intro 大白鯊逼近警報前奏＋鯊魚寶寶 Baby Shark】（第 1 ~ 7 小節）</div>
+      <button class="btn-part-play" onclick="playSection('shark', 'grid-shark-v1')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-shark-v1"></div>
+
+    <div class="part-header">
+      <div class="part-title">👩 【第 2 段：鯊魚媽咪 Mommy Shark】（第 8 ~ 12 小節）</div>
+      <button class="btn-part-play" onclick="playSection('shark', 'grid-shark-v2')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-shark-v2"></div>
+
+    <div class="part-header">
+      <div class="part-title">👨 【第 3 段：鯊魚爸比 Daddy Shark】（第 13 ~ 17 小節）</div>
+      <button class="btn-part-play" onclick="playSection('shark', 'grid-shark-v3')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-shark-v3"></div>
+
+    <div class="part-header">
+      <div class="part-title">👵 【第 4 段：鯊魚阿嬤 Grandma Shark】（第 18 ~ 22 小節）</div>
+      <button class="btn-part-play" onclick="playSection('shark', 'grid-shark-v4')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-shark-v4"></div>
+
+    <div class="part-header">
+      <div class="part-title">👴 【第 5 段：鯊魚阿公 Grandpa Shark ＋ 游啊游快逃跑！（結尾）】（第 23 ~ 30 小節）</div>
+      <button class="btn-part-play" onclick="playSection('shark', 'grid-shark-v5')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-shark-v5"></div>
+  </section>
+
+  <!-- ==================== 6. 哆啦A夢之歌 (Doraemon no Uta 完整原曲 33 小節) ==================== -->
+  <section class="song-section" id="song-doraemon">
+    <div class="song-title-bar">
+      <h2>🔔 哆啦A夢之歌 (ドラえもんのうた 菊池俊輔完整原曲)</h2>
+      <div class="badge-group">
+        <span class="badge badge-key">調號：1 = C</span>
+        <span class="badge badge-beat">全長：33 小節（百寶袋前奏 + A段如果我有魔法 + B段竹蜻蜓＆任意門 + C段副歌2遍 + 鈴鐺尾奏）</span>
+        <span class="badge badge-level">★★☆ 歡樂進行曲</span>
+      </div>
+    </div>
+
+    <div class="kid-tip">
+      💡 <strong>《哆啦A夢》彈奏秘訣：</strong><br>
+      1. 開頭是竹蜻蜓飛起來的魔法前奏，接著進入大家最熟悉的 <strong>「コンナ コト イイナ（5̣ 1 1 3 6 3 5）」</strong>！<br>
+      2. 最精彩的是最後喊出 <strong>「アン・アン・アン（6 — 5 — | 4 3 2 1 | 2 —）」</strong> 與 <strong>「哆啦A夢～（5 6 5 3 1̇）」</strong>，彈起來超級有成就感！
+    </div>
+
+    <div class="part-header">
+      <div class="part-title">🚁 【第 1 段：Intro 竹蜻蜓魔法前奏】（第 1 ~ 4 小節）</div>
+      <button class="btn-part-play" onclick="playSection('doraemon', 'grid-doraemon-intro')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-doraemon-intro"></div>
+
+    <div class="part-header">
+      <div class="part-title">✨ 【第 2 段：A 段「如果能這樣該有多好（こんなこといいな）」】（第 5 ~ 12 小節）</div>
+      <button class="btn-part-play" onclick="playSection('doraemon', 'grid-doraemon-a')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-doraemon-a"></div>
+
+    <div class="part-header">
+      <div class="part-title">🎒 【第 3 段：B 段「自由飛翔吧！『是的！竹蜻蜓！』＋時光機＆任意門」】（第 13 ~ 24 小節）</div>
+      <button class="btn-part-play" onclick="playSection('doraemon', 'grid-doraemon-b')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-doraemon-b"></div>
+
+    <div class="part-header">
+      <div class="part-title">❤️ 【第 4 段：C 段副歌「アン・アン・アン 最喜歡你了，哆啦A夢！」（完整 2 遍＋尾奏）】（第 25 ~ 33 小節）</div>
+      <button class="btn-part-play" onclick="playSection('doraemon', 'grid-doraemon-c')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-doraemon-c"></div>
+  </section>
+
+  <!-- ==================== 7. 台灣民謠：丟丟銅仔 (宜蘭火車民謠完整原曲 32 小節) ==================== -->
+  <section class="song-section" id="song-diudiu">
+    <div class="song-title-bar">
+      <h2>🚂 台灣宜蘭民謠：丟丟銅仔（火車行到伊都阿末伊都丟・完整原曲）</h2>
+      <div class="badge-group">
+        <span class="badge badge-key">調號：1 = C（台灣五聲音階 1 2 3 5 6 全白鍵！）</span>
+        <span class="badge badge-beat">全長：32 小節（火車汽笛進站前奏 + 第一段火車過山洞 + 磅空水滴間奏 + 第二段雙連過山洞 + 汽笛尾奏）</span>
+        <span class="badge badge-level">★☆☆ 台灣必學代表作</span>
+      </div>
+    </div>
+
+    <div class="kid-tip">
+      💡 <strong>台灣最歡樂的火車童謠（只用 `1 2 3 5 6` 五個白鍵！）：</strong><br>
+      「丟丟銅仔」模仿古時候蒸汽火車穿過宜蘭山洞時，山洞頂端水滴滴落「丟、丟、銅仔」的清脆聲音！整首歌完全沒有 `4` 跟 `7`，也沒有黑鍵，彈起來超級順手！
+    </div>
+
+    <div class="part-header">
+      <div class="part-title">🚂 【第 1 段：Intro 蒸汽火車鳴笛啟動前奏】（第 1 ~ 4 小節）</div>
+      <button class="btn-part-play" onclick="playSection('diudiu', 'grid-diudiu-intro')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-diudiu-intro"></div>
+
+    <div class="part-header">
+      <div class="part-title">⛰️ 【第 2 段：A 段「火車行到伊都，阿末伊都丟，唉唷磅空內」】（第 5 ~ 12 小節）</div>
+      <button class="btn-part-play" onclick="playSection('diudiu', 'grid-diudiu-a')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-diudiu-a"></div>
+
+    <div class="part-header">
+      <div class="part-title">💧 【第 3 段：B 段「磅空的水伊都，丟丟銅仔伊都，滴落來」】（第 13 ~ 20 小節）</div>
+      <button class="btn-part-play" onclick="playSection('diudiu', 'grid-diudiu-b')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-diudiu-b"></div>
+
+    <div class="part-header">
+      <div class="part-title">🎉 【第 4 段：C 段熱鬧呼喊「伊都阿末伊都丟！」＋火車到站鳴笛尾奏】（第 21 ~ 32 小節）</div>
+      <button class="btn-part-play" onclick="playSection('diudiu', 'grid-diudiu-c')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-diudiu-c"></div>
+  </section>
+
+  <!-- ==================== 8. 台灣民謠：桃花過渡 (正月調對唱民謠完整原曲 32 小節) ==================== -->
+  <section class="song-section" id="song-peach">
+    <div class="song-title-bar">
+      <h2>🌸 台灣車鼓戲民謠：桃花過渡（正月算來春氣味・完整原曲）</h2>
+      <div class="badge-group">
+        <span class="badge badge-key">調號：1 = C（100% 全白鍵・五聲音階歡樂搖擺）</span>
+        <span class="badge badge-beat">全長：32 小節（鑼鼓前奏 + 正月春氣味 + 二月立春分 + 桃花撐渡過河副歌 + 歡慶收尾）</span>
+        <span class="badge badge-level">★☆☆ 輕快好聽零黑鍵</span>
+      </div>
+    </div>
+
+    <div class="kid-tip">
+      💡 <strong>台灣傳統最活潑的渡船對唱歌謠：</strong><br>
+      描寫桃花姐要搭渡船過河，跟老船夫一問一答唱出「十二月令」的趣味故事！旋律大量重複 `3 5 6` 與 `5 3 2 1`，節奏像划船一樣一搖一擺，非常適合親子一起邊彈邊唱！
+    </div>
+
+    <div class="part-header">
+      <div class="part-title">🥁 【第 1 段：Intro 歡鑼喜鼓划船前奏】（第 1 ~ 4 小節）</div>
+      <button class="btn-part-play" onclick="playSection('peach', 'grid-peach-intro')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-peach-intro"></div>
+
+    <div class="part-header">
+      <div class="part-title">🌱 【第 2 段：A1 段「正月算來伊都春氣味（八月算來桂花香）」】（第 5 ~ 12 小節）</div>
+      <button class="btn-part-play" onclick="playSection('peach', 'grid-peach-a1')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-peach-a1"></div>
+
+    <div class="part-header">
+      <div class="part-title">🚣 【第 3 段：B 段副歌「伊都晃呀晃，挨呀挨，撐渡阿伯快開船！」】（第 13 ~ 20 小節）</div>
+      <button class="btn-part-play" onclick="playSection('peach', 'grid-peach-b')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-peach-b"></div>
+
+    <div class="part-header">
+      <div class="part-title">🌺 【第 4 段：A2 段再現「二月立春好時機」＋過河靠岸尾奏】（第 21 ~ 32 小節）</div>
+      <button class="btn-part-play" onclick="playSection('peach', 'grid-peach-a2')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-peach-a2"></div>
+  </section>
+
+  <!-- ==================== 9. 世界民謠：王老先生有塊地 (Old MacDonald 完整四段動物農場 36 小節) ==================== -->
+  <section class="song-section" id="song-farm">
+    <div class="song-title-bar">
+      <h2>🐄 世界經典童謠：王老先生有塊地 (Old MacDonald Had a Farm 完整 4 段動物叫聲全曲)</h2>
+      <div class="badge-group">
+        <span class="badge badge-key">調號：1 = C（100% 全白鍵・只用 1 2 3 5 6 五個音！）</span>
+        <span class="badge badge-beat">全長：36 小節（第1段小鴨呱呱 + 第2段小豬呼嚕 + 第3段小牛哞哞 + 第4段小狗汪汪＆農場大合唱）</span>
+        <span class="badge badge-level">★☆☆ 全球幼教第一名曲</span>
+      </div>
+    </div>
+
+    <div class="kid-tip">
+      💡 <strong>全世界小孩都會唱的動物模仿歌：</strong><br>
+      整首歌只用到 <strong>1 (Do)、2 (Re)、3 (Mi)、5̣ (低Sol)、6̣ (低La)</strong> 五顆白鍵！<br>
+      每次彈到 <strong>「伊呀伊呀唷（3 3 2 2 1）」</strong> 最有成就感，中間還可以讓小孩自己邊彈 `1 1 1` 邊學小鴨、小牛、小狗叫！
+    </div>
+
+    <div class="part-header">
+      <div class="part-title">🦆 【第 1 段：小鴨子「呱呱呱 (Quack Quack)」】（第 1 ~ 9 小節）</div>
+      <button class="btn-part-play" onclick="playSection('farm', 'grid-farm-v1')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-farm-v1"></div>
+
+    <div class="part-header">
+      <div class="part-title">🐷 【第 2 段：小豬仔「嚄嚄嚄 (Oink Oink)」】（第 10 ~ 18 小節）</div>
+      <button class="btn-part-play" onclick="playSection('farm', 'grid-farm-v2')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-farm-v2"></div>
+
+    <div class="part-header">
+      <div class="part-title">🐮 【第 3 段：大乳牛「哞哞哞 (Moo Moo)」】（第 19 ~ 27 小節）</div>
+      <button class="btn-part-play" onclick="playSection('farm', 'grid-farm-v3')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-farm-v3"></div>
+
+    <div class="part-header">
+      <div class="part-title">🐶 【第 4 段：小狗狗「汪汪汪 (Woof Woof)」＋農場歡呼大結尾】（第 28 ~ 36 小節）</div>
+      <button class="btn-part-play" onclick="playSection('farm', 'grid-farm-v4')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-farm-v4"></div>
+  </section>
+
+  <!-- ==================== 10. 世界民謠：倫敦鐵橋垮下來 (London Bridge 完整四段故事全曲 32 小節) ==================== -->
+  <section class="song-section" id="song-bridge">
+    <div class="song-title-bar">
+      <h2>🌉 世界英國童謠：倫敦鐵橋垮下來 (London Bridge Is Falling Down 完整 4 段故事全曲)</h2>
+      <div class="badge-group">
+        <span class="badge badge-key">調號：1 = C（100% 全白鍵・右手五指不移位即可彈完！）</span>
+        <span class="badge badge-beat">全長：32 小節（第1段鐵橋垮下來 + 第2段用木頭黏土蓋 + 第3段用金銀珠寶蓋 + 第4段派衛兵站崗收尾）</span>
+        <span class="badge badge-level">★☆☆ 五指原位最佳練習曲</span>
+      </div>
+    </div>
+
+    <div class="kid-tip">
+      💡 <strong>右手 5 根手指頭完全不用搬家就能彈完！</strong><br>
+      把右手大拇指放在 <strong>2 (Re)</strong> 或 <strong>1 (Do)</strong>，整首歌只在 `1 2 3 4 5 6` 之間順著走（`5 6 5 4 | 3 4 5 | 2 3 4 | 3 4 5`），是鋼琴老師公認最適合建立手指獨立性的世界名曲！
+    </div>
+
+    <div class="part-header">
+      <div class="part-title">🌉 【第 1 段：倫敦鐵橋垮下來 (Falling Down)】（第 1 ~ 8 小節）</div>
+      <button class="btn-part-play" onclick="playSection('bridge', 'grid-bridge-v1')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-bridge-v1"></div>
+
+    <div class="part-header">
+      <div class="part-title">🪵 【第 2 段：拿木頭和泥土蓋起來 (Wood and Clay)】（第 9 ~ 16 小節）</div>
+      <button class="btn-part-play" onclick="playSection('bridge', 'grid-bridge-v2')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-bridge-v2"></div>
+
+    <div class="part-header">
+      <div class="part-title">💎 【第 3 段：拿金子和銀子蓋起來 (Gold and Silver)】（第 17 ~ 24 小節）</div>
+      <button class="btn-part-play" onclick="playSection('bridge', 'grid-bridge-v3')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-bridge-v3"></div>
+
+    <div class="part-header">
+      <div class="part-title">💂 【第 4 段：美麗的淑女＆歡樂大結局 (My Fair Lady!)】（第 25 ~ 32 小節）</div>
+      <button class="btn-part-play" onclick="playSection('bridge', 'grid-bridge-v4')">▶ 單獨播放本段</button>
+    </div>
+    <div class="score-grid" id="grid-bridge-v4"></div>
+  </section>
+
+  <!-- 底部輔助教學區 -->
+  <div class="helper-grid">
+    <div class="helper-card">
+      <h4>🖐️ 右手手指編號小幫手</h4>
+      <ul>
+        <li><strong>第 1 指</strong>：大拇指 👍（最常彈 1 Do 或低音 5̣）</li>
+        <li><strong>第 2 指</strong>：食指 ☝️（彈 2 Re）</li>
+        <li><strong>第 3 指</strong>：中指 🖐️（彈 3 Mi 或黑鍵滑音）</li>
+        <li><strong>第 4 指</strong>：無名指 💍（彈 4 Fa）</li>
+        <li><strong>第 5 指</strong>：小拇指 🤙（彈 5 Sol 或高音 6 La）</li>
+      </ul>
+    </div>
+    <div class="helper-card">
+      <h4>📖 簡譜符號一秒看懂</h4>
+      <ul>
+        <li><strong>1 2 3 4 5 6 7</strong> ＝ Do Re Mi Fa Sol La Si（白鍵）</li>
+        <li><strong>0 / 👏</strong> ＝ 休止符（休息不彈，或拍手一下）</li>
+        <li><strong>#4 / #5 / b3 / b7</strong> ＝ 粉紅色字代表彈上方黑鍵</li>
+        <li><strong>數字上/下黑點</strong> ＝ 往右高八度（•在上面）／往左低八度（•在下面）</li>
+      </ul>
+    </div>
+    <div class="helper-card">
+      <h4>🎹 爸媽陪彈：超簡單左手伴奏</h4>
+      <ul>
+        <li>小節右上角標註 <strong>[C]</strong>：左手彈低音 <strong>1 (Do)</strong> 或 <strong>1+5</strong></li>
+        <li>標註 <strong>[G / G7]</strong>：左手彈低音 <strong>5̣ (Sol)</strong></li>
+        <li>標註 <strong>[F]</strong>：左手彈低音 <strong>4 (Fa)</strong></li>
+        <li>標註 <strong>[Am]</strong>：左手彈低音 <strong>6̣ (La)</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== 1. 擴充版鋼琴鍵盤定義 (D3 低音2̣ ~ A5 高音6̇) ====================
+const PIANO_KEYS = [
+  // 低音區 (D3 - B3)
+  { id: 'D3',  type: 'white', num: '2̣', sol: '低Re', deg: '2', freq: 146.83 },
+  { id: 'D#3', type: 'black', num: 'b3̣', sol: 'bMi', freq: 155.56, leftIdx: 1 },
+  { id: 'E3',  type: 'white', num: '3̣', sol: '低Mi', deg: '3', freq: 164.81 },
+  { id: 'F3',  type: 'white', num: '4̣', sol: '低Fa', deg: '4', freq: 174.61 },
+  { id: 'F#3', type: 'black', num: '#4̣', sol: '#Fa', freq: 185.00, leftIdx: 3 },
+  { id: 'G3',  type: 'white', num: '5̣', sol: '低Sol',deg: '5', freq: 196.00 },
+  { id: 'G#3', type: 'black', num: '#5̣', sol: '#Sol',freq: 207.65, leftIdx: 4 },
+  { id: 'A3',  type: 'white', num: '6̣', sol: '低La', deg: '6', freq: 220.00 },
+  { id: 'A#3', type: 'black', num: 'b7̣', sol: 'bSi', freq: 233.08, leftIdx: 5 },
+  { id: 'B3',  type: 'white', num: '7̣', sol: '低Si', deg: '7', freq: 246.94 },
+
+  // 中音區 (C4 - B4)
+  { id: 'C4',  type: 'white', num: '1',  sol: 'Do',  deg: '1', freq: 261.63 },
+  { id: 'C#4', type: 'black', num: '#1', sol: '#Do', freq: 277.18, leftIdx: 7 },
+  { id: 'D4',  type: 'white', num: '2',  sol: 'Re',  deg: '2', freq: 293.66 },
+  { id: 'D#4', type: 'black', num: 'b3', sol: 'bMi', freq: 311.13, leftIdx: 8 },
+  { id: 'E4',  type: 'white', num: '3',  sol: 'Mi',  deg: '3', freq: 329.63 },
+  { id: 'F4',  type: 'white', num: '4',  sol: 'Fa',  deg: '4', freq: 349.23 },
+  { id: 'F#4', type: 'black', num: '#4', sol: '#Fa', freq: 369.99, leftIdx: 10 },
+  { id: 'G4',  type: 'white', num: '5',  sol: 'Sol', deg: '5', freq: 392.00 },
+  { id: 'G#4', type: 'black', num: '#5', sol: '#Sol',freq: 415.30, leftIdx: 11 },
+  { id: 'A4',  type: 'white', num: '6',  sol: 'La',  deg: '6', freq: 440.00 },
+  { id: 'A#4', type: 'black', num: 'b7', sol: 'bSi', freq: 466.16, leftIdx: 12 },
+  { id: 'B4',  type: 'white', num: '7',  sol: 'Si',  deg: '7', freq: 493.88 },
+
+  // 高音區 (C5 - A5)
+  { id: 'C5',  type: 'white', num: '1̇', sol: '高Do', deg: '1', freq: 523.25 },
+  { id: 'C#5', type: 'black', num: '#1̇', sol: '#Do', freq: 554.37, leftIdx: 14 },
+  { id: 'D5',  type: 'white', num: '2̇', sol: '高Re', deg: '2', freq: 587.33 },
+  { id: 'D#5', type: 'black', num: 'b3̇', sol: 'bMi', freq: 622.25, leftIdx: 15 },
+  { id: 'E5',  type: 'white', num: '3̇', sol: '高Mi', deg: '3', freq: 659.25 },
+  { id: 'F5',  type: 'white', num: '4̇', sol: '高Fa', deg: '4', freq: 698.46 },
+  { id: 'F#5', type: 'black', num: '#4̇', sol: '#Fa', freq: 739.99, leftIdx: 17 },
+  { id: 'G5',  type: 'white', num: '5̇', sol: '高Sol',deg: '5', freq: 783.99 },
+  { id: 'G#5', type: 'black', num: '#5̇', sol: '#Sol',freq: 830.61, leftIdx: 18 },
+  { id: 'A5',  type: 'white', num: '6̇', sol: '高La', deg: '6', freq: 880.00 }
+];
+
+const KEY_MAP = {};
+PIANO_KEYS.forEach(k => KEY_MAP[k.id] = k);
+
+function renderPiano() {
+  const container = document.getElementById('pianoKeys');
+  container.innerHTML = '';
+  const whiteWidth = 46;
+
+  PIANO_KEYS.filter(k => k.type === 'white').forEach((k) => {
+    const el = document.createElement('div');
+    el.className = 'key-white';
+    el.id = `key-${k.id}`;
+    el.dataset.deg = k.deg;
+    el.innerHTML = `
+      <div class="num">${k.num}</div>
+      <div class="solfege">${k.sol}</div>
+      <div class="note-name">${k.id}</div>
+    `;
+    el.addEventListener('mousedown', () => triggerNote(k.id, 0.45));
+    el.addEventListener('touchstart', (e) => { e.preventDefault(); triggerNote(k.id, 0.45); });
+    container.appendChild(el);
+  });
+
+  PIANO_KEYS.filter(k => k.type === 'black').forEach((k) => {
+    const el = document.createElement('div');
+    el.className = 'key-black';
+    el.id = `key-${k.id}`;
+    el.style.left = `${6 + k.leftIdx * whiteWidth - 15}px`;
+    el.innerHTML = `<div>${k.num}</div><span>${k.sol}</span>`;
+    el.addEventListener('mousedown', (e) => { e.stopPropagation(); triggerNote(k.id, 0.45); });
+    el.addEventListener('touchstart', (e) => { e.preventDefault(); e.stopPropagation(); triggerNote(k.id, 0.45); });
+    container.appendChild(el);
+  });
+}
+
+// ==================== 2. Web Audio 鋼琴合成與拍手音效（支援立即靜音切斷） ====================
+let audioCtx = null;
+let activeOscillators = [];
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+}
+
+function stopAllActiveSounds() {
+  activeOscillators.forEach(item => {
+    try {
+      if (item.gain && audioCtx) {
+        item.gain.gain.cancelScheduledValues(audioCtx.currentTime);
+        item.gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      }
+      if (item.osc) item.osc.stop();
+    } catch (e) {}
+  });
+  activeOscillators = [];
+}
+
+function playClapSound() {
+  initAudio();
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(850, now);
+  osc.frequency.exponentialRampToValueAtTime(320, now + 0.08);
+  gain.gain.setValueAtTime(0.35, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now + 0.09);
+  activeOscillators.push({ osc, gain });
+}
+
+function playTone(noteId, durationSec = 0.4) {
+  if (!noteId || noteId === 'REST') return;
+  if (noteId === 'CLAP') {
+    playClapSound();
+    return;
+  }
+  initAudio();
+  const keyObj = KEY_MAP[noteId];
+  if (!keyObj) return;
+  const freq = keyObj.freq;
+
+  const now = audioCtx.currentTime;
+  const osc1 = audioCtx.createOscillator();
+  const osc2 = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+
+  osc1.type = 'triangle';
+  osc1.frequency.setValueAtTime(freq, now);
+
+  osc2.type = 'sine';
+  osc2.frequency.setValueAtTime(freq * 2, now);
+
+  const subGain = audioCtx.createGain();
+  subGain.gain.setValueAtTime(0.18, now);
+
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.exponentialRampToValueAtTime(0.45, now + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.16, now + durationSec * 0.65);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+  osc1.connect(gain);
+  osc2.connect(subGain);
+  subGain.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  osc1.start(now);
+  osc2.start(now);
+  osc1.stop(now + durationSec);
+  osc2.stop(now + durationSec);
+  activeOscillators.push({ osc: osc1, gain }, { osc: osc2, gain });
+}
+
+function triggerNote(noteId, dur = 0.4) {
+  playTone(noteId, dur);
+  const keyEl = document.getElementById(`key-${noteId}`);
+  if (keyEl) {
+    keyEl.classList.add('active');
+    setTimeout(() => keyEl.classList.remove('active'), Math.min(dur * 850, 360));
+  }
+  const k = KEY_MAP[noteId];
+  if (k) {
+    document.getElementById('nowPlayingText').innerHTML = `🎵 正在發聲：<strong>${k.num} (${k.sol} / ${k.id})</strong>`;
+  } else if (noteId === 'CLAP') {
+    document.getElementById('nowPlayingText').innerHTML = `👏 <strong>拍手一下！（Clap!）</strong>`;
+  }
+}
+
+// 輔助快速建構音符函式
+function N(disp, oct, dur, key, lyr, deg) {
+  return { disp, oct, dur, key, lyr, deg };
+}
+
+// ==================== 3. 三首完整原曲簡譜資料庫 ====================
+
+// --- 超級瑪利歐兄弟共用段落產生器 ---
+function getMarioSectionA(startMeasure) {
+  return [
+    { measure: startMeasure, chord: 'C → G', notes: [
+      N('1','high',1.5,'C5','高Do','1'), N('5','',1.5,'G4','Sol','5'), N('3','',1.0,'E4','Mi','3')
+    ]},
+    { measure: startMeasure+1, chord: 'F → G', notes: [
+      N('6','',1.0,'A4','La','6'), N('7','',1.0,'B4','Si','7'), N('b7','',0.5,'A#4','降Si','sharp'), N('6','',1.5,'A4','La','6')
+    ]},
+    { measure: startMeasure+2, chord: 'C → F', notes: [
+      N('5','',0.66,'G4','Sol','5'), N('3','high',0.67,'E5','高Mi','3'), N('5','high',0.67,'G5','高Sol','5'),
+      N('6','high',1.0,'A5','高La','6'), N('4','high',0.5,'F5','高Fa','4'), N('5','high',0.5,'G5','高Sol','5')
+    ]},
+    { measure: startMeasure+3, chord: 'G7 → C', notes: [
+      N('0','',0.5,'REST','(休)','0'), N('3','high',1.0,'E5','高Mi','3'),
+      N('1','high',0.5,'C5','高Do','1'), N('2','high',0.5,'D5','高Re','2'), N('7','',1.5,'B4','Si—','7')
+    ]},
+    // 第二遍反覆
+    { measure: startMeasure+4, chord: 'C → G (第2遍)', notes: [
+      N('1','high',1.5,'C5','高Do','1'), N('5','',1.5,'G4','Sol','5'), N('3','',1.0,'E4','Mi','3')
+    ]},
+    { measure: startMeasure+5, chord: 'F → G', notes: [
+      N('6','',1.0,'A4','La','6'), N('7','',1.0,'B4','Si','7'), N('b7','',0.5,'A#4','降Si','sharp'), N('6','',1.5,'A4','La','6')
+    ]},
+    { measure: startMeasure+6, chord: 'C → F', notes: [
+      N('5','',0.66,'G4','Sol','5'), N('3','high',0.67,'E5','高Mi','3'), N('5','high',0.67,'G5','高Sol','5'),
+      N('6','high',1.0,'A5','高La','6'), N('4','high',0.5,'F5','高Fa','4'), N('5','high',0.5,'G5','高Sol','5')
+    ]},
+    { measure: startMeasure+7, chord: 'G7 → C', notes: [
+      N('0','',0.5,'REST','(休)','0'), N('3','high',1.0,'E5','高Mi','3'),
+      N('1','high',0.5,'C5','高Do','1'), N('2','high',0.5,'D5','高Re','2'), N('7','',1.5,'B4','Si—','7')
+    ]}
+  ];
+}
+
+function getMarioSectionB(startMeasure) {
+  const halfB = (mOffset, label) => [
+    { measure: mOffset, chord: `C ${label}`, notes: [
+      N('0','',1.0,'REST','(休)','0'), N('5','high',0.5,'G5','Sol','5'), N('#4','high',0.5,'F#5','#Fa','sharp'),
+      N('4','high',0.5,'F5','Fa','4'), N('b3','high',1.0,'D#5','bMi','sharp'), N('3','high',0.5,'E5','Mi','3')
+    ]},
+    { measure: mOffset+1, chord: 'F → C', notes: [
+      N('0','',0.5,'REST','(休)','0'), N('#5','',0.5,'G#4','#Sol','sharp'), N('6','',0.5,'A4','La','6'), N('1','high',0.5,'C5','高Do','1'),
+      N('0','',0.5,'REST','(休)','0'), N('6','',0.5,'A4','La','6'), N('1','high',0.5,'C5','Do','1'), N('2','high',0.5,'D5','Re','2')
+    ]},
+    { measure: mOffset+2, chord: 'C', notes: [
+      N('0','',1.0,'REST','(休)','0'), N('5','high',0.5,'G5','Sol','5'), N('#4','high',0.5,'F#5','#Fa','sharp'),
+      N('4','high',0.5,'F5','Fa','4'), N('b3','high',1.0,'D#5','bMi','sharp'), N('3','high',0.5,'E5','Mi','3')
+    ]},
+    { measure: mOffset+3, chord: 'G (高音叮噹)', notes: [
+      N('0','',0.5,'REST','(休)','0'), N('1','high',1.0,'C5','高Do!','1'), N('1','high',0.5,'C5','高Do!','1'),
+      N('1','high',1.0,'C5','高Do!','1'), N('0','',1.0,'REST','(休)','0')
+    ]},
+    { measure: mOffset+4, chord: 'C', notes: [
+      N('0','',1.0,'REST','(休)','0'), N('5','high',0.5,'G5','Sol','5'), N('#4','high',0.5,'F#5','#Fa','sharp'),
+      N('4','high',0.5,'F5','Fa','4'), N('b3','high',1.0,'D#5','bMi','sharp'), N('3','high',0.5,'E5','Mi','3')
+    ]},
+    { measure: mOffset+5, chord: 'F → C', notes: [
+      N('0','',0.5,'REST','(休)','0'), N('#5','',0.5,'G#4','#Sol','sharp'), N('6','',0.5,'A4','La','6'), N('1','high',0.5,'C5','高Do','1'),
+      N('0','',0.5,'REST','(休)','0'), N('6','',0.5,'A4','La','6'), N('1','high',0.5,'C5','Do','1'), N('2','high',0.5,'D5','Re','2')
+    ]},
+    { measure: mOffset+6, chord: 'Ab → Bb', notes: [
+      N('0','',1.0,'REST','(休)','0'), N('b3','high',1.0,'D#5','降Mi','sharp'),
+      N('0','',0.5,'REST','(休)','0'), N('2','high',1.5,'D5','高Re','2')
+    ]},
+    { measure: mOffset+7, chord: 'C', notes: [
+      N('1','high',2.0,'C5','高Do—','1'), N('0','',2.0,'REST','(休止)','0')
+    ]}
+  ];
+  return [...halfB(startMeasure, '(第1遍)'), ...halfB(startMeasure + 8, '(第2遍)')];
+}
+
+function getMarioSectionC(startMeasure) {
+  const halfC = (mOffset, label) => [
+    { measure: mOffset, chord: `Ab ${label}`, notes: [
+      N('1','high',0.5,'C5','Do','1'), N('1','high',1.0,'C5','Do','1'), N('1','high',0.5,'C5','Do','1'),
+      N('0','',0.5,'REST','(休)','0'), N('1','high',0.5,'C5','Do','1'), N('2','high',1.0,'D5','Re','2')
+    ]},
+    { measure: mOffset+1, chord: 'C → G', notes: [
+      N('3','high',0.5,'E5','Mi','3'), N('1','high',1.0,'C5','Do','1'), N('6','',0.5,'A4','La','6'), N('5','',2.0,'G4','Sol—','5')
+    ]},
+    { measure: mOffset+2, chord: 'Ab', notes: [
+      N('1','high',0.5,'C5','Do','1'), N('1','high',1.0,'C5','Do','1'), N('1','high',0.5,'C5','Do','1'),
+      N('0','',0.5,'REST','(休)','0'), N('1','high',0.5,'C5','Do','1'), N('2','high',0.5,'D5','Re','2'), N('3','high',0.5,'E5','Mi','3')
+    ]},
+    { measure: mOffset+3, chord: 'G', notes: [
+      N('0','',4.0,'REST','(伴奏過門休息4拍)','0')
+    ]},
+    { measure: mOffset+4, chord: 'Ab', notes: [
+      N('1','high',0.5,'C5','Do','1'), N('1','high',1.0,'C5','Do','1'), N('1','high',0.5,'C5','Do','1'),
+      N('0','',0.5,'REST','(休)','0'), N('1','high',0.5,'C5','Do','1'), N('2','high',1.0,'D5','Re','2')
+    ]},
+    { measure: mOffset+5, chord: 'C → G', notes: [
+      N('3','high',0.5,'E5','Mi','3'), N('1','high',1.0,'C5','Do','1'), N('6','',0.5,'A4','La','6'), N('5','',2.0,'G4','Sol—','5')
+    ]},
+    { measure: mOffset+6, chord: 'G7 (回到前奏引子)', notes: [
+      N('3','high',0.5,'E5','噠','3'), N('3','high',0.5,'E5','噠','3'), N('0','',0.5,'REST','(休)','0'),
+      N('3','high',0.5,'E5','噠','3'), N('0','',0.5,'REST','(休)','0'), N('1','high',0.5,'C5','叮','1'), N('3','high',1.0,'E5','噹！','3')
+    ]},
+    { measure: mOffset+7, chord: 'G → C', notes: [
+      N('5','high',1.0,'G5','跳！','5'), N('0','',1.0,'REST','(空)','0'), N('5','',1.0,'G4','低Sol','5'), N('0','',1.0,'REST','(空)','0')
+    ]}
+  ];
+  return [...halfC(startMeasure, '(第1遍)'), ...halfC(startMeasure + 8, '(第2遍)')];
+}
+
+// --- BINGO 6個回合完整產生器 ---
+function getBingoVerse(verseNum, clapCount) {
+  const mStart = (verseNum - 1) * 8 + 1;
+  const letters = ['B', 'I', 'N', 'G', 'O'];
+
+  // 輔助決定該字母是彈音符還是拍手
+  const spellNote = (idx, pitchDisp, keyId, deg, dur) => {
+    if (idx < clapCount) {
+      return N('👏', '', dur, 'CLAP', `(拍手:${letters[idx]})`, 'sharp');
+    }
+    return N(pitchDisp, '', dur, keyId, `${letters[idx]} !`, deg);
+  };
+
+  return [
+    { measure: mStart, chord: 'C', notes: [
+      N('5','low',1.0,'G3','農(There)','5'), N('1','',0.5,'C4','夫(was)','1'), N('1','',0.5,'C4','有(a)','1'),
+      N('1','',1.0,'C4','隻(farm-)','1'), N('5','low',0.5,'G3','小(er)','5'), N('6','low',0.5,'A3','狗(had)','6')
+    ]},
+    { measure: mStart+1, chord: 'G → C', notes: [
+      N('7','low',0.5,'B3','狗(a)','7'), N('5','low',0.5,'G3','呀(dog)','5'), N('1','',1.0,'C4','名(and)','1'),
+      N('1','',1.0,'C4','字(Bin-)','1'), N('2','',0.5,'D4','叫(go)','2'), N('2','',0.5,'D4','做(was)','2')
+    ]},
+    { measure: mStart+2, chord: 'G → C', notes: [
+      N('3','',1.0,'E4','賓(his)','3'), N('1','',2.0,'C4','果(name-o)','1'), N('0','',1.0,'REST','(吸氣)','0')
+    ]},
+    { measure: mStart+3, chord: 'C (第1次拼字)', notes: [
+      spellNote(0, '3', 'E4', '3', 1.0),
+      spellNote(1, '3', 'E4', '3', 1.0),
+      spellNote(2, '4', 'F4', '4', 0.5),
+      spellNote(3, '4', 'F4', '4', 0.5),
+      spellNote(4, '3', 'E4', '3', 1.0)
+    ]},
+    { measure: mStart+4, chord: 'F (第2次拼字)', notes: [
+      spellNote(0, '1', 'C4', '1', 1.0),
+      spellNote(1, '1', 'C4', '1', 1.0),
+      spellNote(2, '2', 'D4', '2', 0.5),
+      spellNote(3, '2', 'D4', '2', 0.5),
+      spellNote(4, '1', 'C4', '1', 1.0)
+    ]},
+    { measure: mStart+5, chord: 'G (第3次拼字)', notes: [
+      spellNote(0, '2', 'D4', '2', 1.0),
+      spellNote(1, '2', 'D4', '2', 1.0),
+      spellNote(2, '3', 'E4', '3', 0.5),
+      spellNote(3, '3', 'E4', '3', 0.5),
+      spellNote(4, '2', 'D4', '2', 1.0)
+    ]},
+    { measure: mStart+6, chord: 'G7', notes: [
+      N('5','',0.5,'G4','牠(And)','5'), N('4','',0.5,'F4','名(Bin-)','4'), N('3','',0.5,'E4','字(go)','3'), N('2','',0.5,'D4','叫(was)','2'),
+      N('1','',1.0,'C4','賓(his)','1'), N('7','low',1.0,'B3','果(name)','7')
+    ]},
+    { measure: mStart+7, chord: 'C', notes: [
+      N('1','',2.5,'C4','喲！(O!)','1'), N('0','',1.5,'REST', verseNum === 6 ? '🎉全曲結束' : '(接下一段)','0')
+    ]}
+  ];
+}
+
+const SONGS_DATA = {
+  mario: {
+    bpm: 152,
+    sections: {
+      'grid-mario-intro': [
+        { measure: 1, chord: 'C', notes: [
+          N('3','high',0.5,'E5','噠','3'), N('3','high',0.5,'E5','噠','3'), N('0','',0.5,'REST','(休)','0'),
+          N('3','high',0.5,'E5','噠','3'), N('0','',0.5,'REST','(休)','0'), N('1','high',0.5,'C5','叮','1'), N('3','high',1.0,'E5','噹！','3')
+        ]},
+        { measure: 2, chord: 'G', notes: [
+          N('5','high',1.0,'G5','跳！','5'), N('0','',1.0,'REST','(空)','0'), N('5','',1.0,'G4','低Sol','5'), N('0','',1.0,'REST','(空)','0')
+        ]}
+      ],
+      'grid-mario-a': getMarioSectionA(3),
+      'grid-mario-b': getMarioSectionB(11),
+      'grid-mario-a2': getMarioSectionA(27),
+      'grid-mario-c': getMarioSectionC(35),
+      'grid-mario-outro': [
+        { measure: 51, chord: 'G → C (拉旗桿)', notes: [
+          N('5','low',0.33,'G3','Sol','5'), N('1','',0.33,'C4','Do','1'), N('3','',0.34,'E4','Mi','3'),
+          N('5','',0.33,'G4','Sol','5'), N('1','high',0.33,'C5','高Do','1'), N('3','high',0.34,'E5','高Mi','3'),
+          N('5','high',1.0,'G5','高Sol—','5'), N('3','high',1.0,'E5','高Mi—','3')
+        ]},
+        { measure: 52, chord: 'Ab (升半音階)', notes: [
+          N('#5','low',0.33,'G#3','#Sol','sharp'), N('1','',0.33,'C4','Do','1'), N('b3','',0.34,'D#4','bMi','sharp'),
+          N('#5','',0.33,'G#4','#Sol','sharp'), N('1','high',0.33,'C5','高Do','1'), N('b3','high',0.34,'D#5','bMi','sharp'),
+          N('#5','high',1.0,'G#5','#Sol—','sharp'), N('b3','high',1.0,'D#5','bMi—','sharp')
+        ]},
+        { measure: 53, chord: 'Bb (再升一階)', notes: [
+          N('b7','low',0.33,'A#3','bSi','sharp'), N('2','',0.33,'D4','Re','2'), N('4','',0.34,'F4','Fa','4'),
+          N('b7','',0.33,'A#4','bSi','sharp'), N('2','high',0.33,'D5','高Re','2'), N('4','high',0.34,'F5','高Fa','4'),
+          N('6','high',1.0,'A5','高La!','6'), N('6','high',0.33,'A5','噠','6'), N('6','high',0.33,'A5','噠','6'), N('6','high',0.34,'A5','噠','6')
+        ]},
+        { measure: 54, chord: 'C (過關勝利！)', notes: [
+          N('1','high',2.5,'C5','高Do—🏆','1'), N('0','',1.5,'REST','🎉恭喜過關','0')
+        ]}
+      ]
+    }
+  },
+
+  bingo: {
+    bpm: 120,
+    sections: {
+      'grid-bingo-v1': getBingoVerse(1, 0),
+      'grid-bingo-v2': getBingoVerse(2, 1),
+      'grid-bingo-v3': getBingoVerse(3, 2),
+      'grid-bingo-v4': getBingoVerse(4, 3),
+      'grid-bingo-v5': getBingoVerse(5, 4),
+      'grid-bingo-v6': getBingoVerse(6, 5)
+    }
+  },
+
+  panther: {
+    bpm: 116,
+    sections: {
+      'grid-panther-intro': [
+        { measure: 1, chord: 'Am (低音潛行)', notes: [
+          N('#4','low',0.5,'F#3','躡','sharp'), N('5','low',1.5,'G3','手—','5'),
+          N('#5','low',0.5,'G#3','躡','sharp'), N('6','low',1.5,'A3','腳—','6')
+        ]},
+        { measure: 2, chord: 'Am', notes: [
+          N('0','',2.0,'REST','(左右偷看)','0'),
+          N('#4','low',0.5,'F#3','躡','sharp'), N('5','low',1.5,'G3','手—','5')
+        ]},
+        { measure: 3, chord: 'Am', notes: [
+          N('#5','low',0.5,'G#3','躡','sharp'), N('6','low',2.5,'A3','腳—','6'),
+          N('0','',1.0,'REST','(預備)','0')
+        ]},
+        { measure: 4, chord: 'Am (前奏導音)', notes: [
+          N('0','',2.0,'REST','(休止)','0'),
+          N('#4','low',0.5,'F#3','巴','sharp'), N('5','low',0.5,'G3','拉','5'),
+          N('#5','low',0.5,'G#3','巴','sharp'), N('6','low',0.5,'A3','拉','6')
+        ]}
+      ],
+      'grid-panther-a1': [
+        { measure: 5, chord: 'Am', notes: [
+          N('b3','',0.5,'D#4','bMi','sharp'), N('3','',1.5,'E4','Mi—','3'),
+          N('#4','low',0.5,'F#3','巴','sharp'), N('5','low',0.5,'G3','拉','5'),
+          N('#5','low',0.5,'G#3','巴','sharp'), N('6','low',0.5,'A3','拉','6')
+        ]},
+        { measure: 6, chord: 'F7 → C', notes: [
+          N('b3','',0.5,'D#4','bMi','sharp'), N('3','',1.0,'E4','Mi—','3'),
+          N('7','low',0.5,'B3','Si','7'), N('1','',0.5,'C4','Do','1'),
+          N('#4','',0.5,'F#4','#Fa','sharp'), N('5','',1.0,'G4','Sol—','5')
+        ]},
+        { measure: 7, chord: 'C → F7', notes: [
+          N('1','',0.5,'C4','Do','1'), N('3','',0.5,'E4','Mi','3'),
+          N('#4','',0.5,'F#4','#Fa','sharp'), N('4','',2.0,'F4','Fa——','4'),
+          N('0','',0.5,'REST','(休)','0')
+        ]},
+        { measure: 8, chord: 'Am (藍調滑音)', notes: [
+          N('3','',0.4,'E4','Mi','3'), N('1','',0.4,'C4','Do','1'), N('6','low',0.4,'A3','La','6'), N('5','low',0.4,'G3','Sol','5'),
+          N('6','low',2.4,'A3','La——','6')
+        ]},
+        { measure: 9, chord: 'Am', notes: [
+          N('0','',2.0,'REST','(呼吸)','0'),
+          N('#4','low',0.5,'F#3','巴','sharp'), N('5','low',0.5,'G3','拉','5'),
+          N('#5','low',0.5,'G#3','巴','sharp'), N('6','low',0.5,'A3','拉','6')
+        ]},
+        { measure: 10, chord: 'Dm → Am', notes: [
+          N('b3','',0.5,'D#4','bMi','sharp'), N('3','',1.5,'E4','Mi—','3'),
+          N('#4','low',0.5,'F#3','巴','sharp'), N('5','low',0.5,'G3','拉','5'),
+          N('#5','low',0.5,'G#3','巴','sharp'), N('6','low',0.5,'A3','拉','6')
+        ]},
+        { measure: 11, chord: 'F7 → G', notes: [
+          N('b3','',0.5,'D#4','bMi','sharp'), N('3','',1.0,'E4','Mi—','3'),
+          N('7','low',0.5,'B3','Si','7'), N('1','',0.5,'C4','Do','1'),
+          N('#4','',0.5,'F#4','#Fa','sharp'), N('5','',1.0,'G4','Sol—','5')
+        ]},
+        { measure: 12, chord: 'G → C', notes: [
+          N('5','',0.5,'G4','Sol','5'), N('#5','',0.5,'G#4','#Sol','sharp'),
+          N('6','',2.5,'A4','高La——','6'), N('0','',0.5,'REST','(休)','0')
+        ]}
+      ],
+      'grid-panther-a2': [
+        { measure: 13, chord: 'Am', notes: [
+          N('0','',2.0,'REST','(休)','0'),
+          N('#4','low',0.5,'F#3','巴','sharp'), N('5','low',0.5,'G3','拉','5'),
+          N('#5','low',0.5,'G#3','巴','sharp'), N('6','low',0.5,'A3','拉','6')
+        ]},
+        { measure: 14, chord: 'Am', notes: [
+          N('b3','',0.5,'D#4','bMi','sharp'), N('3','',1.5,'E4','Mi—','3'),
+          N('#4','low',0.5,'F#3','巴','sharp'), N('5','low',0.5,'G3','拉','5'),
+          N('#5','low',0.5,'G#3','巴','sharp'), N('6','low',0.5,'A3','拉','6')
+        ]},
+        { measure: 15, chord: 'Dm → G7', notes: [
+          N('b3','',0.5,'D#4','bMi','sharp'), N('3','',1.0,'E4','Mi—','3'),
+          N('7','low',0.5,'B3','Si','7'), N('1','',0.5,'C4','Do','1'),
+          N('3','',0.5,'E4','Mi','3'), N('5','',1.0,'G4','Sol—','5')
+        ]},
+        { measure: 16, chord: 'C → E7 (高音大跳)', notes: [
+          N('1','high',0.5,'C5','高Do!','1'), N('7','',2.5,'B4','Si——','7'),
+          N('0','',1.0,'REST','(休)','0')
+        ]},
+        { measure: 17, chord: 'Am (帥氣藍調下坡)', notes: [
+          N('6','',0.33,'A4','La','6'), N('5','',0.33,'G4','Sol','5'), N('3','',0.34,'E4','Mi','3'),
+          N('2','',0.33,'D4','Re','2'), N('1','',0.33,'C4','Do','1'), N('6','low',0.34,'A3','低La','6'),
+          N('b3','',0.5,'D#4','bMi','sharp'), N('2','',0.5,'D4','Re','2'), N('1','',0.5,'C4','Do','1'), N('6','low',0.5,'A3','La','6')
+        ]},
+        { measure: 18, chord: 'Am', notes: [
+          N('5','low',0.5,'G3','Sol','5'), N('6','low',2.5,'A3','La——','6'), N('0','',1.0,'REST','(休)','0')
+        ]},
+        { measure: 19, chord: 'Am', notes: [
+          N('3','',0.5,'E4','Mi','3'), N('2','',0.5,'D4','Re','2'), N('1','',0.5,'C4','Do','1'), N('6','low',0.5,'A3','La','6'),
+          N('5','low',0.5,'G3','Sol','5'), N('6','low',1.5,'A3','La—','6')
+        ]},
+        { measure: 20, chord: 'Am', notes: [
+          N('6','low',2.0,'A3','(延長)','6'), N('0','',2.0,'REST','(進間奏)','0')
+        ]}
+      ],
+      'grid-panther-bridge': [
+        { measure: 21, chord: 'Fmaj7 (爵士搖擺)', notes: [
+          N('3','',1.0,'E4','Mi','3'), N('1','',0.5,'C4','Do','1'), N('2','',0.5,'D4','Re','2'),
+          N('3','',1.0,'E4','Mi','3'), N('1','',0.5,'C4','Do','1'), N('2','',0.5,'D4','Re','2')
+        ]},
+        { measure: 22, chord: 'Dm7 → G7', notes: [
+          N('3','',0.5,'E4','Mi','3'), N('4','',0.5,'F4','Fa','4'), N('5','',1.0,'G4','Sol','5'),
+          N('3','',1.0,'E4','Mi','3'), N('1','',1.0,'C4','Do','1')
+        ]},
+        { measure: 23, chord: 'Em7 → Am', notes: [
+          N('2','',1.0,'D4','Re','2'), N('7','low',0.5,'B3','Si','7'), N('1','',0.5,'C4','Do','1'),
+          N('2','',1.0,'D4','Re','2'), N('7','low',0.5,'B3','Si','7'), N('5','low',0.5,'G3','Sol','5')
+        ]},
+        { measure: 24, chord: 'E7 (回到主題引子)', notes: [
+          N('6','low',2.0,'A3','La—','6'),
+          N('#4','low',0.5,'F#3','巴','sharp'), N('5','low',0.5,'G3','拉','5'),
+          N('#5','low',0.5,'G#3','巴','sharp'), N('6','low',0.5,'A3','拉','6')
+        ]}
+      ],
+      'grid-panther-a3': [
+        { measure: 25, chord: 'Am', notes: [
+          N('b3','',0.5,'D#4','bMi','sharp'), N('3','',1.5,'E4','Mi—','3'),
+          N('#4','low',0.5,'F#3','巴','sharp'), N('5','low',0.5,'G3','拉','5'),
+          N('#5','low',0.5,'G#3','巴','sharp'), N('6','low',0.5,'A3','拉','6')
+        ]},
+        { measure: 26, chord: 'Dm → G7', notes: [
+          N('b3','',0.5,'D#4','bMi','sharp'), N('3','',1.0,'E4','Mi—','3'),
+          N('7','low',0.5,'B3','Si','7'), N('1','',0.5,'C4','Do','1'),
+          N('3','',0.5,'E4','Mi','3'), N('5','',1.0,'G4','Sol—','5')
+        ]},
+        { measure: 27, chord: 'C → E7', notes: [
+          N('1','high',0.5,'C5','高Do!','1'), N('7','',2.5,'B4','Si——','7'), N('0','',1.0,'REST','(休)','0')
+        ]},
+        { measure: 28, chord: 'Am', notes: [
+          N('6','',0.33,'A4','La','6'), N('5','',0.33,'G4','Sol','5'), N('3','',0.34,'E4','Mi','3'),
+          N('2','',0.33,'D4','Re','2'), N('1','',0.33,'C4','Do','1'), N('6','low',0.34,'A3','La','6'),
+          N('b3','',0.5,'D#4','bMi','sharp'), N('2','',0.5,'D4','Re','2'), N('1','',0.5,'C4','Do','1'), N('6','low',0.5,'A3','La','6')
+        ]},
+        { measure: 29, chord: 'Am', notes: [
+          N('5','low',0.5,'G3','Sol','5'), N('6','low',2.5,'A3','La——','6'), N('0','',1.0,'REST','(休)','0')
+        ]},
+        { measure: 30, chord: 'Am', notes: [
+          N('0','',4.0,'REST','(準備進入尾奏三連跳)','0')
+        ]}
+      ],
+      'grid-panther-coda': [
+        { measure: 31, chord: 'F7 → E7 (尾奏第1跳)', notes: [
+          N('6','',0.5,'A4','巴','6'), N('5','',0.5,'G4','拉','5'), N('3','',0.5,'E4','巴','3'),
+          N('2','',0.5,'D4','拉','2'), N('1','',0.5,'C4','巴','1'), N('6','low',1.5,'A3','拉—','6')
+        ]},
+        { measure: 32, chord: 'F7 → E7 (尾奏第2跳)', notes: [
+          N('6','',0.5,'A4','巴','6'), N('5','',0.5,'G4','拉','5'), N('3','',0.5,'E4','巴','3'),
+          N('2','',0.5,'D4','拉','2'), N('1','',0.5,'C4','巴','1'), N('6','low',1.5,'A3','拉—','6')
+        ]},
+        { measure: 33, chord: 'F7 → E7 (尾奏第3跳)', notes: [
+          N('6','',0.5,'A4','巴','6'), N('5','',0.5,'G4','拉','5'), N('3','',0.5,'E4','巴','3'),
+          N('2','',0.5,'D4','拉','2'), N('1','',0.5,'C4','巴','1'), N('6','low',1.5,'A3','拉—','6')
+        ]},
+        { measure: 34, chord: 'E7 → Am', notes: [
+          N('5','low',0.5,'G3','Sol','5'), N('#5','low',0.5,'G#3','#Sol','sharp'),
+          N('6','low',2.0,'A3','La——','6'), N('3','low',1.0,'E3','低Mi','3')
+        ]},
+        { measure: 35, chord: 'Am9 (帥氣收尾！)', notes: [
+          N('6','low',2.5,'A3','砰！🐾','6'), N('0','',1.5,'REST','🎉完美結束','0')
+        ]}
+      ]
+    }
+  },
+
+  totoro: {
+    bpm: 124,
+    sections: {
+      'grid-totoro-intro': [
+        { measure: 1, chord: 'C', notes: [
+          N('5','low',0.5,'G3','噠','5'), N('1','',0.5,'C4','噠','1'), N('2','',0.5,'D4','噠','2'), N('3','',0.5,'E4','噠','3'),
+          N('4','',0.5,'F4','噠','4'), N('5','',0.5,'G4','噠','5'), N('6','',0.5,'A4','噠','6'), N('7','',0.5,'B4','噠','7')
+        ]},
+        { measure: 2, chord: 'C → G', notes: [
+          N('1','high',1.0,'C5','高Do!','1'), N('5','',1.0,'G4','Sol!','5'),
+          N('3','',1.0,'E4','Mi!','3'), N('1','',1.0,'C4','Do!','1')
+        ]},
+        { measure: 3, chord: 'F → G7', notes: [
+          N('2','',1.0,'D4','Re','2'), N('4','',1.0,'F4','Fa','4'),
+          N('3','',1.0,'E4','Mi','3'), N('2','',1.0,'D4','Re','2')
+        ]},
+        { measure: 4, chord: 'C (準備出發！)', notes: [
+          N('1','',2.0,'C4','Do——','1'), N('0','',2.0,'REST','(吸氣出發)','0')
+        ]}
+      ],
+      'grid-totoro-a': [
+        { measure: 5, chord: 'C', notes: [
+          N('3','',1.0,'E4','走(A-)','3'), N('1','',1.0,'C4','吧(ru-)','1'),
+          N('3','',1.0,'E4','走(ko-)','3'), N('5','',1.0,'G4','吧(u)','5')
+        ]},
+        { measure: 6, chord: 'C', notes: [
+          N('5','',2.0,'G4','喲——','5'), N('0','',1.0,'REST','(休)','0'),
+          N('3','',0.5,'E4','走(A-)','3'), N('1','',0.5,'C4','吧(ru-)','1')
+        ]},
+        { measure: 7, chord: 'G7', notes: [
+          N('2','',1.0,'D4','走(ko-)','2'), N('5','low',2.0,'G3','吧(u)—','5'),
+          N('0','',1.0,'REST','(休)','0')
+        ]},
+        { measure: 8, chord: 'C', notes: [
+          N('1','',0.5,'C4','我(Wa-)','1'), N('2','',0.5,'D4','最(ta-)','2'),
+          N('3','',1.0,'E4','有(shi)','3'), N('4','',1.0,'F4','活(wa)','4'),
+          N('5','',1.0,'G4','力(gen-)','5')
+        ]},
+        { measure: 9, chord: 'F → C', notes: [
+          N('6','',1.0,'A4','喲(ki)!','6'), N('5','',2.0,'G4','Sol——','5'),
+          N('0','',1.0,'REST','(休)','0')
+        ]},
+        { measure: 10, chord: 'Dm → G7', notes: [
+          N('4','',1.0,'F4','最(A-)','4'), N('3','',1.0,'E4','喜(ru-)','3'),
+          N('2','',1.0,'D4','歡(ku)','2'), N('1','',1.0,'C4','走(no)','1')
+        ]},
+        { measure: 11, chord: 'C → G', notes: [
+          N('3','',1.0,'E4','路(ga)','3'), N('2','',1.5,'D4','散(da-)','2'),
+          N('1','',0.5,'C4','步(i-)','1'), N('2','',1.0,'D4','了(su-)','2')
+        ]},
+        { measure: 12, chord: 'C', notes: [
+          N('1','',1.0,'C4','喲(ki)!','1'), N('5','low',0.5,'G3','どんどん','5'), N('1','',0.5,'C4','向前','1'),
+          N('3','',1.0,'E4','走(ゆこう)!','3'), N('0','',1.0,'REST','(休)','0')
+        ]}
+      ],
+      'grid-totoro-b': [
+        { measure: 13, chord: 'Am → Em', notes: [
+          N('6','',1.0,'A4','坂(Sa-)','6'), N('6','',1.0,'A4','道(ka-)','6'),
+          N('5','',1.0,'G4','隧(mi-)','5'), N('3','',1.0,'E4','道(chi)','3')
+        ]},
+        { measure: 14, chord: 'F → C', notes: [
+          N('4','',0.5,'F4','草(Ku-)','4'), N('4','',0.5,'F4','原(sa-)','4'),
+          N('3','',1.0,'E4','地(っぱ-)','3'), N('1','',2.0,'C4','喲(ら)—','1')
+        ]},
+        { measure: 15, chord: 'Dm → G', notes: [
+          N('2','',1.0,'D4','獨(Ip-)','2'), N('2','',1.0,'D4','木(pon)','2'),
+          N('3','',1.0,'E4','橋(ba-)','3'), N('4','',1.0,'F4','上(shi)','4')
+        ]},
+        { measure: 16, chord: 'C → E7', notes: [
+          N('5','',0.5,'G4','凹(de-)','5'), N('5','',0.5,'G4','凸(ko-)','5'),
+          N('6','',1.0,'A4','小(bo-)','6'), N('5','',2.0,'G4','路(ko)—','5')
+        ]},
+        { measure: 17, chord: 'Am', notes: [
+          N('6','',1.0,'A4','蜘(Ku-)','6'), N('6','',1.0,'A4','蛛(mo)','6'),
+          N('5','',1.0,'G4','網(no)','5'), N('3','',1.0,'E4','下(su)','3')
+        ]},
+        { measure: 18, chord: 'Dm → G7', notes: [
+          N('4','',1.0,'F4','鑽(ku-)','4'), N('3','',1.0,'E4','過(gu-)','3'),
+          N('2','',1.0,'D4','去(tte)','2'), N('5','',1.0,'G4','下(ku-)','5')
+        ]},
+        { measure: 19, chord: 'C → G', notes: [
+          N('3','',1.0,'E4','坡(da-)','3'), N('2','',1.0,'D4','道(ri)','2'),
+          N('1','',1.0,'C4','囉(mi-)','1'), N('2','',1.0,'D4','ち!','2')
+        ]},
+        { measure: 20, chord: 'C', notes: [
+          N('1','',2.5,'C4','耶——！','1'), N('0','',1.5,'REST','(呼吸)','0')
+        ]}
+      ],
+      'grid-totoro-c': [
+        { measure: 21, chord: 'F', notes: [
+          N('4','',1.0,'F4','蜜(Mi-)','4'), N('4','',1.0,'F4','蜂(tsu-)','4'),
+          N('4','',1.0,'F4','飛(ba-)','4'), N('6','',1.0,'A4','來(chi)','6')
+        ]},
+        { measure: 22, chord: 'C', notes: [
+          N('5','',1.0,'G4','嗡(Bun-)','5'), N('3','',1.0,'E4','嗡(bun-)','3'),
+          N('1','',2.0,'C4','嗡(bun)—','1')
+        ]},
+        { measure: 23, chord: 'Dm → G', notes: [
+          N('2','',1.0,'D4','花(Ha-)','2'), N('2','',1.0,'D4','瓣(na-)','2'),
+          N('3','',1.0,'E4','盛(ba-)','3'), N('4','',1.0,'F4','開(ta-)','4')
+        ]},
+        { measure: 24, chord: 'C', notes: [
+          N('5','',2.5,'G4','囉(ke)——','5'), N('0','',1.5,'REST','(休)','0')
+        ]},
+        { measure: 25, chord: 'F', notes: [
+          N('6','',1.0,'A4','狐(Ki-)','6'), N('6','',1.0,'A4','狸(tsu-)','6'),
+          N('1','high',1.0,'C5','也(ne)','1'), N('6','',1.0,'A4','在(mo)','6')
+        ]},
+        { measure: 26, chord: 'C → Am', notes: [
+          N('5','',1.0,'G4','狸(Ta-)','5'), N('3','',1.0,'E4','貓(nu-)','3'),
+          N('5','',1.0,'G4','也(ki)','5'), N('3','',1.0,'E4','在(mo)','3')
+        ]},
+        { measure: 27, chord: 'Dm → G7', notes: [
+          N('2','',1.0,'D4','快(De-)','2'), N('3','',1.0,'E4','出(te-)','3'),
+          N('4','',1.0,'F4','來(o-)','4'), N('5','',1.0,'G4','玩(i-)','5')
+        ]},
+        { measure: 28, chord: 'G7', notes: [
+          N('5','',2.5,'G4','吧(de)——！','5'), N('0','',1.5,'REST','(回主旋律)','0')
+        ]}
+      ],
+      'grid-totoro-outro': [
+        { measure: 29, chord: 'C', notes: [
+          N('3','',1.0,'E4','走(A-)','3'), N('1','',1.0,'C4','吧(ru-)','1'),
+          N('3','',1.0,'E4','走(ko-)','3'), N('5','',1.0,'G4','吧(u)','5')
+        ]},
+        { measure: 30, chord: 'C', notes: [
+          N('5','',2.0,'G4','喲——','5'), N('0','',1.0,'REST','(休)','0'),
+          N('3','',0.5,'E4','走(A-)','3'), N('1','',0.5,'C4','吧(ru-)','1')
+        ]},
+        { measure: 31, chord: 'G7', notes: [
+          N('2','',1.0,'D4','走(ko-)','2'), N('5','low',2.0,'G3','吧(u)—','5'),
+          N('0','',1.0,'REST','(休)','0')
+        ]},
+        { measure: 32, chord: 'C', notes: [
+          N('1','',0.5,'C4','我(Wa-)','1'), N('2','',0.5,'D4','最(ta-)','2'),
+          N('3','',1.0,'E4','有(shi)','3'), N('4','',1.0,'F4','活(wa)','4'),
+          N('5','',1.0,'G4','力(gen-)','5')
+        ]},
+        { measure: 33, chord: 'F → C', notes: [
+          N('6','',1.0,'A4','喲(ki)!','6'), N('5','',2.0,'G4','Sol——','5'),
+          N('0','',1.0,'REST','(休)','0')
+        ]},
+        { measure: 34, chord: 'Dm → G7', notes: [
+          N('4','',1.0,'F4','最(A-)','4'), N('3','',1.0,'E4','喜(ru-)','3'),
+          N('2','',1.0,'D4','歡(ku)','2'), N('1','',1.0,'C4','走(no)','1')
+        ]},
+        { measure: 35, chord: 'G7 → C', notes: [
+          N('3','',1.0,'E4','路(ga)','3'), N('2','',1.0,'D4','散(da-)','2'),
+          N('5','',1.0,'G4','步(i-)','5'), N('7','',1.0,'B4','了(su-)','7')
+        ]},
+        { measure: 36, chord: 'C (歡呼收尾！)', notes: [
+          N('1','high',2.5,'C5','喲(ki)!🌱','1'), N('0','',1.5,'REST','🎉完美結束','0')
+        ]}
+      ]
+    }
+  },
+
+  shark: {
+    bpm: 118,
+    sections: {
+      'grid-shark-v1': [
+        { measure: 1, chord: 'Am (大白鯊警報)', notes: [
+          N('2','low',2.0,'D3','低Re—','2'), N('3','low',2.0,'E3','低Mi—','3')
+        ]},
+        { measure: 2, chord: 'Am (警報加速)', notes: [
+          N('2','low',1.0,'D3','低Re','2'), N('3','low',1.0,'E3','低Mi','3'),
+          N('2','low',1.0,'D3','低Re','2'), N('3','low',1.0,'E3','低Mi','3')
+        ]},
+        { measure: 3, chord: 'G (準備出來囉)', notes: [
+          N('2','low',0.5,'D3','咚','2'), N('3','low',0.5,'E3','咚','3'),
+          N('2','low',0.5,'D3','咚','2'), N('3','low',0.5,'E3','咚','3'),
+          N('2','',1.0,'D4','鯊(Ba-)','2'), N('3','',1.0,'E4','魚(by)','3')
+        ]},
+        { measure: 4, chord: 'C (第1次)', notes: [
+          N('5','',0.5,'G4','寶(Shark)','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('2','',0.5,'D4','鯊(Ba-)','2'), N('3','',0.5,'E4','魚(by)','3')
+        ]},
+        { measure: 5, chord: 'F (第2次)', notes: [
+          N('5','',0.5,'G4','寶(Shark)','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('2','',0.5,'D4','鯊(Ba-)','2'), N('3','',0.5,'E4','魚(by)','3')
+        ]},
+        { measure: 6, chord: 'Am (第3次)', notes: [
+          N('5','',0.5,'G4','寶(Shark)','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.5,'G4','鯊(Ba-)','5'), N('5','',0.5,'G4','魚(by)','5')
+        ]},
+        { measure: 7, chord: 'G → C', notes: [
+          N('4','',2.5,'F4','寶(Shark)!','4'), N('0','',1.5,'REST','(換媽咪)','0')
+        ]}
+      ],
+      'grid-shark-v2': [
+        { measure: 8, chord: 'C', notes: [
+          N('0','',3.0,'REST','(預備)','0'), N('2','',0.5,'D4','鯊(Mom-)','2'), N('3','',0.5,'E4','魚(my)','3')
+        ]},
+        { measure: 9, chord: 'C (第1次)', notes: [
+          N('5','',0.5,'G4','媽(Shark)','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('2','',0.5,'D4','鯊(Mom-)','2'), N('3','',0.5,'E4','魚(my)','3')
+        ]},
+        { measure: 10, chord: 'F (第2次)', notes: [
+          N('5','',0.5,'G4','媽(Shark)','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('2','',0.5,'D4','鯊(Mom-)','2'), N('3','',0.5,'E4','魚(my)','3')
+        ]},
+        { measure: 11, chord: 'Am (第3次)', notes: [
+          N('5','',0.5,'G4','媽(Shark)','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.5,'G4','鯊(Mom-)','5'), N('5','',0.5,'G4','魚(my)','5')
+        ]},
+        { measure: 12, chord: 'G → C', notes: [
+          N('4','',2.5,'F4','媽(Shark)!','4'), N('0','',1.5,'REST','(換爸比)','0')
+        ]}
+      ],
+      'grid-shark-v3': [
+        { measure: 13, chord: 'C', notes: [
+          N('0','',3.0,'REST','(預備)','0'), N('2','',0.5,'D4','鯊(Dad-)','2'), N('3','',0.5,'E4','魚(dy)','3')
+        ]},
+        { measure: 14, chord: 'C (第1次)', notes: [
+          N('5','',0.5,'G4','爸(Shark)','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('2','',0.5,'D4','鯊(Dad-)','2'), N('3','',0.5,'E4','魚(dy)','3')
+        ]},
+        { measure: 15, chord: 'F (第2次)', notes: [
+          N('5','',0.5,'G4','爸(Shark)','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('2','',0.5,'D4','鯊(Dad-)','2'), N('3','',0.5,'E4','魚(dy)','3')
+        ]},
+        { measure: 16, chord: 'Am (第3次)', notes: [
+          N('5','',0.5,'G4','爸(Shark)','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.5,'G4','鯊(Dad-)','5'), N('5','',0.5,'G4','魚(dy)','5')
+        ]},
+        { measure: 17, chord: 'G → C', notes: [
+          N('4','',2.5,'F4','爸(Shark)!','4'), N('0','',1.5,'REST','(換阿嬤)','0')
+        ]}
+      ],
+      'grid-shark-v4': [
+        { measure: 18, chord: 'C', notes: [
+          N('0','',3.0,'REST','(預備)','0'), N('2','',0.5,'D4','鯊(Grand-)','2'), N('3','',0.5,'E4','魚(ma)','3')
+        ]},
+        { measure: 19, chord: 'C (第1次)', notes: [
+          N('5','',0.5,'G4','嬤(Shark)','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('2','',0.5,'D4','鯊(Grand-)','2'), N('3','',0.5,'E4','魚(ma)','3')
+        ]},
+        { measure: 20, chord: 'F (第2次)', notes: [
+          N('5','',0.5,'G4','嬤(Shark)','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('2','',0.5,'D4','鯊(Grand-)','2'), N('3','',0.5,'E4','魚(ma)','3')
+        ]},
+        { measure: 21, chord: 'Am (第3次)', notes: [
+          N('5','',0.5,'G4','嬤(Shark)','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.5,'G4','鯊(Grand-)','5'), N('5','',0.5,'G4','魚(ma)','5')
+        ]},
+        { measure: 22, chord: 'G → C', notes: [
+          N('4','',2.5,'F4','嬤(Shark)!','4'), N('0','',1.5,'REST','(換阿公)','0')
+        ]}
+      ],
+      'grid-shark-v5': [
+        { measure: 23, chord: 'C', notes: [
+          N('0','',3.0,'REST','(預備)','0'), N('2','',0.5,'D4','鯊(Grand-)','2'), N('3','',0.5,'E4','魚(pa)','3')
+        ]},
+        { measure: 24, chord: 'C (阿公第1次)', notes: [
+          N('5','',0.5,'G4','公(Shark)','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('2','',0.5,'D4','鯊(Grand-)','2'), N('3','',0.5,'E4','魚(pa)','3')
+        ]},
+        { measure: 25, chord: 'F (阿公第2次)', notes: [
+          N('5','',0.5,'G4','公(Shark)','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('2','',0.5,'D4','鯊(Grand-)','2'), N('3','',0.5,'E4','魚(pa)','3')
+        ]},
+        { measure: 26, chord: 'Am (阿公第3次)', notes: [
+          N('5','',0.5,'G4','公(Shark)','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.5,'G4','鯊(Grand-)','5'), N('5','',0.5,'G4','魚(pa)','5')
+        ]},
+        { measure: 27, chord: 'G → C', notes: [
+          N('4','',2.0,'F4','公(Shark)!','4'), N('0','',1.0,'REST','(休)','0'),
+          N('2','',0.5,'D4','快(Run)','2'), N('3','',0.5,'E4','逃(a-)','3')
+        ]},
+        { measure: 28, chord: 'C (快跑第1次)', notes: [
+          N('5','',0.5,'G4','跑(way)','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('2','',0.5,'D4','快(Run)','2'), N('3','',0.5,'E4','逃(a-)','3')
+        ]},
+        { measure: 29, chord: 'F (快跑第2次)', notes: [
+          N('5','',0.5,'G4','跑(way)','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'), N('5','',0.25,'G4','嘟','5'), N('5','',0.5,'G4','嘟','5'),
+          N('5','',0.5,'G4','終(Safe)','5'), N('5','',0.5,'G4','於(at)','5')
+        ]},
+        { measure: 30, chord: 'G → C (安全歡呼！)', notes: [
+          N('4','',1.5,'F4','安全(last)!','4'), N('5','',0.5,'G4','呼','5'),
+          N('1','high',1.0,'C5','耶！🦈','1'), N('0','',1.0,'REST','🎉完美結束','0')
+        ]}
+      ]
+    }
+  },
+
+  doraemon: {
+    bpm: 122,
+    sections: {
+      'grid-doraemon-intro': [
+        { measure: 1, chord: 'C (竹蜻蜓升空)', notes: [
+          N('5','',0.5,'G4','叮','5'), N('6','',0.5,'A4','噹','6'), N('5','',0.5,'G4','叮','5'), N('3','',0.5,'E4','噹','3'),
+          N('1','high',1.0,'C5','高Do!','1'), N('5','',1.0,'G4','Sol!','5')
+        ]},
+        { measure: 2, chord: 'F → G', notes: [
+          N('6','',0.5,'A4','La','6'), N('1','high',0.5,'C5','高Do','1'), N('6','',0.5,'A4','La','6'), N('5','',0.5,'G4','Sol','5'),
+          N('2','high',2.0,'D5','高Re——','2')
+        ]},
+        { measure: 3, chord: 'G7', notes: [
+          N('5','',0.5,'G4','Sol','5'), N('7','',0.5,'B4','Si','7'), N('2','high',0.5,'D5','高Re','2'), N('4','high',0.5,'F5','高Fa','4'),
+          N('3','high',1.0,'E5','高Mi','3'), N('2','high',1.0,'D5','高Re','2')
+        ]},
+        { measure: 4, chord: 'C', notes: [
+          N('1','high',2.5,'C5','高Do——','1'), N('0','',1.0,'REST','(預備)','0'), N('5','low',0.5,'G3','(Ko-)','5')
+        ]}
+      ],
+      'grid-doraemon-a': [
+        { measure: 5, chord: 'C', notes: [
+          N('1','',0.5,'C4','如(n-)','1'), N('1','',0.5,'C4','果(na)','1'),
+          N('3','',0.5,'E4','這(ko-)','3'), N('6','',0.5,'A4','樣(to)','6'),
+          N('3','',0.5,'E4','該(i-)','3'), N('5','',0.5,'G4','有(i-)','5'), N('5','',1.0,'G4','多好(na)','5')
+        ]},
+        { measure: 6, chord: 'G7', notes: [
+          N('5','',0.5,'G4','能(De-)','5'), N('6','',0.5,'A4','夠(ki-)','6'),
+          N('5','',0.5,'G4','實(ta-)','5'), N('3','',0.5,'E4','現(ra)','3'),
+          N('4','',0.5,'F4','有(i-)','4'), N('3','',0.5,'E4','多(i-)','3'), N('2','',1.0,'D4','好(na)','2')
+        ]},
+        { measure: 7, chord: 'Dm → G7', notes: [
+          N('6','low',0.5,'A3','這(A-)','6'), N('2','',0.5,'D4','樣(n-)','2'), N('2','',0.5,'D4','的(na)','2'),
+          N('4','',0.5,'F4','夢(yu-)','4'), N('7','',0.5,'B4','那(me)','7'), N('7','',0.5,'B4','樣(ko-)','7'),
+          N('6','',0.5,'A4','的(n-)','6'), N('5','',0.5,'G4','夢(na)','5')
+        ]},
+        { measure: 8, chord: 'C', notes: [
+          N('4','',0.5,'F4','雖(yu-)','4'), N('4','',0.5,'F4','有(me)','4'),
+          N('3','',0.5,'E4','好(i-)','3'), N('5','low',0.5,'G3','多(ppa-)','5'),
+          N('6','low',0.5,'A3','好(i)','6'), N('7','low',0.5,'B3','多(a-)','7'), N('1','',1.0,'C4','喲(ru)','1')
+        ]},
+        { measure: 9, chord: 'C', notes: [
+          N('5','low',0.5,'G3','但(ke-)','5'), N('1','',0.5,'C4','是(do)','1'), N('1','',0.5,'C4','全(mi-)','1'),
+          N('3','',0.5,'E4','部(n-)','3'), N('6','',0.5,'A4','全(na)','6'), N('3','',0.5,'E4','部(mi-)','3'),
+          N('5','',1.0,'G4','呀(nna)','5')
+        ]},
+        { measure: 10, chord: 'F', notes: [
+          N('5','',0.5,'G4','全(mi-)','5'), N('6','',0.5,'A4','幫(n-)','6'), N('5','',0.5,'G4','我(na)','5'),
+          N('3','',0.5,'E4','實(ka-)','3'), N('4','',0.5,'F4','現(na-)','4'), N('5','',0.5,'G4','願(e-)','5'),
+          N('6','',1.0,'A4','望(te)','6')
+        ]},
+        { measure: 11, chord: 'G7', notes: [
+          N('2','',0.5,'D4','神(Fu-)','2'), N('3','',0.5,'E4','奇(shi-)','3'), N('4','',0.5,'F4','百(gi-)','4'),
+          N('5','',0.5,'G4','寶(na)','5'), N('6','',0.5,'A4','口(po-)','6'), N('4','',0.5,'F4','袋(ke-)','4'),
+          N('2','',0.5,'D4','幫(tto)','2'), N('5','',0.5,'G4','我(de)','5')
+        ]},
+        { measure: 12, chord: 'C', notes: [
+          N('3','',0.5,'E4','實(ka-)','3'), N('2','',0.5,'D4','現(na-)','2'),
+          N('1','',2.0,'C4','吧(ete)—','1'), N('0','',1.0,'REST','(休)','0')
+        ]}
+      ],
+      'grid-doraemon-b': [
+        { measure: 13, chord: 'F', notes: [
+          N('6','',0.5,'A4','在(So-)','6'), N('6','',0.5,'A4','天(ra)','6'), N('6','',0.5,'A4','空(o)','6'),
+          N('5','',0.5,'G4','自(ji-)','5'), N('4','',1.0,'F4','由(yuu)','4'),
+          N('5','',0.5,'G4','飛(ni)','5'), N('6','',0.5,'A4','翔(to-)','6')
+        ]},
+        { measure: 14, chord: 'C', notes: [
+          N('5','',0.5,'G4','該(bi-)','5'), N('3','',0.5,'E4','多(ta-)','3'), N('1','',0.5,'C4','好(i)','1'),
+          N('2','',1.5,'D4','呀(na)—','2'), N('0','',1.0,'REST','(喊：竹蜻蜓！)','0')
+        ]},
+        { measure: 15, chord: 'G7 → C', notes: [
+          N('5','',0.5,'G4','「是(Ha-)','5'), N('5','',0.5,'G4','的(i)!','5'),
+          N('6','',0.5,'A4','竹(Ta-)','6'), N('5','',0.5,'G4','蜻(ke-)','5'),
+          N('3','',0.5,'E4','蜓(ko-)','3'), N('1','high',1.5,'C5','喲(puta)!」','1')
+        ]},
+        { measure: 16, chord: 'C', notes: [
+          N('0','',2.0,'REST','(過門間奏)','0'),
+          N('5','low',0.5,'G3','咚','5'), N('1','',0.5,'C4','咚','1'), N('2','',0.5,'D4','咚','2'), N('3','',0.5,'E4','咚','3')
+        ]},
+        { measure: 17, chord: 'C', notes: [
+          N('1','',0.5,'C4','功(Shu-)','1'), N('1','',0.5,'C4','課(ku-)','1'),
+          N('3','',0.5,'E4','當(da-)','3'), N('6','',0.5,'A4','番(i)','6'),
+          N('3','',0.5,'E4','お(o-)','3'), N('5','',0.5,'G4','使(tsuka-)','5'), N('5','',1.0,'G4','い(i)','5')
+        ]},
+        { measure: 18, chord: 'G7', notes: [
+          N('5','',0.5,'G4','せ(se-)','5'), N('6','',0.5,'A4','ん(n-)','6'),
+          N('5','',0.5,'G4','ぶ(bu)','5'), N('3','',0.5,'E4','や(ya-)','3'),
+          N('4','',0.5,'F4','っ(tte-)','4'), N('3','',0.5,'E4','た(ra)','3'), N('2','',1.0,'D4','ら','2')
+        ]},
+        { measure: 19, chord: 'Dm → G7', notes: [
+          N('6','low',0.5,'A3','時(Ta-)','6'), N('2','',0.5,'D4','光(i-)','2'), N('2','',0.5,'D4','機(mu)','2'),
+          N('4','',0.5,'F4','器(ma-)','4'), N('7','',0.5,'B4','帶(shi-)','7'), N('7','',0.5,'B4','我(n)','7'),
+          N('6','',0.5,'A4','去(de)','6'), N('5','',0.5,'G4','玩(yu-)','5')
+        ]},
+        { measure: 20, chord: 'C', notes: [
+          N('4','',0.5,'F4','穿(ko-)','4'), N('4','',0.5,'F4','越(u)','4'),
+          N('3','',0.5,'E4','未(mi-)','3'), N('5','low',0.5,'G3','來(ra-)','5'),
+          N('6','low',0.5,'A3','世(i)','6'), N('7','low',0.5,'B3','界(no)','7'), N('1','',1.0,'C4','吧(kuni)','1')
+        ]},
+        { measure: 21, chord: 'F', notes: [
+          N('6','',0.5,'A4','全(Se-)','6'), N('6','',0.5,'A4','世(ka-)','6'), N('6','',0.5,'A4','界(i)','6'),
+          N('5','',0.5,'G4','旅(ryo-)','5'), N('4','',1.0,'F4','行(kou)','4'),
+          N('5','',0.5,'G4','去(ni)','5'), N('6','',0.5,'A4','吧(yu-)','6')
+        ]},
+        { measure: 22, chord: 'C', notes: [
+          N('5','',0.5,'G4','該(ki-)','5'), N('3','',0.5,'E4','多(ta-)','3'), N('1','',0.5,'C4','好(i)','1'),
+          N('2','',1.5,'D4','呀(na)—','2'), N('0','',1.0,'REST','(喊：任意門！)','0')
+        ]},
+        { measure: 23, chord: 'G7 → C', notes: [
+          N('5','',0.5,'G4','「ウ(U-)','5'), N('5','',0.5,'G4','フ(fu-)','5'),
+          N('6','',0.5,'A4','フ(fu)','6'), N('5','',0.5,'G4','任(Do-)','5'),
+          N('3','',0.5,'E4','意(ko-)','3'), N('1','high',1.5,'C5','門(demo)!」','1')
+        ]},
+        { measure: 24, chord: 'C', notes: [
+          N('0','',4.0,'REST','(準備大合唱副歌)','0')
+        ]}
+      ],
+      'grid-doraemon-c': [
+        { measure: 25, chord: 'F → G (第1次副歌)', notes: [
+          N('6','',1.5,'A4','アン(An)','6'), N('5','',1.5,'G4','アン(An)','5'),
+          N('4','',0.5,'F4','アン(An)','4'), N('3','',0.5,'E4','~','3')
+        ]},
+        { measure: 26, chord: 'C → Am', notes: [
+          N('2','',0.5,'D4','と(to-)','2'), N('3','',0.5,'E4','っ(tte-)','3'),
+          N('4','',0.5,'F4','て(mo)','4'), N('6','',0.5,'A4','も(da-)','6'),
+          N('5','',0.5,'G4','大(i-)','5'), N('3','',0.5,'E4','好(su-)','3'), N('2','',1.0,'D4','き(ki)','2')
+        ]},
+        { measure: 27, chord: 'Dm → G7', notes: [
+          N('5','',0.5,'G4','ド(Do-)','5'), N('6','',0.5,'A4','ラ(ra-)','6'),
+          N('5','',0.5,'G4','え(e-)','5'), N('3','',0.5,'E4','も(mo-)','3'),
+          N('1','high',2.0,'C5','ん(n)——','1')
+        ]},
+        { measure: 28, chord: 'C', notes: [
+          N('1','high',2.0,'C5','(延長)','1'), N('0','',2.0,'REST','(再唱一次！)','0')
+        ]},
+        { measure: 29, chord: 'F → G (第2次副歌)', notes: [
+          N('6','',1.5,'A4','アン(An)','6'), N('5','',1.5,'G4','アン(An)','5'),
+          N('4','',0.5,'F4','アン(An)','4'), N('3','',0.5,'E4','~','3')
+        ]},
+        { measure: 30, chord: 'C → Am', notes: [
+          N('2','',0.5,'D4','と(to-)','2'), N('3','',0.5,'E4','っ(tte-)','3'),
+          N('4','',0.5,'F4','て(mo)','4'), N('6','',0.5,'A4','も(da-)','6'),
+          N('5','',0.5,'G4','大(i-)','5'), N('3','',0.5,'E4','好(su-)','3'), N('2','',1.0,'D4','き(ki)','2')
+        ]},
+        { measure: 31, chord: 'Dm → G7', notes: [
+          N('5','',0.5,'G4','ド(Do-)','5'), N('6','',0.5,'A4','ラ(ra-)','6'),
+          N('5','',0.5,'G4','え(e-)','5'), N('3','',0.5,'E4','も(mo-)','3'),
+          N('1','high',2.0,'C5','ん(n)——🔔','1')
+        ]},
+        { measure: 32, chord: 'C (歡樂鈴鐺尾奏)', notes: [
+          N('5','',0.5,'G4','叮','5'), N('6','',0.5,'A4','噹','6'), N('5','',0.5,'G4','叮','5'), N('3','',0.5,'E4','噹','3'),
+          N('1','high',1.0,'C5','高Do!','1'), N('5','',1.0,'G4','Sol!','5')
+        ]},
+        { measure: 33, chord: 'G7 → C', notes: [
+          N('6','',0.5,'A4','叮','6'), N('7','',0.5,'B4','噹','7'), N('1','high',1.5,'C5','哆啦A夢！🎉','1'),
+          N('0','',1.5,'REST','🎉完美結束','0')
+        ]}
+      ]
+    }
+  },
+
+  diudiu: {
+    bpm: 126,
+    sections: {
+      'grid-diudiu-intro': [
+        { measure: 1, chord: 'C (蒸汽火車鳴笛)', notes: [
+          N('5','',1.5,'G4','嗚——','5'), N('6','',0.5,'A4','嗚','6'),
+          N('5','',1.0,'G4','嗚—','5'), N('3','',1.0,'E4','傾隆','3')
+        ]},
+        { measure: 2, chord: 'C → G', notes: [
+          N('5','',0.5,'G4','丟','5'), N('5','',0.5,'G4','丟','5'), N('6','',0.5,'A4','銅','6'), N('5','',0.5,'G4','仔','5'),
+          N('3','',0.5,'E4','伊','3'), N('2','',0.5,'D4','都','2'), N('1','',1.0,'C4','噹！','1')
+        ]},
+        { measure: 3, chord: 'C → G', notes: [
+          N('2','',0.5,'D4','傾','2'), N('3','',0.5,'E4','隆','3'), N('2','',0.5,'D4','傾','2'), N('1','',0.5,'C4','隆','1'),
+          N('6','low',1.0,'A3','低La','6'), N('5','low',1.0,'G3','低Sol','5')
+        ]},
+        { measure: 4, chord: 'C (準備開動)', notes: [
+          N('1','',2.0,'C4','出發——🚂','1'), N('0','',2.0,'REST','(吸氣開唱)','0')
+        ]}
+      ],
+      'grid-diudiu-a': [
+        { measure: 5, chord: 'C', notes: [
+          N('3','',1.0,'E4','火','3'), N('3','',0.5,'E4','車','3'), N('2','',0.5,'D4','行','2'),
+          N('1','',1.0,'C4','到','1'), N('3','',0.5,'E4','伊','3'), N('2','',0.5,'D4','都','2')
+        ]},
+        { measure: 6, chord: 'Am → G', notes: [
+          N('1','',0.5,'C4','阿','1'), N('6','low',0.5,'A3','末','6'), N('1','',0.5,'C4','伊','1'), N('2','',0.5,'D4','都','2'),
+          N('3','',1.0,'E4','丟','3'), N('5','',1.0,'G4','唉唷','5')
+        ]},
+        { measure: 7, chord: 'C → G', notes: [
+          N('6','',0.5,'A4','磅','6'), N('5','',0.5,'G4','空','5'), N('3','',1.0,'E4','內','3'),
+          N('2','',1.0,'D4','伊都','2'), N('1','',1.0,'C4','喲—','1')
+        ]},
+        { measure: 8, chord: 'C', notes: [
+          N('3','',0.5,'E4','丟','3'), N('2','',0.5,'D4','丟','2'), N('1','',0.5,'C4','銅','1'), N('6','low',0.5,'A3','仔','6'),
+          N('5','low',1.0,'G3','伊','5'), N('1','',1.0,'C4','都','1')
+        ]},
+        { measure: 9, chord: 'G → C', notes: [
+          N('2','',0.5,'D4','阿','2'), N('3','',0.5,'E4','末','3'), N('2','',0.5,'D4','伊','2'), N('1','',0.5,'C4','都','1'),
+          N('2','',2.0,'D4','丟——','2')
+        ]},
+        { measure: 10, chord: 'C', notes: [
+          N('3','',0.5,'E4','伊','3'), N('5','',0.5,'G4','都','5'), N('6','',0.5,'A4','磅','6'), N('5','',0.5,'G4','空','5'),
+          N('3','',1.0,'E4','內','3'), N('2','',1.0,'D4','喲','2')
+        ]},
+        { measure: 11, chord: 'G7 → C', notes: [
+          N('1','',2.0,'C4','Do——','1'),
+          N('5','',0.5,'G4','(水滴','5'), N('3','',0.5,'E4','叮','3'), N('5','',0.5,'G4','咚','5'), N('3','',0.5,'E4','滴)','3')
+        ]},
+        { measure: 12, chord: 'C', notes: [
+          N('1','',2.0,'C4','叮咚—','1'), N('0','',2.0,'REST','(接第2段)','0')
+        ]}
+      ],
+      'grid-diudiu-b': [
+        { measure: 13, chord: 'C', notes: [
+          N('5','',1.0,'G4','磅','5'), N('5','',0.5,'G4','空','5'), N('6','',0.5,'A4','的','6'),
+          N('5','',1.0,'G4','水','5'), N('3','',0.5,'E4','伊','3'), N('2','',0.5,'D4','都','2')
+        ]},
+        { measure: 14, chord: 'C → G', notes: [
+          N('1','',0.5,'C4','丟','1'), N('2','',0.5,'D4','丟','2'), N('3','',0.5,'E4','銅','3'), N('5','',0.5,'G4','仔','5'),
+          N('6','',1.0,'A4','伊','6'), N('5','',1.0,'G4','都','5')
+        ]},
+        { measure: 15, chord: 'Am → G', notes: [
+          N('3','',0.5,'E4','阿','3'), N('2','',0.5,'D4','末','2'), N('1','',0.5,'C4','伊','1'), N('6','low',0.5,'A3','都','6'),
+          N('2','',1.0,'D4','丟','2'), N('3','',1.0,'E4','仔伊都','3')
+        ]},
+        { measure: 16, chord: 'G → C', notes: [
+          N('2','',1.0,'D4','滴','2'), N('5','low',1.0,'G3','落','5'),
+          N('1','',2.0,'C4','來——💧','1')
+        ]},
+        { measure: 17, chord: 'C', notes: [
+          N('3','',0.5,'E4','雙','3'), N('3','',0.5,'E4','腳','3'), N('2','',0.5,'D4','踏','2'), N('1','',0.5,'C4','到','1'),
+          N('3','',1.0,'E4','伊','3'), N('5','',1.0,'G4','都','5')
+        ]},
+        { measure: 18, chord: 'F → C', notes: [
+          N('6','',0.5,'A4','阿','6'), N('6','',0.5,'A4','末','6'), N('5','',0.5,'G4','伊','5'), N('3','',0.5,'E4','都','3'),
+          N('5','',1.0,'G4','丟','5'), N('6','',1.0,'A4','唉唷','6')
+        ]},
+        { measure: 19, chord: 'G7', notes: [
+          N('5','',1.0,'G4','雙','5'), N('3','',1.0,'E4','連','3'),
+          N('2','',1.0,'D4','內','2'), N('3','',1.0,'E4','喲','3')
+        ]},
+        { measure: 20, chord: 'C', notes: [
+          N('1','',2.5,'C4','Do——','1'), N('0','',1.5,'REST','(呼吸)','0')
+        ]}
+      ],
+      'grid-diudiu-c': [
+        { measure: 21, chord: 'C (加速歡呼)', notes: [
+          N('5','',0.5,'G4','伊','5'), N('5','',0.5,'G4','都','5'), N('6','',0.5,'A4','阿','6'), N('5','',0.5,'G4','末','5'),
+          N('3','',0.5,'E4','伊','3'), N('2','',0.5,'D4','都','2'), N('1','',1.0,'C4','丟！','1')
+        ]},
+        { measure: 22, chord: 'G → C', notes: [
+          N('2','',0.5,'D4','伊','2'), N('2','',0.5,'D4','都','2'), N('3','',0.5,'E4','阿','3'), N('2','',0.5,'D4','末','2'),
+          N('1','',0.5,'C4','伊','1'), N('6','low',0.5,'A3','都','6'), N('5','low',1.0,'G3','丟！','5')
+        ]},
+        { measure: 23, chord: 'C', notes: [
+          N('1','',0.5,'C4','看','1'), N('2','',0.5,'D4','見','2'), N('3','',0.5,'E4','火','3'), N('5','',0.5,'G4','車','5'),
+          N('6','',1.0,'A4','出','6'), N('5','',1.0,'G4','山洞','5')
+        ]},
+        { measure: 24, chord: 'G7 → C', notes: [
+          N('3','',1.0,'E4','滴','3'), N('2','',1.0,'D4','落','2'),
+          N('1','',2.0,'C4','來——！','1')
+        ]},
+        { measure: 25, chord: 'C (火車到站尾奏)', notes: [
+          N('5','',1.0,'G4','嗚—','5'), N('3','',1.0,'E4','嗚—','3'),
+          N('5','',1.0,'G4','嗚—','5'), N('1','high',1.0,'C5','高Do!','1')
+        ]},
+        { measure: 26, chord: 'G7 → C', notes: [
+          N('6','',0.5,'A4','傾','6'), N('5','',0.5,'G4','隆','5'), N('3','',0.5,'E4','傾','3'), N('2','',0.5,'D4','隆','2'),
+          N('1','',1.5,'C4','到站囉🚂','1'), N('0','',0.5,'REST','🎉結束','0')
+        ]}
+      ]
+    }
+  },
+
+  peach: {
+    bpm: 118,
+    sections: {
+      'grid-peach-intro': [
+        { measure: 1, chord: 'C (車鼓戲鑼鼓)', notes: [
+          N('3','',0.5,'E4','咚','3'), N('5','',0.5,'G4','得','5'), N('6','',1.0,'A4','隆咚','6'),
+          N('5','',1.0,'G4','鏘！','5'), N('3','',1.0,'E4','鏘！','3')
+        ]},
+        { measure: 2, chord: 'G → C', notes: [
+          N('2','',0.5,'D4','咚','2'), N('3','',0.5,'E4','得','3'), N('5','',0.5,'G4','隆','5'), N('3','',0.5,'E4','咚','3'),
+          N('2','',1.0,'D4','鏘','2'), N('1','',1.0,'C4','鏘！','1')
+        ]},
+        { measure: 3, chord: 'C', notes: [
+          N('5','low',0.5,'G3','划','5'), N('6','low',0.5,'A3','船','6'), N('1','',0.5,'C4','過','1'), N('2','',0.5,'D4','河','2'),
+          N('3','',1.0,'E4','囉','3'), N('5','',1.0,'G4','喲','5')
+        ]},
+        { measure: 4, chord: 'C', notes: [
+          N('1','',2.0,'C4','Do——','1'), N('0','',2.0,'REST','(桃花開唱)','0')
+        ]}
+      ],
+      'grid-peach-a1': [
+        { measure: 5, chord: 'C', notes: [
+          N('3','',1.0,'E4','正','3'), N('5','',1.0,'G4','月','5'),
+          N('6','',1.0,'A4','算','6'), N('6','',0.5,'A4','來','6'), N('5','',0.5,'G4','伊都','5')
+        ]},
+        { measure: 6, chord: 'C → G', notes: [
+          N('3','',1.0,'E4','春','3'), N('5','',1.0,'G4','氣','5'),
+          N('2','',2.0,'D4','味——','2')
+        ]},
+        { measure: 7, chord: 'Dm → G', notes: [
+          N('2','',1.0,'D4','八','2'), N('3','',1.0,'E4','月','3'),
+          N('5','',1.0,'G4','算','5'), N('5','',0.5,'G4','來','5'), N('3','',0.5,'E4','伊都','3')
+        ]},
+        { measure: 8, chord: 'C', notes: [
+          N('2','',1.0,'D4','桂','2'), N('1','',1.0,'C4','花','1'),
+          N('6','low',1.0,'A3','香','6'), N('5','low',1.0,'G3','喲','5')
+        ]},
+        { measure: 9, chord: 'C', notes: [
+          N('1','',1.0,'C4','桃','1'), N('2','',1.0,'D4','花','2'),
+          N('3','',1.0,'E4','過','3'), N('5','',1.0,'G4','渡','5')
+        ]},
+        { measure: 10, chord: 'F → C', notes: [
+          N('6','',1.0,'A4','笑','6'), N('5','',1.0,'G4','咪','5'),
+          N('3','',2.0,'E4','咪——','3')
+        ]},
+        { measure: 11, chord: 'G7', notes: [
+          N('2','',0.5,'D4','拜','2'), N('3','',0.5,'E4','託','3'), N('5','',1.0,'G4','阿伯','5'),
+          N('3','',1.0,'E4','搖','3'), N('2','',1.0,'D4','船','2')
+        ]},
+        { measure: 12, chord: 'C', notes: [
+          N('1','',2.5,'C4','去——🌸','1'), N('0','',1.5,'REST','(進副歌)','0')
+        ]}
+      ],
+      'grid-peach-b': [
+        { measure: 13, chord: 'C', notes: [
+          N('5','',1.0,'G4','伊','5'), N('5','',1.0,'G4','都','5'),
+          N('6','',1.0,'A4','晃','6'), N('5','',1.0,'G4','呀','5')
+        ]},
+        { measure: 14, chord: 'C → G', notes: [
+          N('3','',1.0,'E4','晃','3'), N('2','',1.0,'D4','呀','2'),
+          N('1','',1.0,'C4','挨','1'), N('2','',1.0,'D4','呀','2')
+        ]},
+        { measure: 15, chord: 'C', notes: [
+          N('3','',1.0,'E4','挨','3'), N('5','',1.0,'G4','呀','5'),
+          N('6','',1.0,'A4','伊','6'), N('5','',1.0,'G4','都','5')
+        ]},
+        { measure: 16, chord: 'G7 → C', notes: [
+          N('3','',1.0,'E4','好','3'), N('2','',1.0,'D4','心','2'),
+          N('1','',2.0,'C4','情——','1')
+        ]},
+        { measure: 17, chord: 'F → C', notes: [
+          N('6','',1.0,'A4','撐','6'), N('6','',1.0,'A4','渡','6'),
+          N('5','',1.0,'G4','阿','5'), N('3','',1.0,'E4','伯','3')
+        ]},
+        { measure: 18, chord: 'Dm → G', notes: [
+          N('2','',1.0,'D4','快','2'), N('3','',1.0,'E4','開','3'),
+          N('5','',2.0,'G4','船——','5')
+        ]},
+        { measure: 19, chord: 'G7 → C', notes: [
+          N('3','',0.5,'E4','搖','3'), N('5','',0.5,'G4','過','5'), N('3','',1.0,'E4','河','3'),
+          N('2','',1.0,'D4','岸','2'), N('1','',1.0,'C4','去','1')
+        ]},
+        { measure: 20, chord: 'C', notes: [
+          N('1','',2.5,'C4','囉——🚣','1'), N('0','',1.5,'REST','(換第2段)','0')
+        ]}
+      ],
+      'grid-peach-a2': [
+        { measure: 21, chord: 'C', notes: [
+          N('3','',1.0,'E4','二','3'), N('5','',1.0,'G4','月','5'),
+          N('6','',1.0,'A4','算','6'), N('6','',0.5,'A4','來','6'), N('5','',0.5,'G4','伊都','5')
+        ]},
+        { measure: 22, chord: 'C → G', notes: [
+          N('3','',1.0,'E4','立','3'), N('5','',1.0,'G4','春','5'),
+          N('2','',2.0,'D4','分——','2')
+        ]},
+        { measure: 23, chord: 'Dm → G', notes: [
+          N('2','',1.0,'D4','九','2'), N('3','',1.0,'E4','月','3'),
+          N('5','',1.0,'G4','算','5'), N('5','',0.5,'G4','來','5'), N('3','',0.5,'E4','伊都','3')
+        ]},
+        { measure: 24, chord: 'C', notes: [
+          N('2','',1.0,'D4','九','2'), N('1','',1.0,'C4','降','1'),
+          N('6','low',1.0,'A3','風','6'), N('5','low',1.0,'G3','喲','5')
+        ]},
+        { measure: 25, chord: 'C → F', notes: [
+          N('1','',1.0,'C4','小','1'), N('2','',1.0,'D4','船','2'),
+          N('3','',1.0,'E4','平','3'), N('5','',1.0,'G4','安','5')
+        ]},
+        { measure: 26, chord: 'G7 → C', notes: [
+          N('6','',1.0,'A4','到','6'), N('5','',1.0,'G4','對','5'),
+          N('3','',1.0,'E4','岸','3'), N('2','',1.0,'D4','囉','2')
+        ]},
+        { measure: 27, chord: 'C (歡慶鑼鼓尾奏)', notes: [
+          N('3','',0.5,'E4','咚','3'), N('5','',0.5,'G4','得','5'), N('6','',1.0,'A4','隆咚','6'),
+          N('5','',1.0,'G4','鏘！','5'), N('3','',1.0,'E4','鏘！','3')
+        ]},
+        { measure: 28, chord: 'G7 → C', notes: [
+          N('2','',0.5,'D4','多','2'), N('3','',0.5,'E4','謝','3'), N('2','',0.5,'D4','阿','2'), N('5','low',0.5,'G3','伯','5'),
+          N('1','',1.5,'C4','靠岸囉🌸','1'), N('0','',0.5,'REST','🎉結束','0')
+        ]}
+      ]
+    }
+  },
+
+  farm: {
+    bpm: 118,
+    sections: {
+      'grid-farm-v1': [
+        { measure: 1, chord: 'C', notes: [
+          N('1','',1.0,'C4','王(Old)','1'), N('1','',1.0,'C4','老(Mac)','1'),
+          N('1','',1.0,'C4','先(Don-)','1'), N('5','low',1.0,'G3','生(ald)','5')
+        ]},
+        { measure: 2, chord: 'F → C', notes: [
+          N('6','low',1.0,'A3','有(had)','6'), N('6','low',1.0,'A3','塊(a)','6'),
+          N('5','low',2.0,'G3','地(farm)—','5')
+        ]},
+        { measure: 3, chord: 'G7 → C', notes: [
+          N('3','',1.0,'E4','伊(E-)','3'), N('3','',1.0,'E4','呀(I-)','3'),
+          N('2','',1.0,'D4','伊(E-)','2'), N('2','',1.0,'D4','呀(I-)','2')
+        ]},
+        { measure: 4, chord: 'C', notes: [
+          N('1','',2.5,'C4','唷(O)——','1'), N('5','low',1.5,'G3','他在','5')
+        ]},
+        { measure: 5, chord: 'C', notes: [
+          N('1','',1.0,'C4','田(And)','1'), N('1','',1.0,'C4','邊(on)','1'),
+          N('1','',1.0,'C4','養(his)','1'), N('5','low',1.0,'G3','小(farm)','5')
+        ]},
+        { measure: 6, chord: 'F → C', notes: [
+          N('6','low',1.0,'A3','鴨(had)','6'), N('6','low',1.0,'A3','子(a)','6'),
+          N('5','low',2.0,'G3','呀(duck)—','5')
+        ]},
+        { measure: 7, chord: 'G7 → C', notes: [
+          N('3','',1.0,'E4','伊(E-)','3'), N('3','',1.0,'E4','呀(I-)','3'),
+          N('2','',1.0,'D4','伊(E-)','2'), N('2','',1.0,'D4','呀(I-)','2')
+        ]},
+        { measure: 8, chord: 'C (小鴨叫聲)', notes: [
+          N('1','',1.5,'C4','唷(O)!','1'), N('5','low',0.5,'G3','這(With)','5'), N('5','low',0.5,'G3','裡(a)','5'),
+          N('1','',0.5,'C4','呱(quack)','1'), N('1','',0.5,'C4','呱(quack)','1'), N('1','',0.5,'C4','那裡','1')
+        ]},
+        { measure: 9, chord: 'G7 → C', notes: [
+          N('1','',0.5,'C4','呱','1'), N('1','',0.5,'C4','呱','1'),
+          N('3','',0.5,'E4','伊','3'), N('3','',0.5,'E4','呀','3'), N('2','',0.5,'D4','伊','2'), N('2','',0.5,'D4','呀','2'),
+          N('1','',1.0,'C4','唷🦆','1')
+        ]}
+      ],
+      'grid-farm-v2': [
+        { measure: 10, chord: 'C', notes: [
+          N('1','',1.0,'C4','王(Old)','1'), N('1','',1.0,'C4','老(Mac)','1'),
+          N('1','',1.0,'C4','先(Don-)','1'), N('5','low',1.0,'G3','生(ald)','5')
+        ]},
+        { measure: 11, chord: 'F → C', notes: [
+          N('6','low',1.0,'A3','有(had)','6'), N('6','low',1.0,'A3','塊(a)','6'),
+          N('5','low',2.0,'G3','地(farm)—','5')
+        ]},
+        { measure: 12, chord: 'G7 → C', notes: [
+          N('3','',1.0,'E4','伊(E-)','3'), N('3','',1.0,'E4','呀(I-)','3'),
+          N('2','',1.0,'D4','伊(E-)','2'), N('2','',1.0,'D4','呀(I-)','2')
+        ]},
+        { measure: 13, chord: 'C', notes: [
+          N('1','',2.5,'C4','唷(O)——','1'), N('5','low',1.5,'G3','他在','5')
+        ]},
+        { measure: 14, chord: 'C', notes: [
+          N('1','',1.0,'C4','田(And)','1'), N('1','',1.0,'C4','邊(on)','1'),
+          N('1','',1.0,'C4','養(his)','1'), N('5','low',1.0,'G3','小(farm)','5')
+        ]},
+        { measure: 15, chord: 'F → C', notes: [
+          N('6','low',1.0,'A3','豬(had)','6'), N('6','low',1.0,'A3','仔(a)','6'),
+          N('5','low',2.0,'G3','呀(pig)—','5')
+        ]},
+        { measure: 16, chord: 'G7 → C', notes: [
+          N('3','',1.0,'E4','伊(E-)','3'), N('3','',1.0,'E4','呀(I-)','3'),
+          N('2','',1.0,'D4','伊(E-)','2'), N('2','',1.0,'D4','呀(I-)','2')
+        ]},
+        { measure: 17, chord: 'C (小豬叫聲)', notes: [
+          N('1','',1.5,'C4','唷(O)!','1'), N('5','low',0.5,'G3','這(With)','5'), N('5','low',0.5,'G3','裡(an)','5'),
+          N('1','',0.5,'C4','嚄(oink)','1'), N('1','',0.5,'C4','嚄(oink)','1'), N('1','',0.5,'C4','那裡','1')
+        ]},
+        { measure: 18, chord: 'G7 → C', notes: [
+          N('1','',0.5,'C4','嚄','1'), N('1','',0.5,'C4','嚄','1'),
+          N('3','',0.5,'E4','伊','3'), N('3','',0.5,'E4','呀','3'), N('2','',0.5,'D4','伊','2'), N('2','',0.5,'D4','呀','2'),
+          N('1','',1.0,'C4','唷🐷','1')
+        ]}
+      ],
+      'grid-farm-v3': [
+        { measure: 19, chord: 'C', notes: [
+          N('1','',1.0,'C4','王(Old)','1'), N('1','',1.0,'C4','老(Mac)','1'),
+          N('1','',1.0,'C4','先(Don-)','1'), N('5','low',1.0,'G3','生(ald)','5')
+        ]},
+        { measure: 20, chord: 'F → C', notes: [
+          N('6','low',1.0,'A3','有(had)','6'), N('6','low',1.0,'A3','塊(a)','6'),
+          N('5','low',2.0,'G3','地(farm)—','5')
+        ]},
+        { measure: 21, chord: 'G7 → C', notes: [
+          N('3','',1.0,'E4','伊(E-)','3'), N('3','',1.0,'E4','呀(I-)','3'),
+          N('2','',1.0,'D4','伊(E-)','2'), N('2','',1.0,'D4','呀(I-)','2')
+        ]},
+        { measure: 22, chord: 'C', notes: [
+          N('1','',2.5,'C4','唷(O)——','1'), N('5','low',1.5,'G3','他在','5')
+        ]},
+        { measure: 23, chord: 'C', notes: [
+          N('1','',1.0,'C4','田(And)','1'), N('1','',1.0,'C4','邊(on)','1'),
+          N('1','',1.0,'C4','養(his)','1'), N('5','low',1.0,'G3','大(farm)','5')
+        ]},
+        { measure: 24, chord: 'F → C', notes: [
+          N('6','low',1.0,'A3','乳(had)','6'), N('6','low',1.0,'A3','牛(a)','6'),
+          N('5','low',2.0,'G3','呀(cow)—','5')
+        ]},
+        { measure: 25, chord: 'G7 → C', notes: [
+          N('3','',1.0,'E4','伊(E-)','3'), N('3','',1.0,'E4','呀(I-)','3'),
+          N('2','',1.0,'D4','伊(E-)','2'), N('2','',1.0,'D4','呀(I-)','2')
+        ]},
+        { measure: 26, chord: 'C (大牛叫聲)', notes: [
+          N('1','',1.5,'C4','唷(O)!','1'), N('5','low',0.5,'G3','這(With)','5'), N('5','low',0.5,'G3','裡(a)','5'),
+          N('1','',0.5,'C4','哞(moo)','1'), N('1','',0.5,'C4','哞(moo)','1'), N('1','',0.5,'C4','那裡','1')
+        ]},
+        { measure: 27, chord: 'G7 → C', notes: [
+          N('1','',0.5,'C4','哞','1'), N('1','',0.5,'C4','哞','1'),
+          N('3','',0.5,'E4','伊','3'), N('3','',0.5,'E4','呀','3'), N('2','',0.5,'D4','伊','2'), N('2','',0.5,'D4','呀','2'),
+          N('1','',1.0,'C4','唷🐮','1')
+        ]}
+      ],
+      'grid-farm-v4': [
+        { measure: 28, chord: 'C', notes: [
+          N('1','',1.0,'C4','王(Old)','1'), N('1','',1.0,'C4','老(Mac)','1'),
+          N('1','',1.0,'C4','先(Don-)','1'), N('5','low',1.0,'G3','生(ald)','5')
+        ]},
+        { measure: 29, chord: 'F → C', notes: [
+          N('6','low',1.0,'A3','有(had)','6'), N('6','low',1.0,'A3','塊(a)','6'),
+          N('5','low',2.0,'G3','地(farm)—','5')
+        ]},
+        { measure: 30, chord: 'G7 → C', notes: [
+          N('3','',1.0,'E4','伊(E-)','3'), N('3','',1.0,'E4','呀(I-)','3'),
+          N('2','',1.0,'D4','伊(E-)','2'), N('2','',1.0,'D4','呀(I-)','2')
+        ]},
+        { measure: 31, chord: 'C', notes: [
+          N('1','',2.5,'C4','唷(O)——','1'), N('5','low',1.5,'G3','他在','5')
+        ]},
+        { measure: 32, chord: 'C', notes: [
+          N('1','',1.0,'C4','田(And)','1'), N('1','',1.0,'C4','邊(on)','1'),
+          N('1','',1.0,'C4','養(his)','1'), N('5','low',1.0,'G3','小(farm)','5')
+        ]},
+        { measure: 33, chord: 'F → C', notes: [
+          N('6','low',1.0,'A3','狗(had)','6'), N('6','low',1.0,'A3','狗(a)','6'),
+          N('5','low',2.0,'G3','呀(dog)—','5')
+        ]},
+        { measure: 34, chord: 'C (小狗汪汪)', notes: [
+          N('5','low',0.5,'G3','這','5'), N('5','low',0.5,'G3','裡','5'),
+          N('1','',0.5,'C4','汪(woof)','1'), N('1','',0.5,'C4','汪(woof)','1'),
+          N('5','low',0.5,'G3','那','5'), N('5','low',0.5,'G3','裡','5'),
+          N('1','',0.5,'C4','汪(woof)','1'), N('1','',0.5,'C4','汪(woof)','1')
+        ]},
+        { measure: 35, chord: 'G7', notes: [
+          N('3','',1.0,'E4','伊(E-)','3'), N('3','',1.0,'E4','呀(I-)','3'),
+          N('2','',1.0,'D4','伊(E-)','2'), N('2','',1.0,'D4','呀(I-)','2')
+        ]},
+        { measure: 36, chord: 'C (農場大歡呼)', notes: [
+          N('1','',2.5,'C4','唷(O)——🐶','1'), N('0','',1.5,'REST','🎉完美結束','0')
+        ]}
+      ]
+    }
+  },
+
+  bridge: {
+    bpm: 120,
+    sections: {
+      'grid-bridge-v1': [
+        { measure: 1, chord: 'C', notes: [
+          N('5','',1.5,'G4','倫(Lon-)','5'), N('6','',0.5,'A4','敦(don)','6'),
+          N('5','',1.0,'G4','鐵(Bridge)','5'), N('4','',1.0,'F4','橋(is)','4')
+        ]},
+        { measure: 2, chord: 'C', notes: [
+          N('3','',1.0,'E4','垮(fall-)','3'), N('4','',1.0,'F4','下(ing)','4'),
+          N('5','',2.0,'G4','來(down)—','5')
+        ]},
+        { measure: 3, chord: 'G7', notes: [
+          N('2','',1.0,'D4','垮(Fall-)','2'), N('3','',1.0,'E4','下(ing)','3'),
+          N('4','',2.0,'F4','來(down)—','4')
+        ]},
+        { measure: 4, chord: 'C', notes: [
+          N('3','',1.0,'E4','垮(Fall-)','3'), N('4','',1.0,'F4','下(ing)','4'),
+          N('5','',2.0,'G4','來(down)—','5')
+        ]},
+        { measure: 5, chord: 'C', notes: [
+          N('5','',1.5,'G4','倫(Lon-)','5'), N('6','',0.5,'A4','敦(don)','6'),
+          N('5','',1.0,'G4','鐵(Bridge)','5'), N('4','',1.0,'F4','橋(is)','4')
+        ]},
+        { measure: 6, chord: 'C', notes: [
+          N('3','',1.0,'E4','垮(fall-)','3'), N('4','',1.0,'F4','下(ing)','4'),
+          N('5','',2.0,'G4','來(down)—','5')
+        ]},
+        { measure: 7, chord: 'G7', notes: [
+          N('2','',2.0,'D4','我(My)—','2'), N('5','',2.0,'G4','的(fair)—','5')
+        ]},
+        { measure: 8, chord: 'C', notes: [
+          N('3','',1.0,'E4','淑(la-)','3'), N('1','',2.0,'C4','女(dy)—','1'),
+          N('0','',1.0,'REST','(接第2段)','0')
+        ]}
+      ],
+      'grid-bridge-v2': [
+        { measure: 9, chord: 'C', notes: [
+          N('5','',1.5,'G4','拿(Build)','5'), N('6','',0.5,'A4','木(it)','6'),
+          N('5','',1.0,'G4','頭(up)','5'), N('4','',1.0,'F4','和(with)','4')
+        ]},
+        { measure: 10, chord: 'C', notes: [
+          N('3','',1.0,'E4','泥(wood)','3'), N('4','',1.0,'F4','土(and)','4'),
+          N('5','',2.0,'G4','蓋(clay)—','5')
+        ]},
+        { measure: 11, chord: 'G7', notes: [
+          N('2','',1.0,'D4','木(Wood)','2'), N('3','',1.0,'E4','和(and)','3'),
+          N('4','',2.0,'F4','泥(clay)—','4')
+        ]},
+        { measure: 12, chord: 'C', notes: [
+          N('3','',1.0,'E4','木(Wood)','3'), N('4','',1.0,'F4','和(and)','4'),
+          N('5','',2.0,'G4','泥(clay)—','5')
+        ]},
+        { measure: 13, chord: 'C', notes: [
+          N('5','',1.5,'G4','拿(Build)','5'), N('6','',0.5,'A4','木(it)','6'),
+          N('5','',1.0,'G4','頭(up)','5'), N('4','',1.0,'F4','和(with)','4')
+        ]},
+        { measure: 14, chord: 'C', notes: [
+          N('3','',1.0,'E4','泥(wood)','3'), N('4','',1.0,'F4','土(and)','4'),
+          N('5','',2.0,'G4','蓋(clay)—','5')
+        ]},
+        { measure: 15, chord: 'G7', notes: [
+          N('2','',2.0,'D4','我(My)—','2'), N('5','',2.0,'G4','的(fair)—','5')
+        ]},
+        { measure: 16, chord: 'C', notes: [
+          N('3','',1.0,'E4','淑(la-)','3'), N('1','',2.0,'C4','女(dy)—','1'),
+          N('0','',1.0,'REST','(接第3段)','0')
+        ]}
+      ],
+      'grid-bridge-v3': [
+        { measure: 17, chord: 'C', notes: [
+          N('5','',1.5,'G4','拿(Build)','5'), N('6','',0.5,'A4','金(it)','6'),
+          N('5','',1.0,'G4','子(up)','5'), N('4','',1.0,'F4','和(with)','4')
+        ]},
+        { measure: 18, chord: 'C', notes: [
+          N('3','',1.0,'E4','銀(gold)','3'), N('4','',1.0,'F4','子(and)','4'),
+          N('5','',2.0,'G4','蓋(sil-ver)','5')
+        ]},
+        { measure: 19, chord: 'G7', notes: [
+          N('2','',1.0,'D4','金(Gold)','2'), N('3','',1.0,'E4','和(and)','3'),
+          N('4','',2.0,'F4','銀(sil-ver)','4')
+        ]},
+        { measure: 20, chord: 'C', notes: [
+          N('3','',1.0,'E4','金(Gold)','3'), N('4','',1.0,'F4','和(and)','4'),
+          N('5','',2.0,'G4','銀(sil-ver)','5')
+        ]},
+        { measure: 21, chord: 'C', notes: [
+          N('5','',1.5,'G4','拿(Build)','5'), N('6','',0.5,'A4','金(it)','6'),
+          N('5','',1.0,'G4','子(up)','5'), N('4','',1.0,'F4','和(with)','4')
+        ]},
+        { measure: 22, chord: 'C', notes: [
+          N('3','',1.0,'E4','銀(gold)','3'), N('4','',1.0,'F4','子(and)','4'),
+          N('5','',2.0,'G4','蓋(sil-ver)','5')
+        ]},
+        { measure: 23, chord: 'G7', notes: [
+          N('2','',2.0,'D4','我(My)—','2'), N('5','',2.0,'G4','的(fair)—','5')
+        ]},
+        { measure: 24, chord: 'C', notes: [
+          N('3','',1.0,'E4','淑(la-)','3'), N('1','',2.0,'C4','女(dy)—','1'),
+          N('0','',1.0,'REST','(接第4段)','0')
+        ]}
+      ],
+      'grid-bridge-v4': [
+        { measure: 25, chord: 'C', notes: [
+          N('5','',1.5,'G4','派(Set)','5'), N('6','',0.5,'A4','個(a)','6'),
+          N('5','',1.0,'G4','衛(man)','5'), N('4','',1.0,'F4','兵(to)','4')
+        ]},
+        { measure: 26, chord: 'C', notes: [
+          N('3','',1.0,'E4','守(watch)','3'), N('4','',1.0,'F4','整(all)','4'),
+          N('5','',2.0,'G4','夜(night)—','5')
+        ]},
+        { measure: 27, chord: 'G7', notes: [
+          N('2','',1.0,'D4','守(Watch)','2'), N('3','',1.0,'E4','整(all)','3'),
+          N('4','',2.0,'F4','夜(night)—','4')
+        ]},
+        { measure: 28, chord: 'C', notes: [
+          N('3','',1.0,'E4','守(Watch)','3'), N('4','',1.0,'F4','整(all)','4'),
+          N('5','',2.0,'G4','夜(night)—','5')
+        ]},
+        { measure: 29, chord: 'C', notes: [
+          N('5','',1.5,'G4','倫(Lon-)','5'), N('6','',0.5,'A4','敦(don)','6'),
+          N('5','',1.0,'G4','鐵(Bridge)','5'), N('4','',1.0,'F4','橋(is)','4')
+        ]},
+        { measure: 30, chord: 'C', notes: [
+          N('3','',1.0,'E4','蓋(built)','3'), N('4','',1.0,'F4','好(up)','4'),
+          N('5','',2.0,'G4','囉(now)—','5')
+        ]},
+        { measure: 31, chord: 'G7', notes: [
+          N('2','',2.0,'D4','我(My)—','2'), N('5','',2.0,'G4','的(fair)—','5')
+        ]},
+        { measure: 32, chord: 'C (完美收尾！)', notes: [
+          N('3','',1.0,'E4','淑(la-)','3'), N('1','',2.0,'C4','女(dy)!🌉','1'),
+          N('0','',1.0,'REST','🎉完美結束','0')
+        ]}
+      ]
+    }
+  }
+};
+
+// ==================== 4. 渲染簡譜卡片 ====================
+function renderAllScores() {
+  Object.keys(SONGS_DATA).forEach(songKey => {
+    const sections = SONGS_DATA[songKey].sections;
+    Object.keys(sections).forEach(gridId => {
+      const gridEl = document.getElementById(gridId);
+      if (!gridEl) return;
+      gridEl.innerHTML = '';
+
+      sections[gridId].forEach((mObj) => {
+        const card = document.createElement('div');
+        card.className = 'measure-card';
+        mObj._cardEl = card;
+
+        const header = document.createElement('div');
+        header.className = 'measure-header';
+        header.innerHTML = `<span>第 ${mObj.measure} 小節</span><span class="chord-tag">${mObj.chord}</span>`;
+        card.appendChild(header);
+
+        const row = document.createElement('div');
+        row.className = 'notes-row';
+
+        mObj.notes.forEach((n) => {
+          const token = document.createElement('div');
+          const durClass = n.dur <= 0.36 ? 'sixteenth' : (n.dur <= 0.68 ? 'eighth' : '');
+          token.className = `note-token ${durClass}`;
+          const octClass = n.oct === 'high' ? 'high' : (n.oct === 'low' ? 'low' : '');
+
+          token.innerHTML = `
+            <div class="note-num ${octClass} deg-${n.deg}">${n.disp}</div>
+            <div class="note-lyric">${n.lyr}</div>
+          `;
+          token.addEventListener('click', () => {
+            token.classList.add('playing');
+            setTimeout(() => token.classList.remove('playing'), 300);
+            triggerNote(n.key, 0.5);
+          });
+          n._el = token;
+          row.appendChild(token);
+        });
+
+        card.appendChild(row);
+        gridEl.appendChild(card);
+      });
+    });
+  });
+}
+
+// ==================== 5. 歌曲切換與自動播放引擎（支援整首＆單段＆多重隨時停止） ====================
+let currentSong = 'mario';
+let currentSectionGrid = null;
+let playTimeouts = [];
+let isPlaying = false;
+
+function switchSong(songKey) {
+  stopPlayback();
+  currentSong = songKey;
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.song === songKey);
+  });
+  document.querySelectorAll('.song-section').forEach(sec => {
+    sec.classList.toggle('active', sec.id === `song-${songKey}`);
+  });
+}
+
+function stopPlayback() {
+  playTimeouts.forEach(t => clearTimeout(t));
+  playTimeouts = [];
+  isPlaying = false;
+  currentSectionGrid = null;
+  stopAllActiveSounds();
+  document.querySelectorAll('.note-token.playing').forEach(el => el.classList.remove('playing'));
+  document.querySelectorAll('.measure-card.active-measure').forEach(el => el.classList.remove('active-measure'));
+  document.querySelectorAll('.key-white.active, .key-black.active').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.btn-part-play').forEach(btn => {
+    btn.classList.remove('playing-part');
+    btn.innerHTML = '▶ 單獨播放本段';
+  });
+  document.getElementById('playBtn').innerHTML = '▶️ 完整播放整首（自動捲動亮燈）';
+  const stickyStop = document.getElementById('stickyStopBtn');
+  if (stickyStop) stickyStop.classList.remove('visible');
+  document.getElementById('nowPlayingText').innerHTML = '⏹️ 已停止播放（準備就緒 ✨）';
+}
+
+function scheduleMeasureList(bpm, measuresList, activeGridId = null) {
+  stopPlayback();
+  initAudio();
+  isPlaying = true;
+  currentSectionGrid = activeGridId;
+  document.getElementById('playBtn').innerHTML = '⏹️ 播放中...（點此立即停止）';
+  const stickyStop = document.getElementById('stickyStopBtn');
+  if (stickyStop) stickyStop.classList.add('visible');
+
+  if (activeGridId) {
+    document.querySelectorAll('.btn-part-play').forEach(btn => {
+      const onclickAttr = btn.getAttribute('onclick') || '';
+      if (onclickAttr.includes(`'${activeGridId}'`)) {
+        btn.classList.add('playing-part');
+        btn.innerHTML = '⏹️ 停止本段播放';
+      }
+    });
+  }
+
+  const speedRatio = parseFloat(document.getElementById('tempoSelect').value) || 1.0;
+  const beatSec = (60 / bpm) / speedRatio;
+
+  let accumulatedSec = 0.1;
+  measuresList.forEach(mObj => {
+    const measureStartMs = accumulatedSec * 1000;
+    let measureDurSec = 0;
+    mObj.notes.forEach(n => { measureDurSec += n.dur * beatSec; });
+
+    // 小節卡片高亮與平滑捲動
+    const mTimer = setTimeout(() => {
+      if (!isPlaying) return;
+      document.querySelectorAll('.measure-card.active-measure').forEach(el => el.classList.remove('active-measure'));
+      if (mObj._cardEl) {
+        mObj._cardEl.classList.add('active-measure');
+        const rect = mObj._cardEl.getBoundingClientRect();
+        if (rect.top < 210 || rect.bottom > window.innerHeight - 40) {
+          mObj._cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    }, measureStartMs);
+    playTimeouts.push(mTimer);
+
+    mObj.notes.forEach(n => {
+      const noteDurSec = n.dur * beatSec;
+      const startMs = accumulatedSec * 1000;
+      const durMs = noteDurSec * 900;
+
+      const tId = setTimeout(() => {
+        if (!isPlaying) return;
+        if (n._el) {
+          n._el.classList.add('playing');
+          setTimeout(() => n._el.classList.remove('playing'), durMs);
+        }
+        if (n.key !== 'REST') {
+          triggerNote(n.key, noteDurSec * 0.92);
+        } else {
+          document.getElementById('nowPlayingText').innerHTML = `🤫 休止符（第 ${mObj.measure} 小節）`;
+        }
+      }, startMs);
+
+      playTimeouts.push(tId);
+      accumulatedSec += noteDurSec;
+    });
+  });
+
+  const endId = setTimeout(() => {
+    stopPlayback();
+  }, accumulatedSec * 1000 + 250);
+  playTimeouts.push(endId);
+}
+
+function playCurrentSong() {
+  if (isPlaying) {
+    stopPlayback();
+    return;
+  }
+  const songObj = SONGS_DATA[currentSong];
+  const allMeasures = [];
+  Object.keys(songObj.sections).forEach(gridId => {
+    allMeasures.push(...songObj.sections[gridId]);
+  });
+  scheduleMeasureList(songObj.bpm, allMeasures, null);
+}
+
+function playSection(songKey, gridId) {
+  if (isPlaying && currentSectionGrid === gridId) {
+    stopPlayback();
+    return;
+  }
+  if (currentSong !== songKey) {
+    switchSong(songKey);
+  }
+  const songObj = SONGS_DATA[songKey];
+  const sectionMeasures = songObj.sections[gridId] || [];
+  scheduleMeasureList(songObj.bpm, sectionMeasures, gridId);
+}
+
+// 支援鍵盤 Space / Escape 隨時立即停止播放
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'Escape' || (e.code === 'Space' && isPlaying)) {
+    e.preventDefault();
+    stopPlayback();
+  }
+});
+
+// 初始化
+renderPiano();
+renderAllScores();
+</script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🗺️ AI 旅行四格漫畫｜AI 互動創作工具</title>
+  <meta name="description" content="旅遊回憶變身四格彩色漫畫抽籤機" />
+  <link rel="stylesheet" href="ai_tools_assets/shared_styles.css" />
+</head>
+<body>
+  <header class="standalone-topbar">
+    <div class="standalone-topbar-inner">
+      <div>
+        <h1 class="standalone-title">🗺️ AI 旅行四格漫畫</h1>
+        <div class="standalone-sub">旅遊回憶變身四格彩色漫畫抽籤機</div>
+      </div>
+      <nav class="standalone-nav">
+        <a href="2026-12-17_AI互動創作工具總目錄.html">⬅ 工具總目錄</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="standalone-wrap">
+    <div id="view-travel-comic" class="view-section active-view container travel-shell">
+    <button class="back-btn" onclick="switchView('view-upload')">回首頁</button>
+    <div style="clear:both;"></div>
+
+    <div class="travel-hero">
+        <h1>🌍 AI 帶你去旅行！</h1>
+        <p>抽出地點、旅伴、事件，讓你成為爆笑旅行主角！</p>
+    </div>
+
+    <div class="travel-draw-box">
+        <div class="travel-results">
+            <div class="travel-card" style="display:flex; flex-direction:column; justify-content:space-between; padding:10px 8px;">
+                <div class="travel-card-label">📍 旅行目的地</div>
+                <div class="travel-card-value" id="travel-location-result">準備抽籤</div>
+                <select class="slot-select-dropdown" id="sel-travel-location" onchange="onManualSelectTravel('location', this.value)" style="width:100%; max-width:none; border-color:#00897b; margin-top:6px !important;"></select>
+            </div>
+            <div class="travel-card" style="display:flex; flex-direction:column; justify-content:space-between; padding:10px 8px;">
+                <div class="travel-card-label">🎭 你的旅行夥伴</div>
+                <div class="travel-card-value" id="travel-character-result">準備抽籤</div>
+                <select class="slot-select-dropdown" id="sel-travel-character" onchange="onManualSelectTravel('character', this.value)" style="width:100%; max-width:none; border-color:#00897b; margin-top:6px !important;"></select>
+            </div>
+            <div class="travel-card" style="display:flex; flex-direction:column; justify-content:space-between; padding:10px 8px;">
+                <div class="travel-card-label">🤣 你們正在做</div>
+                <div class="travel-card-value" id="travel-event-result">準備抽籤</div>
+                <select class="slot-select-dropdown" id="sel-travel-event" onchange="onManualSelectTravel('event', this.value)" style="width:100%; max-width:none; border-color:#00897b; margin-top:6px !important;"></select>
+            </div>
+        </div>
+        <button id="travel-main-draw-btn" class="travel-main-draw" type="button" onclick="spinTravelComic()">一鍵抽出爆笑旅行！</button>
+    </div>
+
+    <div class="travel-prompt-panel">
+        <h3>你的 Gemini 漫畫生成指令</h3>
+        <div style="background:#fff8e1; border-left:4px solid #ffb300; padding:10px 12px; border-radius:8px; margin:0 0 8px; color:#6d4c41; font-weight:800; text-align:center; font-size:15px;">
+            複製指令 → Gemini → 上傳照片 → 貼上 → 送出
+        </div>
+        <p style="margin:0 0 8px; color:#607d8b; line-height:1.5; text-align:center; font-size:13px;">完成後 → 回來上傳作品</p>
+        <details id="travel-prompt-details">
+            <summary>查看完整提示詞</summary>
+            <pre id="travel-prompt-preview" class="travel-prompt-preview">請先按「一鍵抽出爆笑旅行！」</pre>
+        </details>
+        <button id="travel-copy-btn" class="travel-copy-btn" type="button" onclick="copyTravelPrompt()" disabled>複製 Gemini 提示詞</button>
+        <div id="travel-copy-status" class="travel-copy-status"></div>
+    </div>
+
+    <div class="travel-upload-box">
+        <h3>專屬上傳區：AI 旅行四格漫畫</h3>
+        <p style="margin:0 0 8px; color:#546e7a; line-height:1.5;">漫畫完成 → 回來上傳</p>
+        <input type="text" id="travelStudentName" placeholder="輸入姓名 (系統會自動記憶)">
+        <input type="file" id="travelPhotoInput" accept="image/*">
+        <button id="travelSubmitBtn" style="background:#00897b; color:white; border:none; cursor:pointer; font-weight:bold; margin:10px 0; padding:10px; font-size:16px; border-radius:5px; width:100%;" onclick="uploadPhoto(true, 'travelStudentName', 'travelPhotoInput', 'travelSubmitBtn')">確認上傳旅行漫畫</button>
+    </div>
+</div>
+
+    <!-- 圖 1 統一行動列 -->
+    <section class="universal-action-card" aria-label="Prompt 快速操作列">
+      <div class="ua-row-top">
+        <button type="button" class="ua-btn ua-btn-primary" onclick="uaCopyPrompt()">📋 一鍵複製 Prompt</button>
+        <button type="button" class="ua-btn ua-btn-teal" onclick="uaDownloadTxt()">💾 下載 .txt</button>
+        <button type="button" class="ua-btn" onclick="uaResetPage()">🔄 重設</button>
+      </div>
+      <div class="ua-row-ai">
+        <a href="https://claude.ai/new" target="_blank" rel="noopener" class="ua-btn ua-ai-btn ua-claude">🟠 開啟 Claude ↗</a>
+        <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="ua-btn ua-ai-btn ua-gemini">✨ 開啟 Gemini ↗</a>
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="ua-btn ua-ai-btn ua-chatgpt">🤖 開啟 ChatGPT ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window.STANDALONE_VIEW_ID = "view-travel-comic";
+  </script>
+  <script src="ai_tools_assets/shared_engine.js"></script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

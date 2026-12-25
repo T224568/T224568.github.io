@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>LINE 貼圖預覽 (商業級厚白邊泡泡字版)</title>
+  <style>
+    body {
+      background-color: #1a1a1a;
+      color: #f0f0f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    h1 { margin-bottom: 8px; color: #fff; }
+    p.sub { color: #888; margin-top: 0; font-size: 15px; }
+    .badge-bar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 20px 0 30px;
+    }
+    .badge {
+      background: #2b2b2b;
+      border: 1px solid #444;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+    .sheet-card {
+      background: #242424;
+      border-radius: 16px;
+      padding: 20px;
+      display: inline-block;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      margin-bottom: 40px;
+      border: 1px solid #333;
+    }
+    .sheet-card img {
+      max-width: 600px;
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+    }
+    .grid-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+    }
+    .sticker-item {
+      background: #242424;
+      border-radius: 14px;
+      padding: 12px;
+      border: 1px solid #333;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .sticker-item:hover {
+      transform: translateY(-4px);
+      border-color: #4ade80;
+    }
+    .sticker-preview-box {
+      /* 模擬 LINE 深色對話背景 */
+      background: #111;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 140px;
+    }
+    .sticker-preview-box img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .sticker-label {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #4ade80;
+      font-weight: bold;
+    }
+    .btn-download {
+      display: inline-block;
+      background: #22c55e;
+      color: #000;
+      font-weight: bold;
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      margin-top: 20px;
+      box-shadow: 0 4px 15px rgba(34,197,94,0.4);
+    }
+  </style>
+</head>
+<body>
+  <h1>🎨 LINE 貼圖完成 (商業級清晰泡泡字版)</h1>
+  <p class="sub">忠實還原個人神韻 ＋ 雙層厚白邊立體字 (深色模式/黑底 100% 清晰)</p>
+
+  <div class="badge-bar">
+    <div class="badge">✅ 16 張全套完成</div>
+    <div class="badge">✅ 官方規範 370×320 透明 PNG</div>
+    <div class="badge">✅ main.png / tab.png 齊備</div>
+    <div class="badge">✅ 雙方案申請資料 (含免費自用SOP)</div>
+  </div>
+
+  <div class="sheet-card">
+    <img src="elder_sheet_4x4.jpg" alt="16張貼圖拼圖">
+  </div>
+
+  <h2>📱 深色模式 (Dark Mode) 對話預覽</h2>
+  <div class="grid-container">
+    <div class="sticker-item">
+      <div class="sticker-preview-box"><img src="sample_01.png" alt="讚啦！"></div>
+      <div class="sticker-label">01. 讚啦！</div>
+    </div>
+    <div class="sticker-item">
+      <div class="sticker-preview-box"><img src="sample_02.png" alt="早安！"></div>
+      <div class="sticker-label">02. 早安！</div>
+    </div>
+    <div class="sticker-item">
+      <div class="sticker-preview-box"><img src="sample_03.png" alt="感謝主"></div>
+      <div class="sticker-label">03. 感謝主</div>
+    </div>
+    <div class="sticker-item">
+      <div class="sticker-preview-box"><img src="sample_04.png" alt="收到！"></div>
+      <div class="sticker-label">04. 收到！</div>
+    </div>
+  </div>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

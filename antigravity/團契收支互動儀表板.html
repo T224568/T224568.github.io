@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 團契收支互動儀表板｜樂活長青＆手機班</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f4ef;
+      --surface: #ffffff;
+      --surface-soft: #faf9f5;
+      --text: #1c2420;
+      --muted: #647068;
+      --border: #e2e0d6;
+      --primary: #1b6b4a;
+      --primary-soft: #e8f3ee;
+      --income: #15803d;
+      --income-bg: #dcfce7;
+      --expense: #b91c1c;
+      --expense-bg: #fee2e2;
+      --transfer: #1d4ed8;
+      --transfer-bg: #dbeafe;
+      --shadow: 0 2px 10px rgba(28, 36, 32, 0.05);
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 20px 18px 48px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .title-area h1 { margin: 0; font-size: 1.55rem; letter-spacing: -0.01em; }
+    .title-area .sub { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: #145339; color: #fff; }
+    .btn-danger { color: var(--expense); }
+    .btn-danger:hover { background: var(--expense-bg); border-color: var(--expense); color: var(--expense); }
+
+    .group-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi .label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .kpi .val { font-size: 1.48rem; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi .hint { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+    .val.pos { color: var(--income); }
+    .val.neg { color: var(--expense); }
+    .val.pri { color: var(--primary); }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .card-head h2 {
+      margin: 0;
+      font-size: 1.02rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 9px;
+    }
+    .chart-box { position: relative; height: 260px; }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .form-grid { display: grid; gap: 10px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    label.field { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+    input:focus, select:focus { outline: 2px solid rgba(27, 107, 74, 0.25); border-color: var(--primary); background: #fff; }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .table-wrap { overflow-x: auto; max-height: 620px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: #f3f2ec;
+      z-index: 2;
+      padding: 9px 10px;
+      text-align: left;
+      font-weight: 700;
+      color: #36403a;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    thead th.num, tbody td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tbody td { padding: 8px 10px; border-bottom: 1px solid #efede5; vertical-align: middle; }
+    tbody tr:hover { background: #f9faf6; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-inc { background: var(--income-bg); color: var(--income); }
+    .b-exp { background: var(--expense-bg); color: var(--expense); }
+    .b-trn { background: var(--transfer-bg); color: var(--transfer); }
+    .b-grp { background: #edece4; color: #434d47; }
+    .del-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .del-btn:hover { background: var(--expense-bg); color: var(--expense); }
+
+    .sync-bar {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--surface-soft);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .status-msg { font-size: 0.82rem; margin-top: 6px; color: var(--primary); font-weight: 600; }
+
+    @media (max-width: 980px) {
+      .charts-grid, .main-grid { grid-template-columns: 1fr; }
+      .filters { grid-template-columns: 1fr 1fr; }
+    }
+    @media print {
+      body { background: #fff; }
+      .toolbar, .main-grid > .card:first-child, .filters, .del-btn { display: none !important; }
+      .main-grid { grid-template-columns: 1fr; }
+      .table-wrap { max-height: none; overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title-area">
+        <h1>2026 團契收支互動儀表板</h1>
+        <div class="sub">參考架構：Expense Tracker (#07)｜基準資料：Google Sheet <code>1Zp89c0hKdDnzW23nMVL2URXrsULvu0MEnTdIjx6yIzw</code>（手機班 45 筆＋樂活長青 99 筆）</div>
+      </div>
+      <div class="toolbar">
+        <label class="btn" title="匯入標準 8 欄帳務 CSV">
+          📂 匯入 CSV
+          <input type="file" id="csvFileInput" accept=".csv" multiple style="display:none" />
+        </label>
+        <button class="btn" id="btnSyncSheet" title="嘗試從 Google Sheet 公開連結抓取最新分頁">🔄 同步 Google Sheet</button>
+        <button class="btn" id="btnExportCsv">⬇️ 匯出 CSV</button>
+        <button class="btn" onclick="window.print()">🖨️ 列印／存 PDF</button>
+        <button class="btn btn-danger" id="btnReset">↺ 重置基準資料</button>
+      </div>
+    </header>
+
+    <div class="group-tabs" id="groupTabs">
+      <button class="tab-btn active" data-group="全部">全部團契</button>
+      <button class="tab-btn" data-group="手機班">📱 手機班</button>
+      <button class="tab-btn" data-group="樂活長青">🌿 樂活長青</button>
+    </div>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="charts-grid">
+      <div class="card">
+        <div class="card-head">
+          <h2>月度收支趨勢（2026）</h2>
+          <span style="font-size:0.78rem;color:var(--muted)" id="chartSubtitle">依目前篩選條件即時計算</span>
+        </div>
+        <div class="chart-box"><canvas id="monthlyChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>分類佔比分析</h2>
+          <div style="display:flex;gap:4px;">
+            <button class="btn" style="padding:4px 10px;font-size:0.78rem;" id="btnPieExp">支出</button>
+            <button class="btn" style="padding:4px 10px;font-size:0.78rem;" id="btnPieInc">收入</button>
+          </div>
+        </div>
+        <div class="chart-box"><canvas id="categoryChart"></canvas></div>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div class="card">
+        <div class="card-head"><h2>快速記一筆</h2></div>
+        <form id="txForm" class="form-grid">
+          <div class="form-row-2">
+            <div>
+              <label class="field">團契別</label>
+              <select id="fGroup">
+                <option value="手機班">手機班</option>
+                <option value="樂活長青">樂活長青</option>
+              </select>
+            </div>
+            <div>
+              <label class="field">日期</label>
+              <input type="date" id="fDate" required />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div>
+              <label class="field">類型</label>
+              <select id="fType">
+                <option value="支出">支出</option>
+                <option value="收入">收入</option>
+                <option value="轉帳">轉帳</option>
+              </select>
+            </div>
+            <div>
+              <label class="field">傳票編號</label>
+              <input type="text" id="fVoucher" placeholder="例：20261201" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div>
+              <label class="field">帳戶</label>
+              <select id="fAccount">
+                <option value="庫存現金">庫存現金</option>
+                <option value="銀行存款">銀行存款</option>
+              </select>
+            </div>
+            <div id="toAcctWrap" style="display:none;">
+              <label class="field">對象帳戶(轉帳)</label>
+              <select id="fToAccount">
+                <option value="銀行存款">銀行存款</option>
+                <option value="庫存現金">庫存現金</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div>
+              <label class="field">分類</label>
+              <input type="text" id="fCategory" list="catList" placeholder="餐飲 / 講師費 / 特別奉獻" required />
+              <datalist id="catList">
+                <option value="活動報名費"></option>
+                <option value="特別奉獻"></option>
+                <option value="餐飲"></option>
+                <option value="講師費"></option>
+                <option value="文具、教材"></option>
+                <option value="教會補助款"></option>
+                <option value="利息收入"></option>
+              </datalist>
+            </div>
+            <div>
+              <label class="field">金額 (NT$)</label>
+              <input type="number" id="fAmount" min="1" step="1" placeholder="0" required />
+            </div>
+          </div>
+          <div>
+            <label class="field">摘要說明</label>
+            <input type="text" id="fNote" placeholder="例：便當 120*30、奉獻人姓名..." />
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-content:center;padding:10px;">＋ 新增收支紀錄</button>
+        </form>
+        <div class="sync-bar">
+          💡 新增紀錄會自動暫存在本機瀏覽器，可隨時按上方「匯出 CSV」下載標準 8 欄帳務檔。<br />
+          <div id="statusMsg" class="status-msg"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>收支明細帳（<span id="rowCount">0</span> 筆）</h2>
+          <span style="font-size:0.8rem;color:var(--muted)" id="filteredSumText"></span>
+        </div>
+        <div class="filters">
+          <input type="search" id="qSearch" placeholder="🔍 搜尋摘要、奉獻人、傳票..." />
+          <select id="qType">
+            <option value="">全部類型</option>
+            <option value="收入">收入</option>
+            <option value="支出">支出</option>
+            <option value="轉帳">轉帳</option>
+          </select>
+          <select id="qAccount">
+            <option value="">全部帳戶</option>
+            <option value="銀行存款">銀行存款</option>
+            <option value="庫存現金">庫存現金</option>
+          </select>
+          <select id="qCategory"><option value="">全部分類</option></select>
+          <select id="qMonth"><option value="">全部月份</option></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-sort="date">日期 ↕</th>
+                <th>團契</th>
+                <th>類型</th>
+                <th>帳戶</th>
+                <th>分類</th>
+                <th>摘要</th>
+                <th class="num" data-sort="amount">金額 ↕</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="txBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const BASE_DATA = [{"id": "手機班-1", "group": "手機班", "date": "2026-01-01", "voucher": "20260101", "type": "收入", "account": "銀行存款", "toAccount": "", "category": "特別奉獻", "note": "張舒良", "amount": 10000.0, "isNew": false}, {"id": "手機班-2", "group": "手機班", "date": "2026-03-10", "voucher": "20260301", "type": "收入", "account": "庫存現金", "toAccount": "", "category": "活動報名費", "note": "學員31人 1800/人", "amount": 55800.0, "isNew": false}, {"id": "手機班-3", "group": "手機班", "date": "2026-03-10", "voucher": "20260302", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 110*32", "amount": 3520.0, "isNew": false}, {"id": "手機班-4", "group": "手機班", "date": "2026-03-17", "voucher": "20260302", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 130*35", "amount": 4550.0, "isNew": false}, {"id": "手機班-5", "group": "手機班", "date": "2026-03-24", "voucher": "20260302", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 125*36", "amount": 4500.0, "isNew": false}, {"id": "手機班-6", "group": "手機班", "date": "2026-03-31", "voucher": "20260302", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 120*35", "amount": 4200.0, "isNew": false}, {"id": "手機班-7", "group": "手機班", "date": "2026-03-31", "voucher": "20260302", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "3月講師費(2000*4)", "amount": 8000.0, "isNew": false}, {"id": "手機班-8", "group": "手機班", "date": "2026-04-07", "voucher": "20260402", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 120*34", "amount": 4080.0, "isNew": false}, {"id": "手機班-9", "group": "手機班", "date": "2026-04-14", "voucher": "20260402", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 120*31", "amount": 3720.0, "isNew": false}, {"id": "手機班-10", "group": "手機班", "date": "2026-04-21", "voucher": "20260402", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 100*31", "amount": 3100.0, "isNew": false}, {"id": "手機班-11", "group": "手機班", "date": "2026-04-28", "voucher": "20260402", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 120*34", "amount": 4080.0, "isNew": false}, {"id": "手機班-12", "group": "手機班", "date": "2026-04-28", "voucher": "20260402", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "4月講師費(2000*4)", "amount": 8000.0, "isNew": false}, {"id": "手機班-13", "group": "手機班", "date": "2026-05-05", "voucher": "20260502", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 120*28", "amount": 3360.0, "isNew": false}, {"id": "手機班-14", "group": "手機班", "date": "2026-05-12", "voucher": "20260502", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 120*33", "amount": 3960.0, "isNew": false}, {"id": "手機班-15", "group": "手機班", "date": "2026-05-19", "voucher": "20260502", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 110*35", "amount": 3850.0, "isNew": false}, {"id": "手機班-16", "group": "手機班", "date": "2026-05-26", "voucher": "20260502", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 120*29", "amount": 3480.0, "isNew": false}, {"id": "手機班-17", "group": "手機班", "date": "2026-05-26", "voucher": "20260502", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "5月講師費(2000*4)", "amount": 8000.0, "isNew": false}, {"id": "手機班-18", "group": "手機班", "date": "2026-06-02", "voucher": "20260602", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 110*30", "amount": 3300.0, "isNew": false}, {"id": "手機班-19", "group": "手機班", "date": "2026-06-09", "voucher": "20260602", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 120*25", "amount": 3000.0, "isNew": false}, {"id": "手機班-20", "group": "手機班", "date": "2026-06-16", "voucher": "20260602", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 (80+40)*29", "amount": 3480.0, "isNew": false}, {"id": "手機班-21", "group": "手機班", "date": "2026-06-16", "voucher": "20260602", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "6月講師費(2000*3)", "amount": 6000.0, "isNew": false}, {"id": "手機班-22", "group": "手機班", "date": "2026-08-16", "voucher": "20260801", "type": "收入", "account": "銀行存款", "toAccount": "", "category": "特別奉獻", "note": "游麗珠", "amount": 500.0, "isNew": false}, {"id": "手機班-23", "group": "手機班", "date": "2026-09-08", "voucher": "20260901", "type": "收入", "account": "庫存現金", "toAccount": "", "category": "活動報名費", "note": "學員48人 1800/人", "amount": 86400.0, "isNew": false}, {"id": "手機班-24", "group": "手機班", "date": "2026-09-08", "voucher": "20260902", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 120*42", "amount": 5040.0, "isNew": false}, {"id": "手機班-25", "group": "手機班", "date": "2026-09-15", "voucher": "20260902", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 115*45", "amount": 5175.0, "isNew": false}, {"id": "手機班-26", "group": "手機班", "date": "2026-09-22", "voucher": "20260902", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 120*43", "amount": 5160.0, "isNew": false}, {"id": "手機班-27", "group": "手機班", "date": "2026-09-29", "voucher": "20260902", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 八方雲集", "amount": 4515.0, "isNew": false}, {"id": "手機班-28", "group": "手機班", "date": "2026-10-06", "voucher": "20261002", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 120*45", "amount": 5400.0, "isNew": false}, {"id": "手機班-29", "group": "手機班", "date": "2026-10-13", "voucher": "20261002", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 3500+500+900", "amount": 4900.0, "isNew": false}, {"id": "手機班-30", "group": "手機班", "date": "2026-10-20", "voucher": "20261002", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "9月講師費(3000*4)", "amount": 12000.0, "isNew": false}, {"id": "手機班-31", "group": "手機班", "date": "2026-10-20", "voucher": "20261002", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 120*46", "amount": 5520.0, "isNew": false}, {"id": "手機班-32", "group": "手機班", "date": "2026-10-27", "voucher": "20261002", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 100*45", "amount": 4500.0, "isNew": false}, {"id": "手機班-33", "group": "手機班", "date": "2026-11-03", "voucher": "20261102", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "10月講師費(3000*4)", "amount": 12000.0, "isNew": false}, {"id": "手機班-34", "group": "手機班", "date": "2026-11-03", "voucher": "20261102", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 115*39", "amount": 4485.0, "isNew": false}, {"id": "手機班-35", "group": "手機班", "date": "2026-11-10", "voucher": "20261102", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當", "amount": 4305.0, "isNew": false}, {"id": "手機班-36", "group": "手機班", "date": "2026-11-17", "voucher": "20261102", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 100*40", "amount": 4000.0, "isNew": false}, {"id": "手機班-37", "group": "手機班", "date": "2026-11-24", "voucher": "20261102", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 100*43", "amount": 4300.0, "isNew": false}, {"id": "手機班-38", "group": "手機班", "date": "2026-11-28", "voucher": "20261101", "type": "收入", "account": "庫存現金", "toAccount": "", "category": "活動報名費", "note": "學員報名費 曾佩慈", "amount": 600.0, "isNew": false}, {"id": "手機班-39", "group": "手機班", "date": "2026-12-01", "voucher": "20261202", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 95*41", "amount": 3895.0, "isNew": false}, {"id": "手機班-40", "group": "手機班", "date": "2026-12-01", "voucher": "20261202", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "11月講師費(3000*4)", "amount": 12000.0, "isNew": false}, {"id": "手機班-41", "group": "手機班", "date": "2026-12-08", "voucher": "20261202", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當", "amount": 4950.0, "isNew": false}, {"id": "手機班-42", "group": "手機班", "date": "2026-12-15", "voucher": "20261202", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 85*40", "amount": 3400.0, "isNew": false}, {"id": "手機班-43", "group": "手機班", "date": "2026-12-22", "voucher": "20261202", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 100*47", "amount": 4700.0, "isNew": false}, {"id": "手機班-44", "group": "手機班", "date": "2026-12-29", "voucher": "20261202", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "12月講師費(3000*5)", "amount": 15000.0, "isNew": false}, {"id": "手機班-45", "group": "手機班", "date": "2026-12-29", "voucher": "20261202", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "餐費 外燴", "amount": 25000.0, "isNew": false}, {"id": "樂活長青-1", "group": "樂活長青", "date": "2026-01-01", "voucher": "20260101", "type": "收入", "account": "銀行存款", "toAccount": "", "category": "上年度結存", "note": "", "amount": 47795.0, "isNew": false}, {"id": "樂活長青-2", "group": "樂活長青", "date": "2026-01-01", "voucher": "20260101", "type": "收入", "account": "銀行存款", "toAccount": "", "category": "特別奉獻", "note": "張舒良", "amount": 10000.0, "isNew": false}, {"id": "樂活長青-3", "group": "樂活長青", "date": "2026-03-05", "voucher": "20260301", "type": "收入", "account": "庫存現金", "toAccount": "", "category": "活動報名費", "note": "學員36人含志工2人\n學員2000 同工1000", "amount": 70000.0, "isNew": false}, {"id": "樂活長青-4", "group": "樂活長青", "date": "2026-03-05", "voucher": "20260302", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 110*41+100*4", "amount": 4910.0, "isNew": false}, {"id": "樂活長青-5", "group": "樂活長青", "date": "2026-03-12", "voucher": "20260302", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 120*40", "amount": 4800.0, "isNew": false}, {"id": "樂活長青-6", "group": "樂活長青", "date": "2026-03-12", "voucher": "20260302", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：林靜文(2)", "amount": 2000.0, "isNew": false}, {"id": "樂活長青-7", "group": "樂活長青", "date": "2026-03-15", "voucher": "20260301", "type": "收入", "account": "銀行存款", "toAccount": "", "category": "特別奉獻", "note": "張卓碧娥", "amount": 2000.0, "isNew": false}, {"id": "樂活長青-8", "group": "樂活長青", "date": "2026-03-15", "voucher": "20260301", "type": "收入", "account": "銀行存款", "toAccount": "", "category": "特別奉獻", "note": "李秀珠", "amount": 2000.0, "isNew": false}, {"id": "樂活長青-9", "group": "樂活長青", "date": "2026-03-19", "voucher": "20260302", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 85*40", "amount": 3400.0, "isNew": false}, {"id": "樂活長青-10", "group": "樂活長青", "date": "2026-03-19", "voucher": "20260302", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：鄭可昕(2)", "amount": 2000.0, "isNew": false}, {"id": "樂活長青-11", "group": "樂活長青", "date": "2026-03-21", "voucher": "20260302", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "文具、教材", "note": "文具材料", "amount": 906.0, "isNew": false}, {"id": "樂活長青-12", "group": "樂活長青", "date": "2026-03-26", "voucher": "20260302", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 110*38", "amount": 4180.0, "isNew": false}, {"id": "樂活長青-13", "group": "樂活長青", "date": "2026-03-26", "voucher": "20260302", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：林慈韻(2)", "amount": 2000.0, "isNew": false}, {"id": "樂活長青-14", "group": "樂活長青", "date": "2026-03-29", "voucher": "20260301", "type": "收入", "account": "銀行存款", "toAccount": "", "category": "特別奉獻", "note": "胡美瑢", "amount": 1000.0, "isNew": false}, {"id": "樂活長青-15", "group": "樂活長青", "date": "2026-04-02", "voucher": "20260402", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 120*40", "amount": 4800.0, "isNew": false}, {"id": "樂活長青-16", "group": "樂活長青", "date": "2026-04-02", "voucher": "20260402", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：李逸歆(2)", "amount": 2000.0, "isNew": false}, {"id": "樂活長青-17", "group": "樂活長青", "date": "2026-04-09", "voucher": "20260402", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 110*40", "amount": 4400.0, "isNew": false}, {"id": "樂活長青-18", "group": "樂活長青", "date": "2026-04-09", "voucher": "20260402", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：許育慈(2)", "amount": 2000.0, "isNew": false}, {"id": "樂活長青-19", "group": "樂活長青", "date": "2026-04-16", "voucher": "20260402", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 120*31", "amount": 3720.0, "isNew": false}, {"id": "樂活長青-20", "group": "樂活長青", "date": "2026-04-16", "voucher": "20260402", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：王淑惠(2)", "amount": 2000.0, "isNew": false}, {"id": "樂活長青-21", "group": "樂活長青", "date": "2026-04-23", "voucher": "20260402", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 100*37", "amount": 3700.0, "isNew": false}, {"id": "樂活長青-22", "group": "樂活長青", "date": "2026-04-23", "voucher": "20260402", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：鄭可昕(2)", "amount": 2000.0, "isNew": false}, {"id": "樂活長青-23", "group": "樂活長青", "date": "2026-04-30", "voucher": "20260402", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 120*40", "amount": 4800.0, "isNew": false}, {"id": "樂活長青-24", "group": "樂活長青", "date": "2026-04-30", "voucher": "20260402", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：王雅賢(2)", "amount": 2000.0, "isNew": false}, {"id": "樂活長青-25", "group": "樂活長青", "date": "2026-04-30", "voucher": "20260402", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "文具、教材", "note": "慶生會餐點 40*50", "amount": 2000.0, "isNew": false}, {"id": "樂活長青-26", "group": "樂活長青", "date": "2026-05-06", "voucher": "20260502", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "文具、教材", "note": "文具材料", "amount": 170.0, "isNew": false}, {"id": "樂活長青-27", "group": "樂活長青", "date": "2026-05-07", "voucher": "20260502", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：林慈韻(2)", "amount": 2000.0, "isNew": false}, {"id": "樂活長青-28", "group": "樂活長青", "date": "2026-05-07", "voucher": "20260502", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 110*40", "amount": 4400.0, "isNew": false}, {"id": "樂活長青-29", "group": "樂活長青", "date": "2026-05-08", "voucher": "TRF-20260508-2795", "type": "轉帳", "account": "銀行存款", "toAccount": "庫存現金", "category": "帳戶轉帳", "note": "提領轉零用金", "amount": 60000.0, "isNew": false}, {"id": "樂活長青-30", "group": "樂活長青", "date": "2026-05-09", "voucher": "20260501", "type": "收入", "account": "銀行存款", "toAccount": "", "category": "教會補助款", "note": "教會補助款(手機班＋長青樂活站)", "amount": 50000.0, "isNew": false}, {"id": "樂活長青-31", "group": "樂活長青", "date": "2026-05-14", "voucher": "20260502", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：張絜閔(2)", "amount": 2000.0, "isNew": false}, {"id": "樂活長青-32", "group": "樂活長青", "date": "2026-05-14", "voucher": "20260502", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 110*39", "amount": 4290.0, "isNew": false}, {"id": "樂活長青-33", "group": "樂活長青", "date": "2026-05-21", "voucher": "20260502", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當", "amount": 4230.0, "isNew": false}, {"id": "樂活長青-34", "group": "樂活長青", "date": "2026-05-21", "voucher": "20260502", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：王淑惠(2)", "amount": 2000.0, "isNew": false}, {"id": "樂活長青-35", "group": "樂活長青", "date": "2026-05-28", "voucher": "20260502", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 110*38", "amount": 4180.0, "isNew": false}, {"id": "樂活長青-36", "group": "樂活長青", "date": "2026-05-28", "voucher": "20260502", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：李逸歆(2)", "amount": 2000.0, "isNew": false}, {"id": "樂活長青-37", "group": "樂活長青", "date": "2026-05-28", "voucher": "20260502", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "文具、教材", "note": "慶生會餐點 40*45", "amount": 1800.0, "isNew": false}, {"id": "樂活長青-38", "group": "樂活長青", "date": "2026-06-04", "voucher": "20260602", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 110*36", "amount": 3960.0, "isNew": false}, {"id": "樂活長青-39", "group": "樂活長青", "date": "2026-06-04", "voucher": "20260602", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：鄭可昕(2)", "amount": 2000.0, "isNew": false}, {"id": "樂活長青-40", "group": "樂活長青", "date": "2026-06-11", "voucher": "20260602", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 120*33", "amount": 3960.0, "isNew": false}, {"id": "樂活長青-41", "group": "樂活長青", "date": "2026-06-11", "voucher": "20260602", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：李逸歆(2)", "amount": 2000.0, "isNew": false}, {"id": "樂活長青-42", "group": "樂活長青", "date": "2026-06-18", "voucher": "20260602", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：王淑惠(2)", "amount": 2000.0, "isNew": false}, {"id": "樂活長青-43", "group": "樂活長青", "date": "2026-06-18", "voucher": "20260602", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "午餐 粽子 43 顆+食材", "amount": 4435.0, "isNew": false}, {"id": "樂活長青-44", "group": "樂活長青", "date": "2026-06-18", "voucher": "20260602", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "文具、教材", "note": "餐具95 米酒27*2", "amount": 149.0, "isNew": false}, {"id": "樂活長青-45", "group": "樂活長青", "date": "2026-06-21", "voucher": "20260601", "type": "收入", "account": "銀行存款", "toAccount": "", "category": "利息收入", "note": "上半年存款利息", "amount": 223.0, "isNew": false}, {"id": "樂活長青-46", "group": "樂活長青", "date": "2026-06-25", "voucher": "20260602", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：林慈韻(2)", "amount": 2000.0, "isNew": false}, {"id": "樂活長青-47", "group": "樂活長青", "date": "2026-06-25", "voucher": "20260602", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "午餐 刈包魚丸湯 *36", "amount": 4140.0, "isNew": false}, {"id": "樂活長青-48", "group": "樂活長青", "date": "2026-06-25", "voucher": "20260602", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "文具、教材", "note": "慶生會蛋糕 462+616+40", "amount": 1118.0, "isNew": false}, {"id": "樂活長青-49", "group": "樂活長青", "date": "2026-06-25", "voucher": "20260602", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "文具、教材", "note": "文具材料", "amount": 2925.0, "isNew": false}, {"id": "樂活長青-50", "group": "樂活長青", "date": "2026-06-30", "voucher": "TRF-20260630-0001", "type": "轉帳", "account": "銀行存款", "toAccount": "庫存現金", "category": "帳戶轉帳", "note": "提領轉零用金", "amount": 13753.0, "isNew": false}, {"id": "樂活長青-51", "group": "樂活長青", "date": "2026-09-03", "voucher": "20260901", "type": "收入", "account": "庫存現金", "toAccount": "", "category": "活動報名費", "note": "學員33人含志工1人\n學員2000 同工1000", "amount": 65000.0, "isNew": false}, {"id": "樂活長青-52", "group": "樂活長青", "date": "2026-09-03", "voucher": "20260902", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 蛋包飯", "amount": 4080.0, "isNew": false}, {"id": "樂活長青-53", "group": "樂活長青", "date": "2026-09-03", "voucher": "20260902", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：鄭可昕(2)", "amount": 3000.0, "isNew": false}, {"id": "樂活長青-54", "group": "樂活長青", "date": "2026-09-10", "voucher": "20260902", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：鄭可昕(2)", "amount": 3000.0, "isNew": false}, {"id": "樂活長青-55", "group": "樂活長青", "date": "2026-09-10", "voucher": "20260902", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 120*38", "amount": 4560.0, "isNew": false}, {"id": "樂活長青-56", "group": "樂活長青", "date": "2026-09-13", "voucher": "20260901", "type": "收入", "account": "銀行存款", "toAccount": "", "category": "特別奉獻", "note": "謝嬌蓉", "amount": 2000.0, "isNew": false}, {"id": "樂活長青-57", "group": "樂活長青", "date": "2026-09-17", "voucher": "20260902", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：王淑惠(2)", "amount": 3000.0, "isNew": false}, {"id": "樂活長青-58", "group": "樂活長青", "date": "2026-09-17", "voucher": "20260902", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 八方雲集", "amount": 4200.0, "isNew": false}, {"id": "樂活長青-59", "group": "樂活長青", "date": "2026-09-20", "voucher": "20260901", "type": "收入", "account": "銀行存款", "toAccount": "", "category": "特別奉獻", "note": "胡美瑢", "amount": 2000.0, "isNew": false}, {"id": "樂活長青-60", "group": "樂活長青", "date": "2026-09-24", "voucher": "20260902", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：許育慈(2)", "amount": 3000.0, "isNew": false}, {"id": "樂活長青-61", "group": "樂活長青", "date": "2026-09-24", "voucher": "20260902", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 105*34", "amount": 3570.0, "isNew": false}, {"id": "樂活長青-62", "group": "樂活長青", "date": "2026-10-01", "voucher": "20261002", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：林慈韻(2)", "amount": 3000.0, "isNew": false}, {"id": "樂活長青-63", "group": "樂活長青", "date": "2026-10-01", "voucher": "20261002", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 110*33", "amount": 3630.0, "isNew": false}, {"id": "樂活長青-64", "group": "樂活長青", "date": "2026-10-01", "voucher": "20261002", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "文具、教材", "note": "文具材料", "amount": 3200.0, "isNew": false}, {"id": "樂活長青-65", "group": "樂活長青", "date": "2026-10-08", "voucher": "20261002", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：李逸歆(2)", "amount": 3000.0, "isNew": false}, {"id": "樂活長青-66", "group": "樂活長青", "date": "2026-10-08", "voucher": "20261002", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 120*38", "amount": 4560.0, "isNew": false}, {"id": "樂活長青-67", "group": "樂活長青", "date": "2026-10-15", "voucher": "20261002", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：王淑惠(2)", "amount": 3000.0, "isNew": false}, {"id": "樂活長青-68", "group": "樂活長青", "date": "2026-10-15", "voucher": "20261002", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 110*34", "amount": 3740.0, "isNew": false}, {"id": "樂活長青-69", "group": "樂活長青", "date": "2026-10-20", "voucher": "20261002", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "文具、教材", "note": "文具材料", "amount": 68.0, "isNew": false}, {"id": "樂活長青-70", "group": "樂活長青", "date": "2026-10-22", "voucher": "20261002", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：許育慈(2)", "amount": 3000.0, "isNew": false}, {"id": "樂活長青-71", "group": "樂活長青", "date": "2026-10-22", "voucher": "20261002", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當", "amount": 3840.0, "isNew": false}, {"id": "樂活長青-72", "group": "樂活長青", "date": "2026-10-22", "voucher": "20261002", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "文具、教材", "note": "花園城堡：390 元\n・曜弘國際有限公司（三聯式手寫發票）：480 元\n・POYA 寶雅：288 元\n・九乘九文具：909 元", "amount": 2067.0, "isNew": false}, {"id": "樂活長青-73", "group": "樂活長青", "date": "2026-10-29", "voucher": "20261002", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：李佳羚(2)", "amount": 3000.0, "isNew": false}, {"id": "樂活長青-74", "group": "樂活長青", "date": "2026-10-29", "voucher": "20261002", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 120*36", "amount": 4320.0, "isNew": false}, {"id": "樂活長青-75", "group": "樂活長青", "date": "2026-11-05", "voucher": "20261102", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：林慈韻(2)", "amount": 3000.0, "isNew": false}, {"id": "樂活長青-76", "group": "樂活長青", "date": "2026-11-05", "voucher": "20261102", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 115*32", "amount": 3680.0, "isNew": false}, {"id": "樂活長青-77", "group": "樂活長青", "date": "2026-11-08", "voucher": "20261101", "type": "收入", "account": "銀行存款", "toAccount": "", "category": "教會補助款", "note": "教會補助款(手機班＋長青樂活站)", "amount": 100000.0, "isNew": false}, {"id": "樂活長青-78", "group": "樂活長青", "date": "2026-11-08", "voucher": "TRF-20261108-0001", "type": "轉帳", "account": "銀行存款", "toAccount": "庫存現金", "category": "帳戶轉帳", "note": "提領轉零用金", "amount": 100000.0, "isNew": false}, {"id": "樂活長青-79", "group": "樂活長青", "date": "2026-11-12", "voucher": "20261102", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：陳玉娟(2)", "amount": 3000.0, "isNew": false}, {"id": "樂活長青-80", "group": "樂活長青", "date": "2026-11-12", "voucher": "20261102", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 85*37", "amount": 3145.0, "isNew": false}, {"id": "樂活長青-81", "group": "樂活長青", "date": "2026-11-19", "voucher": "20261102", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：王淑惠(2)", "amount": 3000.0, "isNew": false}, {"id": "樂活長青-82", "group": "樂活長青", "date": "2026-11-19", "voucher": "20261102", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 110*34", "amount": 3740.0, "isNew": false}, {"id": "樂活長青-83", "group": "樂活長青", "date": "2026-11-26", "voucher": "20261102", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：許育慈(2)", "amount": 3000.0, "isNew": false}, {"id": "樂活長青-84", "group": "樂活長青", "date": "2026-11-26", "voucher": "20261102", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 100*35", "amount": 3500.0, "isNew": false}, {"id": "樂活長青-85", "group": "樂活長青", "date": "2026-11-28", "voucher": "20261101", "type": "收入", "account": "庫存現金", "toAccount": "", "category": "活動報名費", "note": "學員報名費 曾佩慈", "amount": 600.0, "isNew": false}, {"id": "樂活長青-86", "group": "樂活長青", "date": "2026-12-03", "voucher": "20261202", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：林慈韻(2)", "amount": 3000.0, "isNew": false}, {"id": "樂活長青-87", "group": "樂活長青", "date": "2026-12-03", "voucher": "20261202", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 100*35", "amount": 3500.0, "isNew": false}, {"id": "樂活長青-88", "group": "樂活長青", "date": "2026-12-03", "voucher": "20261202", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "文具、教材", "note": "DIY 材料", "amount": 4000.0, "isNew": false}, {"id": "樂活長青-89", "group": "樂活長青", "date": "2026-12-06", "voucher": "20261201", "type": "收入", "account": "銀行存款", "toAccount": "", "category": "特別奉獻", "note": "梅陳淑茹", "amount": 1000.0, "isNew": false}, {"id": "樂活長青-90", "group": "樂活長青", "date": "2026-12-10", "voucher": "20261202", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：陳玉娟(2)", "amount": 3000.0, "isNew": false}, {"id": "樂活長青-91", "group": "樂活長青", "date": "2026-12-10", "voucher": "20261202", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 105*34", "amount": 3570.0, "isNew": false}, {"id": "樂活長青-92", "group": "樂活長青", "date": "2026-12-17", "voucher": "20261202", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：廖于萱(2)", "amount": 3000.0, "isNew": false}, {"id": "樂活長青-93", "group": "樂活長青", "date": "2026-12-17", "voucher": "20261202", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 85*28", "amount": 2380.0, "isNew": false}, {"id": "樂活長青-94", "group": "樂活長青", "date": "2026-12-21", "voucher": "20261201", "type": "收入", "account": "銀行存款", "toAccount": "", "category": "利息收入", "note": "下半年存款利息", "amount": 188.0, "isNew": false}, {"id": "樂活長青-95", "group": "樂活長青", "date": "2026-12-24", "voucher": "20261202", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：鄭凱文(2)", "amount": 3000.0, "isNew": false}, {"id": "樂活長青-96", "group": "樂活長青", "date": "2026-12-24", "voucher": "20261202", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "便當 100*38", "amount": 3800.0, "isNew": false}, {"id": "樂活長青-97", "group": "樂活長青", "date": "2026-12-24", "voucher": "TRF-20261224-0001", "type": "轉帳", "account": "銀行存款", "toAccount": "庫存現金", "category": "帳戶轉帳", "note": "提領轉零用金", "amount": 43000.0, "isNew": false}, {"id": "樂活長青-98", "group": "樂活長青", "date": "2026-12-31", "voucher": "20261202", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "講師費", "note": "講師費：(2)", "amount": 3000.0, "isNew": false}, {"id": "樂活長青-99", "group": "樂活長青", "date": "2026-12-31", "voucher": "20261202", "type": "支出", "account": "庫存現金", "toAccount": "", "category": "餐飲", "note": "餐費 外燴", "amount": 25000.0, "isNew": false}];
+    const STORAGE_KEY = "fellowship_ledger_2026_202612241732";
+    const SHEET_ID = "1Zp89c0hKdDnzW23nMVL2URXrsULvu0MEnTdIjx6yIzw";
+
+    let transactions = loadInitialData();
+    let currentGroup = "全部";
+    let pieMode = "支出";
+    let sortKey = "date";
+    let sortAsc = false;
+    let monthlyChart = null;
+    let categoryChart = null;
+
+    function loadInitialData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(BASE_DATA));
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+    }
+
+    function setStatus(msg, isErr = false) {
+      const el = document.getElementById("statusMsg");
+      el.textContent = msg;
+      el.style.color = isErr ? "var(--expense)" : "var(--primary)";
+    }
+
+    function fmt(n) {
+      return Math.round(n).toLocaleString("zh-TW");
+    }
+
+    function getFilteredRows() {
+      const q = document.getElementById("qSearch").value.trim().toLowerCase();
+      const t = document.getElementById("qType").value;
+      const a = document.getElementById("qAccount").value;
+      const c = document.getElementById("qCategory").value;
+      const m = document.getElementById("qMonth").value;
+
+      return transactions.filter(r => {
+        if (currentGroup !== "全部" && r.group !== currentGroup) return false;
+        if (t && r.type !== t) return false;
+        if (a && r.account !== a && r.toAccount !== a) return false;
+        if (c && r.category !== c) return false;
+        if (m && !r.date.startsWith(m)) return false;
+        if (q) {
+          const hay = `${r.date} ${r.voucher} ${r.category} ${r.note} ${r.group}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((x, y) => {
+        let cmp = 0;
+        if (sortKey === "amount") cmp = x.amount - y.amount;
+        else cmp = x.date.localeCompare(y.date) || x.voucher.localeCompare(y.voucher);
+        return sortAsc ? cmp : -cmp;
+      });
+    }
+
+    function populateFilterOptions() {
+      const scopeRows = transactions.filter(r => currentGroup === "全部" || r.group === currentGroup);
+      const cats = [...new Set(scopeRows.map(r => r.category).filter(Boolean))].sort();
+      const months = [...new Set(scopeRows.map(r => r.date.slice(0, 7)).filter(Boolean))].sort();
+
+      const catSel = document.getElementById("qCategory");
+      const prevCat = catSel.value;
+      catSel.innerHTML = `<option value="">全部分類</option>` + cats.map(c => `<option value="${c}">${c}</option>`).join("");
+      if (cats.includes(prevCat)) catSel.value = prevCat;
+
+      const monSel = document.getElementById("qMonth");
+      const prevMon = monSel.value;
+      monSel.innerHTML = `<option value="">全部月份</option>` + months.map(m => `<option value="${m}">${m}</option>`).join("");
+      if (months.includes(prevMon)) monSel.value = prevMon;
+    }
+
+    function computeBalances(rows) {
+      let bank = 0, cash = 0, income = 0, expense = 0;
+      rows.forEach(r => {
+        const amt = Number(r.amount) || 0;
+        if (r.type === "收入") {
+          income += amt;
+          if (r.account === "銀行存款") bank += amt;
+          else cash += amt;
+        } else if (r.type === "支出") {
+          expense += amt;
+          if (r.account === "銀行存款") bank -= amt;
+          else cash -= amt;
+        } else if (r.type === "轉帳") {
+          if (r.account === "銀行存款") bank -= amt;
+          else cash -= amt;
+          if (r.toAccount === "銀行存款") bank += amt;
+          else if (r.toAccount === "庫存現金") cash += amt;
+        }
+      });
+      return { bank, cash, total: bank + cash, income, expense, net: income - expense };
+    }
+
+    function renderKPIs(rows) {
+      const s = computeBalances(rows);
+      const netCls = s.net >= 0 ? "pos" : "neg";
+      const totCls = s.total >= 0 ? "pri" : "neg";
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi"><div class="label">目前總結餘</div><div class="val ${totCls}">NT$ ${fmt(s.total)}</div><div class="hint">銀行＋庫存現金</div></div>
+        <div class="kpi"><div class="label">銀行存款餘額</div><div class="val">NT$ ${fmt(s.bank)}</div><div class="hint">含轉帳進出</div></div>
+        <div class="kpi"><div class="label">庫存現金（零用金）</div><div class="val">NT$ ${fmt(s.cash)}</div><div class="hint">含轉帳進出</div></div>
+        <div class="kpi"><div class="label">期間總收入</div><div class="val pos">+${fmt(s.income)}</div><div class="hint">不含帳戶互轉</div></div>
+        <div class="kpi"><div class="label">期間總支出</div><div class="val neg">-${fmt(s.expense)}</div><div class="hint">淨收支：${s.net >= 0 ? "+" : ""}${fmt(s.net)}</div></div>
+      `;
+    }
+
+    function renderTable(rows) {
+      document.getElementById("rowCount").textContent = rows.length;
+      const s = computeBalances(rows);
+      document.getElementById("filteredSumText").textContent = `收入 +${fmt(s.income)} ｜ 支出 -${fmt(s.expense)}`;
+
+      const tbody = document.getElementById("txBody");
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">查無符合條件的收支紀錄</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(r => {
+        const bCls = r.type === "收入" ? "b-inc" : r.type === "支出" ? "b-exp" : "b-trn";
+        const sign = r.type === "收入" ? "+" : r.type === "支出" ? "-" : "⇄ ";
+        const amtColor = r.type === "收入" ? "var(--income)" : r.type === "支出" ? "var(--expense)" : "var(--transfer)";
+        const acctText = r.type === "轉帳" ? `${r.account} → ${r.toAccount}` : r.account;
+        return `
+          <tr>
+            <td style="white-space:nowrap;">${r.date}</td>
+            <td><span class="badge b-grp">${r.group}</span></td>
+            <td><span class="badge ${bCls}">${r.type}</span></td>
+            <td style="white-space:nowrap;">${acctText}</td>
+            <td>${r.category}</td>
+            <td>${r.note || "—"}</td>
+            <td class="num" style="font-weight:700;color:${amtColor};">${sign}${fmt(r.amount)}</td>
+            <td><button class="del-btn" title="刪除此筆" onclick="deleteRow('${r.id}')">✕</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderCharts(rows) {
+      const monthMap = {};
+      rows.forEach(r => {
+        const m = r.date.slice(0, 7);
+        if (!m) return;
+        if (!monthMap[m]) monthMap[m] = { inc: 0, exp: 0 };
+        if (r.type === "收入") monthMap[m].inc += r.amount;
+        else if (r.type === "支出") monthMap[m].exp += r.amount;
+      });
+      const months = Object.keys(monthMap).sort();
+
+      if (monthlyChart) monthlyChart.destroy();
+      monthlyChart = new Chart(document.getElementById("monthlyChart"), {
+        type: "bar",
+        data: {
+          labels: months,
+          datasets: [
+            { label: "收入", data: months.map(m => monthMap[m].inc), backgroundColor: "#1b6b4a", borderRadius: 4 },
+            { label: "支出", data: months.map(m => monthMap[m].exp), backgroundColor: "#dc2626", borderRadius: 4 },
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "top" } },
+          scales: { y: { ticks: { callback: v => v.toLocaleString() } } }
+        }
+      });
+
+      const catMap = {};
+      rows.filter(r => r.type === pieMode).forEach(r => {
+        catMap[r.category] = (catMap[r.category] || 0) + r.amount;
+      });
+      const catEntries = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+      const totalCat = catEntries.reduce((sum, e) => sum + e[1], 0);
+      const palette = ["#1b6b4a", "#2e8b57", "#d97706", "#0284c7", "#7c3aed", "#dc2626", "#0d9488", "#64748b"];
+
+      const doughnutPercentPlugin = {
+        id: "doughnutPercent",
+        afterDatasetsDraw(chart) {
+          const { ctx } = chart;
+          const meta = chart.getDatasetMeta(0);
+          if (!meta || !meta.data) return;
+          ctx.save();
+          ctx.font = "700 11px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          meta.data.forEach((arc, i) => {
+            const val = chart.data.datasets[0].data[i] || 0;
+            const pct = totalCat ? (val / totalCat) * 100 : 0;
+            if (pct < 5) return;
+            const pos = arc.tooltipPosition();
+            ctx.fillText(`${pct.toFixed(1)}%`, pos.x, pos.y);
+          });
+          ctx.restore();
+        }
+      };
+
+      if (categoryChart) categoryChart.destroy();
+      categoryChart = new Chart(document.getElementById("categoryChart"), {
+        type: "doughnut",
+        data: {
+          labels: catEntries.map(e => {
+            const pct = totalCat ? ((e[1] / totalCat) * 100).toFixed(1) : "0.0";
+            return `${e[0]} (${pct}%)`;
+          }),
+          datasets: [{ data: catEntries.map(e => e[1]), backgroundColor: palette }]
+        },
+        plugins: [doughnutPercentPlugin],
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "right", labels: { boxWidth: 12, font: { size: 12 } } },
+            title: { display: true, text: `${pieMode}分類結構`, font: { size: 13 } },
+            tooltip: {
+              callbacks: {
+                label(ctx) {
+                  const val = ctx.parsed || 0;
+                  const pct = totalCat ? ((val / totalCat) * 100).toFixed(1) : "0.0";
+                  return ` NT$ ${Math.round(val).toLocaleString("zh-TW")} (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderAll() {
+      const rows = getFilteredRows();
+      renderKPIs(rows);
+      renderTable(rows);
+      renderCharts(rows);
+    }
+
+    window.deleteRow = function(id) {
+      transactions = transactions.filter(r => r.id !== id);
+      saveData();
+      populateFilterOptions();
+      renderAll();
+      setStatus("已刪除該筆紀錄（按「重置基準資料」可還原）");
+    };
+
+    document.getElementById("groupTabs").addEventListener("click", e => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentGroup = btn.dataset.group;
+      populateFilterOptions();
+      renderAll();
+    });
+
+    ["qSearch", "qType", "qAccount", "qCategory", "qMonth"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderAll);
+      document.getElementById(id).addEventListener("change", renderAll);
+    });
+
+    document.querySelectorAll("thead th[data-sort]").forEach(th => {
+      th.addEventListener("click", () => {
+        const k = th.dataset.sort;
+        if (sortKey === k) sortAsc = !sortAsc;
+        else { sortKey = k; sortAsc = false; }
+        renderAll();
+      });
+    });
+
+    document.getElementById("btnPieExp").addEventListener("click", () => { pieMode = "支出"; renderAll(); });
+    document.getElementById("btnPieInc").addEventListener("click", () => { pieMode = "收入"; renderAll(); });
+
+    document.getElementById("fType").addEventListener("change", e => {
+      document.getElementById("toAcctWrap").style.display = e.target.value === "轉帳" ? "block" : "none";
+    });
+
+    document.getElementById("txForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const type = document.getElementById("fType").value;
+      const newTx = {
+        id: "new-" + Date.now(),
+        group: document.getElementById("fGroup").value,
+        date: document.getElementById("fDate").value,
+        voucher: document.getElementById("fVoucher").value.trim() || document.getElementById("fDate").value.replace(/-/g, ""),
+        type,
+        account: document.getElementById("fAccount").value,
+        toAccount: type === "轉帳" ? document.getElementById("fToAccount").value : "",
+        category: document.getElementById("fCategory").value.trim(),
+        note: document.getElementById("fNote").value.trim(),
+        amount: parseFloat(document.getElementById("fAmount").value),
+        isNew: true
+      };
+      transactions.push(newTx);
+      saveData();
+      populateFilterOptions();
+      renderAll();
+      document.getElementById("fAmount").value = "";
+      document.getElementById("fNote").value = "";
+      setStatus(`已新增：${newTx.group} / ${newTx.category} NT$ ${fmt(newTx.amount)}`);
+    });
+
+    function parseCsvText(text, groupLabel) {
+      const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(l => l.trim());
+      if (lines.length < 2) return [];
+      const parseLine = line => {
+        const res = [];
+        let cur = "", inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') inQ = !inQ;
+          else if (ch === "," && !inQ) { res.push(cur); cur = ""; }
+          else cur += ch;
+        }
+        res.push(cur);
+        return res.map(s => s.trim());
+      };
+      const headers = parseLine(lines[0]);
+      const idx = name => headers.findIndex(h => h.includes(name));
+      const iDate = idx("日期"), iV = idx("傳票"), iT = idx("類型"), iA = idx("帳戶"),
+            iTo = idx("對象"), iC = idx("分類"), iN = idx("摘要"), iAmt = idx("金額");
+      if (iDate < 0 || iAmt < 0) return [];
+      return lines.slice(1).map((l, k) => {
+        const cols = parseLine(l);
+        const amt = parseFloat((cols[iAmt] || "0").replace(/,/g, "")) || 0;
+        const type = cols[iT] || "支出";
+        return {
+          id: `imp-${groupLabel}-${k}-${Date.now()}`,
+          group: groupLabel,
+          date: cols[iDate] || "",
+          voucher: cols[iV] || "",
+          type,
+          account: cols[iA] || "庫存現金",
+          toAccount: iTo >= 0 ? (cols[iTo] || "") : "",
+          category: (cols[iC] || "") || (type === "轉帳" ? "帳戶轉帳" : "未分類"),
+          note: cols[iN] || "",
+          amount: amt,
+          isNew: false
+        };
+      }).filter(r => r.date && r.amount > 0);
+    }
+
+    document.getElementById("csvFileInput").addEventListener("change", async e => {
+      const files = [...e.target.files];
+      if (!files.length) return;
+      let imported = [];
+      for (const f of files) {
+        const txt = await f.text();
+        const grp = f.name.includes("手機") ? "手機班" : f.name.includes("樂活") ? "樂活長青" : "手機班";
+        imported = imported.concat(parseCsvText(txt, grp));
+      }
+      if (imported.length > 0) {
+        transactions = imported;
+        saveData();
+        populateFilterOptions();
+        renderAll();
+        setStatus(`已成功匯入 ${imported.length} 筆 CSV 帳務資料！`);
+      } else {
+        setStatus("CSV 欄位格式不符（需含 日期、類型、帳戶、分類、金額）", true);
+      }
+      e.target.value = "";
+    });
+
+    document.getElementById("btnSyncSheet").addEventListener("click", async () => {
+      setStatus("正在嘗試連線 Google Sheet 公開匯出...");
+      try {
+        const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv`;
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const csvText = await resp.text();
+        if (csvText.includes("<!DOCTYPE html>")) throw new Error("Google Sheet 未設為公開可檢視");
+        const parsed = parseCsvText(csvText, "手機班");
+        if (parsed.length > 0) {
+          transactions = parsed;
+          saveData();
+          populateFilterOptions();
+          renderAll();
+          setStatus(`已從 Google Sheet 同步 ${parsed.length} 筆資料`);
+        } else {
+          throw new Error("第一分頁非標準 8 欄格式，請改用本機「匯入 CSV」");
+        }
+      } catch (err) {
+        setStatus(`無法直接線上讀取（${err.message}），目前仍保留完整 202612 基準資料，或請使用「匯入 CSV」。`, true);
+      }
+    });
+
+    document.getElementById("btnExportCsv").addEventListener("click", () => {
+      const rows = getFilteredRows();
+      const header = "日期,傳票編號,類型,帳戶,對象帳戶(轉帳),分類,摘要,金額";
+      const body = rows.map(r => [
+        r.date, r.voucher, r.type, r.account, r.toAccount, r.category,
+        `"${(r.note || "").replace(/"/g, '""')}"`,
+        r.amount.toFixed(2)
+      ].join(","));
+      const blob = new Blob(["\uFEFF" + [header, ...body].join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `團契收支_${currentGroup}_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      transactions = JSON.parse(JSON.stringify(BASE_DATA));
+      saveData();
+      populateFilterOptions();
+      renderAll();
+      setStatus("已重置為 202612 全年度基準資料（134 筆）");
+    });
+
+    document.getElementById("fDate").value = new Date().toISOString().slice(0, 10);
+    populateFilterOptions();
+    renderAll();
+  </script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

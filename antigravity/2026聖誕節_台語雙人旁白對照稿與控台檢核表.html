@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 聖誕節《往伯利恆的路》台語雙人旁白對照稿與單螢幕控台檢核表</title>
+<style>
+  :root {
+    --sp1: #1E40AF;
+    --sp1-soft: rgba(30, 64, 175, 0.14);
+    --sp2: #9F1239;
+    --sp2-soft: rgba(159, 18, 57, 0.14);
+    --ink: #1E293B;
+    --muted: #64748B;
+    --paper: #FFFDF8;
+    --border: #CBD5E1;
+    --script-size: 18pt;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px;
+    background: #F1F5F9;
+    color: var(--ink);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.5;
+  }
+  .page-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+  .toolbar {
+    position: sticky;
+    top: 10px;
+    z-index: 50;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    background: #0F172A;
+    color: #F8FAFC;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+  }
+  .toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn {
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.1);
+    color: #FFFFFF;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .btn.active {
+    background: #3B82F6;
+    border-color: #60A5FA;
+  }
+  .btn-print {
+    background: #10B981;
+    border-color: #34D399;
+    color: #06281E;
+  }
+  .doc-header {
+    border-bottom: 3px solid var(--ink);
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+  .doc-header h1 {
+    margin: 0 0 8px 0;
+    font-size: 22pt;
+    color: var(--ink);
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+    font-size: 12pt;
+    color: #334155;
+  }
+  .meta-box {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    background: #F8FAFC;
+    border: 1px dashed #94A3B8;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    font-size: 12pt;
+  }
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin: 26px 0 10px 0;
+    padding: 8px 12px;
+    background: #E2E8F0;
+    border-left: 6px solid #0F172A;
+    border-radius: 4px;
+  }
+  .section-header h2 {
+    margin: 0;
+    font-size: 15pt;
+  }
+  .sec-meta {
+    font-size: 11.5pt;
+    font-weight: 600;
+    color: #334155;
+  }
+  .script-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 14px;
+  }
+  .script-table th {
+    background: #1E293B;
+    color: #FFFFFF;
+    font-size: 11pt;
+    text-align: left;
+    padding: 8px 8px;
+    border: 1px solid #334155;
+  }
+  .script-table td {
+    border: 1px solid var(--border);
+    padding: 10px 8px;
+    vertical-align: middle;
+  }
+  .script-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .script-table tr.row-switch td {
+    border-top: 2.5px solid #475569;
+  }
+  .script-table tr.dimmed {
+    opacity: 0.24;
+  }
+  .col-idx {
+    width: 64px;
+    font-weight: 700;
+    font-size: 12pt;
+    color: #475569;
+    white-space: nowrap;
+  }
+  .col-page {
+    width: 112px;
+    font-weight: 700;
+    font-size: 12.5pt;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .col-role {
+    width: 118px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .col-switch {
+    width: 78px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .col-text {
+    font-size: var(--script-size);
+    font-weight: 700;
+    color: #222222;
+    line-height: 1.45;
+  }
+  .col-note {
+    width: 150px;
+    font-size: 11pt;
+  }
+  .role-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 12.5pt;
+    letter-spacing: 0.5px;
+  }
+  .pill-sp1 {
+    background: var(--sp1);
+    color: #FFFFFF;
+  }
+  .pill-sp2 {
+    background: var(--sp2);
+    color: #FFFFFF;
+  }
+  .pill-sp1.pill-cont {
+    background: var(--sp1-soft);
+    color: var(--sp1);
+    border: 1.5px solid rgba(30, 64, 175, 0.45);
+  }
+  .pill-sp2.pill-cont {
+    background: var(--sp2-soft);
+    color: var(--sp2);
+    border: 1.5px solid rgba(159, 18, 57, 0.45);
+  }
+  .switch-badge {
+    display: inline-block;
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #F59E0B;
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-size: 11pt;
+    font-weight: 700;
+  }
+  .start-badge {
+    display: inline-block;
+    background: #DCFCE7;
+    color: #166534;
+    border: 1px solid #22C55E;
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-size: 11pt;
+    font-weight: 700;
+  }
+  .cont-dot {
+    color: #94A3B8;
+    font-size: 14pt;
+    font-weight: 700;
+  }
+  .precut-cue {
+    background: #FEF08A;
+    padding: 0 3px;
+    border-radius: 4px;
+    box-decoration-break: clone;
+  }
+  .cue-legend {
+    background: #FEF08A;
+    color: #1E293B;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .end-badge {
+    display: inline-block;
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 1.5px solid #EF4444;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-weight: 700;
+    font-size: 10.5pt;
+  }
+  .rescue-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .rescue-card {
+    background: #FFF7ED;
+    border: 1.5px solid #FB923C;
+    border-radius: 8px;
+    padding: 12px 14px;
+    break-inside: avoid;
+  }
+  .rescue-card h3 {
+    margin: 0 0 6px 0;
+    font-size: 13pt;
+    color: #9A3412;
+  }
+  .rescue-card p {
+    margin: 0;
+    font-size: 11.5pt;
+    color: #334155;
+  }
+  .checklist-block {
+    margin-top: 24px;
+    padding: 16px 18px;
+    background: #F8FAFC;
+    border: 1.5px solid #94A3B8;
+    border-radius: 10px;
+    break-inside: avoid;
+  }
+  .checklist-block h2 {
+    margin: 0 0 10px 0;
+    font-size: 16pt;
+    border-bottom: 2px solid #CBD5E1;
+    padding-bottom: 6px;
+  }
+  .chk-group {
+    margin-bottom: 12px;
+  }
+  .chk-group h3 {
+    margin: 0 0 6px 0;
+    font-size: 13pt;
+    color: #0F172A;
+  }
+  .chk-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 5px 0;
+    font-size: 12pt;
+    cursor: pointer;
+  }
+  .chk-item input {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    accent-color: #1E40AF;
+  }
+  .chk-item span {
+    flex: 1;
+    min-width: 0;
+  }
+  .av-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .av-card {
+    background: #FFFFFF;
+    border: 1.5px solid #93C5FD;
+    border-radius: 8px;
+    padding: 12px 14px;
+    break-inside: avoid;
+  }
+  .av-card h3 {
+    margin: 0 0 8px 0;
+    font-size: 13pt;
+    color: #1E3A8A;
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 4px;
+  }
+  .av-card ol {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 11.5pt;
+    color: #1E293B;
+  }
+  .av-card li {
+    margin-bottom: 6px;
+  }
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  @media print {
+    body {
+      background: #FFFFFF;
+      padding: 0;
+    }
+    .page-wrap {
+      box-shadow: none;
+      border: none;
+      padding: 0;
+      max-width: 100%;
+    }
+    .toolbar {
+      display: none !important;
+    }
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <span>字級：</span>
+      <button class="btn" onclick="setSize('16pt', this)">16pt</button>
+      <button class="btn active" onclick="setSize('18pt', this)">18pt（預設）</button>
+      <button class="btn" onclick="setSize('20pt', this)">20pt</button>
+      <span style="margin-left:10px;">檢視：</span>
+      <button class="btn active" onclick="filterRole('all', this)">全部顯示</button>
+      <button class="btn" onclick="filterRole('1', this)">高亮旁白 1</button>
+      <button class="btn" onclick="filterRole('2', this)">高亮旁白 2</button>
+    </div>
+    <div class="toolbar-group">
+      <button class="btn" onclick="copyAvNotice()">📋 複製音控 LINE 注意事項</button>
+      <button class="btn btn-print" onclick="window.print()">🖨️ 列印紙本 / 存成 PDF</button>
+    </div>
+  </div>
+
+  <header class="doc-header">
+    <h1>2026 聖誕節讚美《往伯利恆的路》台語雙人旁白對照稿 & 控台檢核表</h1>
+    <div class="meta-grid">
+      <div class="meta-box"><strong>主檔：</strong>2026-12-20聖歌隊歌詞-4.pptx（共 196 頁 / 旁白 60 頁）<br><a href="https://drive.google.com/file/d/15blv5qSLFOEh7gL_jpfa4yCRx6iob6i9/view?usp=drivesdk" target="_blank" rel="noopener" style="color:#1E40AF;font-weight:700;text-decoration:underline;">📄 開啟完整 196 頁 PDF（Google Drive）</a></div>
+      <div class="meta-box"><strong>朗誦者：</strong>旁白 1（賴銘恩）｜ 旁白 2（謝雅媖）</div>
+      <div class="meta-box"><strong>控台模式：</strong>單一控台主導・單螢幕鏡像・預切半拍（念到黃底字即切頁）</div>
+    </div>
+  </header>
+
+  <div class="legend-bar">
+    <span><span class="role-pill pill-sp1">旁白 1</span> 深靛藍 #1E40AF（首次／換人）</span>
+    <span><span class="role-pill pill-sp1 pill-cont">旁白 1 續</span> 同色 20% 透明底（延續頁）</span>
+    <span><span class="role-pill pill-sp2">旁白 2</span> 深酒紅 #9F1239（首次／換人）</span>
+    <span><span class="role-pill pill-sp2 pill-cont">旁白 2 續</span> 同色 20% 透明底（延續頁）</span>
+    <span><span class="end-badge">● 段落末頁</span> 停頓進下一首</span>
+  </div>
+
+  <section class="script-section"><div class="section-header"><h2>第 1 段旁白（接第 2 首：為咱之上帝開大路）</h2><span class="sec-meta">共 7 頁（#035～#041 ｜ P2-1/27 ～ P2-7/27 ●）</span></div><table class="script-table"><thead><tr><th class="col-idx">縮圖</th><th class="col-page">投影片頁碼</th><th class="col-role">角色標籤</th><th class="col-switch">節奏</th><th class="col-text">台語台詞（<span class="cue-legend">黃底＝預切半拍</span>）</th><th class="col-note">控台備註</th></tr></thead><tbody><tr class="spk-1 row-switch" data-speaker="1"><td class="col-idx">#035</td><td class="col-page">P2-1/27</td><td class="col-role"><span class="role-pill pill-sp1">旁白 1</span></td><td class="col-switch"><span class="start-badge">▶ 起音</span></td><td class="col-text">有時人行到路尾，<br>才發現所行過的，不是原來期待<span class="precut-cue" title="念到此處控台預切半拍">之路。</span></td><td class="col-note"></td></tr><tr class="spk-2 row-switch" data-speaker="2"><td class="col-idx">#036</td><td class="col-page">P2-2/27</td><td class="col-role"><span class="role-pill pill-sp2">旁白 2</span></td><td class="col-switch"><span class="switch-badge">⇄ 換人</span></td><td class="col-text">全世界有遐濟<span class="precut-cue" title="念到此處控台預切半拍">所在，</span></td><td class="col-note"></td></tr><tr class="spk-2" data-speaker="2"><td class="col-idx">#037</td><td class="col-page">P2-3/27</td><td class="col-role"><span class="role-pill pill-sp2 pill-cont">旁白 2 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">無人知影<br>為什麼𪜶會行佇伯利恆<span class="precut-cue" title="念到此處控台預切半拍">之路。</span></td><td class="col-note"></td></tr><tr class="spk-2" data-speaker="2"><td class="col-idx">#038</td><td class="col-page">P2-4/27</td><td class="col-role"><span class="role-pill pill-sp2 pill-cont">旁白 2 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">因為遐未曾出什麼好物。<br>為什麼有人欲去<span class="precut-cue" title="念到此處控台預切半拍">遐啊？</span></td><td class="col-note"></td></tr><tr class="spk-1 row-switch" data-speaker="1"><td class="col-idx">#039</td><td class="col-page">P2-5/27</td><td class="col-role"><span class="role-pill pill-sp1">旁白 1</span></td><td class="col-switch"><span class="switch-badge">⇄ 換人</span></td><td class="col-text">總是，有遮濟人去。<br>有奇妙代誌已經發<span class="precut-cue" title="念到此處控台預切半拍">生了！</span></td><td class="col-note"></td></tr><tr class="spk-1" data-speaker="1"><td class="col-idx">#040</td><td class="col-page">P2-6/27</td><td class="col-role"><span class="role-pill pill-sp1 pill-cont">旁白 1 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">有聲啲呼召𪜶、吸引𪜶、<br>邀請𪜶去伯<span class="precut-cue" title="念到此處控台預切半拍">利恆。</span></td><td class="col-note"></td></tr><tr class="spk-2 row-switch row-end" data-speaker="2"><td class="col-idx">#041</td><td class="col-page">P2-7/27 ●</td><td class="col-role"><span class="role-pill pill-sp2">旁白 2</span></td><td class="col-switch"><span class="switch-badge">⇄ 換人</span></td><td class="col-text">因為，通到伯利恆之路，<br>就是一條導咱就近主上帝之<span class="precut-cue" title="念到此處控台預切半拍">大路。</span></td><td class="col-note"><span class="end-badge">● 停頓 → 接 2. 為咱之上帝開大路</span></td></tr></tbody></table></section><section class="script-section"><div class="section-header"><h2>第 2 段旁白（接第 3 首：請來，彌賽亞）</h2><span class="sec-meta">共 10 頁（#062～#071 ｜ P3-1/25 ～ P3-10/25 ●）</span></div><table class="script-table"><thead><tr><th class="col-idx">縮圖</th><th class="col-page">投影片頁碼</th><th class="col-role">角色標籤</th><th class="col-switch">節奏</th><th class="col-text">台語台詞（<span class="cue-legend">黃底＝預切半拍</span>）</th><th class="col-note">控台備註</th></tr></thead><tbody><tr class="spk-1 row-switch" data-speaker="1"><td class="col-idx">#062</td><td class="col-page">P3-1/25</td><td class="col-role"><span class="role-pill pill-sp1">旁白 1</span></td><td class="col-switch"><span class="start-badge">▶ 起音</span></td><td class="col-text">𪜶攏是為什麼欲來？<br>為什麼欲行遐呢遠<span class="precut-cue" title="念到此處控台預切半拍">的路？</span></td><td class="col-note"></td></tr><tr class="spk-1" data-speaker="1"><td class="col-idx">#063</td><td class="col-page">P3-2/25</td><td class="col-role"><span class="role-pill pill-sp1 pill-cont">旁白 1 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">佇烏暗的暝，<br>抑是傷心、孤單<span class="precut-cue" title="念到此處控台預切半拍">的時，</span></td><td class="col-note"></td></tr><tr class="spk-1" data-speaker="1"><td class="col-idx">#064</td><td class="col-page">P3-3/25</td><td class="col-role"><span class="role-pill pill-sp1 pill-cont">旁白 1 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">人心內總是渴望<br>找到永遠的<span class="precut-cue" title="念到此處控台預切半拍">真光。</span></td><td class="col-note"></td></tr><tr class="spk-2 row-switch" data-speaker="2"><td class="col-idx">#065</td><td class="col-page">P3-4/25</td><td class="col-role"><span class="role-pill pill-sp2">旁白 2</span></td><td class="col-switch"><span class="switch-badge">⇄ 換人</span></td><td class="col-text">人生的歡喜和媠<br>一目眨久就<span class="precut-cue" title="念到此處控台預切半拍">過去</span></td><td class="col-note"></td></tr><tr class="spk-2" data-speaker="2"><td class="col-idx">#066</td><td class="col-page">P3-5/25</td><td class="col-role"><span class="role-pill pill-sp2 pill-cont">旁白 2 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">人心內渴慕彼位創造萬物、<br>一切美好的<span class="precut-cue" title="念到此處控台預切半拍">源頭。</span></td><td class="col-note"></td></tr><tr class="spk-1 row-switch" data-speaker="1"><td class="col-idx">#067</td><td class="col-page">P3-6/25</td><td class="col-role"><span class="role-pill pill-sp1">旁白 1</span></td><td class="col-switch"><span class="switch-badge">⇄ 換人</span></td><td class="col-text">當世間真破碎<br>充滿不公平<span class="precut-cue" title="念到此處控台預切半拍">之時，</span></td><td class="col-note"></td></tr><tr class="spk-1" data-speaker="1"><td class="col-idx">#068</td><td class="col-page">P3-7/25</td><td class="col-role"><span class="role-pill pill-sp1 pill-cont">旁白 1 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">人心內總是盼望有一位<br>滿有憐憫閣照公義審判<span class="precut-cue" title="念到此處控台預切半拍">的主。</span></td><td class="col-note"></td></tr><tr class="spk-2 row-switch" data-speaker="2"><td class="col-idx">#069</td><td class="col-page">P3-8/25</td><td class="col-role"><span class="role-pill pill-sp2">旁白 2</span></td><td class="col-switch"><span class="switch-badge">⇄ 換人</span></td><td class="col-text">人心內一切的渴慕，所盼望的，<br>就是彼位彌<span class="precut-cue" title="念到此處控台預切半拍">賽亞。</span></td><td class="col-note"></td></tr><tr class="spk-2" data-speaker="2"><td class="col-idx">#070</td><td class="col-page">P3-9/25</td><td class="col-role"><span class="role-pill pill-sp2 pill-cont">旁白 2 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">此個盼望<br>互𪜶一路行向伯<span class="precut-cue" title="念到此處控台預切半拍">利恆</span></td><td class="col-note"></td></tr><tr class="spk-2 row-end" data-speaker="2"><td class="col-idx">#071</td><td class="col-page">P3-10/25 ●</td><td class="col-role"><span class="role-pill pill-sp2 pill-cont">旁白 2 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">一步閣一步欲就<span class="precut-cue" title="念到此處控台預切半拍">近祂。</span></td><td class="col-note"><span class="end-badge">● 停頓 → 接 3. 請來，彌賽亞</span></td></tr></tbody></table></section><section class="script-section"><div class="section-header"><h2>第 3 段旁白（接第 6 首：牧者之搖籃詩）</h2><span class="sec-meta">共 16 頁（#106～#121 ｜ P6-1/27 ～ P6-16/27 ●）</span></div><table class="script-table"><thead><tr><th class="col-idx">縮圖</th><th class="col-page">投影片頁碼</th><th class="col-role">角色標籤</th><th class="col-switch">節奏</th><th class="col-text">台語台詞（<span class="cue-legend">黃底＝預切半拍</span>）</th><th class="col-note">控台備註</th></tr></thead><tbody><tr class="spk-2 row-switch" data-speaker="2"><td class="col-idx">#106</td><td class="col-page">P6-1/27</td><td class="col-role"><span class="role-pill pill-sp2">旁白 2</span></td><td class="col-switch"><span class="start-badge">▶ 起音</span></td><td class="col-text">佇彼暗，<br>光明燦爛之天使所宣告、所<span class="precut-cue" title="念到此處控台預切半拍">吟的，</span></td><td class="col-note"></td></tr><tr class="spk-2" data-speaker="2"><td class="col-idx">#107</td><td class="col-page">P6-2/27</td><td class="col-role"><span class="role-pill pill-sp2 pill-cont">旁白 2 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">是顧羊者一世人所聽著<br>上好之<span class="precut-cue" title="念到此處控台預切半拍">消息。</span></td><td class="col-note"></td></tr><tr class="spk-2" data-speaker="2"><td class="col-idx">#108</td><td class="col-page">P6-3/27</td><td class="col-role"><span class="role-pill pill-sp2 pill-cont">旁白 2 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">這好消息互𪜶充滿氣力和盼望<br>走向伯<span class="precut-cue" title="念到此處控台預切半拍">利恆</span></td><td class="col-note"></td></tr><tr class="spk-2" data-speaker="2"><td class="col-idx">#109</td><td class="col-page">P6-4/27</td><td class="col-role"><span class="role-pill pill-sp2 pill-cont">旁白 2 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">總是，真正改變𪜶的人生，<br>不是這段奇妙的<span class="precut-cue" title="念到此處控台預切半拍">路程：</span></td><td class="col-note"></td></tr><tr class="spk-2" data-speaker="2"><td class="col-idx">#110</td><td class="col-page">P6-5/27</td><td class="col-role"><span class="role-pill pill-sp2 pill-cont">旁白 2 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">是佇路程之路尾，<br>彼位新出世之<span class="precut-cue" title="念到此處控台預切半拍">嬰兒。</span></td><td class="col-note"></td></tr><tr class="spk-1 row-switch" data-speaker="1"><td class="col-idx">#111</td><td class="col-page">P6-6/27</td><td class="col-role"><span class="role-pill pill-sp1">旁白 1</span></td><td class="col-switch"><span class="switch-badge">⇄ 換人</span></td><td class="col-text">當𪜶近倚<br>彼位所應允之君王<span class="precut-cue" title="念到此處控台預切半拍">之時，</span></td><td class="col-note"></td></tr><tr class="spk-1" data-speaker="1"><td class="col-idx">#112</td><td class="col-page">P6-7/27</td><td class="col-role"><span class="role-pill pill-sp1 pill-cont">旁白 1 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">𪜶有可能啲討論講，<br>著按怎才有可能見<span class="precut-cue" title="念到此處控台預切半拍">著祂？</span></td><td class="col-note"></td></tr><tr class="spk-1" data-speaker="1"><td class="col-idx">#113</td><td class="col-page">P6-8/27</td><td class="col-role"><span class="role-pill pill-sp1 pill-cont">旁白 1 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">𪜶豈會得著允准？<br>君王的身份<span class="precut-cue" title="念到此處控台預切半拍">尊貴</span></td><td class="col-note"></td></tr><tr class="spk-1" data-speaker="1"><td class="col-idx">#114</td><td class="col-page">P6-9/27</td><td class="col-role"><span class="role-pill pill-sp1 pill-cont">旁白 1 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">𪜶甘哪是卑微的顧羊者，<br>豈會受拒絕在<span class="precut-cue" title="念到此處控台預切半拍">門外？</span></td><td class="col-note"></td></tr><tr class="spk-2 row-switch" data-speaker="2"><td class="col-idx">#115</td><td class="col-page">P6-10/27</td><td class="col-role"><span class="role-pill pill-sp2">旁白 2</span></td><td class="col-switch"><span class="switch-badge">⇄ 換人</span></td><td class="col-text">總是，互𪜶真著驚的<br>是𪜶看見君王所居起的<span class="precut-cue" title="念到此處控台預切半拍">所在，</span></td><td class="col-note"></td></tr><tr class="spk-2" data-speaker="2"><td class="col-idx">#116</td><td class="col-page">P6-11/27</td><td class="col-role"><span class="role-pill pill-sp2 pill-cont">旁白 2 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">是一個真平凡普通的馬槽。<br>佇遐無顧門之<span class="precut-cue" title="念到此處控台預切半拍">守衛，</span></td><td class="col-note"></td></tr><tr class="spk-2" data-speaker="2"><td class="col-idx">#117</td><td class="col-page">P6-12/27</td><td class="col-role"><span class="role-pill pill-sp2 pill-cont">旁白 2 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">只有幾隻羊仔。<br>𪜶就攏笑<span class="precut-cue" title="念到此處控台預切半拍">出聲！</span></td><td class="col-note"></td></tr><tr class="spk-2" data-speaker="2"><td class="col-idx">#118</td><td class="col-page">P6-13/27</td><td class="col-role"><span class="role-pill pill-sp2 pill-cont">旁白 2 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">喔！此位佮掌管世間權柄之君王無仝款<br>祂是為咱出世之<span class="precut-cue" title="念到此處控台預切半拍">君王。</span></td><td class="col-note"></td></tr><tr class="spk-1 row-switch" data-speaker="1"><td class="col-idx">#119</td><td class="col-page">P6-14/27</td><td class="col-role"><span class="role-pill pill-sp1">旁白 1</span></td><td class="col-switch"><span class="switch-badge">⇄ 換人</span></td><td class="col-text">佇安靜之乾草中間，<br>𪜶安靜看著主<span class="precut-cue" title="念到此處控台預切半拍">耶穌。</span></td><td class="col-note"></td></tr><tr class="spk-1" data-speaker="1"><td class="col-idx">#120</td><td class="col-page">P6-15/27</td><td class="col-role"><span class="role-pill pill-sp1 pill-cont">旁白 1 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">永世代之上帝謙卑自己到極微小，<br>通互人看見祂閣親<span class="precut-cue" title="念到此處控台預切半拍">近祂。</span></td><td class="col-note"></td></tr><tr class="spk-1 row-end" data-speaker="1"><td class="col-idx">#121</td><td class="col-page">P6-16/27 ●</td><td class="col-role"><span class="role-pill pill-sp1 pill-cont">旁白 1 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">怎樣會按呢啊？<br>奇妙的事就發生佇伯<span class="precut-cue" title="念到此處控台預切半拍">利恆。</span></td><td class="col-note"><span class="end-badge">● 停頓 → 接 6. 牧者之搖籃詩</span></td></tr></tbody></table></section><section class="script-section"><div class="section-header"><h2>第 4 段旁白（接第 7 首：旅程）</h2><span class="sec-meta">共 17 頁（#133～#149 ｜ P7-1/30 ～ P7-17/30 ●）</span></div><table class="script-table"><thead><tr><th class="col-idx">縮圖</th><th class="col-page">投影片頁碼</th><th class="col-role">角色標籤</th><th class="col-switch">節奏</th><th class="col-text">台語台詞（<span class="cue-legend">黃底＝預切半拍</span>）</th><th class="col-note">控台備註</th></tr></thead><tbody><tr class="spk-2 row-switch" data-speaker="2"><td class="col-idx">#133</td><td class="col-page">P7-1/30</td><td class="col-role"><span class="role-pill pill-sp2">旁白 2</span></td><td class="col-switch"><span class="start-badge">▶ 起音</span></td><td class="col-text">後來，博士亦來，<br>𪜶無聽見真媠之歌聲和天使的<span class="precut-cue" title="念到此處控台預切半拍">應允。</span></td><td class="col-note"></td></tr><tr class="spk-2" data-speaker="2"><td class="col-idx">#134</td><td class="col-page">P7-2/30</td><td class="col-role"><span class="role-pill pill-sp2 pill-cont">旁白 2 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">希律王叫𪜶去搜尋<br>彼位應允之彌<span class="precut-cue" title="念到此處控台預切半拍">賽亞。</span></td><td class="col-note"></td></tr><tr class="spk-2" data-speaker="2"><td class="col-idx">#135</td><td class="col-page">P7-3/30</td><td class="col-role"><span class="role-pill pill-sp2 pill-cont">旁白 2 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">希律王講他欲去拜祂。<br><span class="precut-cue" title="念到此處控台預切半拍">總是，</span></td><td class="col-note"></td></tr><tr class="spk-2" data-speaker="2"><td class="col-idx">#136</td><td class="col-page">P7-4/30</td><td class="col-role"><span class="role-pill pill-sp2 pill-cont">旁白 2 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">博士已經發覺<br>王是啲講「<span class="precut-cue" title="念到此處控台預切半拍">白賊」</span></td><td class="col-note"></td></tr><tr class="spk-1 row-switch" data-speaker="1"><td class="col-idx">#137</td><td class="col-page">P7-5/30</td><td class="col-role"><span class="role-pill pill-sp1">旁白 1</span></td><td class="col-switch"><span class="switch-badge">⇄ 換人</span></td><td class="col-text">充滿憢疑、<br>欺騙及毀壞之<span class="precut-cue" title="念到此處控台預切半拍">歹路</span></td><td class="col-note"></td></tr><tr class="spk-1" data-speaker="1"><td class="col-idx">#138</td><td class="col-page">P7-6/30</td><td class="col-role"><span class="role-pill pill-sp1 pill-cont">旁白 1 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">會互人走到黑暗死亡的<span class="precut-cue" title="念到此處控台預切半拍">路尾</span></td><td class="col-note"></td></tr><tr class="spk-1" data-speaker="1"><td class="col-idx">#139</td><td class="col-page">P7-7/30</td><td class="col-role"><span class="role-pill pill-sp1 pill-cont">旁白 1 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">希律王騙𪜶行佇<br>彼款黑暗之<span class="precut-cue" title="念到此處控台預切半拍">路途，</span></td><td class="col-note"></td></tr><tr class="spk-1" data-speaker="1"><td class="col-idx">#140</td><td class="col-page">P7-8/30</td><td class="col-role"><span class="role-pill pill-sp1 pill-cont">旁白 1 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">總是天頂有一粒啟明星<br>引導𪜶走出<span class="precut-cue" title="念到此處控台預切半拍">黑暗。</span></td><td class="col-note"></td></tr><tr class="spk-2 row-switch" data-speaker="2"><td class="col-idx">#141</td><td class="col-page">P7-9/30</td><td class="col-role"><span class="role-pill pill-sp2">旁白 2</span></td><td class="col-switch"><span class="switch-badge">⇄ 換人</span></td><td class="col-text">就是佇天頂彼粒啟明星<br>將憢疑變作<span class="precut-cue" title="念到此處控台預切半拍">喜樂。</span></td><td class="col-note"></td></tr><tr class="spk-2" data-speaker="2"><td class="col-idx">#142</td><td class="col-page">P7-10/30</td><td class="col-role"><span class="role-pill pill-sp2 pill-cont">旁白 2 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">就是佇天頂彼粒啟明星，<br>照光佇耶穌細細之<span class="precut-cue" title="念到此處控台預切半拍">面容，</span></td><td class="col-note"></td></tr><tr class="spk-2" data-speaker="2"><td class="col-idx">#143</td><td class="col-page">P7-11/30</td><td class="col-role"><span class="role-pill pill-sp2 pill-cont">旁白 2 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">這是上帝之大<span class="precut-cue" title="念到此處控台預切半拍">愛疼。</span></td><td class="col-note"></td></tr><tr class="spk-1 row-switch" data-speaker="1"><td class="col-idx">#144</td><td class="col-page">P7-12/30</td><td class="col-role"><span class="role-pill pill-sp1">旁白 1</span></td><td class="col-switch"><span class="switch-badge">⇄ 換人</span></td><td class="col-text">𪜶就歡喜<br>獻上家己之<span class="precut-cue" title="念到此處控台預切半拍">禮物，</span></td><td class="col-note"></td></tr><tr class="spk-1" data-speaker="1"><td class="col-idx">#145</td><td class="col-page">P7-13/30</td><td class="col-role"><span class="role-pill pill-sp1 pill-cont">旁白 1 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">𪜶跪拜佇救主細細之腳前。<br>𪜶對聖子細細<span class="precut-cue" title="念到此處控台預切半拍">之聲</span></td><td class="col-note"></td></tr><tr class="spk-1" data-speaker="1"><td class="col-idx">#146</td><td class="col-page">P7-14/30</td><td class="col-role"><span class="role-pill pill-sp1 pill-cont">旁白 1 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">聽見上帝之聲。<br>佇細細之嬰兒身上有上帝<span class="precut-cue" title="念到此處控台預切半拍">之愛。</span></td><td class="col-note"></td></tr><tr class="spk-1" data-speaker="1"><td class="col-idx">#147</td><td class="col-page">P7-15/30</td><td class="col-role"><span class="role-pill pill-sp1 pill-cont">旁白 1 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">𪜶看見、聽見一切了後，<br>就離開伯<span class="precut-cue" title="念到此處控台預切半拍">利恆。</span></td><td class="col-note"></td></tr><tr class="spk-1" data-speaker="1"><td class="col-idx">#148</td><td class="col-page">P7-16/30</td><td class="col-role"><span class="role-pill pill-sp1 pill-cont">旁白 1 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">總是伯利恆未曾離開𪜶之心，<br>只要咱跟隨<span class="precut-cue" title="念到此處控台預切半拍">上帝，</span></td><td class="col-note"></td></tr><tr class="spk-1 row-end" data-speaker="1"><td class="col-idx">#149</td><td class="col-page">P7-17/30 ●</td><td class="col-role"><span class="role-pill pill-sp1 pill-cont">旁白 1 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">咱所行的每一條路，<br>攏會導咱就近<span class="precut-cue" title="念到此處控台預切半拍">上帝。</span></td><td class="col-note"><span class="end-badge">● 停頓 → 接 7. 旅程</span></td></tr></tbody></table></section><section class="script-section"><div class="section-header"><h2>第 5 段旁白（接第 8 首：基督降生伯利恆）</h2><span class="sec-meta">共 10 頁（#163～#172 ｜ P8-1/34 ～ P8-10/34 ●）</span></div><table class="script-table"><thead><tr><th class="col-idx">縮圖</th><th class="col-page">投影片頁碼</th><th class="col-role">角色標籤</th><th class="col-switch">節奏</th><th class="col-text">台語台詞（<span class="cue-legend">黃底＝預切半拍</span>）</th><th class="col-note">控台備註</th></tr></thead><tbody><tr class="spk-1 row-switch" data-speaker="1"><td class="col-idx">#163</td><td class="col-page">P8-1/34</td><td class="col-role"><span class="role-pill pill-sp1">旁白 1</span></td><td class="col-switch"><span class="start-badge">▶ 起音</span></td><td class="col-text">有時，咱也呣知影<br>家己現今所行的是什麼款<span class="precut-cue" title="念到此處控台預切半拍">的路，</span></td><td class="col-note"></td></tr><tr class="spk-1" data-speaker="1"><td class="col-idx">#164</td><td class="col-page">P8-2/34</td><td class="col-role"><span class="role-pill pill-sp1 pill-cont">旁白 1 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">也毋知影這條路<br>到底會通到<span class="precut-cue" title="念到此處控台預切半拍">佗位。</span></td><td class="col-note"></td></tr><tr class="spk-2 row-switch" data-speaker="2"><td class="col-idx">#165</td><td class="col-page">P8-3/34</td><td class="col-role"><span class="role-pill pill-sp2">旁白 2</span></td><td class="col-switch"><span class="switch-badge">⇄ 換人</span></td><td class="col-text">有時，所行的路，<br>並毋是家己所選<span class="precut-cue" title="念到此處控台預切半拍">擇的；</span></td><td class="col-note"></td></tr><tr class="spk-2" data-speaker="2"><td class="col-idx">#166</td><td class="col-page">P8-4/34</td><td class="col-role"><span class="role-pill pill-sp2 pill-cont">旁白 2 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">抑是，若會當閣選一擺，<br>袂閣選這<span class="precut-cue" title="念到此處控台預切半拍">條路。</span></td><td class="col-note"></td></tr><tr class="spk-1 row-switch" data-speaker="1"><td class="col-idx">#167</td><td class="col-page">P8-5/34</td><td class="col-role"><span class="role-pill pill-sp1">旁白 1</span></td><td class="col-switch"><span class="switch-badge">⇄ 換人</span></td><td class="col-text">咱今仔日所處的境遇，<br>無一項是<span class="precut-cue" title="念到此處控台預切半拍">巧合。</span></td><td class="col-note"></td></tr><tr class="spk-1" data-speaker="1"><td class="col-idx">#168</td><td class="col-page">P8-6/34</td><td class="col-role"><span class="role-pill pill-sp1 pill-cont">旁白 1 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">今仔日就佇此所在。<br>通過話語、<span class="precut-cue" title="念到此處控台預切半拍">詩歌，</span></td><td class="col-note"></td></tr><tr class="spk-1" data-speaker="1"><td class="col-idx">#169</td><td class="col-page">P8-7/34</td><td class="col-role"><span class="role-pill pill-sp1 pill-cont">旁白 1 續</span></td><td class="col-switch"><span class="cont-dot">↓</span></td><td class="col-text">抑是心內靜靜之盼望，<br>伯利恆攏啲邀<span class="precut-cue" title="念到此處控台預切半拍">請咱。</span></td><td class="col-note"></td></tr><tr class="spk-2 row-switch" data-speaker="2"><td class="col-idx">#170</td><td class="col-page">P8-8/34</td><td class="col-role"><span class="role-pill pill-sp2">旁白 2</span></td><td class="col-switch"><span class="switch-badge">⇄ 換人</span></td><td class="col-text">有一個嬰仔佇遐出世：<br>耶穌，以馬<span class="precut-cue" title="念到此處控台預切半拍">內利。</span></td><td class="col-note"></td></tr><tr class="spk-1 row-switch" data-speaker="1"><td class="col-idx">#171</td><td class="col-page">P8-9/34</td><td class="col-role"><span class="role-pill pill-sp1">旁白 1</span></td><td class="col-switch"><span class="switch-badge">⇄ 換人</span></td><td class="col-text">就佇恁猶啲行欲就近祂之<span class="precut-cue" title="念到此處控台預切半拍">時⋯</span></td><td class="col-note"></td></tr><tr class="spk-2 row-switch row-end" data-speaker="2"><td class="col-idx">#172</td><td class="col-page">P8-10/34 ●</td><td class="col-role"><span class="role-pill pill-sp2">旁白 2</span></td><td class="col-switch"><span class="switch-badge">⇄ 換人</span></td><td class="col-text">⋯耶穌已經來到恁<span class="precut-cue" title="念到此處控台預切半拍">身邊。</span></td><td class="col-note"><span class="end-badge">● 停頓 → 接 8. 基督降生伯利恆</span></td></tr></tbody></table></section>
+
+  <section class="checklist-block">
+    <h2>🆘 現場救場暗號卡（無聲手勢與控台應變）</h2>
+    <div class="rescue-grid">
+      <div class="rescue-card">
+        <h3>1. 控台切太快（字還沒念完就跳頁）</h3>
+        <p><strong>暗號：</strong>旁白舉單手掌心向下壓一下。<br><strong>處置：</strong>控台立即按 <code>←</code> 退回上一頁，旁白順完該句最後 2 字後，控台再切回下一頁。</p>
+      </div>
+      <div class="rescue-card">
+        <h3>2. 控台切太慢（念完仍停在舊頁）</h3>
+        <p><strong>暗號：</strong>旁白眼神看控台或右手食指輕點譜架。<br><strong>處置：</strong>控台立即按 <code>→</code> 切頁；旁白直接依手邊紙本對照稿念，不必等螢幕。</p>
+      </div>
+      <div class="rescue-card">
+        <h3>3. 旁白搶拍或漏句</h3>
+        <p><strong>暗號：</strong>指揮／另一位旁白輕點麥克風桿。<br><strong>處置：</strong><strong>不倒帶重念</strong>；控台直接看縮圖列跳點（輸入 <code>頁碼 + Enter</code>）直飛正在念的那一頁。</p>
+      </div>
+      <div class="rescue-card">
+        <h3>4. 投影斷訊／電腦當機</h3>
+        <p><strong>暗號：</strong>控台舉雙手比「✕」並按投影機 <code>Blank / Freeze</code>。<br><strong>處置：</strong>旁白完全不中斷，改純看紙本 18pt 對照稿念完該段；控台同步切換備援 iPad／PDF 版。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="checklist-block">
+    <h2>📢 兩位音控同工配合注意事項（2026-12-20 聖誕讚美）</h2>
+    <p style="margin:0 0 8px 0;font-size:11.5pt;color:#334155;"><strong>使用檔案：</strong><code>2026-12-20聖歌隊歌詞-4.pptx</code>（共 196 頁）｜ <strong>朗誦同工：</strong>旁白 1（賴銘恩）／ 旁白 2（謝雅媖）</p>
+    <div class="av-grid">
+      <div class="av-card">
+        <h3>🎥 一、直播音控同工（畫面切換）</h3>
+        <ol>
+          <li><strong>A. 進場 #1～#7（P進場 1/6～6/6）：</strong>聖歌隊進場時，直播只出「<strong>全畫面 PPT</strong>」，不疊現場影像。</li>
+          <li><strong>B. 開頭 #8～#22（P0-1/15～15/15）起至 #196：</strong>就定位、音樂開始後，切回「<strong>現場影像 ＋ 下方兩行字幕</strong>」。</li>
+          <li><strong>字幕框免重調：</strong>60 頁旁白已鎖定原始兩行字幕絕對位置，上方的「旁白 1／旁白 2」提示色塊在裁切框外，直播畫面只會顯示乾淨兩行字幕，不會切到色塊。</li>
+        </ol>
+      </div>
+      <div class="av-card">
+        <h3>🖥️ 二、現場 PPT 控台同工（切頁節奏）</h3>
+        <ol>
+          <li><strong>單一控台主導：</strong>旁白 1、旁白 2 不拿簡報器，完全跟著現場 PPT 同工切頁。</li>
+          <li><strong>單螢幕鏡像・預切半拍：</strong>台下投影與前方提示螢幕為同步鏡像（無下一頁預告窗），請配對照稿預判下一句，旁白念到每頁「<strong>最後 1～2 字</strong>」即可預切半拍。</li>
+          <li><strong>角色色塊與停頓點辨識：</strong>深藍「旁白 1」／酒紅「旁白 2」＝起音或換人；淡底「旁白 1 續」／「旁白 2 續」＝同一人繼續念；頁碼尾端有「<strong>●</strong>」＝該段末頁，念完停頓半拍再切下一首歌（#041 <code>P2-7/27 ●</code> → 第 2 首、#071 <code>P3-10/25 ●</code> → 第 3 首、#121 <code>P6-16/27 ●</code> → 第 6 首、#149 <code>P7-17/30 ●</code> → 第 7 首、#172 <code>P8-10/34 ●</code> → 第 8 首）。</li>
+          <li><strong>中場分隔頁：</strong><code>#087</code> 為「分上半場／下半場（不用）」分隔頁，上半場停在 <code>#086</code>，下半場從 <code>#088</code>（第 5 首）開始。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="checklist-block">
+    <h2>✅ 單螢幕控台彩排操作檢核表（2026-12-20 崇拜前必測）</h2>
+    <div class="chk-group">
+      <h3>一、預切半拍彩排節奏</h3>
+      <label class="chk-item"><input type="checkbox"><span>實測 5 段共 60 頁旁白：當旁白念到每頁最後 1～2 字（黃底提醒字）時按 <code>→</code> 預切半拍，換頁順暢無卡頓。</span></label>
+      <label class="chk-item"><input type="checkbox"><span>實測 5 個段落末頁（#041 <code>P2-7/27 ●</code>、#071 <code>P3-10/25 ●</code>、#121 <code>P6-16/27 ●</code>、#149 <code>P7-17/30 ●</code>、#172 <code>P8-10/34 ●</code>）看到「●」停頓半拍再切入下一首標題頁。</span></label>
+    </div>
+    <div class="chk-group">
+      <h3>二、斷線與備援準備</h3>
+      <label class="chk-item"><input type="checkbox"><span>筆電已接上電源（關閉螢幕保護程式與自動休眠），並於桌面備妥純 PDF 版（<a href="https://drive.google.com/file/d/15blv5qSLFOEh7gL_jpfa4yCRx6iob6i9/view?usp=drivesdk" target="_blank" rel="noopener" style="color:#1E40AF;font-weight:700;"><code>2026-12-20聖歌隊歌詞-4.pdf</code></a>）與紙本對照稿 3 份（控台、旁白 1、旁白 2）。</span></label>
+      <label class="chk-item"><input type="checkbox"><span>熟記單螢幕救場鍵：輸入「實際投影片編號 + Enter」可直跳該頁；按 <code>B</code> 鍵可暫時黑幕。</span></label>
+    </div>
+  </section>
+</div>
+<script>
+  function setSize(sz, btn) {
+    document.documentElement.style.setProperty('--script-size', sz);
+    btn.parentElement.querySelectorAll('.btn').forEach(b => {
+      if (b.textContent.includes('pt')) b.classList.remove('active');
+    });
+    btn.classList.add('active');
+  }
+  function filterRole(role, btn) {
+    btn.parentElement.querySelectorAll('.btn').forEach(b => {
+      if (b.textContent.includes('顯示') || b.textContent.includes('高亮')) b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    document.querySelectorAll('.script-table tbody tr').forEach(tr => {
+      if (role === 'all' || tr.dataset.speaker === role) {
+        tr.classList.remove('dimmed');
+      } else {
+        tr.classList.add('dimmed');
+      }
+    });
+  }
+  function copyAvNotice() {
+    const txt = `📢【12/20 聖誕讚美《往伯利恆的路》音控同工配合注意事項】
+使用檔案：2026-12-20聖歌隊歌詞-4.pptx（共 196 頁）
+朗誦同工：旁白 1 賴銘恩 ／ 旁白 2 謝雅媖
+
+━━━━━━━━━━━━━━━
+🎥 一、直播音控同工（畫面切換）
+━━━━━━━━━━━━━━━
+1. 【A. 進場 #1～#7（P進場 1/6～6/6）】
+   👉 聖歌隊進場時，直播只出「全畫面 PPT」，不疊現場影像。
+2. 【B. 開頭 #8～#22（P0-1/15～15/15）起至 #196】
+   👉 就定位、音樂開始後，切回「現場影像 ＋ 下方兩行字幕」。
+3. 【字幕框免重調】
+   👉 60 頁旁白已鎖定原始兩行字幕絕對位置，上方的「旁白 1／旁白 2」提示色塊在裁切框外，直播畫面只會顯示乾淨兩行字幕，不會切到色塊。
+
+━━━━━━━━━━━━━━━
+🖥️ 二、現場 PPT 控台同工（切頁節奏）
+━━━━━━━━━━━━━━━
+1. 【單一控台主導】
+   👉 旁白 1、旁白 2 不拿簡報器，完全跟著現場 PPT 同工切頁。
+2. 【單螢幕鏡像・預切半拍】
+   👉 台下投影與前方提示螢幕為同步鏡像（無下一頁預告窗），請配對照稿預判下一句，旁白念到每頁「最後 1～2 字」即可預切半拍。
+3. 【角色色塊與停頓點辨識】
+   ・🔵 深藍「旁白 1」／🔴 酒紅「旁白 2」＝ 起音或換人
+   ・淡底「旁白 1 續」／「旁白 2 續」＝ 同一人繼續念
+   ・頁碼尾端有「●」＝ 該段旁白最後一頁，念完停頓半拍再切下一首歌：
+     #41 (P2-7/27 ●) → 接第 2 首
+     #71 (P3-10/25 ●) → 接第 3 首
+     #121 (P6-16/27 ●) → 接第 6 首
+     #149 (P7-17/30 ●) → 接第 7 首
+     #172 (P8-10/34 ●) → 接第 8 首
+4. 【中場分隔頁】
+   👉 #87 為「分上半場／下半場（不用）」分隔頁，上半場停在 #86，下半場從 #88（第 5 首）開始。
+
+📋 線上雙色對照稿＆彩排檢核表（可手機看或印紙本）：
+https://is.gd/s4nwR8
+
+辛苦兩位音控同工，彩排時我們再一起對一次節奏！🙏`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => alert('已複製音控 LINE 注意事項！'));
+    } else {
+      prompt('請複製以下內容：', txt);
+    }
+  }
+</script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

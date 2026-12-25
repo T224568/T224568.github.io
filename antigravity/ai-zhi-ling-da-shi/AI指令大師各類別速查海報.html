@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no">
+<title>AI 指令大師各類別速查海報（6 大套件深海藍金邊速查圖）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: #0b1620;
+    color: #e2e8f0;
+    line-height: 1.5;
+  }
+  header {
+    background: #09131c;
+    border-bottom: 1px solid #1f3c52;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  header .brand { font-weight: 800; font-size: 15px; color: #f4cc6c; }
+  header nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  header nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .08);
+  }
+  header nav a:hover { background: rgba(255, 255, 255, .18); color: #fff; }
+  main { max-width: 980px; margin: 0 auto; padding: 20px 14px 56px; }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  .tab-btn {
+    border: 1.5px solid #2e5972;
+    background: #132736;
+    color: #cbd5e1;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    border-color: #e8b954;
+    background: #1e4259;
+    color: #f4cc6c;
+  }
+  .poster-wrap { display: none; }
+  .poster-wrap.active { display: block; }
+  .poster-wrap.show-all { display: block; margin-bottom: 36px; }
+  .action-bar {
+    max-width: 920px;
+    margin: 0 auto 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+  .abtn {
+    text-decoration: none;
+    border: 1px solid #356380;
+    background: #152b3b;
+    color: #e2e8f0;
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .abtn.primary {
+    border-color: #e8b954;
+    background: linear-gradient(90deg, #b88625, #e8b954);
+    color: #10202c;
+  }
+  .abtn:hover { opacity: .9; }
+  
+  .poster-sheet {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto 28px;
+    background: radial-gradient(circle at 50% 0%, #23475c 0%, #162a38 52%, #0f1d28 100%);
+    border-radius: 24px;
+    border: 2px solid #2e5972;
+    padding: 34px 28px 30px;
+    color: #fff;
+    box-shadow: 0 18px 46px rgba(10, 20, 30, .38);
+    position: relative;
+    overflow: hidden;
+  }
+  .poster-sheet::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(120, 205, 235, .08) 1px, transparent 1px);
+    background-size: 22px 22px;
+    pointer-events: none;
+  }
+  .poster-head {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 22px;
+  }
+  .poster-pill {
+    display: inline-block;
+    padding: 5px 20px;
+    border-radius: 999px;
+    border: 1.8px solid #e8b954;
+    background: rgba(232, 185, 84, .14);
+    color: #f4cc6c;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .poster-head h2 {
+    font-size: clamp(28px, 4.5vw, 42px);
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 0 18px rgba(103, 212, 245, .38);
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+  }
+  .poster-sub {
+    color: #d6e6f0;
+    font-size: 14.5px;
+    margin-bottom: 6px;
+  }
+  .poster-bar {
+    display: inline-block;
+    color: #f4cc6c;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: .5px;
+  }
+  .poster-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .p-card {
+    border-radius: 16px;
+    border: 1.5px solid #3f7696;
+    background: #eef3f7;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .22);
+  }
+  .p-card-head {
+    background: linear-gradient(90deg, #1b3a4d, #2d5d7a);
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 2px solid #e8b954;
+  }
+  .p-card-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #fff;
+    font-size: 15.5px;
+    font-weight: 800;
+  }
+  .p-card-icons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+    opacity: .92;
+  }
+  .p-card-body {
+    padding: 11px 13px;
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+    flex: 1;
+  }
+  .p-list {
+    list-style: none;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .p-item {
+    cursor: pointer;
+    padding: 3px 6px;
+    border-radius: 7px;
+    transition: background .15s;
+  }
+  .p-item:hover { background: #dce8f2; }
+  .p-item-top {
+    font-size: 13px;
+    font-weight: 800;
+    color: #15222e;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .p-kw {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #0e4a73;
+    font-size: 12.5px;
+  }
+  .p-desc {
+    font-size: 11.5px;
+    color: #4a5c6d;
+    padding-left: 10px;
+    line-height: 1.35;
+  }
+  .p-side-badge {
+    width: 78px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #dde8f0, #cbdbe8);
+    border: 1px solid #b5cadb;
+    border-radius: 11px;
+    padding: 8px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+  }
+  .p-side-emojis {
+    font-size: 20px;
+    line-height: 1.25;
+  }
+  .p-side-cnt {
+    font-size: 12px;
+    font-weight: 800;
+    color: #1b3a4d;
+  }
+  .p-side-tag {
+    background: #183446;
+    color: #f4cc6c;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .poster-foot {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    color: #9cb9cb;
+    position: relative;
+    z-index: 1;
+  }
+  @media (max-width: 720px) {
+    .poster-grid { grid-template-columns: 1fr; }
+    .poster-sheet { padding: 22px 14px; }
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: #f4cc6c;
+    color: #0f1d28;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+    z-index: 90;
+  }
+  .toast.show { opacity: 1; }
+  @media print {
+    header, .tabs, .action-bar, .toast { display: none !important; }
+    body { background: #fff; }
+    .poster-wrap { display: block !important; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🖼️ AI 指令大師・各類別速查海報圖（6 大套件）</div>
+  <nav>
+    <a href="ai-zhi-ling-da-shi-index.html">← 回總覽首頁</a>
+    <a href="AI指令大師類別總覽圖.html">🌳 64 類樹狀圖</a>
+    <a href="AI指令大師維護與使用SOP.html">📖 使用 SOP</a>
+  </nav>
+</header>
+<main>
+  <div class="tabs">
+    <button type="button" class="tab-btn active" data-target="photo" onclick="selectTab('photo')">修圖大師 (391)</button><button type="button" class="tab-btn" data-target="video" onclick="selectTab('video')">影片大師 (127)</button><button type="button" class="tab-btn" data-target="productivity" onclick="selectTab('productivity')">生產力大師 (97)</button><button type="button" class="tab-btn" data-target="christian" onclick="selectTab('christian')">基督徒大師 (60)</button><button type="button" class="tab-btn" data-target="notebooklm" onclick="selectTab('notebooklm')">NotebookLM 大師 (25)</button><button type="button" class="tab-btn" data-target="promo" onclick="selectTab('promo')">AI推廣與音樂創意大師 (120)</button>
+    <button type="button" class="tab-btn" id="allBtn" onclick="toggleAll()">📑 一次展開全部 6 張</button>
+  </div>
+  <div class="poster-wrap active" id="wrap-photo"><div class="action-bar"><button type="button" class="abtn" onclick="copyKw('https://fun.jktai123.com/antigravity/ai-zhi-ling-da-shi/help.html', '速查海報網址')">📋 一鍵複製網址</button><a class="abtn primary" href="posters/01_修圖大師_類別速查海報.png" download="01_修圖大師_類別速查海報.png">📥 下載本張海報 PNG</a><a class="abtn" href="ai-xiu-tu-zhi-ling-da-shi-100.html">🚀 開啟「修圖大師」完整工具頁 →</a><button type="button" class="abtn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button></div>
+    <section class="poster-sheet" id="poster-photo">
+      <div class="poster-head">
+        <div class="poster-pill">AI 指令大師</div>
+        <h2>修圖命令類別指南</h2>
+        <div class="poster-sub">一鍵操控光影、人像、背景、視角、藝術與修復的 AI 修圖指令全覽</div>
+        <div class="poster-bar">【全類別速查指南 · 方便查察與實用對照（25 類 · 391 則）】</div>
+      </div>
+      <div class="poster-grid">
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>☀️</span><span>光影、膠片與節慶</span></div>
+            <div class="p-card-icons"><span>☀️</span><span>🎞️</span><span>🎄</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/goldenhour', '黃金時刻')"><div class="p-item-top"><span>•</span><span class="p-kw">/goldenhour</span><span>黃金時刻</span></div><div class="p-desc">(日落前金色陽光灑滿人物)</div></li><li class="p-item" onclick="copyKw('/filmlook', '膠片感')"><div class="p-item-top"><span>•</span><span class="p-kw">/filmlook</span><span>膠片感</span></div><div class="p-desc">(底片拍攝質感，細膩顆粒)</div></li><li class="p-item" onclick="copyKw('/winterportrait', '冬日人像')"><div class="p-item-top"><span>•</span><span class="p-kw">/winterportrait</span><span>冬日人像</span></div><div class="p-desc">(冬裝氛圍，呼氣白霧與雪景元素)</div></li><li class="p-item" onclick="copyKw('/purplestage', '紫色舞台敬拜風')"><div class="p-item-top"><span>•</span><span class="p-kw">/purplestage</span><span>紫色舞台敬拜風</span></div><div class="p-desc">(教會節慶禮拜主視覺、紫色舞台敬拜風：深紫到品紅的舞台燈…)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">☀️<br>🎄</div>
+              <div class="p-side-cnt">42 則</div>
+              <div class="p-side-tag">光線氛圍</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>👤</span><span>人像質感與膚質</span></div>
+            <div class="p-card-icons"><span>👤</span><span>✨</span><span>👔</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/cinematicportrait', '電影感人像')"><div class="p-item-top"><span>•</span><span class="p-kw">/cinematicportrait</span><span>電影感人像</span></div><div class="p-desc">(電影劇照式人像，淺景深、敘事感構圖)</div></li><li class="p-item" onclick="copyKw('/naturalskin', '自然膚質')"><div class="p-item-top"><span>•</span><span class="p-kw">/naturalskin</span><span>自然膚質</span></div><div class="p-desc">(保留真實皮膚狀態，只修瑕疵不磨皮)</div></li><li class="p-item" onclick="copyKw('/gentleman', '經典紳士・木質圖書館')"><div class="p-item-top"><span>•</span><span class="p-kw">/gentleman</span><span>經典紳士・木質圖書館</span></div><div class="p-desc">(深色三件式西裝（西裝外套、背心與長褲）、白襯衫、深色領…)</div></li><li class="p-item" onclick="copyKw('/generations', '多世代全家福合併')"><div class="p-item-top"><span>•</span><span class="p-kw">/generations</span><span>多世代全家福合併</span></div><div class="p-desc">(把我上傳的多張不同世代照片（祖父母、父母、孩子等）合併…)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">👤<br>👔</div>
+              <div class="p-side-cnt">34 則</div>
+              <div class="p-side-tag">面部細節</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🏞️</span><span>背景、場景與構圖</span></div>
+            <div class="p-card-icons"><span>🏞️</span><span>🔄</span><span>🖼️</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/backgroundblur', '背景模糊')"><div class="p-item-top"><span>•</span><span class="p-kw">/backgroundblur</span><span>背景模糊</span></div><div class="p-desc">(人物銳利、背景大幅模糊)</div></li><li class="p-item" onclick="copyKw('/travelportrait', '旅行人像')"><div class="p-item-top"><span>•</span><span class="p-kw">/travelportrait</span><span>旅行人像</span></div><div class="p-desc">(旅途打卡人像，地標入鏡)</div></li><li class="p-item" onclick="copyKw('/chestup', '胸部以上取景')"><div class="p-item-top"><span>•</span><span class="p-kw">/chestup</span><span>胸部以上取景</span></div><div class="p-desc">(將畫面重新構圖為胸部以上取景，頭部、頸部與肩膀完整入鏡…)</div></li><li class="p-item" onclick="copyKw('/productphotography', '產品攝影')"><div class="p-item-top"><span>•</span><span class="p-kw">/productphotography</span><span>產品攝影</span></div><div class="p-desc">(電商產品主圖級拍攝質感)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🏞️<br>🖼️</div>
+              <div class="p-side-cnt">41 則</div>
+              <div class="p-side-tag">環境轉換</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>📷</span><span>鏡頭視角與電影風景</span></div>
+            <div class="p-card-icons"><span>🚁</span><span>📐</span><span>🌄</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/aerial', '空拍俯視')"><div class="p-item-top"><span>•</span><span class="p-kw">/aerial</span><span>空拍俯視</span></div><div class="p-desc">(改為空拍俯視角度：鏡頭在主體正上方或高空斜上方俯瞰，主…)</div></li><li class="p-item" onclick="copyKw('/sunsetsilhouette', '夕陽剪影')"><div class="p-item-top"><span>•</span><span class="p-kw">/sunsetsilhouette</span><span>夕陽剪影</span></div><div class="p-desc">(把我上傳的照片場景（或依自訂補充指定地點）做成電影感夕…)</div></li><li class="p-item" onclick="copyKw('/clouds-to-zoom', '穿雲俯衝揭示')"><div class="p-item-top"><span>•</span><span class="p-kw">/clouds-to-zoom</span><span>穿雲俯衝揭示</span></div><div class="p-desc">(鏡頭自雲層之上俯衝穿雲，拉遠揭示沙漠山景與別墅，最後推…)</div></li><li class="p-item" onclick="copyKw('/lowangle', '低角度')"><div class="p-item-top"><span>•</span><span class="p-kw">/lowangle</span><span>低角度</span></div><div class="p-desc">(改為低角度仰拍：鏡頭在主體下方往上拍，主體顯得高大有氣…)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🚁<br>🌄</div>
+              <div class="p-side-cnt">39 則</div>
+              <div class="p-side-tag">視角變換</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🪄</span><span>畫質修復與實用工具</span></div>
+            <div class="p-card-icons"><span>🪄</span><span>🧹</span><span>💎</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/oldphotorestore', '老照片修復')"><div class="p-item-top"><span>•</span><span class="p-kw">/oldphotorestore</span><span>老照片修復</span></div><div class="p-desc">(修復劃痕、摺痕、霉斑與破損)</div></li><li class="p-item" onclick="copyKw('/nostrangers', '移除背景路人')"><div class="p-item-top"><span>•</span><span class="p-kw">/nostrangers</span><span>移除背景路人</span></div><div class="p-desc">(移除我上傳照片背景中的所有路人與陌生人（景點、街道、海…)</div></li><li class="p-item" onclick="copyKw('/panther', '黑豹守護獸煙霧能量')"><div class="p-item-top"><span>•</span><span class="p-kw">/panther</span><span>黑豹守護獸煙霧能量</span></div><div class="p-desc">(在人物身後或身側加入一隻威嚴的黑豹守護獸：體型比人物略…)</div></li><li class="p-item" onclick="copyKw('/post', '社群貼文圖')"><div class="p-item-top"><span>•</span><span class="p-kw">/post</span><span>社群貼文圖</span></div><div class="p-desc">(把我上傳的照片做成可直接上傳社群的貼文圖（建議直式 4…)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🪄<br>💎</div>
+              <div class="p-side-cnt">31 則</div>
+              <div class="p-side-tag">細節修復</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🎨</span><span>設計藝術與 20 款海報</span></div>
+            <div class="p-card-icons"><span>🎨</span><span>🎬</span><span>🖌️</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/movieposter', '電影院線海報')"><div class="p-item-top"><span>•</span><span class="p-kw">/movieposter</span><span>電影院線海報</span></div><div class="p-desc">(把人物或主題做成戲劇感電影院線主視覺海報：上方雙重曝光…)</div></li><li class="p-item" onclick="copyKw('/doubleexposure', '電影感雙重曝光')"><div class="p-item-top"><span>•</span><span class="p-kw">/doubleexposure</span><span>電影感雙重曝光</span></div><div class="p-desc">(把我上傳的人物照片做成電影海報級雙重曝光（直式 2:3…)</div></li><li class="p-item" onclick="copyKw('/sketchstyle', '鉛筆素描')"><div class="p-item-top"><span>•</span><span class="p-kw">/sketchstyle</span><span>鉛筆素描</span></div><div class="p-desc">(把我上傳的照片轉成鉛筆素描：保留原構圖、人物姿勢與場景…)</div></li><li class="p-item" onclick="copyKw('/concertposter', '音樂演唱會海報')"><div class="p-item-top"><span>•</span><span class="p-kw">/concertposter</span><span>音樂演唱會海報</span></div><div class="p-desc">(把歌手或演出主題做成高張力霓虹紫紅演唱會海報：舞台剪影…)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🎨<br>🖌️</div>
+              <div class="p-side-cnt">83 則</div>
+              <div class="p-side-tag">風格海報</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🧠</span><span>學習筆記視覺圖解</span></div>
+            <div class="p-card-icons"><span>🧠</span><span>📝</span><span>🗺️</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/3dart', '3D 模型圖解')"><div class="p-item-top"><span>•</span><span class="p-kw">/3dart</span><span>3D 模型圖解</span></div><div class="p-desc">(把指定主題（如心臟解剖、引擎結構）生成超寫實 3D 立…)</div></li><li class="p-item" onclick="copyKw('/mindmap', '視覺心智圖卡')"><div class="p-item-top"><span>•</span><span class="p-kw">/mindmap</span><span>視覺心智圖卡</span></div><div class="p-desc">(把指定主題整理成彩色手繪風心智圖（Mind Map）：…)</div></li><li class="p-item" onclick="copyKw('/3dcutaway', '3D 剖面分層圖')"><div class="p-item-top"><span>•</span><span class="p-kw">/3dcutaway</span><span>3D 剖面分層圖</span></div><div class="p-desc">(把指定物體或自然構造（如土壤分層、地球結構、建築截面）…)</div></li><li class="p-item" onclick="copyKw('/stickynotes', '彩色便利貼筆記')"><div class="p-item-top"><span>•</span><span class="p-kw">/stickynotes</span><span>彩色便利貼筆記</span></div><div class="p-desc">(把指定主題的 4–6 個核心重點，排成貼在方格紙上的彩…)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🧠<br>🗺️</div>
+              <div class="p-side-cnt">10 則</div>
+              <div class="p-side-tag">知識圖卡</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🔥</span><span>99 實戰精選與秘碼</span></div>
+            <div class="p-card-icons"><span>🔥</span><span>🔐</span><span>⚡</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/hdreal', 'HD 寫實強化')"><div class="p-item-top"><span>•</span><span class="p-kw">/hdreal</span><span>HD 寫實強化</span></div><div class="p-desc">(高畫質寫實強化，細節銳利、光影層次自然豐富)</div></li><li class="p-item" onclick="copyKw('/editorial', '雜誌編輯風')"><div class="p-item-top"><span>•</span><span class="p-kw">/editorial</span><span>雜誌編輯風</span></div><div class="p-desc">(把我上傳的照片做成雜誌編輯風大片：大膽構圖與留白，主體…)</div></li><li class="p-item" onclick="copyKw('/4k', '4K 高清細節')"><div class="p-item-top"><span>•</span><span class="p-kw">/4k</span><span>4K 高清細節</span></div><div class="p-desc">(4K 超清畫質輸出，材質、髮絲與肌理極度細膩)</div></li><li class="p-item" onclick="copyKw('/luxury', '奢華質感')"><div class="p-item-top"><span>•</span><span class="p-kw">/luxury</span><span>奢華質感</span></div><div class="p-desc">(把我上傳的照片做成奢華質感畫面：主體呈現高級訂製感，材…)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🔥<br>⚡</div>
+              <div class="p-side-cnt">111 則</div>
+              <div class="p-side-tag">高階質感</div>
+            </div>
+          </div>
+        </article></div>
+      <div class="poster-foot">
+        <span>📌 套件：修圖大師（點擊任一指令即可複製 /短碼）</span>
+        <span>fun.jktai123.com · SSOT 即時生成</span>
+      </div>
+    </section></div><div class="poster-wrap" id="wrap-video"><div class="action-bar"><button type="button" class="abtn" onclick="copyKw('https://fun.jktai123.com/antigravity/ai-zhi-ling-da-shi/help.html', '速查海報網址')">📋 一鍵複製網址</button><a class="abtn primary" href="posters/02_影片大師_類別速查海報.png" download="02_影片大師_類別速查海報.png">📥 下載本張海報 PNG</a><a class="abtn" href="ai-ying-pian-zhi-ling-da-shi-100.html">🚀 開啟「影片大師」完整工具頁 →</a><button type="button" class="abtn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button></div>
+    <section class="poster-sheet" id="poster-video">
+      <div class="poster-head">
+        <div class="poster-pill">AI 指令大師</div>
+        <h2>影片命令類別指南</h2>
+        <div class="poster-sub">涵蓋電影鏡頭、運鏡移動、光影場景、動畫與特效（含 0–8 秒時序與 Google Flow）</div>
+        <div class="poster-bar">【全類別速查指南 · 方便查察與實用對照（12 類 · 127 則）】</div>
+      </div>
+      <div class="poster-grid">
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🎥</span><span>電影鏡頭與運鏡移動</span></div>
+            <div class="p-card-icons"><span>🎥</span><span>🚁</span><span>↔️</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/droneshot', '空拍俯瞰')"><div class="p-item-top"><span>•</span><span class="p-kw">/droneshot</span><span>空拍俯瞰</span></div><div class="p-desc">(無人機高空俯瞰，氣勢開場)</div></li><li class="p-item" onclick="copyKw('/panleft', '向左搖鏡')"><div class="p-item-top"><span>•</span><span class="p-kw">/panleft</span><span>向左搖鏡</span></div><div class="p-desc">(鏡頭左搖，掃視場景)</div></li><li class="p-item" onclick="copyKw('/closeup', '臉部特寫')"><div class="p-item-top"><span>•</span><span class="p-kw">/closeup</span><span>臉部特寫</span></div><div class="p-desc">(淺景深特寫，情緒拉滿)</div></li><li class="p-item" onclick="copyKw('/panright', '向右搖鏡')"><div class="p-item-top"><span>•</span><span class="p-kw">/panright</span><span>向右搖鏡</span></div><div class="p-desc">(鏡頭右搖，帶出新景)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🎥<br>↔️</div>
+              <div class="p-side-cnt">31 則</div>
+              <div class="p-side-tag">運鏡控制</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>⚡</span><span>動作動態與光影氛圍</span></div>
+            <div class="p-card-icons"><span>⏱️</span><span>🌅</span><span>✨</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/slowmotion', '慢動作')"><div class="p-item-top"><span>•</span><span class="p-kw">/slowmotion</span><span>慢動作</span></div><div class="p-desc">(高速攝影，凝結瞬間)</div></li><li class="p-item" onclick="copyKw('/goldenhour', '黃金時刻')"><div class="p-item-top"><span>•</span><span class="p-kw">/goldenhour</span><span>黃金時刻</span></div><div class="p-desc">(日落前金光，溫暖浪漫)</div></li><li class="p-item" onclick="copyKw('/timelapse', '縮時攝影')"><div class="p-item-top"><span>•</span><span class="p-kw">/timelapse</span><span>縮時攝影</span></div><div class="p-desc">(時光飛逝，雲卷雲舒)</div></li><li class="p-item" onclick="copyKw('/bluehour', '藍調時刻')"><div class="p-item-top"><span>•</span><span class="p-kw">/bluehour</span><span>藍調時刻</span></div><div class="p-desc">(日落後藍調，靜謐深邃)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">⏱️<br>✨</div>
+              <div class="p-side-cnt">20 則</div>
+              <div class="p-side-tag">節奏光影</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🏔️</span><span>風景自然與都市城市</span></div>
+            <div class="p-card-icons"><span>🏔️</span><span>🌊</span><span>🏙️</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/mountainview', '山景壯闊')"><div class="p-item-top"><span>•</span><span class="p-kw">/mountainview</span><span>山景壯闊</span></div><div class="p-desc">(群山連綿，心曠神怡)</div></li><li class="p-item" onclick="copyKw('/cityscape', '城市全景')"><div class="p-item-top"><span>•</span><span class="p-kw">/cityscape</span><span>城市全景</span></div><div class="p-desc">(天際線全景，都市脈動)</div></li><li class="p-item" onclick="copyKw('/oceanwaves', '海浪拍岸')"><div class="p-item-top"><span>•</span><span class="p-kw">/oceanwaves</span><span>海浪拍岸</span></div><div class="p-desc">(浪花層層，療癒節奏)</div></li><li class="p-item" onclick="copyKw('/streetnight', '夜市街道')"><div class="p-item-top"><span>•</span><span class="p-kw">/streetnight</span><span>夜市街道</span></div><div class="p-desc">(夜市人潮，煙火氣)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🏔️<br>🏙️</div>
+              <div class="p-side-cnt">20 則</div>
+              <div class="p-side-tag">場景大景</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🚶</span><span>人物動作與生活日常</span></div>
+            <div class="p-card-icons"><span>🚶</span><span>☕</span><span>🎬</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/walking', '自信行走')"><div class="p-item-top"><span>•</span><span class="p-kw">/walking</span><span>自信行走</span></div><div class="p-desc">(大步行走，氣場全開)</div></li><li class="p-item" onclick="copyKw('/morningroutine', '晨間日常')"><div class="p-item-top"><span>•</span><span class="p-kw">/morningroutine</span><span>晨間日常</span></div><div class="p-desc">(起床梳洗，開啟一天)</div></li><li class="p-item" onclick="copyKw('/running', '奔跑衝刺')"><div class="p-item-top"><span>•</span><span class="p-kw">/running</span><span>奔跑衝刺</span></div><div class="p-desc">(全力奔跑，汗水飛揚)</div></li><li class="p-item" onclick="copyKw('/coffee', '手沖咖啡')"><div class="p-item-top"><span>•</span><span class="p-kw">/coffee</span><span>手沖咖啡</span></div><div class="p-desc">(注水萃取，香氣四溢)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🚶<br>🎬</div>
+              <div class="p-side-cnt">20 則</div>
+              <div class="p-side-tag">人物敘事</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>📱</span><span>科技數位與產品品牌</span></div>
+            <div class="p-card-icons"><span>📱</span><span>📦</span><span>💎</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/screenrecord', '螢幕操作')"><div class="p-item-top"><span>•</span><span class="p-kw">/screenrecord</span><span>螢幕操作</span></div><div class="p-desc">(介面操作，教學演示)</div></li><li class="p-item" onclick="copyKw('/productshot', '產品主視覺')"><div class="p-item-top"><span>•</span><span class="p-kw">/productshot</span><span>產品主視覺</span></div><div class="p-desc">(英雄鏡頭，產品登場)</div></li><li class="p-item" onclick="copyKw('/smartphone', '手機特寫')"><div class="p-item-top"><span>•</span><span class="p-kw">/smartphone</span><span>手機特寫</span></div><div class="p-desc">(手機登場，質感拉滿)</div></li><li class="p-item" onclick="copyKw('/unboxing', '開箱體驗')"><div class="p-item-top"><span>•</span><span class="p-kw">/unboxing</span><span>開箱體驗</span></div><div class="p-desc">(拆封驚喜，第一印象)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">📱<br>💎</div>
+              <div class="p-side-cnt">20 則</div>
+              <div class="p-side-tag">商業展示</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🌀</span><span>動畫風格與特效疊加</span></div>
+            <div class="p-card-icons"><span>🌀</span><span>🎨</span><span>🔮</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/neonlines', '霓虹線條發光描邊')"><div class="p-item-top"><span>•</span><span class="p-kw">/neonlines</span><span>霓虹線條發光描邊</span></div><div class="p-desc">(純黑底霓虹描邊，流光線條)</div></li><li class="p-item" onclick="copyKw('/orbit', '照片軌道環繞')"><div class="p-item-top"><span>•</span><span class="p-kw">/orbit</span><span>照片軌道環繞</span></div><div class="p-desc">(照片繞主體軌道環繞，如行星環)</div></li><li class="p-item" onclick="copyKw('/crayondrawing', '蠟筆童趣手繪')"><div class="p-item-top"><span>•</span><span class="p-kw">/crayondrawing</span><span>蠟筆童趣手繪</span></div><div class="p-desc">(蠟筆粗筆觸，兒童畫天真感)</div></li><li class="p-item" onclick="copyKw('/glasswidgets', '玻璃面板 UI 疊加')"><div class="p-item-top"><span>•</span><span class="p-kw">/glasswidgets</span><span>玻璃面板 UI 疊加</span></div><div class="p-desc">(未來感毛玻璃面板浮現，數據資訊一目了然)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🌀<br>🔮</div>
+              <div class="p-side-cnt">16 則</div>
+              <div class="p-side-tag">視覺特效</div>
+            </div>
+          </div>
+        </article></div>
+      <div class="poster-foot">
+        <span>📌 套件：影片大師（點擊任一指令即可複製 /短碼）</span>
+        <span>fun.jktai123.com · SSOT 即時生成</span>
+      </div>
+    </section></div><div class="poster-wrap" id="wrap-productivity"><div class="action-bar"><button type="button" class="abtn" onclick="copyKw('https://fun.jktai123.com/antigravity/ai-zhi-ling-da-shi/help.html', '速查海報網址')">📋 一鍵複製網址</button><a class="abtn primary" href="posters/03_生產力大師_類別速查海報.png" download="03_生產力大師_類別速查海報.png">📥 下載本張海報 PNG</a><a class="abtn" href="ai-sheng-chan-li-zhi-ling-da-shi-60.html">🚀 開啟「生產力大師」完整工具頁 →</a><button type="button" class="abtn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button></div>
+    <section class="poster-sheet" id="poster-productivity">
+      <div class="poster-head">
+        <div class="poster-pill">AI 指令大師</div>
+        <h2>生產力命令類別指南</h2>
+        <div class="poster-sub">學習理解、規劃、程式、寫作、職場、網頁轉 PDF 與聰明購物全攻略</div>
+        <div class="poster-bar">【全類別速查指南 · 方便查察與實用對照（8 類 · 97 則）】</div>
+      </div>
+      <div class="poster-grid">
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>📚</span><span>學習理解類</span></div>
+            <div class="p-card-icons"><span>📚</span><span>💡</span><span>🧠</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/eli5', '像對 5 歲小孩解釋')"><div class="p-item-top"><span>•</span><span class="p-kw">/eli5</span><span>像對 5 歲小孩解釋</span></div><div class="p-desc">(用最簡單的話講懂難概念)</div></li><li class="p-item" onclick="copyKw('/tldr', '幾行摘要')"><div class="p-item-top"><span>•</span><span class="p-kw">/tldr</span><span>幾行摘要</span></div><div class="p-desc">(長文濃縮成幾行重點)</div></li><li class="p-item" onclick="copyKw('/stepwise', '逐步解釋')"><div class="p-item-top"><span>•</span><span class="p-kw">/stepwise</span><span>逐步解釋</span></div><div class="p-desc">(一步一步拆解流程或推理)</div></li><li class="p-item" onclick="copyKw('/example', '舉例解釋')"><div class="p-item-top"><span>•</span><span class="p-kw">/example</span><span>舉例解釋</span></div><div class="p-desc">(用具體例子講懂概念)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">📚<br>🧠</div>
+              <div class="p-side-cnt">22 則</div>
+              <div class="p-side-tag">快速懂新知</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🗂️</span><span>規劃生產力類</span></div>
+            <div class="p-card-icons"><span>🗂️</span><span>🗺️</span><span>⏱️</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/flashcards', '學習閃卡')"><div class="p-item-top"><span>•</span><span class="p-kw">/flashcards</span><span>學習閃卡</span></div><div class="p-desc">(產生問答閃卡複習)</div></li><li class="p-item" onclick="copyKw('/mindmap', '心智圖')"><div class="p-item-top"><span>•</span><span class="p-kw">/mindmap</span><span>心智圖</span></div><div class="p-desc">(文字版心智圖結構)</div></li><li class="p-item" onclick="copyKw('/roadmap', '學習路線圖')"><div class="p-item-top"><span>•</span><span class="p-kw">/roadmap</span><span>學習路線圖</span></div><div class="p-desc">(從入門到進階的路徑)</div></li><li class="p-item" onclick="copyKw('/cheatsheet', '速查表')"><div class="p-item-top"><span>•</span><span class="p-kw">/cheatsheet</span><span>速查表</span></div><div class="p-desc">(一頁重點速查)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🗂️<br>⏱️</div>
+              <div class="p-side-cnt">16 則</div>
+              <div class="p-side-tag">效率規劃</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>💻</span><span>程式與資料類</span></div>
+            <div class="p-card-icons"><span>💻</span><span>📊</span><span>⚙️</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/datainsights', '資料洞察')"><div class="p-item-top"><span>•</span><span class="p-kw">/datainsights</span><span>資料洞察</span></div><div class="p-desc">(從資料找洞察)</div></li><li class="p-item" onclick="copyKw('/visualize', '推薦圖表')"><div class="p-item-top"><span>•</span><span class="p-kw">/visualize</span><span>推薦圖表</span></div><div class="p-desc">(建議合適的圖表類型)</div></li><li class="p-item" onclick="copyKw('/pythonize', '邏輯轉 Python')"><div class="p-item-top"><span>•</span><span class="p-kw">/pythonize</span><span>邏輯轉 Python</span></div><div class="p-desc">(把想法寫成 Python)</div></li><li class="p-item" onclick="copyKw('/sqlquery', '優化 SQL')"><div class="p-item-top"><span>•</span><span class="p-kw">/sqlquery</span><span>優化 SQL</span></div><div class="p-desc">(寫出或優化 SQL 查詢)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">💻<br>⚙️</div>
+              <div class="p-side-cnt">9 則</div>
+              <div class="p-side-tag">技術解析</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>✍️</span><span>內容創作類</span></div>
+            <div class="p-card-icons"><span>✍️</span><span>🎬</span><span>📝</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/script', '影片腳本')"><div class="p-item-top"><span>•</span><span class="p-kw">/script</span><span>影片腳本</span></div><div class="p-desc">(寫短影片／教學腳本)</div></li><li class="p-item" onclick="copyKw('/storytell', '變成故事')"><div class="p-item-top"><span>•</span><span class="p-kw">/storytell</span><span>變成故事</span></div><div class="p-desc">(把內容改寫成故事)</div></li><li class="p-item" onclick="copyKw('/hook', '吸睛開頭')"><div class="p-item-top"><span>•</span><span class="p-kw">/hook</span><span>吸睛開頭</span></div><div class="p-desc">(寫抓住注意力的開頭)</div></li><li class="p-item" onclick="copyKw('/caption', '社群文案')"><div class="p-item-top"><span>•</span><span class="p-kw">/caption</span><span>社群文案</span></div><div class="p-desc">(寫社群貼文文案)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">✍️<br>📝</div>
+              <div class="p-side-cnt">10 則</div>
+              <div class="p-side-tag">文案腳本</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>💼</span><span>職場溝通類</span></div>
+            <div class="p-card-icons"><span>💼</span><span>🤝</span><span>📄</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/interview', '模擬面試')"><div class="p-item-top"><span>•</span><span class="p-kw">/interview</span><span>模擬面試</span></div><div class="p-desc">(扮演面試官陪練)</div></li><li class="p-item" onclick="copyKw('/resume', '履歷改進')"><div class="p-item-top"><span>•</span><span class="p-kw">/resume</span><span>履歷改進</span></div><div class="p-desc">(優化履歷內容)</div></li><li class="p-item" onclick="copyKw('/email', '專業信件')"><div class="p-item-top"><span>•</span><span class="p-kw">/email</span><span>專業信件</span></div><div class="p-desc">(寫專業得體的信)</div></li><li class="p-item" onclick="copyKw('/negotiate', '談判協助')"><div class="p-item-top"><span>•</span><span class="p-kw">/negotiate</span><span>談判協助</span></div><div class="p-desc">(準備談判策略話術)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">💼<br>📄</div>
+              <div class="p-side-cnt">6 則</div>
+              <div class="p-side-tag">職場面談</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🧰</span><span>通用工具類</span></div>
+            <div class="p-card-icons"><span>🧰</span><span>🖨️</span><span>🌐</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/translate', '翻譯')"><div class="p-item-top"><span>•</span><span class="p-kw">/translate</span><span>翻譯</span></div><div class="p-desc">(準確自然的翻譯)</div></li><li class="p-item" onclick="copyKw('/summarize', '重點摘要')"><div class="p-item-top"><span>•</span><span class="p-kw">/summarize</span><span>重點摘要</span></div><div class="p-desc">(整理重點摘要)</div></li><li class="p-item" onclick="copyKw('/expand', '加深加詳')"><div class="p-item-top"><span>•</span><span class="p-kw">/expand</span><span>加深加詳</span></div><div class="p-desc">(把內容擴充得更完整)</div></li><li class="p-item" onclick="copyKw('/shorten', '縮短保留原意')"><div class="p-item-top"><span>•</span><span class="p-kw">/shorten</span><span>縮短保留原意</span></div><div class="p-desc">(縮短但保留原意)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🧰<br>🌐</div>
+              <div class="p-side-cnt">13 則</div>
+              <div class="p-side-tag">日常萬用</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🚀</span><span>創業經營類</span></div>
+            <div class="p-card-icons"><span>🚀</span><span>📈</span><span>🎯</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/validate', '嚴格投資人驗證想法')"><div class="p-item-top"><span>•</span><span class="p-kw">/validate</span><span>嚴格投資人驗證想法</span></div><div class="p-desc">(以嚴格投資人視角壓力測試創業想法)</div></li><li class="p-item" onclick="copyKw('/marketfit', '目標客群與市場契合')"><div class="p-item-top"><span>•</span><span class="p-kw">/marketfit</span><span>目標客群與市場契合</span></div><div class="p-desc">(分析客群、痛點與產品市場契合)</div></li><li class="p-item" onclick="copyKw('/competitors', '競品分析與差異化')"><div class="p-item-top"><span>•</span><span class="p-kw">/competitors</span><span>競品分析與差異化</span></div><div class="p-desc">(比較競品並找出切入空白)</div></li><li class="p-item" onclick="copyKw('/mvp', '最小可行產品規格')"><div class="p-item-top"><span>•</span><span class="p-kw">/mvp</span><span>最小可行產品規格</span></div><div class="p-desc">(把想法收斂成可驗證的 MVP)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🚀<br>🎯</div>
+              <div class="p-side-cnt">15 則</div>
+              <div class="p-side-tag">商業驗證</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🛒</span><span>聰明購物類</span></div>
+            <div class="p-card-icons"><span>🛒</span><span>🏷️</span><span>🔍</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/shopcompare', '蝦皮／電商商品結構化比對')"><div class="p-item-top"><span>•</span><span class="p-kw">/shopcompare</span><span>蝦皮／電商商品結構化比對</span></div><div class="p-desc">(貼文字或截圖製作商品分析表並推薦最佳款)</div></li><li class="p-item" onclick="copyKw('/reviewaudit', '網購評價真偽與業配排雷')"><div class="p-item-top"><span>•</span><span class="p-kw">/reviewaudit</span><span>網購評價真偽與業配排雷</span></div><div class="p-desc">(拆解商品評論區，辨識刷評、公關稿與真實災情)</div></li><li class="p-item" onclick="copyKw('/couponmath', '折價券與滿額優惠精算')"><div class="p-item-top"><span>•</span><span class="p-kw">/couponmath</span><span>折價券與滿額優惠精算</span></div><div class="p-desc">(比較不同賣場、湊單、免運與銀行回饋實付價)</div></li><li class="p-item" onclick="copyKw('/specneed', '買前需求釐清與規格避坑')"><div class="p-item-top"><span>•</span><span class="p-kw">/specneed</span><span>買前需求釐清與規格避坑</span></div><div class="p-desc">(買家電、3C 前先抓出核心規格避免智商稅)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🛒<br>🔍</div>
+              <div class="p-side-cnt">6 則</div>
+              <div class="p-side-tag">比價排雷</div>
+            </div>
+          </div>
+        </article></div>
+      <div class="poster-foot">
+        <span>📌 套件：生產力大師（點擊任一指令即可複製 /短碼）</span>
+        <span>fun.jktai123.com · SSOT 即時生成</span>
+      </div>
+    </section></div><div class="poster-wrap" id="wrap-christian"><div class="action-bar"><button type="button" class="abtn" onclick="copyKw('https://fun.jktai123.com/antigravity/ai-zhi-ling-da-shi/help.html', '速查海報網址')">📋 一鍵複製網址</button><a class="abtn primary" href="posters/04_基督徒大師_類別速查海報.png" download="04_基督徒大師_類別速查海報.png">📥 下載本張海報 PNG</a><a class="abtn" href="ji-du-tu-ai-zhi-ling-da-shi-60.html">🚀 開啟「基督徒大師」完整工具頁 →</a><button type="button" class="abtn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button></div>
+    <section class="poster-sheet" id="poster-christian">
+      <div class="poster-head">
+        <div class="poster-pill">AI 指令大師</div>
+        <h2>基督徒命令類別指南</h2>
+        <div class="poster-sub">讀經靈修、禱告代禱、詩歌敬拜、教會行政、早安圖文與福音分享（經文附書卷核對）</div>
+        <div class="poster-bar">【全類別速查指南 · 方便查察與實用對照（6 類 · 60 則）】</div>
+      </div>
+      <div class="poster-grid">
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>📖</span><span>讀經靈修類</span></div>
+            <div class="p-card-icons"><span>📖</span><span>🕊️</span><span>✨</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/devotional', '每日靈修')"><div class="p-item-top"><span>•</span><span class="p-kw">/devotional</span><span>每日靈修</span></div><div class="p-desc">(一段經文、一篇靈修短文)</div></li><li class="p-item" onclick="copyKw('/verseanalysis', '經文解析')"><div class="p-item-top"><span>•</span><span class="p-kw">/verseanalysis</span><span>經文解析</span></div><div class="p-desc">(逐節講解一段經文)</div></li><li class="p-item" onclick="copyKw('/bibleplan', '讀經計畫')"><div class="p-item-top"><span>•</span><span class="p-kw">/bibleplan</span><span>讀經計畫</span></div><div class="p-desc">(排定個人讀經進度表)</div></li><li class="p-item" onclick="copyKw('/parableexplained', '比喻講解')"><div class="p-item-top"><span>•</span><span class="p-kw">/parableexplained</span><span>比喻講解</span></div><div class="p-desc">(講清耶穌比喻的原意)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">📖<br>✨</div>
+              <div class="p-side-cnt">10 則</div>
+              <div class="p-side-tag">查經默想</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🙏</span><span>禱告代禱類</span></div>
+            <div class="p-card-icons"><span>🙏</span><span>🕯️</span><span>💛</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/morningprayer', '晨禱')"><div class="p-item-top"><span>•</span><span class="p-kw">/morningprayer</span><span>晨禱</span></div><div class="p-desc">(一天開始的禱告文)</div></li><li class="p-item" onclick="copyKw('/intercession', '代禱文')"><div class="p-item-top"><span>•</span><span class="p-kw">/intercession</span><span>代禱文</span></div><div class="p-desc">(為特定對象寫代禱)</div></li><li class="p-item" onclick="copyKw('/thanksgiving', '感恩禱告')"><div class="p-item-top"><span>•</span><span class="p-kw">/thanksgiving</span><span>感恩禱告</span></div><div class="p-desc">(數算恩典的感恩文)</div></li><li class="p-item" onclick="copyKw('/healingprayer', '醫治禱告')"><div class="p-item-top"><span>•</span><span class="p-kw">/healingprayer</span><span>醫治禱告</span></div><div class="p-desc">(為病痛者禱告)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🙏<br>💛</div>
+              <div class="p-side-cnt">10 則</div>
+              <div class="p-side-tag">守望祈禱</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🎵</span><span>詩歌敬拜類</span></div>
+            <div class="p-card-icons"><span>🎵</span><span>🎹</span><span>🎶</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/hymnintro', '詩歌介紹')"><div class="p-item-top"><span>•</span><span class="p-kw">/hymnintro</span><span>詩歌介紹</span></div><div class="p-desc">(介紹一首詩歌的背景)</div></li><li class="p-item" onclick="copyKw('/worshipflow', '敬拜流程')"><div class="p-item-top"><span>•</span><span class="p-kw">/worshipflow</span><span>敬拜流程</span></div><div class="p-desc">(安排主日敬拜歌單流程)</div></li><li class="p-item" onclick="copyKw('/choirpractice', '練唱計畫')"><div class="p-item-top"><span>•</span><span class="p-kw">/choirpractice</span><span>練唱計畫</span></div><div class="p-desc">(詩班練唱進度安排)</div></li><li class="p-item" onclick="copyKw('/songmeaning', '歌詞釋義')"><div class="p-item-top"><span>•</span><span class="p-kw">/songmeaning</span><span>歌詞釋義</span></div><div class="p-desc">(逐段解釋詩歌歌詞)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🎵<br>🎶</div>
+              <div class="p-side-cnt">10 則</div>
+              <div class="p-side-tag">敬拜事奉</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>⛪</span><span>教會行政類</span></div>
+            <div class="p-card-icons"><span>⛪</span><span>📋</span><span>📅</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/weeklybulletin', '週報文案')"><div class="p-item-top"><span>•</span><span class="p-kw">/weeklybulletin</span><span>週報文案</span></div><div class="p-desc">(整理主日週報內容)</div></li><li class="p-item" onclick="copyKw('/announcement', '報告事項')"><div class="p-item-top"><span>•</span><span class="p-kw">/announcement</span><span>報告事項</span></div><div class="p-desc">(把事項寫成清楚報告)</div></li><li class="p-item" onclick="copyKw('/eventinvite', '活動邀請')"><div class="p-item-top"><span>•</span><span class="p-kw">/eventinvite</span><span>活動邀請</span></div><div class="p-desc">(教會活動邀請文案)</div></li><li class="p-item" onclick="copyKw('/signupmessage', '接龍報名')"><div class="p-item-top"><span>•</span><span class="p-kw">/signupmessage</span><span>接龍報名</span></div><div class="p-desc">(LINE 接龍報名訊息)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">⛪<br>📅</div>
+              <div class="p-side-cnt">10 則</div>
+              <div class="p-side-tag">週報接龍</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🌅</span><span>早安圖文類</span></div>
+            <div class="p-card-icons"><span>🌅</span><span>🌻</span><span>💬</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/morningverse', '早安經文圖')"><div class="p-item-top"><span>•</span><span class="p-kw">/morningverse</span><span>早安經文圖</span></div><div class="p-desc">(早安圖的經文與文案)</div></li><li class="p-item" onclick="copyKw('/dailyblessing', '每日祝福')"><div class="p-item-top"><span>•</span><span class="p-kw">/dailyblessing</span><span>每日祝福</span></div><div class="p-desc">(每日祝福短文)</div></li><li class="p-item" onclick="copyKw('/festivalcard', '節慶賀卡')"><div class="p-item-top"><span>•</span><span class="p-kw">/festivalcard</span><span>節慶賀卡</span></div><div class="p-desc">(節慶祝福卡文案)</div></li><li class="p-item" onclick="copyKw('/christmascard', '聖誕卡')"><div class="p-item-top"><span>•</span><span class="p-kw">/christmascard</span><span>聖誕卡</span></div><div class="p-desc">(聖誕祝福卡文案)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🌅<br>💬</div>
+              <div class="p-side-cnt">10 則</div>
+              <div class="p-side-tag">經文祝福</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>✝️</span><span>福音分享類</span></div>
+            <div class="p-card-icons"><span>✝️</span><span>❤️</span><span>🤝</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/gospelshare', '福音分享文')"><div class="p-item-top"><span>•</span><span class="p-kw">/gospelshare</span><span>福音分享文</span></div><div class="p-desc">(分享福音的短文)</div></li><li class="p-item" onclick="copyKw('/testimony', '見證整理')"><div class="p-item-top"><span>•</span><span class="p-kw">/testimony</span><span>見證整理</span></div><div class="p-desc">(把經歷整理成見證)</div></li><li class="p-item" onclick="copyKw('/seekerqa', '慕道友問答')"><div class="p-item-top"><span>•</span><span class="p-kw">/seekerqa</span><span>慕道友問答</span></div><div class="p-desc">(回答慕道友常見問題)</div></li><li class="p-item" onclick="copyKw('/invitationletter', '邀請函')"><div class="p-item-top"><span>•</span><span class="p-kw">/invitationletter</span><span>邀請函</span></div><div class="p-desc">(邀請參加教會活動)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">✝️<br>🤝</div>
+              <div class="p-side-cnt">10 則</div>
+              <div class="p-side-tag">見證關懷</div>
+            </div>
+          </div>
+        </article></div>
+      <div class="poster-foot">
+        <span>📌 套件：基督徒大師（點擊任一指令即可複製 /短碼）</span>
+        <span>fun.jktai123.com · SSOT 即時生成</span>
+      </div>
+    </section></div><div class="poster-wrap" id="wrap-notebooklm"><div class="action-bar"><button type="button" class="abtn" onclick="copyKw('https://fun.jktai123.com/antigravity/ai-zhi-ling-da-shi/help.html', '速查海報網址')">📋 一鍵複製網址</button><a class="abtn primary" href="posters/05_NotebookLM大師_類別速查海報.png" download="05_NotebookLM大師_類別速查海報.png">📥 下載本張海報 PNG</a><a class="abtn" href="notebooklm-ti-shi-ci-da-shi-20.html">🚀 開啟「NotebookLM 大師」完整工具頁 →</a><button type="button" class="abtn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button></div>
+    <section class="poster-sheet" id="poster-notebooklm">
+      <div class="poster-head">
+        <div class="poster-pill">AI 指令大師</div>
+        <h2>NotebookLM 命令類別指南</h2>
+        <div class="poster-sub">把上傳資料轉為摘要、心智圖、閃卡測驗與研究簡報（附來源引用查證規則）</div>
+        <div class="poster-bar">【全類別速查指南 · 方便查察與實用對照（5 類 · 25 則）】</div>
+      </div>
+      <div class="poster-grid">
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🔍</span><span>理解解析（understand）</span></div>
+            <div class="p-card-icons"><span>🔍</span><span>📖</span><span>💡</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/instantsummary', '即時摘要')"><div class="p-item-top"><span>•</span><span class="p-kw">/instantsummary</span><span>即時摘要</span></div><div class="p-desc">(快速抓核心結論、關鍵證據與下一步。)</div></li><li class="p-item" onclick="copyKw('/beginnerexplanation', '新手解說')"><div class="p-item-top"><span>•</span><span class="p-kw">/beginnerexplanation</span><span>新手解說</span></div><div class="p-desc">(用生活比喻與白話，陪新手一步步理解。)</div></li><li class="p-item" onclick="copyKw('/deepdivebreakdown', '深度拆解')"><div class="p-item-top"><span>•</span><span class="p-kw">/deepdivebreakdown</span><span>深度拆解</span></div><div class="p-desc">(拆解論證、證據、假設、限制與影響。)</div></li><li class="p-item" onclick="copyKw('/simplifyforteaching', '教學簡化')"><div class="p-item-top"><span>•</span><span class="p-kw">/simplifyforteaching</span><span>教學簡化</span></div><div class="p-desc">(把複雜內容改成好講、好懂、好檢查的版本。)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🔍<br>💡</div>
+              <div class="p-side-cnt">4 則</div>
+              <div class="p-side-tag">快速讀懂</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🗂️</span><span>整理結構（organize）</span></div>
+            <div class="p-card-icons"><span>🗂️</span><span>🔗</span><span>📑</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/comparesources', '來源比較')"><div class="p-item-top"><span>•</span><span class="p-kw">/comparesources</span><span>來源比較</span></div><div class="p-desc">(並排比較多份來源的共識、衝突與證據。)</div></li><li class="p-item" onclick="copyKw('/studynotesbuilder', '筆記產生')"><div class="p-item-top"><span>•</span><span class="p-kw">/studynotesbuilder</span><span>筆記產生</span></div><div class="p-desc">(整理成可複習、可速記的結構化筆記。)</div></li><li class="p-item" onclick="copyKw('/timelineextraction', '時間軸萃取')"><div class="p-item-top"><span>•</span><span class="p-kw">/timelineextraction</span><span>時間軸萃取</span></div><div class="p-desc">(抽出日期、事件、轉折與因果關係。)</div></li><li class="p-item" onclick="copyKw('/keyquotesfinder', '金句萃取')"><div class="p-item-top"><span>•</span><span class="p-kw">/keyquotesfinder</span><span>金句萃取</span></div><div class="p-desc">(挑出最有代表性的原文金句與使用脈絡。)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🗂️<br>📑</div>
+              <div class="p-side-cnt">5 則</div>
+              <div class="p-side-tag">對比歸納</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🧠</span><span>記憶強化（memory）</span></div>
+            <div class="p-card-icons"><span>🧠</span><span>🃏</span><span>❓</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/flashcardsgenerator', '閃卡產生')"><div class="p-item-top"><span>•</span><span class="p-kw">/flashcardsgenerator</span><span>閃卡產生</span></div><div class="p-desc">(產生一卡一概念的主動回憶閃卡。)</div></li><li class="p-item" onclick="copyKw('/quizme', '出題測驗')"><div class="p-item-top"><span>•</span><span class="p-kw">/quizme</span><span>出題測驗</span></div><div class="p-desc">(先出題等我作答，再批改並補強弱點。)</div></li><li class="p-item" onclick="copyKw('/memoryhooks', '記憶鉤子')"><div class="p-item-top"><span>•</span><span class="p-kw">/memoryhooks</span><span>記憶鉤子</span></div><div class="p-desc">(用口訣、故事與圖像聯想記住難概念。)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🧠<br>❓</div>
+              <div class="p-side-cnt">3 則</div>
+              <div class="p-side-tag">主動回憶</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>📤</span><span>產出應用（output）</span></div>
+            <div class="p-card-icons"><span>📤</span><span>⚖️</span><span>🎯</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/researchgaps', '研究缺口')"><div class="p-item-top"><span>•</span><span class="p-kw">/researchgaps</span><span>研究缺口</span></div><div class="p-desc">(找出未回答問題、證據不足與研究機會。)</div></li><li class="p-item" onclick="copyKw('/debatebothsides', '雙面辯論')"><div class="p-item-top"><span>•</span><span class="p-kw">/debatebothsides</span><span>雙面辯論</span></div><div class="p-desc">(公平呈現正反雙方最強論證與交鋒點。)</div></li><li class="p-item" onclick="copyKw('/contentrepurposing', '內容再製')"><div class="p-item-top"><span>•</span><span class="p-kw">/contentrepurposing</span><span>內容再製</span></div><div class="p-desc">(把來源改製成圖卡、短影音、文章與電子報。)</div></li><li class="p-item" onclick="copyKw('/expertinterviewmode', '專家訪談')"><div class="p-item-top"><span>•</span><span class="p-kw">/expertinterviewmode</span><span>專家訪談</span></div><div class="p-desc">(用犀利訪談問題深挖來源觀點與理由。)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">📤<br>🎯</div>
+              <div class="p-side-cnt">8 則</div>
+              <div class="p-side-tag">決策行動</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🎓</span><span>讀書技巧（study）</span></div>
+            <div class="p-card-icons"><span>🎓</span><span>📝</span><span>🗣️</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/quizme', '連續出題即時回饋')"><div class="p-item-top"><span>•</span><span class="p-kw">/quizme</span><span>連續出題即時回饋</span></div><div class="p-desc">(一題一題連續考你，答完立刻批改解析並調整難度。)</div></li><li class="p-item" onclick="copyKw('/storymode', '互動故事模式')"><div class="p-item-top"><span>•</span><span class="p-kw">/storymode</span><span>互動故事模式</span></div><div class="p-desc">(把課本改編成互動故事，你扮演主角做選擇推進劇情。)</div></li><li class="p-item" onclick="copyKw('/questionpredictor', '考點預測')"><div class="p-item-top"><span>•</span><span class="p-kw">/questionpredictor</span><span>考點預測</span></div><div class="p-desc">(分析講義預測五大最可能考點，附依據與練習題。)</div></li><li class="p-item" onclick="copyKw('/stickynotes', '便利貼濃縮')"><div class="p-item-top"><span>•</span><span class="p-kw">/stickynotes</span><span>便利貼濃縮</span></div><div class="p-desc">(整章濃縮成 10 張彩色便利貼，抓關鍵公式與定義。)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🎓<br>🗣️</div>
+              <div class="p-side-cnt">5 則</div>
+              <div class="p-side-tag">互動練習</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>📌</span><span>實戰搭配建議（3 步驟）</span></div>
+            <div class="p-card-icons"><span>1️⃣</span><span>2️⃣</span><span>3️⃣</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/instantsummary', '先用理解模式掌握全貌')"><div class="p-item-top"><span>•</span><span class="p-kw">/instantsummary</span><span>先用理解模式掌握全貌</span></div><div class="p-desc">(建立全局概念與關鍵術語)</div></li><li class="p-item" onclick="copyKw('/comparesources', '再用整理模式交叉比對')"><div class="p-item-top"><span>•</span><span class="p-kw">/comparesources</span><span>再用整理模式交叉比對</span></div><div class="p-desc">(找出多份文獻的異同與缺口)</div></li><li class="p-item" onclick="copyKw('/quizme', '最後用測驗模式檢驗吸收')"><div class="p-item-top"><span>•</span><span class="p-kw">/quizme</span><span>最後用測驗模式檢驗吸收</span></div><div class="p-desc">(逐題作答並獲得即時回饋)</div></li><li class="p-item" onclick="copyKw('/researchgaps', '產出研究缺口與行動')"><div class="p-item-top"><span>•</span><span class="p-kw">/researchgaps</span><span>產出研究缺口與行動</span></div><div class="p-desc">(嚴格附來源引用不捏造)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">1️⃣<br>3️⃣</div>
+              <div class="p-side-cnt">3 則</div>
+              <div class="p-side-tag">黃金流程</div>
+            </div>
+          </div>
+        </article></div>
+      <div class="poster-foot">
+        <span>📌 套件：NotebookLM 大師（點擊任一指令即可複製 /短碼）</span>
+        <span>fun.jktai123.com · SSOT 即時生成</span>
+      </div>
+    </section></div><div class="poster-wrap" id="wrap-promo"><div class="action-bar"><button type="button" class="abtn" onclick="copyKw('https://fun.jktai123.com/antigravity/ai-zhi-ling-da-shi/help.html', '速查海報網址')">📋 一鍵複製網址</button><a class="abtn primary" href="posters/06_AI推廣與音樂創意大師_類別速查海報.png" download="06_AI推廣與音樂創意大師_類別速查海報.png">📥 下載本張海報 PNG</a><a class="abtn" href="ban-ji-chuang-zuo-da-shi.html">🚀 開啟「AI推廣與音樂創意大師」完整工具頁 →</a><button type="button" class="abtn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button></div>
+    <section class="poster-sheet" id="poster-promo">
+      <div class="poster-head">
+        <div class="poster-pill">AI 指令大師</div>
+        <h2>AI推廣與音樂創意指南</h2>
+        <div class="poster-sub">Nano Banana 實測、Flow Music 作曲、24H 新聞、繪本公仔貼圖與視覺代碼全覽</div>
+        <div class="poster-bar">【全類別速查指南 · 方便查察與實用對照（8 類 · 120 則）】</div>
+      </div>
+      <div class="poster-grid">
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🍌</span><span>Nano Banana 實測</span></div>
+            <div class="p-card-icons"><span>🍌</span><span>🗺️</span><span>📸</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/map-3d', 'Google Map 座標轉等距圖像')"><div class="p-item-top"><span>•</span><span class="p-kw">/map-3d</span><span>Google Map 座標轉等距圖像</span></div><div class="p-desc">(將 Google 地圖座標轉成遊戲公園風格 3D 等距…)</div></li><li class="p-item" onclick="copyKw('/map-pov', 'Google Map 視角轉換')"><div class="p-item-top"><span>•</span><span class="p-kw">/map-pov</span><span>Google Map 視角轉換</span></div><div class="p-desc">(把地圖位置畫成第一人稱真實街景仰望視角（原 #02）)</div></li><li class="p-item" onclick="copyKw('/food-knolling', '照片元素拆解（食材展示）')"><div class="p-item-top"><span>•</span><span class="p-kw">/food-knolling</span><span>照片元素拆解（食材展示）</span></div><div class="p-desc">(識別料理照片食材，拆解成俯拍平鋪配料圖（原 #03）)</div></li><li class="p-item" onclick="copyKw('/cutaway-3d', '3D 剖面設計圖')"><div class="p-item-top"><span>•</span><span class="p-kw">/cutaway-3d</span><span>3D 剖面設計圖</span></div><div class="p-desc">(繪製產品或器材的 3D 立體剖面構造與標註（原 #04）)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🍌<br>📸</div>
+              <div class="p-side-cnt">18 則</div>
+              <div class="p-side-tag">地圖公仔</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>✨</span><span>20 款爆款視覺</span></div>
+            <div class="p-card-icons"><span>✨</span><span>📐</span><span>🚀</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/gemini-01', '爆炸分解圖')"><div class="p-item-top"><span>•</span><span class="p-kw">/gemini-01</span><span>爆炸分解圖</span></div><div class="p-desc">(Gemini 20 款爆款英文原版提示詞)</div></li><li class="p-item" onclick="copyKw('/gemini-02', '工程藍圖')"><div class="p-item-top"><span>•</span><span class="p-kw">/gemini-02</span><span>工程藍圖</span></div><div class="p-desc">(Gemini 20 款爆款英文原版提示詞)</div></li><li class="p-item" onclick="copyKw('/gemini-03', '等角 3D 插畫')"><div class="p-item-top"><span>•</span><span class="p-kw">/gemini-03</span><span>等角 3D 插畫</span></div><div class="p-desc">(Gemini 20 款爆款英文原版提示詞)</div></li><li class="p-item" onclick="copyKw('/gemini-04', '低多邊形幾何')"><div class="p-item-top"><span>•</span><span class="p-kw">/gemini-04</span><span>低多邊形幾何</span></div><div class="p-desc">(Gemini 20 款爆款英文原版提示詞)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">✨<br>🚀</div>
+              <div class="p-side-cnt">20 則</div>
+              <div class="p-side-tag">工業解剖</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🪄</span><span>專業修圖精選</span></div>
+            <div class="p-card-icons"><span>🪄</span><span>👤</span><span>💎</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/upscale_vintage_4k', '老照片畫質修復 / 2K/4K 超解析度放大 (/upscale_vintage)')"><div class="p-item-top"><span>•</span><span class="p-kw">/upscale_vintage_4k</span><span>老照片畫質修復 / 2K/4K 超解析度放大 (/upscale_vintage)</span></div><div class="p-desc">(模糊/破損老舊照片秒變 2K/4K 超高解析度，重建面…)</div></li><li class="p-item" onclick="copyKw('/face_light_skin', '調整臉部曝光與自然膚色 (HDR立體補光) (/face_light)')"><div class="p-item-top"><span>•</span><span class="p-kw">/face_light_skin</span><span>調整臉部曝光與自然膚色 (HDR立體補光) (/face_light)</span></div><div class="p-desc">(挽救面部陰影過重、逆光黑臉、慘白過曝或蠟黃，平衡五官曝…)</div></li><li class="p-item" onclick="copyKw('/cleanup_crowd', '去除背景路人、閒人與雜物垃圾 (/cleanup)')"><div class="p-item-top"><span>•</span><span class="p-kw">/cleanup_crowd</span><span>去除背景路人、閒人與雜物垃圾 (/cleanup)</span></div><div class="p-desc">(精準抹除背後路人遊客、雜物垃圾桶或雜亂電線，無縫還原真…)</div></li><li class="p-item" onclick="copyKw('/watermark', '去浮水印 / 移除文字標籤與印記 (/remove_watermark)')"><div class="p-item-top"><span>•</span><span class="p-kw">/watermark</span><span>去浮水印 / 移除文字標籤與印記 (/remove_watermark)</span></div><div class="p-desc">(精準抹除畫面浮水印、日期時間、品牌Logo或雜物，無縫…)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🪄<br>💎</div>
+              <div class="p-side-cnt">28 則</div>
+              <div class="p-side-tag">人像修復</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🎵</span><span>Flow Music 作曲</span></div>
+            <div class="p-card-icons"><span>🎵</span><span>🎹</span><span>🎸</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/music-taiwanese-worship', '溫馨莊嚴的台語主日禮拜木吉他與弦樂片')"><div class="p-item-top"><span>•</span><span class="p-kw">/music-taiwanese-worship</span><span>溫馨莊嚴的台語主日禮拜木吉他與弦樂片</span></div><div class="p-desc">(Google Flow Music (Lyria 3)…)</div></li><li class="p-item" onclick="copyKw('/music-mandarin-worship', '現代華語敬拜讚美風格')"><div class="p-item-top"><span>•</span><span class="p-kw">/music-mandarin-worship</span><span>現代華語敬拜讚美風格</span></div><div class="p-desc">(Google Flow Music (Lyria 3)…)</div></li><li class="p-item" onclick="copyKw('/music-whiteboard-edu', '輕快具知識好奇心的教學與白板手繪動畫')"><div class="p-item-top"><span>•</span><span class="p-kw">/music-whiteboard-edu</span><span>輕快具知識好奇心的教學與白板手繪動畫</span></div><div class="p-desc">(Google Flow Music (Lyria 3)…)</div></li><li class="p-item" onclick="copyKw('/music-hiking-vlog', '陽光輕快的戶外山林健行與旅遊紀錄配樂')"><div class="p-item-top"><span>•</span><span class="p-kw">/music-hiking-vlog</span><span>陽光輕快的戶外山林健行與旅遊紀錄配樂</span></div><div class="p-desc">(Google Flow Music (Lyria 3)…)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🎵<br>🎸</div>
+              <div class="p-side-cnt">8 則</div>
+              <div class="p-side-tag">敬拜配樂</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>📰</span><span>24H 世界新聞</span></div>
+            <div class="p-card-icons"><span>📰</span><span>🌍</span><span>📈</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/news-ai', '🤖 AI 技術與大模型')"><div class="p-item-top"><span>•</span><span class="p-kw">/news-ai</span><span>🤖 AI 技術與大模型</span></div><div class="p-desc">(24H 世界新聞精準摘要指令)</div></li><li class="p-item" onclick="copyKw('/news-finance', '📈 金融市場與總體經濟')"><div class="p-item-top"><span>•</span><span class="p-kw">/news-finance</span><span>📈 金融市場與總體經濟</span></div><div class="p-desc">(24H 世界新聞精準摘要指令)</div></li><li class="p-item" onclick="copyKw('/news-tech', '💻 科技產業與半導體')"><div class="p-item-top"><span>•</span><span class="p-kw">/news-tech</span><span>💻 科技產業與半導體</span></div><div class="p-desc">(24H 世界新聞精準摘要指令)</div></li><li class="p-item" onclick="copyKw('/news-geopolitics', '🌍 地緣政治與國際外交')"><div class="p-item-top"><span>•</span><span class="p-kw">/news-geopolitics</span><span>🌍 地緣政治與國際外交</span></div><div class="p-desc">(24H 世界新聞精準摘要指令)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">📰<br>📈</div>
+              <div class="p-side-cnt">9 則</div>
+              <div class="p-side-tag">每日情報</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>📖</span><span>故事繪本・旅行公仔</span></div>
+            <div class="p-card-icons"><span>📖</span><span>🧸</span><span>✈️</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/prompt1_2', '9201 溫暖人生故事插畫')"><div class="p-item-top"><span>•</span><span class="p-kw">/prompt1_2</span><span>9201 溫暖人生故事插畫</span></div><div class="p-desc">(依 50 字故事生成繪本封面風人生故事插畫)</div></li><li class="p-item" onclick="copyKw('/prompt2_2', '9201 感人電影海報')"><div class="p-item-top"><span>•</span><span class="p-kw">/prompt2_2</span><span>9201 感人電影海報</span></div><div class="p-desc">(依感人故事生成專業電影海報)</div></li><li class="p-item" onclick="copyKw('/prompt3_2', '9201 幽默搞笑漫畫封面')"><div class="p-item-top"><span>•</span><span class="p-kw">/prompt3_2</span><span>9201 幽默搞笑漫畫封面</span></div><div class="p-desc">(依幽默故事生成卡通漫畫封面)</div></li><li class="p-item" onclick="copyKw('/prompt4_2', '9201 史詩電影劇照')"><div class="p-item-top"><span>•</span><span class="p-kw">/prompt4_2</span><span>9201 史詩電影劇照</span></div><div class="p-desc">(依電影旁白生成奧斯卡質感劇照)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">📖<br>✈️</div>
+              <div class="p-side-cnt">12 則</div>
+              <div class="p-side-tag">9201 實作</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>🧧</span><span>節慶・封面・廣告貼圖</span></div>
+            <div class="p-card-icons"><span>🧧</span><span>💬</span><span>🏷️</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/prompt-sticker-mood-plan', 'LINE 心情貼圖（8 表情企劃）')"><div class="p-item-top"><span>•</span><span class="p-kw">/prompt-sticker-mood-plan</span><span>LINE 心情貼圖（8 表情企劃）</span></div><div class="p-desc">(依照片設計一套 8 種常用表情的 LINE 貼圖)</div></li><li class="p-item" onclick="copyKw('/9101-festival', '9101 節慶祝福圖')"><div class="p-item-top"><span>•</span><span class="p-kw">/9101-festival</span><span>9101 節慶祝福圖</span></div><div class="p-desc">(依上傳人物照片生成溫暖節慶長輩圖／祝福海報)</div></li><li class="p-item" onclick="copyKw('/9104-artstyle', '9104 藝術風格實驗')"><div class="p-item-top"><span>•</span><span class="p-kw">/9104-artstyle</span><span>9104 藝術風格實驗</span></div><div class="p-desc">(將照片轉換為油畫／水彩／浮世繪／插畫等藝術風格)</div></li><li class="p-item" onclick="copyKw('/9106-commercial', '9106 AI 商業廣告')"><div class="p-item-top"><span>•</span><span class="p-kw">/9106-commercial</span><span>9106 AI 商業廣告</span></div><div class="p-desc">(為產品或服務設計雜誌廣告級主視覺)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">🧧<br>🏷️</div>
+              <div class="p-side-cnt">6 則</div>
+              <div class="p-side-tag">9101 貼圖</div>
+            </div>
+          </div>
+        </article>
+        <article class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title"><span>📐</span><span>視覺學習代碼</span></div>
+            <div class="p-card-icons"><span>📐</span><span>🧠</span><span>📊</span></div>
+          </div>
+          <div class="p-card-body">
+            <ul class="p-list"><li class="p-item" onclick="copyKw('/blueprint', '工程藍圖架構圖')"><div class="p-item-top"><span>•</span><span class="p-kw">/blueprint</span><span>工程藍圖架構圖</span></div><div class="p-desc">(經典深藍色工程圖紙底色、白色與青色精確線條、技術標籤與…)</div></li><li class="p-item" onclick="copyKw('/roadmap', '學習路線與里程碑圖')"><div class="p-item-top"><span>•</span><span class="p-kw">/roadmap</span><span>學習路線與里程碑圖</span></div><div class="p-desc">(蜿蜒延伸的學習地圖、帶有檢查站標記、階段徽章與成就里程碑)</div></li><li class="p-item" onclick="copyKw('/handwritten', '手寫塗鴉溫度筆記')"><div class="p-item-top"><span>•</span><span class="p-kw">/handwritten</span><span>手寫塗鴉溫度筆記</span></div><div class="p-desc">(仿牛皮紙或格子筆記本底色、手寫字體感、隨性手繪箭頭與螢…)</div></li><li class="p-item" onclick="copyKw('/decision-matrix', '多維度決策矩陣')"><div class="p-item-top"><span>•</span><span class="p-kw">/decision-matrix</span><span>多維度決策矩陣</span></div><div class="p-desc">(橫縱交叉對比表格、多維度評分權重、對比條形圖與勝出標記)</div></li></ul>
+            <div class="p-side-badge">
+              <div class="p-side-emojis">📐<br>📊</div>
+              <div class="p-side-cnt">19 則</div>
+              <div class="p-side-tag">圖解神技</div>
+            </div>
+          </div>
+        </article></div>
+      <div class="poster-foot">
+        <span>📌 套件：AI推廣與音樂創意大師（點擊任一指令即可複製 /短碼）</span>
+        <span>fun.jktai123.com · SSOT 即時生成</span>
+      </div>
+    </section></div>
+</main>
+<div class="toast" id="toast"></div>
+<footer style="text-align:center;color:#64748b;font-size:12.5px;padding-bottom:28px;">
+  由 SSOT（820 則真實指令）自動產生 · 支援點擊 /短碼一鍵複製 · 更新：2026-12-24
+</footer>
+<script>
+function selectTab(id) {
+  document.getElementById('allBtn').classList.remove('active');
+  document.querySelectorAll('.tab-btn[data-target]').forEach(b => {
+    b.classList.toggle('active', b.dataset.target === id);
+  });
+  document.querySelectorAll('.poster-wrap').forEach(w => {
+    w.classList.remove('show-all');
+    w.classList.toggle('active', w.id === 'wrap-' + id);
+  });
+}
+function toggleAll() {
+  const allBtn = document.getElementById('allBtn');
+  const isAll = allBtn.classList.toggle('active');
+  if (isAll) {
+    document.querySelectorAll('.tab-btn[data-target]').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.poster-wrap').forEach(w => {
+      w.classList.remove('active');
+      w.classList.add('show-all');
+    });
+  } else {
+    selectTab('photo');
+  }
+}
+function copyKw(kw, zh) {
+  navigator.clipboard.writeText(kw).then(() => {
+    const t = document.getElementById('toast');
+    t.textContent = '✓ 已複製：' + kw + (zh ? '（' + zh + '）' : '');
+    t.classList.add('show');
+    clearTimeout(window.__tt);
+    window.__tt = setTimeout(() => t.classList.remove('show'), 1800);
+  });
+}
+</script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

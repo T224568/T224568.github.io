@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🧧 9101 節慶祝福圖｜AI 互動創作工具</title>
+  <meta name="description" content="歷屆精選・節慶賀卡與祝福圖指令" />
+  <link rel="stylesheet" href="ai_tools_assets/shared_styles.css" />
+</head>
+<body>
+  <header class="standalone-topbar">
+    <div class="standalone-topbar-inner">
+      <div>
+        <h1 class="standalone-title">🧧 9101 節慶祝福圖</h1>
+        <div class="standalone-sub">歷屆精選・節慶賀卡與祝福圖指令</div>
+      </div>
+      <nav class="standalone-nav">
+        <a href="2026-12-17_AI互動創作工具總目錄.html">⬅ 工具總目錄</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="standalone-wrap">
+    <div id="view-9101" class="view-section active-view container" style="max-width: 960px;">
+    <button class="back-btn" onclick="switchView('view-upload')" style="margin-bottom: 20px;">回首頁</button>
+    <div style="clear: both;"></div>
+
+    <div style="background: linear-gradient(135deg, #be123c, #e11d48, #f97316); color: #fff; border-radius: 18px; padding: 22px; margin-bottom: 18px; box-shadow: 0 8px 22px rgba(225,29,72,0.28); text-align: left;">
+        <div style="font-size: 13px; font-weight: bold; opacity: 0.9; margin-bottom: 6px;">課程代碼：9101</div>
+        <h2 style="margin: 0 0 8px 0; font-size: 24px; color: #fff;">🧧 我也能當 AI 藝術家！專屬節慶祝福圖自己做</h2>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.6; opacity: 0.95;">不用再轉傳網路早安圖！選好節慶主題、畫風與主角元素，寫上自己的祝福語與署名，一鍵複製指令貼到 Gemini，馬上做出獨一無二的專屬賀卡。</p>
+        <button type="button" onclick="randomize9101()" style="margin-top: 12px; padding: 9px 18px; border-radius: 999px; border: none; background: #fff; color: #be123c; font-weight: 900; font-size: 14px; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.15);">🎲 隨機換一組節慶靈感</button>
+    </div>
+
+    <div style="background: #fff; border: 1.5px solid #fecdd3; border-radius: 16px; padding: 18px; margin-bottom: 18px; text-align: left; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px;">
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #881337; margin-bottom: 4px;">1. 節慶主題：</label>
+                <select id="c9101-festival" onchange="update9101Prompt()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fda4af; font-weight: bold; background: #fff1f2; color: #1e293b;">
+                    <option value="溫馨聖誕節（閃亮聖誕樹、雪花與暖色燈串）">🎄 溫馨聖誕節</option>
+                    <option value="歡樂跨年與元旦新年（絢麗煙火與金色日出）">🎆 跨年 / 元旦新年</option>
+                    <option value="喜氣農曆春節（紅燈籠、桃花、金元寶與祥雲）">🧧 農曆春節拜年</option>
+                    <option value="暖心冬至團圓（熱騰騰湯圓與溫暖燭光）">🍡 暖心冬至團圓</option>
+                    <option value="每日早安平安祝福（晨光朝露、綻放蓮花與藍天）">☀️ 每日早安平安</option>
+                    <option value="生日快樂慶生賀卡（精緻蛋糕、氣球與彩帶）">🎂 生日快樂賀卡</option>
+                </select>
+            </div>
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #881337; margin-bottom: 4px;">2. 藝術畫風：</label>
+                <select id="c9101-style" onchange="update9101Prompt()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fda4af; font-weight: bold; background: #fff1f2; color: #1e293b;">
+                    <option value="溫暖手繪水彩插畫風，筆觸柔和、色調明亮療癒">🎨 溫暖手繪水彩風</option>
+                    <option value="現代國畫工筆花鳥金箔質感，高雅喜氣">🖌️ 國畫工筆金箔風</option>
+                    <option value="3D 可愛立體公仔粘土風，圓潤討喜、柔焦光影">🧸 3D 可愛立體風</option>
+                    <option value="日式和風木版畫與金線刺繡質感，精緻典雅">🌸 日式和風典雅風</option>
+                    <option value="華麗剪紙與立體紙雕藝術，層次豐富有立體感">✂️ 立體剪紙藝術風</option>
+                </select>
+            </div>
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #881337; margin-bottom: 4px;">3. 畫面主角（可搭配上傳照片）：</label>
+                <select id="c9101-subject" onchange="update9101Prompt()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fda4af; font-weight: bold; background: #fff1f2; color: #1e293b;">
+                    <option value="我上傳照片中的人物，保持本人親切微笑與五官特徵">📸 我本人（搭配上傳照片）</option>
+                    <option value="一隻可愛俏皮的招財小橘貓與盛開的福氣花卉">🐱 可愛小橘貓＋花卉</option>
+                    <option value="一對喜氣洋洋的 Q 版財神爺與吉祥小馬">🧧 Q版財神與吉祥物</option>
+                    <option value="盛開的牡丹花、松柏與飛舞的金色蝴蝶">🌺 富貴牡丹與金蝶</option>
+                    <option value="一家人圍坐在一起微笑舉杯祝福的溫馨畫面">👨‍👩‍👧‍👦 溫馨全家福氛圍</option>
+                </select>
+            </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px;">
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #881337; margin-bottom: 4px;">4. 賀卡上的繁體中文祝福語：</label>
+                <input type="text" id="c9101-greeting" value="平安喜樂，新年快樂！" oninput="update9101Prompt()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fda4af; font-weight: bold; box-sizing: border-box;">
+            </div>
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #881337; margin-bottom: 4px;">5. 署名（選填）：</label>
+                <input type="text" id="c9101-sign" placeholder="例：戴老師 敬賀" oninput="update9101Prompt()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fda4af; font-weight: bold; box-sizing: border-box;">
+            </div>
+        </div>
+
+        <h3 style="margin: 8px 0; color: #be123c; font-size: 16px;">💡 專屬節慶祝福圖指令（一鍵複製貼到 Gemini）：</h3>
+        <div class="prompt-text" id="prompt-9101" style="background: #fff1f2; border: 1.5px solid #fda4af; border-radius: 10px; padding: 14px; font-size: 15px; line-height: 1.7; color: #1e293b; white-space: pre-wrap; margin-bottom: 12px;"></div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-9101')" style="background: #e11d48; flex: 1; min-width: 180px; padding: 13px; font-size: 15px; border-radius: 10px; border: none; color: #fff; font-weight: bold; cursor: pointer;">📋 複製 節慶祝福圖指令</button>
+            <a href="https://gemini.google.com/" target="_blank" rel="noopener" style="background: #1e1f20; color: #fff; padding: 13px 20px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 15px; display: inline-flex; align-items: center; justify-content: center;">✨ 開啟 Gemini 生成</a>
+        </div>
+    </div>
+</div>
+
+    <!-- 圖 1 統一行動列 -->
+    <section class="universal-action-card" aria-label="Prompt 快速操作列">
+      <div class="ua-row-top">
+        <button type="button" class="ua-btn ua-btn-primary" onclick="uaCopyPrompt()">📋 一鍵複製 Prompt</button>
+        <button type="button" class="ua-btn ua-btn-teal" onclick="uaDownloadTxt()">💾 下載 .txt</button>
+        <button type="button" class="ua-btn" onclick="uaResetPage()">🔄 重設</button>
+      </div>
+      <div class="ua-row-ai">
+        <a href="https://claude.ai/new" target="_blank" rel="noopener" class="ua-btn ua-ai-btn ua-claude">🟠 開啟 Claude ↗</a>
+        <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="ua-btn ua-ai-btn ua-gemini">✨ 開啟 Gemini ↗</a>
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="ua-btn ua-ai-btn ua-chatgpt">🤖 開啟 ChatGPT ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window.STANDALONE_VIEW_ID = "view-9101";
+  </script>
+  <script src="ai_tools_assets/shared_engine.js"></script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

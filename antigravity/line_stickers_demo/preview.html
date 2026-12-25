@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>LINE 貼圖字體樣式升級成果展示 (雙層厚白邊立體泡泡字)</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #e0e0e0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      text-align: center;
+      padding: 30px 20px;
+      margin: 0;
+    }
+    h1 { color: #ffffff; margin-bottom: 8px; }
+    p.sub { color: #aaaaaa; margin-top: 0; font-size: 15px; }
+    .badge-container { display: flex; justify-content: center; gap: 12px; margin-bottom: 25px; }
+    .badge {
+      background: #2a2a2a;
+      border: 1px solid #444;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+    .img-card {
+      background: #1e1e1e;
+      border-radius: 16px;
+      display: inline-block;
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      border: 1px solid #333;
+      max-width: 90%;
+    }
+    img {
+      max-width: 520px;
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+    }
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      max-width: 800px;
+      margin: 30px auto 0;
+      text-align: left;
+    }
+    .feature-item {
+      background: #222;
+      border: 1px solid #333;
+      padding: 16px;
+      border-radius: 12px;
+    }
+    .feature-title { font-weight: bold; color: #4ade80; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <h1>🎨 LINE 貼圖字體升級驗證成功</h1>
+  <p class="sub">雙層厚白邊立體泡泡字 (Bubbly 3D Pop Font with Thick White Stroke)</p>
+
+  <div class="badge-container">
+    <div class="badge">✅ 深色模式 100% 清晰</div>
+    <div class="badge">✅ 雙層立體厚白邊</div>
+    <div class="badge">✅ 高飽和糖果色系</div>
+    <div class="badge">✅ Skill 與腳本已就緒</div>
+  </div>
+
+  <div class="img-card">
+    <img src="sample_pop_font.jpg" alt="LINE 貼圖字體展示">
+  </div>
+
+  <div class="feature-list">
+    <div class="feature-item">
+      <div class="feature-title">1. 超厚純白邊框</div>
+      <div>外圍包覆 3~5px 實心白邊，即使在極黑背景下也能立刻跳脫，不再發生字體被深色底吃掉的情況。</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-title">2. 糖果色飽和內核</div>
+      <div>字體採用橘、粉、藍、綠等高飽和多巴胺色調，情緒傳達鮮明生動。</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-title">3. 泡泡粗圓字體</div>
+      <div>圓潤厚實的粗筆畫設計，在手機貼圖小尺寸縮圖檢視時依然清晰可讀。</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-title">4. 情緒光芒與符號</div>
+      <div>文字外圍搭配發光、月亮、愛心、爆炸星芒等圖案，大幅增加貼圖趣味度。</div>
+    </div>
+  </div>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

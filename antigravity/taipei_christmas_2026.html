@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 雙北聖誕裝飾景點互動地圖與全攻略</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <style>
+    :root {
+      /* Disable the root transition because we are only transitioning specific elements. */
+      view-transition-name: none;
+      --bg-deep: #0b111e;
+      --bg-card: rgba(20, 30, 50, 0.78);
+      --bg-card-hover: rgba(28, 42, 68, 0.92);
+      --gold: #f4c96b;
+      --gold-soft: rgba(244, 201, 107, 0.16);
+      --crimson: #e63946;
+      --emerald: #2a9d8f;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(244, 201, 107, 0.22);
+    }
+
+    ::view-transition {
+      /* Non-transitioned elements below the view transitions remain interactive */
+      pointer-events: none;
+    }
+
+    ::view-transition-group(.spot-card-vt) {
+      animation-duration: 0.38s;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    ::view-transition-new(.spot-card-vt):only-child {
+      animation-name: card-enter;
+      animation-duration: 0.35s;
+      animation-timing-function: ease-out;
+    }
+
+    ::view-transition-old(.spot-card-vt):only-child {
+      animation-name: card-exit;
+      animation-duration: 0.25s;
+      animation-timing-function: ease-in;
+    }
+
+    @keyframes card-enter {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+    }
+    @keyframes card-exit {
+      to { opacity: 0; transform: scale(0.94); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-group(*),
+      ::view-transition-old(*),
+      ::view-transition-new(*) {
+        animation: none !important;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(circle at 20% 0%, #1a2744 0%, #0b111e 60%, #070b14 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .app-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 22px 26px;
+      background: linear-gradient(135deg, rgba(28, 41, 71, 0.85), rgba(15, 23, 42, 0.9));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      margin-bottom: 20px;
+    }
+
+    .title-group h1 {
+      font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff5d6, #f4c96b, #ff9b85);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.5px;
+    }
+
+    .title-group p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    .bgm-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .bgm-btn:hover {
+      background: var(--gold);
+      color: #0b111e;
+    }
+
+    /* Route Banner */
+    .routes-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .route-chip {
+      background: rgba(20, 30, 50, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 13px 16px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .route-chip:hover, .route-chip.active {
+      border-color: var(--gold);
+      background: rgba(244, 201, 107, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .route-chip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 0.95rem;
+    }
+
+    .route-chip-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* Filter Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      background: rgba(15, 23, 42, 0.75);
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .pill:hover {
+      border-color: var(--gold);
+    }
+
+    .pill.active {
+      background: var(--gold);
+      color: #0b111e;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-main);
+      padding: 8px 14px 8px 34px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--gold);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* Main Split Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Map Sticky Panel */
+    .map-panel {
+      position: sticky;
+      top: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+    }
+
+    @media (max-width: 1024px) {
+      .map-panel {
+        position: relative;
+        top: 0;
+      }
+    }
+
+    #map {
+      width: 100%;
+      height: 480px;
+      background: #e2e8f0;
+    }
+
+    /* 讓 Leaflet 右上角圖層切換選單在深色主題頁面上保持清晰高對比 */
+    .leaflet-control-layers {
+      color: #0f172a;
+      font-weight: 600;
+      border-radius: 10px !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28) !important;
+    }
+
+    .map-footer {
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .reset-map-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: var(--gold);
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .spot-card {
+      view-transition-class: spot-card-vt;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spot-card:hover, .spot-card.highlighted {
+      background: var(--bg-card-hover);
+      border-color: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 0.73rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .badge-open { background: rgba(42, 157, 143, 0.22); color: #5eead4; border: 1px solid rgba(42, 157, 143, 0.5); }
+    .badge-soon { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .badge-area { background: rgba(244, 201, 107, 0.14); color: var(--gold); }
+    .badge-indoor { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
+    .badge-snow { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+
+    .check-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .check-btn.visited {
+      background: #10b981;
+      border-color: #10b981;
+      color: #06281e;
+      font-weight: 800;
+    }
+
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 6px;
+    }
+
+    .card-theme {
+      font-size: 0.86rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .card-highlights {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-meta {
+      background: rgba(0, 0, 0, 0.26);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-meta strong {
+      color: #e2e8f0;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .btn-detail {
+      flex: 1;
+      background: rgba(244, 201, 107, 0.14);
+      border: 1px solid rgba(244, 201, 107, 0.4);
+      color: var(--gold);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .btn-detail:hover {
+      background: var(--gold);
+      color: #0b111e;
+    }
+
+    .btn-gmap {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      transition: background 0.18s;
+    }
+
+    .btn-gmap:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Native Dialog with Light Dismiss */
+    dialog#spot-dialog {
+      margin: auto;
+      width: min(92vw, 600px);
+      background: linear-gradient(160deg, #162238 0%, #0d1526 100%);
+      color: var(--text-main);
+      border: 1px solid var(--gold);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    dialog#spot-dialog::backdrop {
+      background-color: rgba(4, 8, 16, 0.72);
+      backdrop-filter: blur(5px);
+    }
+
+    .dialog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .dialog-close {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .dialog-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 0.94rem;
+    }
+
+    .dialog-list {
+      padding-left: 18px;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dialog-info-box {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    /* Custom Map Marker */
+    .xmas-marker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #e63946;
+      border: 2px solid #f4c96b;
+      color: #fff;
+      font-size: 17px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+
+  <div class="app-wrap">
+    <header>
+      <div class="title-group">
+        <h1>🎄 2026 雙北聖誕裝飾景點互動攻略</h1>
+        <p>最後更新：2026/12/23 ｜ 平安夜＆聖誕連假最新情報！涵蓋新北耶誕城倒數、LaLaport 哥吉拉聖誕樹、微風平安夜快閃、跨年《威利在哪裡?》、三大聖誕市集</p>
+      </div>
+      <div class="header-controls">
+        <div class="live-badge">
+          <span class="pulse-dot"></span>
+          <span id="lighting-status-text">載入亮燈狀態中...</span>
+        </div>
+        <button type="button" id="bgm-toggle" class="bgm-btn" title="預設 15% 輕柔音量">
+          🔔 聖誕八音盒 BGM (15%)
+        </button>
+      </div>
+    </header>
+
+    <!-- 一鍵順遊路線 -->
+    <section class="routes-bar" aria-label="推薦順遊路線">
+      <div class="route-chip" data-route="xinyi">
+        <div class="route-chip-header">
+          <span>✨ 路線 A：信義商圈＆跨年威利夢幻燈海線</span>
+          <span>6 個景點</span>
+        </div>
+        <div class="route-chip-desc">國父紀念館 168 市集 ➔ 統一時代布拉格 ➔ BELLAVITA 裁縫工坊 ➔ 市府威利＆耶誕獸 ➔ 新光三越 20m 主燈 ➔ 101</div>
+      </div>
+      <div class="route-chip" data-route="indoor-literary">
+        <div class="route-chip-header">
+          <span>☔ 路線 B：北車＋中山室內文青線（雨天首選）</span>
+          <span>3 個景點</span>
+        </div>
+        <div class="route-chip-desc">台北車站 1F 百棵聖誕森林 ➔ 捷運中山站心中山樹海 ➔ 晶華酒店 3 層樓 LV 聖誕樹</div>
+      </div>
+      <div class="route-chip" data-route="banqiao">
+        <div class="route-chip-header">
+          <span>🐰 路線 C：新北耶誕城＆7 大響應燈區線</span>
+          <span>9 大燈區</span>
+        </div>
+        <div class="route-chip-desc">板橋市民/站前/萬坪/府中 ➔ 中和四號公園・三重安芯・淡水老街・五股・鶯歌美術館・新莊中港大排・新店裕隆城</div>
+      </div>
+    </section>
+
+    <!-- 篩選與搜尋 -->
+    <div class="toolbar">
+      <div class="filter-pills" role="tablist" aria-label="景點分類篩選">
+        <button class="pill active" data-filter="all">全部景點 (24)</button>
+        <button class="pill" data-filter="open">✅ 已開放點燈</button>
+        <button class="pill" data-filter="xinyi">🏙️ 信義商圈</button>
+        <button class="pill" data-filter="banqiao">🐰 新北耶誕（板橋＋7大響應燈區）</button>
+        <button class="pill" data-filter="zhongshan">🌲 北車 / 中山 / 南港 / 大安 / 公館</button>
+        <button class="pill" data-filter="indoor">🏠 室內免淋雨</button>
+        <button class="pill" data-filter="snow">❄️ 有飄雪 / 主燈秀</button>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="search-input" placeholder="搜尋哥吉拉、市集、威利、公館、四號公園..." aria-label="搜尋聖誕景點" />
+      </div>
+    </div>
+
+    <!-- 主內容：左地圖、右卡片 -->
+    <div class="main-grid">
+      <aside class="map-panel">
+        <div id="map" aria-label="雙北聖誕景點互動地圖"></div>
+        <div class="map-footer">
+          <span id="visited-counter">已打卡收藏：0 / 24</span>
+          <button type="button" class="reset-map-btn" id="reset-map-btn">顯示全部座標</button>
+        </div>
+      </aside>
+
+      <main>
+        <div class="cards-grid" id="cards-container"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 原生 Light-Dismiss 詳情 Dialog -->
+  <dialog id="spot-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div>
+        <div id="dialog-badges" class="badges" style="margin-bottom:6px;"></div>
+        <h2 id="dialog-title" style="font-size:1.4rem;">景點名稱</h2>
+        <p id="dialog-theme" style="color:var(--gold);font-weight:600;font-size:0.92rem;"></p>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" aria-label="關閉視窗">✕</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <div class="dialog-info-box" id="dialog-meta"></div>
+      <div>
+        <h3 style="font-size:0.95rem;color:var(--gold);margin-bottom:6px;">📸 必拍亮點與攻略</h3>
+        <ul class="dialog-list" id="dialog-bullets"></ul>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:8px;">
+        <a id="dialog-gmap" href="#" target="_blank" rel="noopener" class="btn-detail" style="text-align:center;text-decoration:none;">📍 開啟 Google Maps 導航</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const SPOTS = [
+      {
+        id: "banqiao-main",
+        name: "新北歡樂耶誕城｜市民廣場主燈區",
+        theme: "卡娜赫拉的小動物「萌幻旅行」",
+        area: "banqiao",
+        areaLabel: "新北板橋",
+        status: "open",
+        statusLabel: "已開放",
+        indoor: false,
+        hasSnowOrShow: true,
+        dates: "2026/11/13 ～ 12/27",
+        lightTime: "每日 17:30–23:00（主燈秀每整點、半點一次，22:00 末場有聲版）",
+        mrt: "捷運板南線板橋站 2號/3A出口、環狀線板橋站 4號出口",
+        lat: 25.0124,
+        lng: 121.4657,
+        route: "banqiao",
+        summary: "2026 新北歡樂耶誕城倒數最後一週（展至 12/27 閉幕）！攜手「卡娜赫拉的小動物」打造巨型熱氣球主燈「萌幻飛行號」結合市府大樓 3D 光雕投影，12/24 平安夜與 12/25–27 三天連假照常點燈。",
+        bullets: [
+          "巨型熱氣球主燈「萌幻飛行號」搭配粉紅兔兔、P助與殭屍貓立體造景，每日 17:30–23:00 每整點、半點演出 3D 光雕投影秀（22:00 末場有聲版）。",
+          "板橋站南廣場每半小時上演夢幻造雪秀（17:30–22:00），市民與站前廣場免費遊樂設施每日 11:00–22:00 開放。",
+          "12/25(五) 聖誕節當天 YOYO 家族將現身府中廣場同樂；提醒 12/27(日) 即將閉幕，連假人潮多建議 17:00 前搭捷運抵達。"
+        ]
+      },
+      {
+        id: "banqiao-station",
+        name: "新北歡樂耶誕城｜板橋站前廣場 & 萬坪公園",
+        theme: "8 米粉紅夢幻郵輪 & 森林萌遊會",
+        area: "banqiao",
+        areaLabel: "新北板橋",
+        status: "open",
+        statusLabel: "已開放",
+        indoor: false,
+        hasSnowOrShow: true,
+        dates: "2026/11/13 ～ 12/27",
+        lightTime: "每日 17:30–23:00",
+        mrt: "捷運板橋站 3號出口 / 府中站",
+        lat: 25.0149,
+        lng: 121.4628,
+        route: "banqiao",
+        summary: "板橋車站站前廣場化身「甜心碼頭」，打造 8 米高巨型粉紅郵輪「粉紅夢幻輪」；萬坪公園則為童趣滿滿的「森林萌遊會」與府中廣場「耶誕行旅樂園」。",
+        bullets: [
+          "站前廣場：8 米高「粉紅夢幻輪」郵輪造景與歐風貨櫃市集。",
+          "萬坪公園：卡娜赫拉角色森林野餐主題燈飾，白天夜晚都好拍。",
+          "府中廣場：雪花與雪橇造景「耶誕行旅樂園」，人潮相對市民廣場更舒適。"
+        ]
+      },
+      {
+        id: "zhonghe-park4",
+        name: "新北耶誕城響應燈區｜中和四號公園（八二三紀念公園）",
+        theme: "中和・幸福禮物盒（12 米巨型禮物盒主燈）",
+        area: "banqiao",
+        areaLabel: "新北中和",
+        status: "open",
+        statusLabel: "已開放",
+        indoor: false,
+        hasSnowOrShow: true,
+        dates: "2026/11/13 ～ 12/27",
+        lightTime: "每日 17:30–22:00（主燈每整點 3 分鐘燈光音樂律動秀）",
+        mrt: "捷運永安市場站 步行約 3 分鐘",
+        lat: 25.0016,
+        lng: 121.5122,
+        route: "banqiao",
+        summary: "2026 新北歡樂耶誕城 7 大響應燈區之一！於中和四號公園打造高 12 米、寬 11 米的可走入式巨型紅色禮物盒主燈「幸福魔方」，並結合萬大線列車光雕與車廂光廊。",
+        bullets: [
+          "主燈「幸福魔方・開箱中和」（中安街側入口廣場／涼亭前）：高 12 米、寬 11 米巨型紅金蝴蝶結禮物盒，四面開口可走進內部仰望滿天暖色燈簾，每整點展演 3 分鐘音樂燈光秀。",
+          "捷運主題光雕：結合即將通車的捷運萬大線打造「世界旅人・相遇中和」列車光雕，以及安平路側人行步道沉浸式「光軌啟程・穿越中和」車廂光廊隧道。",
+          "草地童話光雕：中安街側草地設有立體白馬南瓜車「乘光出發」，中央圓形植栽區則有繽紛行李箱「旅光行囊」與薑餅人光雕，避開板橋人潮也能輕鬆拍大片！"
+        ]
+      },
+      {
+        id: "sanchong-anxin",
+        name: "新北耶誕城響應燈區｜新北市政府三重安芯中心",
+        theme: "芯願漫遊三重奏（AI 互動變色許願耶誕樹）",
+        area: "banqiao",
+        areaLabel: "新北三重",
+        status: "open",
+        statusLabel: "已開放",
+        indoor: false,
+        hasSnowOrShow: true,
+        dates: "2026/11/13 ～ 12/27",
+        lightTime: "每日 17:30–22:00",
+        mrt: "捷運先嗇宮站 3號出口步行即達（三重區安芯路1號）",
+        lat: 25.0463,
+        lng: 121.4718,
+        route: "banqiao",
+        summary: "2026 新北歡樂耶誕城三重響應燈區！於三重安芯中心（原新北第二行政中心）打造可透過手機掃碼互動許願、即時變換色彩的 AI「芯願耶誕樹」與耶誕熊造景。",
+        bullets: [
+          "AI 互動主樹「芯願耶誕樹」：民眾可現場透過手機掃碼輸入心願與選擇色彩，讓聖誕樹隨互動即時變換專屬燈光秀。",
+          "周邊搭配療癒可愛的「開芯旅行耶誕熊」與充滿科技未來感的「芯向未來」光影藝術裝置。",
+          "交通極便利：搭乘中和新蘆線至「捷運先嗇宮站」3 號出口出站即達，人潮舒適免排隊。"
+        ]
+      },
+      {
+        id: "tamsui-christmas",
+        name: "新北耶誕城響應燈區｜淡水老街廣場",
+        theme: "淡水耶誕．逐光旅程",
+        area: "banqiao",
+        areaLabel: "新北淡水",
+        status: "open",
+        statusLabel: "已開放",
+        indoor: false,
+        hasSnowOrShow: false,
+        dates: "2026/11/13 ～ 12/27",
+        lightTime: "每日 17:30–23:00",
+        mrt: "捷運淡水站 1號出口（出站即達老街廣場）",
+        lat: 25.1682,
+        lng: 121.4446,
+        route: "banqiao",
+        summary: "2026 新北耶誕城 7 大響應燈區之一！於淡水老街廣場打造「淡水耶誕．逐光旅程」，結合淡水河岸夕照與金色水岸散步動線，傍晚散步賞燈超愜意。",
+        bullets: [
+          "出捷運淡水站即可抵達老街廣場燈區，全段平緩無障礙。",
+          "可串聯金色水岸、淡水渡船頭與八里左岸，規劃半日悠閒賞燈行程。"
+        ]
+      },
+      {
+        id: "wugu-christmas",
+        name: "新北耶誕城響應燈區｜五股環保藝術公園",
+        theme: "五股夏綠地耶誕嘉年華",
+        area: "banqiao",
+        areaLabel: "新北五股",
+        status: "open",
+        statusLabel: "已開放",
+        indoor: false,
+        hasSnowOrShow: false,
+        dates: "2026/11/13 ～ 12/27",
+        lightTime: "每日 17:30–22:00",
+        mrt: "新北五股環保藝術公園（五股區新五路二段與中興路三段周邊）",
+        lat: 25.0983,
+        lng: 121.4488,
+        route: "banqiao",
+        summary: "2026 新北耶誕城 7 大響應燈區之一！將昔日五股垃圾山蛻變而成的「五股夏綠地」環保藝術公園，於年末化身為溫暖閃耀的「五股夏綠地耶誕嘉年華」。",
+        bullets: [
+          "融合環保藝術裝置與節慶燈飾，展現五股夏綠地全新風貌。",
+          "公園腹地寬敞平坦，適合親子與長輩傍晚散步賞燈。"
+        ]
+      },
+      {
+        id: "yingge-museum",
+        name: "新北耶誕城響應燈區｜鶯歌新北市美術館",
+        theme: "水岸光域",
+        area: "banqiao",
+        areaLabel: "新北鶯歌",
+        status: "open",
+        statusLabel: "已開放",
+        indoor: false,
+        hasSnowOrShow: false,
+        dates: "2026/11/13 ～ 12/27",
+        lightTime: "每日 17:30–22:00",
+        mrt: "台鐵鶯歌站（步行約 6 分鐘經農會廊道直達）",
+        lat: 24.9504,
+        lng: 121.3563,
+        route: "banqiao",
+        summary: "2026 新北耶誕城 7 大響應燈區之一！於純白現代感的新北市美術館戶外園區打造「水岸光域」燈飾，白天逛美術館與陶瓷老街，夜晚賞光影藝術。",
+        bullets: [
+          "結合新北市美術館建築線條與大漢溪水岸氛圍的「水岸光域」光影裝置。",
+          "台鐵鶯歌站下車步行平緩可達，可順遊鶯歌陶瓷老街。"
+        ]
+      },
+      {
+        id: "xinzhuang-zhonggang",
+        name: "新北耶誕城響應燈區｜新莊中港大排廣場",
+        theme: "中港大排河廊耶誕光影",
+        area: "banqiao",
+        areaLabel: "新北新莊",
+        status: "open",
+        statusLabel: "已開放",
+        indoor: false,
+        hasSnowOrShow: false,
+        dates: "2026/11/13 ～ 12/27",
+        lightTime: "每日 17:30–22:00",
+        mrt: "捷運環狀線幸福站 / 機場捷運新莊副都心站",
+        lat: 25.0487,
+        lng: 121.4518,
+        route: "banqiao",
+        summary: "2026 新北耶誕城 7 大響應燈區之一！沿著新莊中港大排親水步道與廣場點亮浪漫耶誕燈飾，倒映在水面上的燈海是新莊人最愛的夜間散步秘境。",
+        bullets: [
+          "親水河廊倒映璀璨燈飾，拍照不用人擠人。",
+          "沿線步道平緩且鄰近宏匯廣場，用餐、上廁所都很方便。"
+        ]
+      },
+      {
+        id: "xindian-yulong",
+        name: "新北耶誕城響應燈區｜新店裕隆城",
+        theme: "相裕耶誕│光影散策 in 新店",
+        area: "banqiao",
+        areaLabel: "新北新店",
+        status: "open",
+        statusLabel: "已開放",
+        indoor: true,
+        hasSnowOrShow: false,
+        dates: "2026/11/13 ～ 12/27",
+        lightTime: "配合商場營業時間（戶外廣場 17:30–22:00）",
+        mrt: "捷運大坪林站 5號出口 / 七張站 1號出口",
+        lat: 24.9774,
+        lng: 121.5459,
+        route: "banqiao",
+        summary: "2026 新北耶誕城 7 大響應燈區之一！以「相裕耶誕│光影散策 in 新店」為主題串聯新店裕隆城內外空間，雨天也能舒適用餐逛誠品同時拍美照。",
+        bullets: [
+          "結合商場室內外光影裝置與誠品生活新店，雨天吹暖氣照樣好拍。",
+          "捷運大坪林站與七張站皆有免費接駁車或步行可達，設施與廁所極為完善。"
+        ]
+      },
+      {
+        id: "skm-xinyi",
+        name: "新光三越台北信義新天地（A11 香堤廣場）",
+        theme: "20 米「星願萬象耶誕樹」＆ 飄雪聲光秀",
+        area: "xinyi",
+        areaLabel: "台北信義",
+        status: "open",
+        statusLabel: "已開放",
+        indoor: false,
+        hasSnowOrShow: true,
+        dates: "2026/11/12 ～ 2027/01/03",
+        lightTime: "每日 16:30–22:00（每 15 分鐘展演；整點/半點長效大秀＋飄雪秀，12/24、25、31 延至 24:00）",
+        mrt: "捷運市政府站 3號出口 / 象山站 1號出口",
+        lat: 25.0363,
+        lng: 121.5671,
+        route: "xinyi",
+        summary: "聯名藝術家謝鎮璘打造 20 米法式奢華香檳金「星願萬象耶誕樹」，結合 7 萬顆燈泡與 9 顆光柵板幻彩星星；2F 空橋更有 300 顆新星與 130 排星光窗簾燈組成的「星星之海」。",
+        bullets: [
+          "A11 香堤廣場 20 米香檳金主樹：整點與半點演出長效聲光大秀＋純白飄雪秀（15分、45分為小型燈光秀）。",
+          "A8–A9–A11 2F 空橋「星星之海」：由 300 顆新星與 130 排垂墜星光窗簾燈打造空中銀河。",
+          "A4 1F 廣場「星願之境」（5.5 米金色星芒）、A9 B1「星願製造所」韓國俯拍拍貼機，以及 CHANEL 雪境假期、HOLA×笑笑羊等品牌耶誕小屋。"
+        ]
+      },
+      {
+        id: "uni-ustyle",
+        name: "統一時代百貨台北店（2F 夢廣場 & DREAM PLAZA）",
+        theme: "愛‧Sharing「奇幻布拉格」14 米聖誕樹",
+        area: "xinyi",
+        areaLabel: "台北信義",
+        status: "open",
+        statusLabel: "已開放",
+        indoor: false,
+        hasSnowOrShow: true,
+        dates: "2026/11/20 ～ 2027/01/03",
+        lightTime: "每日 18:00–21:00（每整點、半點主題燈光秀＋雪兒秀）",
+        mrt: "捷運市政府站 2號出口直達",
+        lat: 25.0407,
+        lng: 121.5653,
+        route: "xinyi",
+        summary: "今年「愛‧Sharing」以捷克「布拉格」為主題，打造 14 米高立體主義結合波希米亞水晶切面與天文鐘元素的 Purple Wish 聖誕主樹，並串聯 DREAM PLAZA 10 大主題燈區。",
+        bullets: [
+          "14 米高 Purple Wish 主樹：融合布拉格立體主義建築、波希米亞水晶切面與天文鐘元素，每日 18:00–21:00 每整點與半點展演燈光雪兒秀。",
+          "2F 夢廣場「慕夏花與四季沙龍」設有可乘坐的緩緩旋轉珠寶音樂盒咖啡座；大步梯化為修道院圖書館書牆「走進布拉格的序章」。",
+          "4F 戶外平台重現查理大橋、黃金巷與可坐進船艙看 LED 河景的布拉格玻璃船；DREAM PLAZA 前設有兩層樓空間錯位互動的「卡夫卡的第七個房間」。"
+        ]
+      },
+      {
+        id: "taipei-101",
+        name: "台北 101 購物中心（4F 都會廣場 & 1F 戶外）",
+        theme: "耶誕奇幻漫遊「魔法動物城堡」＆ 史努比燈飾",
+        area: "xinyi",
+        areaLabel: "台北信義",
+        status: "open",
+        statusLabel: "已開放",
+        indoor: true,
+        hasSnowOrShow: true,
+        dates: "2026/11/28 ～ 2027/01/03",
+        lightTime: "週日～週四 11:00–21:30 / 週五、六 11:00–22:00",
+        mrt: "捷運台北101/世貿站 4號出口",
+        lat: 25.0339,
+        lng: 121.5645,
+        route: "xinyi",
+        summary: "4 樓室內都會廣場化身紫金暖白色調「魔法動物城堡」，設置停滿發光紫蝴蝶的 8 米機械聖誕樹、7 米城堡巨船與 101 隻動物精靈；1F 戶外更有全台獨家史努比聖誕燈飾。",
+        bullets: [
+          "4F 都會廣場（室內免淋雨）：8 米高巨型機械聖誕樹（停滿發光紫蝴蝶）、7 米高魔法城堡巨船與 101 隻動物精靈。",
+          "1F 戶外廣場設有「冬日幻境」與全台獨家史努比（Snoopy）「夢想樂章・炫光派對」系列聖誕燈飾。",
+          "89F 觀景台同步變身「雲端魔法森林」，且 12/12–12/27 每週六日舉辦「夢想舞台耶誕音樂會」。"
+        ]
+      },
+      {
+        id: "bellavita",
+        name: "BELLAVITA 寶麗廣塲（1F 中庭）",
+        theme: "魔法裁縫工坊 (Santa's Magical Atelier)",
+        area: "xinyi",
+        areaLabel: "台北信義",
+        status: "open",
+        statusLabel: "已開放",
+        indoor: true,
+        hasSnowOrShow: false,
+        dates: "即日起 ～ 2027/01/03",
+        lightTime: "每日 10:30–22:00",
+        mrt: "捷運市政府站 3號出口步行 3 分鐘",
+        lat: 25.0393,
+        lng: 121.5677,
+        route: "xinyi",
+        summary: "貴婦百貨 1 樓中庭今年化身為耶誕老人的秘密「魔法裁縫工坊」，玻璃天井高掛巨型紅色耶誕老人絨毛外套與黃色大皮尺，四周佈滿忙著搬鈕扣、拉毛線的可愛裁縫小熊！",
+        bullets: [
+          "全室內玻璃穹頂造景：巨型紅色耶誕老人外套與皮尺從空中垂降，搭配木造工坊、復古街燈與多隻裁縫泰迪小熊，宛如走進巨人童話國度。",
+          "12/11–12/31 推出「侯布雄法式茶點沙龍」限定快閃（限量供應小熊與耶誕樹造型甜點）；12/20 下午舉辦「童話樂章歡樂耶誕音樂會」。",
+          "拍攝攻略：除 1F 近拍裁縫小熊外，必上 2F、3F 迴廊俯拍玻璃天井下的巨型耶誕老人外套全景。"
+        ]
+      },
+      {
+        id: "taipei-city-hall-wally",
+        name: "臺北市政府東南廣場｜2027 臺北跨年限定《威利在哪裡?》",
+        theme: "《Where's Wally?》40 週年 5 大主題裝置 × 9 米巨型坐姿威利",
+        area: "xinyi",
+        areaLabel: "台北信義",
+        status: "open",
+        statusLabel: "已開放",
+        indoor: false,
+        hasSnowOrShow: true,
+        dates: "2026/12/04 ～ 2027/01/01",
+        lightTime: "每日 17:00–23:00（12/31 跨年夜延長至 1/1 上午 06:00）",
+        mrt: "捷運市政府站 2號出口 / 台北101/世貿站 5號出口",
+        lat: 25.0369,
+        lng: 121.5648,
+        route: "xinyi",
+        summary: "「2027 臺北最 HIGH 新年城」聯手 40 週年國際 IP《威利在哪裡?》，於市府東南廣場打造 9 米巨型坐姿威利「威利的旅行書」等 5 大跨年裝置；東門廣場同步展出「2026 繽紛耶誕玩台北」巨型台北耶誕獸。",
+        bullets: [
+          "5 大威利主題裝置：9 米巨型坐姿威利「威利的旅行書」、紅色書本拱門「威利冒險之門」＆「威利遊臺北」、聯名熊讚「威利放大鏡」、鏡面自拍「威利躲貓貓」及「威利光影探險」。",
+          "市府東門廣場「2026 繽紛耶誕玩台北」必拍「台北耶誕獸」＆「耶誕狂歡曲」，加入官方 LINE 集章抽獎至 2027/1/3（最高抽 10 萬元百貨禮券／iPhone 18 Pro Max）。",
+          "12/31 跨年夜「1 主舞台＋3 多元舞台」接力開唱（東區頂好廣場、臺北大巨蛋安打廣場、景勤一號公園），並延長至國父紀念館凌晨露天電影院與市集。"
+        ]
+      },
+      {
+        id: "breeze-center",
+        name: "微風廣場 ＆ 微風信義／南山／松高（25週年平安夜限定）",
+        theme: "11 米草莓霜淇淋薑餅屋聖誕樹 × Santa's Wonderland 平安夜快閃",
+        area: "xinyi",
+        areaLabel: "台北東區/信義",
+        status: "open",
+        statusLabel: "已開放",
+        indoor: true,
+        hasSnowOrShow: false,
+        dates: "即日起 ～ 2027/01/03（聖誕老人快閃限 12/24 平安夜）",
+        lightTime: "配合商場 11:00–21:30 / 週五六至 22:00（12/24 快閃見攻略）",
+        mrt: "捷運忠孝復興站（微風廣場）/ 市政府站＆台北101站（微風信義/南山/松高）",
+        lat: 25.0462,
+        lng: 121.5443,
+        route: "",
+        summary: "微風集團 25 週年推出甜蜜糖果風聖誕！微風廣場 GF 圓棟區打造 11 米高巨型「草莓霜淇淋薑餅屋聖誕樹」，微風南山設小熊雪橇造景，12/24 平安夜信義三館更有聖誕老人限定現身發糖果。",
+        bullets: [
+          "微風廣場 GF 樓圓棟區（近捷運忠孝復興站）：11 米巨型草莓霜淇淋薑餅屋聖誕樹搭配拐杖糖裝飾，市民大道人行道同步點亮香檳金燈網。",
+          "12/24(四) 平安夜限定「Santa's Wonderland」聖誕老人出沒：微風信義 1F 十米大道 17:30–18:30、微風南山 1F(LOEWE旁) 17:30–18:30 & 19:00–20:00、微風松高 1F 19:30–20:00。",
+          "憑當日不限金額發票與聖誕老人合照打卡 @Breezecenter 即可領取限定聖誕糖果。"
+        ]
+      },
+      {
+        id: "sysmh-market",
+        name: "國父紀念館｜168 幸福市集（聖誕檔）＆ 翠湖音樂會",
+        theme: "聖誕連假戶外市集 × 12/25 青少年戶外音樂會",
+        area: "xinyi",
+        areaLabel: "台北信義",
+        status: "open",
+        statusLabel: "12/25–27 市集",
+        indoor: false,
+        hasSnowOrShow: false,
+        dates: "2026/12/25（五）～ 12/27（日）",
+        lightTime: "市集每日 13:00–21:00",
+        mrt: "捷運國父紀念館站 3號 / 4號出口",
+        lat: 25.0402,
+        lng: 121.5601,
+        route: "xinyi",
+        summary: "國父紀念館映池北側廣場於聖誕三天連假（12/25–12/27）舉辦「168 幸福市集」，12/25 當天同步結合翠湖青少年戶外音樂會，最適合作為信義區逛燈海前的午後起點。",
+        bullets: [
+          "地點位於國父紀念館映池北側廣場，每日 13:00–21:00 匯聚文創選物與節慶小吃。",
+          "12/25(五) 聖誕節結合翠湖青少年戶外音樂會，傍晚可直接沿忠孝東路或仁愛路散步進信義商圈拍聖誕樹。"
+        ]
+      },
+      {
+        id: "gongguan-water-park",
+        name: "2026 公館聖誕季｜臺北自來水園區",
+        theme: "荷蘭風情花海 × 《威利在哪裡?》尋找威利換好禮",
+        area: "zhongshan",
+        areaLabel: "台北公館",
+        status: "open",
+        statusLabel: "已開放",
+        indoor: false,
+        hasSnowOrShow: true,
+        dates: "2026/12/05 ～ 12/31（週一休園）",
+        lightTime: "週二～週四 09:00–20:00 / 週五～週日 09:00–21:00",
+        mrt: "捷運公館站 4號出口步行約 5 分鐘",
+        lat: 25.0131,
+        lng: 121.5303,
+        route: "",
+        summary: "2026 公館聖誕季 12/5 正式開展！園區以荷蘭風車、玫瑰與鬱金香打造歐風花海燈景，首度聯名《威利在哪裡?》推出尋寶合照兌換限量磁鐵夾活動，週末夜晚延長開園賞燈。",
+        bullets: [
+          "「尋找威利在哪裡」限定任務：在園區內尋找不定期移動的威利立牌合照並上傳 FB/IG 限動，至自來水博物館「放映室」可免費兌換限量聯名壓克力磁鐵夾子組（每日限量）。",
+          "夜間賞燈延長開放：週二～週四開放至 20:00，週五～週日開放至 21:00（週一例行休園）。",
+          "免費入園音樂會：12/12(六) 校園管弦樂接力；12/25(五) 聖誕節當日全天免費入園，晚間由葉樹涵教授率領臺師大管樂隊攜手芭蕾舞社壓軸演出。"
+        ]
+      },
+      {
+        id: "taipei-main-station",
+        name: "台北車站 1F 大廳｜耶誕星願奇蹟之森",
+        theme: "200 坪室內百棵聖誕樹 ＆ 星河許願光廊",
+        area: "zhongshan",
+        areaLabel: "台北車站",
+        status: "open",
+        statusLabel: "已開放",
+        indoor: true,
+        hasSnowOrShow: true,
+        dates: "2026/11/20 ～ 2027/01/02",
+        lightTime: "每日 10:00–21:00（免費參觀，視人潮實施總量管制與動線分流）",
+        mrt: "台北車站 1樓多功能展演大廳",
+        lat: 25.0478,
+        lng: 121.5171,
+        route: "indoor-literary",
+        summary: "新光三越首度攜手臺鐵，將北車 1F 大廳鋪上白色雪地，打造香檳金與曙光銀雙色主樹「星願奇蹟之樹」、百米「星河許願光廊」與近百棵聖誕樹雪國森林。",
+        bullets: [
+          "必拍 3 大童話造景：白金微光熱氣球「星願升空號」、歐式街燈白金雪橇「星河飛躍號」、森林雕花鞦韆「星空搖擺椅」。",
+          "可於入口免費領取星星造型「心願小卡」親手掛上樹梢；現場設有四格拍貼小屋（憑當日臺鐵車票或 skm points 享優惠體驗）。",
+          "拍攝攻略：走上台北車站 2F 餐飲迴廊（星巴克外側）向下俯瞰，可拍到熱氣球與整片雪白聖誕森林的「上帝視角」全景；12/24–12/27 更有 50+ 攤「星願耶誕市集」。"
+        ]
+      },
+      {
+        id: "zhongshan-park",
+        name: "捷運中山站 ＆ 心中山線形公園（2026 捷運光聚落）",
+        theme: "1 公里極光森林光廊 × 巨大捷米 × 夜光雜貨店 × 寶可夢主樹",
+        area: "zhongshan",
+        areaLabel: "台北中山",
+        status: "open",
+        statusLabel: "已開放",
+        indoor: false,
+        hasSnowOrShow: true,
+        dates: "2026/12/03 ～ 2027/03/01（寶可夢主樹 12/04～01/03）",
+        lightTime: "每日入夜點燈（約 17:00–22:30）",
+        mrt: "捷運中山站 4號出口 ～ 雙連站（心中山／心雙連線形公園）",
+        lat: 25.0531,
+        lng: 121.5204,
+        route: "indoor-literary",
+        summary: "「2026 捷運光聚落：夜光台北」12/3 正式點燈！串聯心中山至雙連近 1 公里夢幻極光光廊、5 公尺高「晚安留言所」巨大萌物捷米、復古台味「夜光雜貨店」，以及中山站 4 號出口 10 米純白寶可夢耶誕樹。",
+        bullets: [
+          "1 公里極光森林光廊（中山～雙連）：沿途垂墜暖金與粉紫光瀑、七彩燈柱、蝴蝶與蜻蜓燈飾，夜晚宛如漫步星空極光隧道。",
+          "巨大萌物「晚安留言所」：長約 5 公尺、寬高 3.5 公尺的北捷吉祥物「捷米」戴著睡帽散發柔光，搭配暖心語錄燈箱與月球燈。",
+          "復古「夜光雜貨店」：將台灣童年記憶中的茄芷袋、麵茶粉、葡萄糖果、彈珠汽水化為發光大型夜間燈飾，台味童趣十足。",
+          "10 公尺純白寶可夢耶誕樹（中山站 4 號出口旁，12/4–1/3）：點綴杯子蛋糕與精靈球雪花，底座有皮卡丘與御三家迎賓，搭配南西三館閃亮星光廊道與週末市集。"
+        ]
+      },
+      {
+        id: "regent-taipei",
+        name: "台北晶華酒店（1F 中庭）",
+        theme: "Louis Vuitton (LV) 三層樓高室內巨型聖誕樹",
+        area: "zhongshan",
+        areaLabel: "台北中山",
+        status: "open",
+        statusLabel: "已開放",
+        indoor: true,
+        hasSnowOrShow: false,
+        dates: "即日起 ～ 2027/01/03",
+        lightTime: "24 小時開放（每逢整點啟動樹身金色軌道小火車與逐層點燈秀）",
+        mrt: "捷運中山站 3號出口步行 5 分鐘",
+        lat: 25.0543,
+        lng: 121.5244,
+        route: "indoor-literary",
+        summary: "全台飯店室內最高的三層樓巨型聖誕樹！今年晶華酒店首度攜手路易威登（LV），以「列車啟程前的最後五分鐘」為靈感，在樹身打造金色鐵道與每逢整點穿梭的手工小火車。",
+        bullets: [
+          "高達三層樓的 LV 聖誕樹：每逢整點，手工精緻小火車會沿著樹身金色軌道穿梭啟動，搭配由下而上逐層點亮的璀璨燈光。",
+          "1F azie 餐廳同步邀請主理東京與大阪 LV 主題餐廳《Le Café V》的名廚須賀洋介來台客座，推出限量三道式聯名節慶套餐（至 2027/1/3）。",
+          "拍攝攻略：整點前 3 分鐘可先至 2F 迴廊或階梯卡位，同時捕捉動態小火車與三層樓高聖誕樹全景。"
+        ]
+      },
+      {
+        id: "lalaport-nangang",
+        name: "Mitsui Shopping Park LaLaport 南港",
+        theme: "4 公尺「哥吉拉·冰焰覺醒」噴煙聖誕樹 × TOHO 動漫快閃",
+        area: "zhongshan",
+        areaLabel: "台北南港",
+        status: "open",
+        statusLabel: "已開放",
+        indoor: true,
+        hasSnowOrShow: true,
+        dates: "2026/11/05 ～ 2027/01/06（快閃店至 2027/01/04）",
+        lightTime: "商場 11:00–21:30（五六至 22:00）｜每日 12:00、15:00、19:00 噴煙展演 20 分鐘",
+        mrt: "捷運南港軟體園區站 2號出口 / 南港展覽館站",
+        lat: 25.0566,
+        lng: 121.6152,
+        route: "",
+        summary: "今年最帥氣的話題聖誕樹！南港 LaLaport B1F 北廣場打造 4 公尺高冰藍色「哥吉拉·冰焰覺醒」巨型聖誕樹，結合經典立體背鰭與每日定時噴煙「原子吐息」特效，室內吹暖氣免淋雨！",
+        bullets: [
+          "B1F 北廣場（近 LOPIA 超市入口）：4 公尺冰藍光「哥吉拉聖誕樹」，每日 12:00–12:20、15:00–15:20、19:00–19:20（部分時段含 17:00）噴出大量白煙重現原子吐息。",
+          "B1F 迷你廣場同場加映「TOHO Special POP-UP STORE」（至 2027/1/4）：有哥吉拉立像拍照區、歷代電影海報展，以及《葬送的芙莉蓮》、《藥師少女的獨語》、《咒術迴戰》周邊。"
+        ]
+      },
+      {
+        id: "yuanshan-expo",
+        name: "圓山花博公園（環形廣場）｜聖誕夜未眠市集",
+        theme: "星光燈飾 × 聖誕連假交換禮物＆異國甜點市集",
+        area: "zhongshan",
+        areaLabel: "台北圓山",
+        status: "open",
+        statusLabel: "12/25–27 市集",
+        indoor: false,
+        hasSnowOrShow: false,
+        dates: "2026/12/25（五）～ 12/27（日）",
+        lightTime: "週五 12:00 起開市（週末午後至晚間）",
+        mrt: "捷運圓山站 1號出口（步行約 2 分鐘）",
+        lat: 25.0706,
+        lng: 121.5205,
+        route: "",
+        summary: "圓山花博環形廣場將於 12/25–12/27 聖誕三天連假推出「聖誕夜未眠市集」，結合星光燈飾、異國甜點、熱紅酒與手作選物，非常適合午後挑禮物、傍晚順搭淡水信義線進中山站賞燈。",
+        bullets: [
+          "匯集手作設計、交換禮物選品與異國聖誕甜點美食。",
+          "出捷運圓山站 1 號出口即達，逛完可搭乘淡水信義線 2 站直達雙連／中山站「1 公里極光森林光廊」。"
+        ]
+      },
+      {
+        id: "huashan-1914",
+        name: "華山 1914 文創園區",
+        theme: "12/24–27「冬日森之集」愛手創聖誕市集 ＆ 戶外裝置",
+        area: "zhongshan",
+        areaLabel: "台北中正",
+        status: "open",
+        statusLabel: "已開放",
+        indoor: false,
+        hasSnowOrShow: false,
+        dates: "即日起 ～ 2027/01/03（冬日森之集市集 12/24–12/27）",
+        lightTime: "市集 11:00–20:00｜戶外燈飾約 17:00–22:00",
+        mrt: "捷運忠孝新生站 1號出口步行 3 分鐘",
+        lat: 25.0441,
+        lng: 121.5294,
+        route: "",
+        summary: "華山 1914 文創園區於 12/24(四) 平安夜至 12/27(日) 在華山劇場與金八廣場盛大舉辦「冬日森之集」愛手創聖誕市集，結合紅磚建築與草坪冬季裝置，文青必訪！",
+        bullets: [
+          "12/24(四)–12/27(日) 11:00–20:00：「冬日森之集」愛手創聖誕市集於華山劇場＆金八廣場登場。",
+          "忠孝東路入口大草坪與中軸道設有冬季限定藝術燈飾與人氣 IP 快閃店。"
+        ]
+      },
+      {
+        id: "daan-forest",
+        name: "大安森林公園｜2026 臺北耶誕愛無限",
+        theme: "城市綠洲璀璨燈區 ＆ 陽光大廳 5 米巴洛克聖誕樹",
+        area: "zhongshan",
+        areaLabel: "台北大安",
+        status: "open",
+        statusLabel: "已開放",
+        indoor: false,
+        hasSnowOrShow: false,
+        dates: "2026/12/03 ～ 2027/01/01",
+        lightTime: "每日 17:00–22:00",
+        mrt: "捷運大安森林公園站 2號 / 5號出口（陽光大廳）",
+        lat: 25.0330,
+        lng: 121.5354,
+        route: "",
+        summary: "12/3 已正式點燈！結合「臺北耶誕愛無限」與「捷運光聚落」，在捷運陽光大廳展出逾 5 公尺高的巴洛克宮廷風格華麗聖誕樹，並串聯大安森林公園與新生南路天堂路燈廊。",
+        bullets: [
+          "捷運大安森林公園站陽光大廳：展出逾 5 公尺高的「巴洛克宮廷風格」華麗聖誕樹（展期至 2027/1/1）。",
+          "大安森林公園 11 號出入口與露天音樂台璀璨燈區，串聯新生南路一段至三段五大教會浪漫燈廊。",
+          "週末於大安森林公園露天音樂台結合耶誕音樂會與報佳音活動。"
+        ]
+      }
+    ];
+
+    // State
+    let currentFilter = "all";
+    let currentRoute = null;
+    let searchQuery = "";
+    const STORAGE_KEY = "taipei_xmas_2026_visited";
+    let visitedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+
+    // 底圖圖層設定（與個人GPX軌跡典藏_地圖導覽.html 完全相同）
+    const osmLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "© OpenStreetMap contributors"
+    });
+
+    const satelliteLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 19,
+      attribution: "Tiles &copy; Esri"
+    });
+
+    const nlscLayer = L.tileLayer("https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}", {
+      maxZoom: 19,
+      attribution: "© 國土測繪圖資服務雲 (NLSC)"
+    });
+
+    const topoLayer = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
+      maxZoom: 17,
+      attribution: "Map data: &copy; OpenTopoMap"
+    });
+
+    const map = L.map("map", {
+      center: [25.038, 121.525],
+      zoom: 12,
+      layers: [nlscLayer]
+    });
+
+    const baseMaps = {
+      "🇹🇼 台灣通用電子地圖": nlscLayer,
+      "🗺️ OpenStreetMap": osmLayer,
+      "🛰️ 高解析衛星空拍圖": satelliteLayer,
+      "⛰️ 健行等高線地形圖": topoLayer
+    };
+
+    L.control.layers(baseMaps, null, { position: "topright" }).addTo(map);
+
+    const markersById = {};
+
+    function createMarkerIcon(emoji) {
+      return L.divIcon({
+        className: "",
+        html: `<div class="xmas-marker">${emoji}</div>`,
+        iconSize: [34, 34],
+        iconAnchor: [17, 17]
+      });
+    }
+
+    SPOTS.forEach((spot) => {
+      const emoji = spot.area === "banqiao" ? "🐰" : spot.indoor ? "🏠" : "🎄";
+      const marker = L.marker([spot.lat, spot.lng], { icon: createMarkerIcon(emoji) }).addTo(map);
+      marker.bindPopup(`
+        <div style="color:#0f172a;font-family:sans-serif;min-width:180px;">
+          <strong style="font-size:14px;">${spot.name}</strong><br/>
+          <span style="color:#b45309;font-size:12px;font-weight:600;">${spot.theme}</span><br/>
+          <span style="font-size:12px;color:#475569;">🚇 ${spot.mrt}</span>
+        </div>
+      `);
+      marker.on("click", () => {
+        highlightCard(spot.id);
+      });
+      markersById[spot.id] = marker;
+    });
+
+    function highlightCard(id) {
+      document.querySelectorAll(".spot-card").forEach((el) => el.classList.remove("highlighted"));
+      const card = document.querySelector(`.spot-card[data-id="${id}"]`);
+      if (card) {
+        card.classList.add("highlighted");
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    // Check Real-time Lighting Status
+    function updateLiveLightingBadge() {
+      const now = new Date();
+      const hour = now.getHours();
+      const min = now.getMinutes();
+      const timeVal = hour + min / 60;
+      const el = document.getElementById("lighting-status-text");
+      if (timeVal >= 17.5 && timeVal <= 22.5) {
+        el.textContent = `現在時間 ${String(hour).padStart(2, "0")}:${String(min).padStart(2, "0")}｜✨ 各大戶外燈區正亮燈中！`;
+      } else if (timeVal >= 16.5 && timeVal < 17.5) {
+        el.textContent = `現在時間 ${String(hour).padStart(2, "0")}:${String(min).padStart(2, "0")}｜🌅 信義新光三越已亮燈，其餘 17:30 點燈`;
+      } else {
+        el.textContent = `現在時間 ${String(hour).padStart(2, "0")}:${String(min).padStart(2, "0")}｜☀️ 白天建議先逛北車/101/晶華室內聖誕樹（戶外 17:00-17:30 亮燈）`;
+      }
+    }
+    updateLiveLightingBadge();
+    setInterval(updateLiveLightingBadge, 30000);
+
+    // Filter Logic
+    function getFilteredSpots() {
+      return SPOTS.filter((s) => {
+        if (currentRoute && s.route !== currentRoute) return false;
+        if (currentFilter === "open" && s.status !== "open") return false;
+        if (currentFilter === "xinyi" && s.area !== "xinyi") return false;
+        if (currentFilter === "banqiao" && s.area !== "banqiao") return false;
+        if (currentFilter === "zhongshan" && s.area !== "zhongshan") return false;
+        if (currentFilter === "indoor" && !s.indoor) return false;
+        if (currentFilter === "snow" && !s.hasSnowOrShow) return false;
+
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          const text = `${s.name} ${s.theme} ${s.summary} ${s.mrt} ${s.areaLabel}`.toLowerCase();
+          if (!text.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function updateVisitedCount() {
+      document.getElementById("visited-counter").textContent = `已打卡收藏：${visitedIds.size} / ${SPOTS.length}`;
+    }
+
+    function renderCards() {
+      const container = document.getElementById("cards-container");
+      const list = getFilteredSpots();
+
+      container.innerHTML = list.map((spot) => {
+        const isVisited = visitedIds.has(spot.id);
+        const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.name)}`;
+        return `
+          <article class="spot-card" data-id="${spot.id}" style="view-transition-name: card-${spot.id}">
+            <div>
+              <div class="card-top">
+                <div class="badges">
+                  <span class="badge ${spot.status === 'open' ? 'badge-open' : 'badge-soon'}">${spot.statusLabel}</span>
+                  <span class="badge badge-area">${spot.areaLabel}</span>
+                  ${spot.indoor ? '<span class="badge badge-indoor">🏠 室內</span>' : ''}
+                  ${spot.hasSnowOrShow ? '<span class="badge badge-snow">❄️ 燈光/飄雪秀</span>' : ''}
+                </div>
+                <button type="button" class="check-btn ${isVisited ? 'visited' : ''}" data-check="${spot.id}" title="標記已打卡">
+                  ✓
+                </button>
+              </div>
+              <h2 class="card-title">${spot.name}</h2>
+              <div class="card-theme">${spot.theme}</div>
+              <p class="card-highlights" style="margin-top:8px;">${spot.summary}</p>
+            </div>
+
+            <div>
+              <div class="card-meta">
+                <div><strong>📅 展期：</strong>${spot.dates}</div>
+                <div><strong>💡 亮燈：</strong>${spot.lightTime}</div>
+                <div><strong>🚇 交通：</strong>${spot.mrt}</div>
+              </div>
+              <div class="card-actions" style="margin-top:10px;">
+                <button type="button" class="btn-detail" data-detail="${spot.id}">查看必拍攻略</button>
+                <a href="${gmapUrl}" target="_blank" rel="noopener" class="btn-gmap" onclick="event.stopPropagation()">導航 ↗</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Update map bounds
+      const group = [];
+      SPOTS.forEach((s) => {
+        const m = markersById[s.id];
+        if (list.some((item) => item.id === s.id)) {
+          if (!map.hasLayer(m)) m.addTo(map);
+          group.push([s.lat, s.lng]);
+        } else {
+          if (map.hasLayer(m)) map.removeLayer(m);
+        }
+      });
+      if (group.length > 0) {
+        map.fitBounds(group, { padding: [36, 36], maxZoom: 15 });
+      }
+      updateVisitedCount();
+    }
+
+    function triggerRenderWithViewTransition() {
+      if (document.startViewTransition) {
+        document.startViewTransition(() => renderCards());
+      } else {
+        renderCards();
+      }
+    }
+
+    // Event Delegation on Cards
+    document.getElementById("cards-container").addEventListener("click", (e) => {
+      const checkBtn = e.target.closest("[data-check]");
+      if (checkBtn) {
+        e.stopPropagation();
+        const id = checkBtn.getAttribute("data-check");
+        if (visitedIds.has(id)) visitedIds.delete(id);
+        else visitedIds.add(id);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...visitedIds]));
+        checkBtn.classList.toggle("visited", visitedIds.has(id));
+        updateVisitedCount();
+        return;
+      }
+
+      const detailBtn = e.target.closest("[data-detail]");
+      if (detailBtn) {
+        e.stopPropagation();
+        openSpotDialog(detailBtn.getAttribute("data-detail"));
+        return;
+      }
+
+      const card = e.target.closest(".spot-card");
+      if (card) {
+        const id = card.getAttribute("data-id");
+        const spot = SPOTS.find((s) => s.id === id);
+        if (spot && markersById[id]) {
+          map.flyTo([spot.lat, spot.lng], 16, { duration: 0.7 });
+          markersById[id].openPopup();
+        }
+      }
+    });
+
+    // Dialog Modal & Fallback for closedby="any"
+    const dialog = document.getElementById("spot-dialog");
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      dialog.addEventListener("click", (event) => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        const isDialogContent = (
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width
+        );
+        if (isDialogContent) return;
+        dialog.close();
+      });
+    }
+
+    function openSpotDialog(id) {
+      const spot = SPOTS.find((s) => s.id === id);
+      if (!spot) return;
+      document.getElementById("dialog-title").textContent = spot.name;
+      document.getElementById("dialog-theme").textContent = spot.theme;
+      document.getElementById("dialog-badges").innerHTML = `
+        <span class="badge ${spot.status === 'open' ? 'badge-open' : 'badge-soon'}">${spot.statusLabel}</span>
+        <span class="badge badge-area">${spot.areaLabel}</span>
+        ${spot.indoor ? '<span class="badge badge-indoor">🏠 室內免淋雨</span>' : ''}
+        ${spot.hasSnowOrShow ? '<span class="badge badge-snow">❄️ 有主燈/飄雪秀</span>' : ''}
+      `;
+      document.getElementById("dialog-meta").innerHTML = `
+        <div><strong>📅 活動日期：</strong>${spot.dates}</div>
+        <div><strong>💡 亮燈與展演：</strong>${spot.lightTime}</div>
+        <div><strong>🚇 捷運交通：</strong>${spot.mrt}</div>
+      `;
+      document.getElementById("dialog-bullets").innerHTML = spot.bullets.map((b) => `<li>${b}</li>`).join("");
+      document.getElementById("dialog-gmap").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.name)}`;
+      dialog.showModal();
+    }
+
+    // Filter Pills
+    document.querySelectorAll(".pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentRoute = null;
+        document.querySelectorAll(".route-chip").forEach((c) => c.classList.remove("active"));
+        document.querySelectorAll(".pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.getAttribute("data-filter");
+        triggerRenderWithViewTransition();
+      });
+    });
+
+    // Route Chips
+    document.querySelectorAll(".route-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const route = chip.getAttribute("data-route");
+        if (currentRoute === route) {
+          currentRoute = null;
+          chip.classList.remove("active");
+        } else {
+          currentRoute = route;
+          document.querySelectorAll(".route-chip").forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          document.querySelectorAll(".pill").forEach((b) => b.classList.remove("active"));
+          document.querySelector('.pill[data-filter="all"]').classList.add("active");
+          currentFilter = "all";
+        }
+        triggerRenderWithViewTransition();
+      });
+    });
+
+    // Search Input
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim();
+      triggerRenderWithViewTransition();
+    });
+
+    // Reset Map
+    document.getElementById("reset-map-btn").addEventListener("click", () => {
+      currentRoute = null;
+      currentFilter = "all";
+      searchQuery = "";
+      document.getElementById("search-input").value = "";
+      document.querySelectorAll(".route-chip").forEach((c) => c.classList.remove("active"));
+      document.querySelectorAll(".pill").forEach((b) => b.classList.remove("active"));
+      document.querySelector('.pill[data-filter="all"]').classList.add("active");
+      triggerRenderWithViewTransition();
+    });
+
+    // Web Audio API Music Box (Strict 15% Default Volume Rule: gain = 0.15)
+    let audioCtx = null;
+    let isPlayingBgm = false;
+    let bgmTimer = null;
+    const MELODY = [
+      [659.25, 0.35], [659.25, 0.35], [659.25, 0.7],
+      [659.25, 0.35], [659.25, 0.35], [659.25, 0.7],
+      [659.25, 0.35], [783.99, 0.35], [523.25, 0.5], [587.33, 0.25], [659.25, 1.0],
+      [698.46, 0.35], [698.46, 0.35], [698.46, 0.5], [698.46, 0.25],
+      [698.46, 0.35], [659.25, 0.35], [659.25, 0.35], [659.25, 0.35],
+      [659.25, 0.35], [587.33, 0.35], [587.33, 0.35], [659.25, 0.35], [587.33, 0.7], [783.99, 0.7]
+    ];
+
+    function playMusicBoxLoop() {
+      if (!isPlayingBgm) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      let t = audioCtx.currentTime + 0.05;
+      MELODY.forEach(([freq, dur]) => {
+        const osc = audioCtx.createOscillator();
+        const masterGain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, t);
+        // 15% default volume rule: peak gain 0.15
+        masterGain.gain.setValueAtTime(0.001, t);
+        masterGain.gain.linearRampToValueAtTime(0.15, t + 0.02);
+        masterGain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + dur);
+        t += dur + 0.04;
+      });
+      const totalMs = (t - audioCtx.currentTime) * 1000;
+      bgmTimer = setTimeout(playMusicBoxLoop, totalMs);
+    }
+
+    document.getElementById("bgm-toggle").addEventListener("click", (e) => {
+      isPlayingBgm = !isPlayingBgm;
+      const btn = e.currentTarget;
+      if (isPlayingBgm) {
+        btn.textContent = "🔇 停止聖誕八音盒 (15%)";
+        playMusicBoxLoop();
+      } else {
+        btn.textContent = "🔔 聖誕八音盒 BGM (15%)";
+        clearTimeout(bgmTimer);
+      }
+    });
+
+    // Snowfall Canvas
+    const canvas = document.getElementById("snow-canvas");
+    const ctx = canvas.getContext("2d");
+    let flakes = [];
+    function resizeSnow() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeSnow);
+    resizeSnow();
+    for (let i = 0; i < 55; i++) {
+      flakes.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.2 + 0.8,
+        speed: Math.random() * 0.7 + 0.3,
+        drift: Math.random() * 0.4 - 0.2
+      });
+    }
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+      ctx.beginPath();
+      for (const f of flakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        f.y += f.speed;
+        f.x += f.drift;
+        if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+      }
+      ctx.fill();
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+
+    // Initial render
+    renderCards();
+  </script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

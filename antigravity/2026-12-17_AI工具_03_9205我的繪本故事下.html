@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📖 9205 我的繪本故事-下｜AI 互動創作工具</title>
+  <meta name="description" content="歷屆精選・繪本分鏡與角色一致性延伸" />
+  <link rel="stylesheet" href="ai_tools_assets/shared_styles.css" />
+</head>
+<body>
+  <header class="standalone-topbar">
+    <div class="standalone-topbar-inner">
+      <div>
+        <h1 class="standalone-title">📖 9205 我的繪本故事-下</h1>
+        <div class="standalone-sub">歷屆精選・繪本分鏡與角色一致性延伸</div>
+      </div>
+      <nav class="standalone-nav">
+        <a href="2026-12-17_AI互動創作工具總目錄.html">⬅ 工具總目錄</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="standalone-wrap">
+    <div id="view-9205" class="view-section active-view container" style="max-width: 960px;">
+    <button class="back-btn" onclick="switchView('view-upload')" style="margin-bottom: 20px;">回首頁</button>
+    <div style="clear: both;"></div>
+
+    <div style="background: linear-gradient(135deg, #0369a1, #0284c7, #06b6d4); color: #fff; border-radius: 18px; padding: 22px; margin-bottom: 18px; box-shadow: 0 8px 22px rgba(2,132,199,0.28); text-align: left;">
+        <div style="font-size: 13px; font-weight: bold; color: #e0f2fe; margin-bottom: 6px;">課程代碼：9205</div>
+        <h2 style="margin: 0 0 8px 0; font-size: 24px; color: #fff;">📖 我的繪本故事-下（角色定裝＆逐頁插畫實戰）</h2>
+        <p style="margin: 0 0 12px 0; font-size: 14.5px; line-height: 1.6; opacity: 0.95;">接續上集的故事腳本，這堂課帶你把每一頁畫出來！重點祕訣是「先做主角定裝照，再鎖定畫風逐頁生成」，讓主角每一頁都長得一樣！</p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" onclick="openExternalView('view-9204')" style="padding: 8px 14px; border-radius: 999px; border: 1px solid #fff; background: rgba(255,255,255,0.18); color: #fff; font-weight: bold; font-size: 13px; cursor: pointer;">⬅️ 回到 9204 寫故事大綱</button>
+            <button type="button" onclick="openExternalView('view-9206')" style="padding: 8px 14px; border-radius: 999px; border: none; background: #fef08a; color: #0c4a6e; font-weight: bold; font-size: 13px; cursor: pointer;">➡️ 下一堂：9206 讓繪本活起來</button>
+        </div>
+    </div>
+
+    <div style="background: #fff; border: 1.5px solid #bae6fd; border-radius: 16px; padding: 18px; margin-bottom: 16px; text-align: left;">
+        <h3 style="margin: 0 0 8px 0; color: #0369a1; font-size: 18px;">步驟 1：先畫「主角定裝照」（保持角色一致性的關鍵！）</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 10px;">
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #0c4a6e; margin-bottom: 4px;">繪本主角設定：</label>
+                <input type="text" id="c9205-hero" value="戴著紅色毛線帽、背著藍色小書包的可愛小刺蝟" oninput="update9205Prompt()" style="width:100%; padding: 8px; border-radius: 8px; border: 2px solid #7dd3fc; font-weight: bold; box-sizing: border-box;">
+            </div>
+            <div>
+                <label style="display:block; font-size: 13px; font-weight: bold; color: #0c4a6e; margin-bottom: 4px;">統一繪本畫風：</label>
+                <select id="c9205-style" onchange="update9205Prompt()" style="width:100%; padding: 8px; border-radius: 8px; border: 2px solid #7dd3fc; font-weight: bold; background: #f0f9ff;">
+                    <option value="溫暖療癒的吉卜力風手繪水彩插畫">🎨 溫暖手繪水彩風</option>
+                    <option value="細膩柔和的色鉛筆童書插畫風">🖍️ 柔和色鉛筆童書風</option>
+                    <option value="可愛立體的皮克斯 3D 動畫繪本風">🧸 3D 動畫繪本風</option>
+                    <option value="充滿童趣的粉彩蠟筆繪本風">🌈 童趣粉彩蠟筆風</option>
+                </select>
+            </div>
+        </div>
+        <div class="prompt-text" id="prompt-9205-sheet" style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; padding: 12px; font-size: 14.5px; line-height: 1.6; white-space: pre-wrap; margin-bottom: 10px;"></div>
+        <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-9205-sheet')" style="background: #0284c7; color: #fff; border: none; padding: 11px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%;">📋 複製 步驟1 主角定裝照指令</button>
+    </div>
+
+    <div style="background: #fff; border: 1.5px solid #bae6fd; border-radius: 16px; padding: 18px; text-align: left;">
+        <h3 style="margin: 0 0 8px 0; color: #0369a1; font-size: 18px;">步驟 2：逐頁生成繪本內頁（上傳定裝照＋填寫該頁情節）</h3>
+        <div style="margin-bottom: 10px;">
+            <label style="display:block; font-size: 13px; font-weight: bold; color: #0c4a6e; margin-bottom: 4px;">這一頁要畫什麼情節與場景？</label>
+            <input type="text" id="c9205-scene" value="在陽光灑落的森林小路上，遇到一隻迷路的小松鼠，兩位好朋友一起看地圖" oninput="update9205Prompt()" style="width:100%; padding: 8px; border-radius: 8px; border: 2px solid #7dd3fc; font-weight: bold; box-sizing: border-box;">
+        </div>
+        <div class="prompt-text" id="prompt-9205-page" style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; padding: 12px; font-size: 14.5px; line-height: 1.6; white-space: pre-wrap; margin-bottom: 10px;"></div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-9205-page')" style="background: #0369a1; flex: 1; min-width: 180px; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer;">📋 複製 步驟2 內頁插畫指令</button>
+            <a href="https://gemini.google.com/" target="_blank" rel="noopener" style="background: #1e1f20; color: #fff; padding: 12px 18px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; justify-content: center;">✨ 開啟 Gemini 畫內頁</a>
+        </div>
+    </div>
+</div>
+
+    <!-- 圖 1 統一行動列 -->
+    <section class="universal-action-card" aria-label="Prompt 快速操作列">
+      <div class="ua-row-top">
+        <button type="button" class="ua-btn ua-btn-primary" onclick="uaCopyPrompt()">📋 一鍵複製 Prompt</button>
+        <button type="button" class="ua-btn ua-btn-teal" onclick="uaDownloadTxt()">💾 下載 .txt</button>
+        <button type="button" class="ua-btn" onclick="uaResetPage()">🔄 重設</button>
+      </div>
+      <div class="ua-row-ai">
+        <a href="https://claude.ai/new" target="_blank" rel="noopener" class="ua-btn ua-ai-btn ua-claude">🟠 開啟 Claude ↗</a>
+        <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="ua-btn ua-ai-btn ua-gemini">✨ 開啟 Gemini ↗</a>
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="ua-btn ua-ai-btn ua-chatgpt">🤖 開啟 ChatGPT ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window.STANDALONE_VIEW_ID = "view-9205";
+  </script>
+  <script src="ai_tools_assets/shared_engine.js"></script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

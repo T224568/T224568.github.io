@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12/18（週五）南港生技隧道環狀健走路線圖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45, 49, 66, 0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191, 69, 32, 0.08);
+      --font-sans: 'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif TC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      min-height: 100vh;
+      padding: 3rem 2rem;
+      color: var(--color-ink);
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .header {
+      margin-bottom: 2.25rem;
+    }
+    .header-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 0.65rem;
+    }
+    .subtitle {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--color-muted);
+      max-width: 66ch;
+    }
+    .diagram-container {
+      width: 100%;
+      background: var(--color-paper-2);
+      border-radius: 8px;
+      border: 1px solid var(--color-rule);
+      padding: 1.5rem;
+      overflow-x: auto;
+    }
+    svg {
+      width: 100%;
+      min-width: 1120px;
+      display: block;
+    }
+    @media print {
+      body { padding: 1rem; }
+      .diagram-container { overflow-x: visible; border: none; padding: 0; }
+      svg { min-width: 0; }
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr 0.95fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    @media (max-width: 820px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 6px;
+      border: 1px solid var(--color-rule);
+      padding: 1.25rem;
+    }
+    .card .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.875rem;
+      padding-bottom: 0.875rem;
+      border-bottom: 1px solid rgba(45, 49, 66, 0.08);
+    }
+    .card-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .card-dot.ink { background: var(--color-ink); }
+    .card-dot.coral { background: var(--color-accent); }
+    .card-dot.muted { background: var(--color-muted); }
+    .card h3 {
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+    .card p, .card ul {
+      color: var(--color-muted);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      list-style: none;
+    }
+    .card li {
+      margin-bottom: 0.35rem;
+      padding-left: 0.95rem;
+      position: relative;
+    }
+    .card li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: rgba(45, 49, 66, 0.28);
+      font-size: 0.75rem;
+    }
+    .footer {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(45, 49, 66, 0.10);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      color: var(--color-soft);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <p class="header-eyebrow">ROUTE FLOWCHART · 2026.12.18 FRI</p>
+      <h1>南港生技隧道環狀健走</h1>
+      <p class="subtitle">上週健走因雨延後一週，本週五 10:00 由捷運南港站 2 號出口出發，環狀探訪生技隧道、三重埔埤、林蔭棧道與防空坑道，終點返回 CITYLINK 南港店聚餐。</p>
+    </div>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1120 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="route-title route-desc">
+        <title id="route-title">12/18（週五）南港生技隧道環狀健走路線圖</title>
+        <desc id="route-desc">從捷運南港站2號出口集合出發，依當日雨勢決定主線或雨天備案；主線經生技步道隧道、國家生技園區三重埔埤、北側林蔭棧道、軍事遺跡防空坑道，環狀返回 CITYLINK 南港店聚餐。</desc>
+
+        <defs>
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+        </defs>
+
+        <!-- Paper background -->
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+
+        <!-- Group boundary: 環狀健走主線 (drawn behind connectors and nodes) -->
+        <rect x="48" y="180" width="1024" height="396" rx="8" fill="rgba(45,49,66,0.015)" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="4 4"/>
+
+        <!-- Connectors (drawn behind nodes and labels) -->
+        <!-- Start -> Weather Decision -->
+        <line x1="384" y1="68" x2="472" y2="68" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- Weather Decision -> Rain Backup (right, dashed) -->
+        <line x1="696" y1="68" x2="820" y2="68" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+
+        <!-- Weather Decision -> Stop 01 (orthogonal elbow, accent) -->
+        <path d="M 584 116 L 584 148 L 216 148 L 216 224" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+
+        <!-- Stop 01 -> Stop 02 -->
+        <line x1="348" y1="268" x2="428" y2="268" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+
+        <!-- Stop 02 -> Stop 03 -->
+        <line x1="692" y1="268" x2="772" y2="268" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+
+        <!-- Stop 03 -> Stop 04 (downward turn) -->
+        <line x1="904" y1="312" x2="904" y2="412" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+
+        <!-- Stop 04 -> Finish (leftward return) -->
+        <line x1="724" y1="464" x2="568" y2="464" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+
+        <!-- Group boundary title mask & label (clear of x=216 vertical connector) -->
+        <rect x="340" y="170" width="228" height="20" rx="2" fill="#f5f5f5"/>
+        <text x="454" y="184" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">環狀健走主線 · 南港生技園區</text>
+
+        <!-- Arrow labels with paper-colored masks -->
+        <!-- Rain backup label -->
+        <rect x="724" y="44" width="68" height="18" rx="2" fill="#f5f5f5"/>
+        <text x="758" y="57" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">雨勢過大</text>
+
+        <!-- Good weather label -->
+        <rect x="592" y="124" width="68" height="18" rx="2" fill="#f5f5f5"/>
+        <text x="626" y="137" fill="#bf4520" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">天候適宜</text>
+
+        <!-- Clockwise turn label -->
+        <rect x="916" y="352" width="84" height="18" rx="2" fill="#f5f5f5"/>
+        <text x="958" y="365" fill="#bf4520" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">順時針續行</text>
+
+        <!-- Loop return label -->
+        <rect x="612" y="440" width="68" height="18" rx="2" fill="#f5f5f5"/>
+        <text x="646" y="453" fill="#bf4520" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">環狀返回</text>
+
+        <!-- Nodes -->
+        <!-- Start Oval -->
+        <rect x="120" y="36" width="264" height="64" rx="32" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+        <text x="252" y="62" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">10:00 集合出發</text>
+        <text x="252" y="82" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">捷運南港站 2 號出口</text>
+
+        <!-- Weather Decision Diamond -->
+        <polygon points="584,20 696,68 584,116 472,68" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="584" y="63" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">當日雨勢</text>
+        <text x="584" y="81" fill="#2d3142" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">適宜健走？</text>
+
+        <!-- Rain Backup Oval -->
+        <rect x="820" y="32" width="256" height="72" rx="20" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.35)" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="948" y="61" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">班長通知雨天備案</text>
+        <text x="948" y="83" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">延期 或 改走捷運地下街</text>
+
+        <!-- STOP 01 -->
+        <rect x="84" y="224" width="264" height="88" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="104" y="244" fill="#5a6580" font-size="9" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">STOP 01</text>
+        <text x="216" y="268" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">生技步道隧道</text>
+        <text x="216" y="290" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">南港站 2 號出口接步道</text>
+
+        <!-- STOP 02 -->
+        <rect x="428" y="224" width="264" height="88" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="448" y="244" fill="#5a6580" font-size="9" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">STOP 02</text>
+        <text x="560" y="268" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">國家生技園區・三重埔埤</text>
+        <text x="560" y="290" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">園區生態濕地景觀</text>
+
+        <!-- STOP 03 -->
+        <rect x="772" y="224" width="264" height="88" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="792" y="244" fill="#5a6580" font-size="9" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">STOP 03</text>
+        <text x="904" y="268" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">北側林蔭棧道</text>
+        <text x="904" y="290" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">綠蔭木棧步道段</text>
+
+        <!-- STOP 04 -->
+        <rect x="724" y="412" width="312" height="104" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="744" y="434" fill="#5a6580" font-size="9" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">STOP 04</text>
+        <text x="880" y="462" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">軍事遺跡防空坑道</text>
+        <text x="880" y="486" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">園區歷史軍事遺跡探訪</text>
+
+        <!-- Finish Focal Node: CITYLINK 南港店 -->
+        <rect x="84" y="404" width="484" height="124" rx="16" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.5"/>
+        <text x="108" y="426" fill="#bf4520" font-size="9" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">FINISH · LUNCH</text>
+        <text x="326" y="454" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">終點聚餐 · CITYLINK 南港店</text>
+        <text x="326" y="480" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">A/B/C 棟各國料理、台菜餐廳與美食街</text>
+        <text x="326" y="502" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">捷運南港站 1A / 2A 出口直接連通</text>
+
+        <!-- Legend -->
+        <line x1="48" y1="604" x2="1072" y2="604" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text x="48" y="628" fill="#5a6580" font-size="9" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEGEND</text>
+
+        <!-- Legend Item 1: 集合 / 備案 -->
+        <rect x="48" y="644" width="24" height="14" rx="7" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+        <text x="80" y="655" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">集合／備案節點</text>
+
+        <!-- Legend Item 2: 決策點 -->
+        <polygon points="242,642 254,651 242,660 230,651" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="264" y="655" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">天候決策點</text>
+
+        <!-- Legend Item 3: 健走主線 -->
+        <line x1="396" y1="651" x2="424" y2="651" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+        <text x="434" y="655" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">環狀健走主線</text>
+
+        <!-- Legend Item 4: 雨天備案路徑 -->
+        <line x1="576" y1="651" x2="604" y2="651" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+        <text x="614" y="655" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">雨天應變路徑</text>
+
+        <!-- Legend Item 5: 終點聚餐 -->
+        <rect x="756" y="644" width="24" height="14" rx="5" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.5"/>
+        <text x="790" y="655" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">終點聚餐焦點</text>
+      </svg>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <p class="eyebrow">01 · SCHEDULE &amp; ROUTE</p>
+        <div class="card-header">
+          <span class="card-dot ink"></span>
+          <h3>集合與路線重點</h3>
+        </div>
+        <ul>
+          <li><strong>時間</strong>：12/18（週五）上午 10:00 準時集合</li>
+          <li><strong>集合點</strong>：捷運南港站 2 號出口</li>
+          <li><strong>動線</strong>：生技步道隧道 → 三重埔埤 → 北側林蔭棧道 → 軍事防空坑道 → 環狀返回</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <p class="eyebrow">02 · LUNCH &amp; TRANSIT</p>
+        <div class="card-header">
+          <span class="card-dot coral"></span>
+          <h3>終點聚餐資訊</h3>
+        </div>
+        <ul>
+          <li><strong>地點</strong>：CITYLINK 南港店（環狀終點）</li>
+          <li><strong>餐飲選擇</strong>：A / B / C 棟各國料理、台菜餐廳與美食街</li>
+          <li><strong>交通連通</strong>：捷運南港站 1A / 2A 出口直接連通，散會搭車便利</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <p class="eyebrow">03 · WEATHER CONTINGENCY</p>
+        <div class="card-header">
+          <span class="card-dot muted"></span>
+          <h3>雨天應變機制</h3>
+        </div>
+        <ul>
+          <li><strong>判斷標準</strong>：若當日雨勢不適合戶外健走</li>
+          <li><strong>通知窗口</strong>：由班長統一發佈異動通知</li>
+          <li><strong>備案選項</strong>：活動延期，或改走捷運地下街室內路線</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>2026-12-18 (FRI) · 10:00 AM</span>
+      <span>Editorial Diagram · 南港生技隧道健走</span>
+    </div>
+  </div>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

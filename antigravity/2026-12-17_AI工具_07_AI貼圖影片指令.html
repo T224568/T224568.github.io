@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎞️ AI 貼圖影片指令｜AI 互動創作工具</title>
+  <meta name="description" content="動態貼圖與短影音分鏡提示詞產生器" />
+  <link rel="stylesheet" href="ai_tools_assets/shared_styles.css" />
+</head>
+<body>
+  <header class="standalone-topbar">
+    <div class="standalone-topbar-inner">
+      <div>
+        <h1 class="standalone-title">🎞️ AI 貼圖影片指令</h1>
+        <div class="standalone-sub">動態貼圖與短影音分鏡提示詞產生器</div>
+      </div>
+      <nav class="standalone-nav">
+        <a href="2026-12-17_AI互動創作工具總目錄.html">⬅ 工具總目錄</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="standalone-wrap">
+    <div id="view-sticker-video" class="view-section active-view container travel-shell">
+    <button class="back-btn" onclick="switchView('view-upload')">回首頁</button>
+    <div style="clear:both;"></div>
+
+    <div class="sticker-video-hero">
+        <h2>AI 四格貼圖魔法抽籤機</h2>
+        <p>上傳一張四格貼圖，讓四個角色真的動起來、互動起來。</p>
+    </div>
+
+    <div class="sticker-video-box">
+        <div class="sticker-video-results">
+            <div class="sticker-video-card">
+                <div class="sticker-video-card-label">第一籤｜四格互動動作</div>
+                <div class="sticker-video-card-value" id="sticker-action-result">尚未抽籤</div>
+                <select class="slot-select-dropdown" id="sel-sticker-action" onchange="onManualSelectSticker('action', this.value)" style="width:100%; max-width:none; border-color:#e65100; margin-bottom:5px !important; font-size:12px;"></select>
+                <button class="sticker-video-reroll" type="button" onclick="rerollStickerVideo('action')">🎲 隨機重抽</button>
+            </div>
+
+            <div class="sticker-video-card">
+                <div class="sticker-video-card-label">第二籤｜影片背景場景</div>
+                <div class="sticker-video-card-value" id="sticker-scene-result">尚未抽籤</div>
+                <select class="slot-select-dropdown" id="sel-sticker-scene" onchange="onManualSelectSticker('scene', this.value)" style="width:100%; max-width:none; border-color:#e65100; margin-bottom:5px !important; font-size:12px;"></select>
+                <button class="sticker-video-reroll" type="button" onclick="rerollStickerVideo('scene')">🎲 隨機重抽</button>
+            </div>
+
+            <div class="sticker-video-card">
+                <div class="sticker-video-card-label">第三籤｜音樂與氣氛</div>
+                <div class="sticker-video-card-value" id="sticker-mood-result">尚未抽籤</div>
+                <select class="slot-select-dropdown" id="sel-sticker-mood" onchange="onManualSelectSticker('mood', this.value)" style="width:100%; max-width:none; border-color:#e65100; margin-bottom:5px !important; font-size:12px;"></select>
+                <button class="sticker-video-reroll" type="button" onclick="rerollStickerVideo('mood')">🎲 隨機重抽</button>
+            </div>
+        </div>
+
+        <button id="sticker-video-main-btn" class="sticker-video-main" type="button" onclick="spinStickerVideoAll()">一次抽三張籤</button>
+    </div>
+
+    <div class="sticker-video-prompt">
+        <h3>你的影片指令</h3>
+        <div class="sticker-video-flow">抽三張籤 → 複製指令 → 上傳四格貼圖 → 貼上 → 生成影片</div>
+
+        <details>
+            <summary>查看完整影片指令</summary>
+            <pre id="sticker-video-prompt-preview">請先完成三張抽籤。</pre>
+        </details>
+
+        <button id="sticker-video-copy-btn" class="sticker-video-copy" type="button" onclick="copyStickerVideoPrompt()" disabled>複製影片指令</button>
+        <div id="sticker-video-copy-status" class="sticker-video-status"></div>
+    </div>
+</div>
+
+    <!-- 圖 1 統一行動列 -->
+    <section class="universal-action-card" aria-label="Prompt 快速操作列">
+      <div class="ua-row-top">
+        <button type="button" class="ua-btn ua-btn-primary" onclick="uaCopyPrompt()">📋 一鍵複製 Prompt</button>
+        <button type="button" class="ua-btn ua-btn-teal" onclick="uaDownloadTxt()">💾 下載 .txt</button>
+        <button type="button" class="ua-btn" onclick="uaResetPage()">🔄 重設</button>
+      </div>
+      <div class="ua-row-ai">
+        <a href="https://claude.ai/new" target="_blank" rel="noopener" class="ua-btn ua-ai-btn ua-claude">🟠 開啟 Claude ↗</a>
+        <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="ua-btn ua-ai-btn ua-gemini">✨ 開啟 Gemini ↗</a>
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="ua-btn ua-ai-btn ua-chatgpt">🤖 開啟 ChatGPT ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window.STANDALONE_VIEW_ID = "view-sticker-video";
+  </script>
+  <script src="ai_tools_assets/shared_engine.js"></script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

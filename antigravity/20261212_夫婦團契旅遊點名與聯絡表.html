@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026/12/12 南門夫婦團契｜新竹峨眉旅遊點名與聯絡表</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --primary: #1a4b84;
+      --primary-hover: #143b69;
+      --primary-light: #eef4fb;
+      --success: #15803d;
+      --success-bg: #ecfdf5;
+      --success-border: #86efac;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --danger: #b91c1c;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+    .icon-svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .icon-svg.sm { width: 14px; height: 14px; }
+    header {
+      background: linear-gradient(135deg, #0f2942, #1a4b84);
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.14);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-title-wrap {
+      min-width: 0;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(0.96rem, 2.5vw, 1.15rem);
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .subtitle {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.82);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-header {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 10px;
+      padding: 0 11px;
+      min-height: 44px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease;
+    }
+    .btn-header:hover { background: rgba(255,255,255,0.22); }
+    .btn-header:active { background: rgba(255,255,255,0.3); }
+
+    /* 景點分頁列 */
+    .spots-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 14px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .spots-bar::-webkit-scrollbar { display: none; }
+    .spot-tab {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .spot-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(26, 75, 132, 0.24);
+    }
+    .spot-badge {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.07);
+    }
+    .spot-tab.active .spot-badge {
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+    }
+    .spot-add {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1.5px dashed #94a3b8;
+      background: transparent;
+      color: var(--primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 12px 14px;
+    }
+
+    /* 行程聯絡人快速撥號卡 */
+    .contacts-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .contacts-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      min-height: 44px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      gap: 8px;
+    }
+    .contacts-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+      padding-bottom: 4px;
+    }
+    .contact-chip {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .contact-role {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .contact-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .contact-tel {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 10px;
+      margin-top: 2px;
+      border-radius: 8px;
+      background: var(--primary-light);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      width: fit-content;
+    }
+
+    /* 統計儀表板 */
+    .stats-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .spot-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .spot-current-name {
+      font-size: 1.06rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .spot-pin {
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+    }
+    .spot-time-tag {
+      font-size: 0.76rem;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .spot-note-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 10px;
+      line-height: 1.45;
+    }
+    .map-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 44px;
+      padding: 0 12px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      border-radius: 8px;
+      border: 1px solid #bfdbfe;
+    }
+    .spot-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 44px;
+      padding: 0 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn-mini.danger {
+      min-width: 44px;
+      padding: 0 10px;
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .stat-box {
+      text-align: center;
+      padding: 9px 4px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+    .stat-box.ok { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+    .stat-box.miss { background: var(--warning-bg); border-color: #fcd34d; color: var(--warning); }
+    .stat-num { font-size: 1.38rem; font-weight: 800; line-height: 1.15; }
+    .stat-label { font-size: 0.76rem; font-weight: 600; margin-top: 2px; }
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* 搜尋與篩選 */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--muted);
+      pointer-events: none;
+      display: inline-flex;
+    }
+    .search-box {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px 10px 40px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      font-size: 0.95rem;
+      background: #fff;
+      outline: none;
+      color: var(--text);
+    }
+    .search-box:focus { border-color: var(--primary); }
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+    }
+    .pill.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+
+    /* 團員卡片列表 */
+    .member-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .member-list { grid-template-columns: repeat(2, 1fr); }
+    }
+    .member-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .member-card.checked {
+      background: #f0fdf4;
+      border-color: var(--success-border);
+    }
+    .member-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .member-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+    .member-no {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .member-card.checked .member-no {
+      background: #bbf7d0;
+      color: #166534;
+    }
+    .member-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .phones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .phone-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      min-height: 44px;
+      padding: 0 11px;
+      border-radius: 8px;
+      width: fit-content;
+    }
+    .phone-link.tel {
+      color: #475569;
+      background: #f1f5f9;
+      font-weight: 500;
+    }
+    .no-phone {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    /* 點名大按鈕 */
+    .check-btn {
+      flex: 0 0 auto;
+      min-width: 82px;
+      min-height: 50px;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.12s ease;
+    }
+    .check-btn:active { transform: scale(0.96); }
+    .member-card.checked .check-btn {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.28);
+    }
+
+    /* 底部工具列 */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      z-index: 40;
+    }
+    .btn-bottom {
+      flex: 1;
+      max-width: 240px;
+      min-height: 46px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-bottom.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="header-title-wrap">
+        <h1>
+          <svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M4 16v3m16-3v3M3 10h18M7 19h2m6 0h2"/></svg>
+          12/12 新竹峨眉點名
+        </h1>
+        <div class="subtitle">南門夫婦團契 · 36 位團員（單機版）</div>
+      </div>
+      <div class="header-actions">
+        <a class="btn-header" href="https://fun.jktai123.com/antigravity/nanmen_emei_trip.html" target="_blank">
+          <svg class="icon-svg sm" viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+          行程表
+        </a>
+        <button class="btn-header" onclick="copyReport()">
+          <svg class="icon-svg sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          回報
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="spots-bar" id="spotsBar"></div>
+
+  <div class="container">
+    <div class="contacts-card">
+      <div class="contacts-header" onclick="toggleContacts()">
+        <span class="contacts-title">
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          行程緊急與業務聯絡人（點擊撥號）
+        </span>
+        <span id="contactsToggleIcon">▾</span>
+      </div>
+      <div class="contacts-grid" id="contactsGrid">
+        <div class="contact-chip">
+            <span class="contact-role">團契聯絡人</span>
+            <span class="contact-name">胡忠一先生</span>
+            <a class="contact-tel" href="tel:0953866789"><svg class="icon-svg sm" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>0953-866789</a>
+          </div><div class="contact-chip">
+            <span class="contact-role">小巴接駁 / 好景莊</span>
+            <span class="contact-name">張為欽</span>
+            <a class="contact-tel" href="tel:0910858927"><svg class="icon-svg sm" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>0910-858927</a>
+          </div><div class="contact-chip">
+            <span class="contact-role">峨眉湖在地地陪</span>
+            <span class="contact-name">曾祥紘</span>
+            <a class="contact-tel" href="tel:0988966980"><svg class="icon-svg sm" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>0988-966980</a>
+          </div><div class="contact-chip">
+            <span class="contact-role">歇心茶樓窗口</span>
+            <span class="contact-name">張小姐 (4桌合菜)</span>
+            <span class="no-phone">現場洽詢窗口</span>
+          </div>
+      </div>
+    </div>
+
+    <div class="stats-card">
+      <div class="spot-title-row">
+        <div class="spot-current-name">
+          <span class="spot-pin"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <span id="currentSpotTitle"></span>
+          <span class="spot-time-tag" id="currentSpotTime"></span>
+        </div>
+        <div class="spot-actions">
+          <button class="btn-mini" onclick="renameCurrentSpot()">
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            改名
+          </button>
+          <button class="btn-mini danger" aria-label="刪除站點" onclick="deleteCurrentSpot()">
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="spot-note-row" id="spotNoteRow">
+        <span id="currentSpotNote"></span>
+        <a class="map-btn" id="currentSpotMap" href="#" target="_blank">
+          <svg class="icon-svg sm" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          導航
+        </a>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="statTotal">36</div>
+          <div class="stat-label">應到人數</div>
+        </div>
+        <div class="stat-box ok">
+          <div class="stat-num" id="statChecked">0</div>
+          <div class="stat-label">已到人數</div>
+        </div>
+        <div class="stat-box miss">
+          <div class="stat-num" id="statMissing">35</div>
+          <div class="stat-label">尚未報到</div>
+        </div>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+
+    <div class="controls">
+      <div class="search-wrap">
+        <span class="search-icon"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        <input type="search" class="search-box" id="searchInput" placeholder="搜尋姓名、編號或電話..." oninput="renderMembers()" />
+      </div>
+      <div class="filter-row">
+        <div class="filter-pills">
+          <button class="pill active" data-filter="all" onclick="setFilter('all')">全部</button>
+          <button class="pill" data-filter="missing" onclick="setFilter('missing')">未到</button>
+          <button class="pill" data-filter="checked" onclick="setFilter('checked')">已到</button>
+        </div>
+        <button class="btn-mini" onclick="resetCurrentSpot()">↺ 重置本站</button>
+      </div>
+    </div>
+
+    <div class="member-list" id="memberList"></div>
+  </div>
+
+  <div class="bottom-bar">
+    <button class="btn-bottom" onclick="checkAllCurrent()">
+      <svg class="icon-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      本站全選已到
+    </button>
+    <button class="btn-bottom primary" onclick="copyReport()">
+      <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+      複製未到/點名報告
+    </button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const MEMBERS = [
+  {
+    "no": 1,
+    "name": "王功亮",
+    "tel": "2392-1562",
+    "mobile": "0975-835330"
+  },
+  {
+    "no": 2,
+    "name": "曾蓮英",
+    "tel": "2392-1562",
+    "mobile": "0930-939344"
+  },
+  {
+    "no": 3,
+    "name": "胡忠ㄧ",
+    "tel": "2339-5151",
+    "mobile": "0953-866789"
+  },
+  {
+    "no": 4,
+    "name": "楊美娟",
+    "tel": "2339-5151",
+    "mobile": "0953-836789"
+  },
+  {
+    "no": 5,
+    "name": "趙勝雄",
+    "tel": "8677-2182",
+    "mobile": "0937-852664"
+  },
+  {
+    "no": 6,
+    "name": "陳麗珠",
+    "tel": "8677-2182",
+    "mobile": "0915-554970"
+  },
+  {
+    "no": 7,
+    "name": "戴任寬",
+    "tel": "2303-3237",
+    "mobile": "0921-588876"
+  },
+  {
+    "no": 8,
+    "name": "蔡淑蘭",
+    "tel": "2303-3237",
+    "mobile": "0928-808576"
+  },
+  {
+    "no": 9,
+    "name": "陳震宇",
+    "tel": "2769-2527",
+    "mobile": "0975-835356"
+  },
+  {
+    "no": 10,
+    "name": "萬明忠",
+    "tel": "2392-4443",
+    "mobile": "0935-240533"
+  },
+  {
+    "no": 11,
+    "name": "黃玉珍",
+    "tel": "2392-4443",
+    "mobile": "0987-059548"
+  },
+  {
+    "no": 12,
+    "name": "薛伯讚",
+    "tel": "2368-8563",
+    "mobile": "0936-344401"
+  },
+  {
+    "no": 13,
+    "name": "吳惠玉",
+    "tel": "2368-8563",
+    "mobile": "0930-763006"
+  },
+  {
+    "no": 14,
+    "name": "杜崇信",
+    "tel": "",
+    "mobile": "0953-305900"
+  },
+  {
+    "no": 15,
+    "name": "林慈韻",
+    "tel": "",
+    "mobile": "0953-307900"
+  },
+  {
+    "no": 16,
+    "name": "蔡原裕",
+    "tel": "2368-4833",
+    "mobile": "0920-875200"
+  },
+  {
+    "no": 17,
+    "name": "楊美惠",
+    "tel": "2368-4833",
+    "mobile": "0918-779678"
+  },
+  {
+    "no": 18,
+    "name": "許秀琴",
+    "tel": "2303-0918",
+    "mobile": ""
+  },
+  {
+    "no": 19,
+    "name": "林水波",
+    "tel": "",
+    "mobile": "0911-881986"
+  },
+  {
+    "no": 20,
+    "name": "李麗華",
+    "tel": "",
+    "mobile": "0911-881986"
+  },
+  {
+    "no": 21,
+    "name": "蔡正河",
+    "tel": "2795-1186",
+    "mobile": "0910-210708"
+  },
+  {
+    "no": 22,
+    "name": "周民俶",
+    "tel": "2795-1186",
+    "mobile": "0932-300126"
+  },
+  {
+    "no": 23,
+    "name": "陳振光",
+    "tel": "2932-2017",
+    "mobile": ""
+  },
+  {
+    "no": 24,
+    "name": "謝麗容",
+    "tel": "2932-2017",
+    "mobile": "0920-688560"
+  },
+  {
+    "no": 25,
+    "name": "謝康雄",
+    "tel": "2623-3598",
+    "mobile": "0932-215981"
+  },
+  {
+    "no": 26,
+    "name": "徐彩秋",
+    "tel": "2623-3598",
+    "mobile": "0917-516088"
+  },
+  {
+    "no": 27,
+    "name": "蘇美玲",
+    "tel": "2391-0889",
+    "mobile": ""
+  },
+  {
+    "no": 28,
+    "name": "陳美雲",
+    "tel": "2351-5957",
+    "mobile": "0937-053385"
+  },
+  {
+    "no": 29,
+    "name": "胡忠民",
+    "tel": "2362-1029",
+    "mobile": "0955-463120"
+  },
+  {
+    "no": 30,
+    "name": "董惠美",
+    "tel": "2362-1029",
+    "mobile": "0922-249315"
+  },
+  {
+    "no": 31,
+    "name": "徐玉蘭",
+    "tel": "2942-3557",
+    "mobile": "0921-459518"
+  },
+  {
+    "no": 32,
+    "name": "劉月嬌",
+    "tel": "",
+    "mobile": "0933-010876"
+  },
+  {
+    "no": 33,
+    "name": "林萍",
+    "tel": "",
+    "mobile": ""
+  },
+  {
+    "no": 34,
+    "name": "蔡月琴",
+    "tel": "",
+    "mobile": ""
+  },
+  {
+    "no": 35,
+    "name": "卓碧娥",
+    "tel": "",
+    "mobile": ""
+  },
+  {
+    "no": 36,
+    "name": "楊春錢",
+    "tel": "",
+    "mobile": ""
+  }
+];
+    const STORAGE_KEY = "trip_20261212_emei_rollcall_v5";
+    const DEFAULT_SPOTS = [
+  {
+    "id": "s1",
+    "name": "南門教會出發",
+    "time": "07:00 集合 / 07:30 發車",
+    "note": "台北市重慶南路3段27號巷口（車上備早餐 · 車程約1小時45分）",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=台北市中正區重慶南路三段27巷4號"
+  },
+  {
+    "id": "s2",
+    "name": "獅山遊客中心",
+    "time": "09:15 ~ 11:15",
+    "note": "七星村60-8號 · 參山免費導覽＋水濂橋步道（11:15~11:20步行至餐廳）",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=獅山遊客中心"
+  },
+  {
+    "id": "s3",
+    "name": "歇心茶樓午餐",
+    "time": "11:20 ~ 12:40",
+    "note": "七星村60-8號 · 合菜4桌（5,000元/桌，張小姐受理）",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=歇心茶樓"
+  },
+  {
+    "id": "s4",
+    "name": "峨眉牌樓接駁",
+    "time": "12:40 ~ 13:00",
+    "note": "松鶴樓換搭幸福小巴士至好景莊（5臺車兩趟 · 張為欽 0910-858927）",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=峨眉松鶴樓"
+  },
+  {
+    "id": "s5",
+    "name": "好景莊休閒農場",
+    "time": "13:00 ~ 14:15",
+    "note": "湖光村一鄰26-16號 · 苦茶油DIY（張為欽 0910-858927 · 14:15~14:30車程）",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=好景莊休閒農場"
+  },
+  {
+    "id": "s6",
+    "name": "龍聖宮下車走讀",
+    "time": "14:30 ~ 16:30",
+    "note": "地陪曾祥紘 0988-966980 · 3.8km/2600步（不便者可回龍聖宮涼亭等候）",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=富興隆聖宮"
+  },
+  {
+    "id": "s7",
+    "name": "彌勒佛停車場上車",
+    "time": "16:30 ~ 賦歸",
+    "note": "大自然文化世界大客車停車場集合上車返北",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=大自然文化世界"
+  }
+];
+
+    let state = loadState();
+    let currentFilter = "all";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.spots) && parsed.spots.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return {
+        spots: DEFAULT_SPOTS,
+        activeSpotId: DEFAULT_SPOTS[0].id,
+        checks: {}
+      };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function toggleContacts() {
+      const grid = document.getElementById("contactsGrid");
+      const icon = document.getElementById("contactsToggleIcon");
+      const hidden = grid.style.display === "none";
+      grid.style.display = hidden ? "grid" : "none";
+      icon.textContent = hidden ? "▾" : "▸";
+    }
+
+    function initContactsResponsive() {
+      if (window.innerWidth < 640) {
+        document.getElementById("contactsGrid").style.display = "none";
+        document.getElementById("contactsToggleIcon").textContent = "▸";
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function getActiveSpot() {
+      return state.spots.find(s => s.id === state.activeSpotId) || state.spots[0];
+    }
+
+    function getCheckedSet(spotId) {
+      return new Set(state.checks[spotId] || []);
+    }
+
+    function renderSpots() {
+      const bar = document.getElementById("spotsBar");
+      bar.innerHTML = "";
+      state.spots.forEach(spot => {
+        const checkedCount = getCheckedSet(spot.id).size;
+        const btn = document.createElement("button");
+        btn.className = "spot-tab" + (spot.id === state.activeSpotId ? " active" : "");
+        btn.innerHTML = `<span>${escapeHtml(spot.name)}</span><span class="spot-badge">${checkedCount}/${MEMBERS.length}</span>`;
+        btn.onclick = () => {
+          state.activeSpotId = spot.id;
+          saveState();
+          initContactsResponsive();
+    renderAll();
+        };
+        bar.appendChild(btn);
+      });
+
+      const addBtn = document.createElement("button");
+      addBtn.className = "spot-add";
+      addBtn.textContent = "+ 新增景點";
+      addBtn.onclick = addSpot;
+      bar.appendChild(addBtn);
+    }
+
+    function addSpot() {
+      const name = prompt("請輸入新景點名稱（例如：休息站上車）：");
+      if (!name || !name.trim()) return;
+      const id = "s_" + Date.now();
+      state.spots.push({
+        id,
+        name: name.trim(),
+        time: "自訂站點",
+        note: "臨時新增站點",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name.trim())
+      });
+      state.activeSpotId = id;
+      saveState();
+      initContactsResponsive();
+    renderAll();
+      showToast("已新增景點：" + name.trim());
+    }
+
+    function renameCurrentSpot() {
+      const spot = getActiveSpot();
+      const name = prompt("修改景點名稱：", spot.name);
+      if (!name || !name.trim()) return;
+      spot.name = name.trim();
+      saveState();
+      initContactsResponsive();
+    renderAll();
+      showToast("已更新名稱");
+    }
+
+    function deleteCurrentSpot() {
+      if (state.spots.length <= 1) {
+        alert("至少需保留一個景點站點！");
+        return;
+      }
+      const spot = getActiveSpot();
+      if (!confirm(`確定要刪除「${spot.name}」的點名紀錄嗎？`)) return;
+      state.spots = state.spots.filter(s => s.id !== spot.id);
+      delete state.checks[spot.id];
+      state.activeSpotId = state.spots[0].id;
+      saveState();
+      initContactsResponsive();
+    renderAll();
+      showToast("已刪除景點");
+    }
+
+    function toggleMember(no) {
+      const spotId = state.activeSpotId;
+      const set = getCheckedSet(spotId);
+      if (set.has(no)) set.delete(no);
+      else set.add(no);
+      state.checks[spotId] = Array.from(set);
+      saveState();
+      initContactsResponsive();
+    renderAll();
+    }
+
+    function resetCurrentSpot() {
+      const spot = getActiveSpot();
+      if (!confirm(`確定要清除「${spot.name}」的所有已到紀錄嗎？`)) return;
+      state.checks[spot.id] = [];
+      saveState();
+      initContactsResponsive();
+    renderAll();
+      showToast("已重置「" + spot.name + "」");
+    }
+
+    function checkAllCurrent() {
+      const spot = getActiveSpot();
+      if (!confirm(`確定將「${spot.name}」全部 ${MEMBERS.length} 人設為已到嗎？`)) return;
+      state.checks[spot.id] = MEMBERS.map(m => m.no);
+      saveState();
+      initContactsResponsive();
+    renderAll();
+      showToast("已全部標記為已到");
+    }
+
+    function setFilter(f) {
+      currentFilter = f;
+      document.querySelectorAll(".pill").forEach(p => {
+        p.classList.toggle("active", p.dataset.filter === f);
+      });
+      renderMembers();
+    }
+
+    function renderStats() {
+      const spot = getActiveSpot();
+      const set = getCheckedSet(spot.id);
+      const checked = set.size;
+      const missing = MEMBERS.length - checked;
+      document.getElementById("currentSpotTitle").textContent = spot.name;
+
+      const timeEl = document.getElementById("currentSpotTime");
+      if (spot.time) {
+        timeEl.textContent = spot.time;
+        timeEl.style.display = "inline-block";
+      } else {
+        timeEl.style.display = "none";
+      }
+
+      const noteRow = document.getElementById("spotNoteRow");
+      if (spot.note || spot.mapUrl) {
+        noteRow.style.display = "flex";
+        document.getElementById("currentSpotNote").textContent = spot.note || "";
+        const mapEl = document.getElementById("currentSpotMap");
+        if (spot.mapUrl) {
+          mapEl.href = spot.mapUrl;
+          mapEl.style.display = "inline-flex";
+        } else {
+          mapEl.style.display = "none";
+        }
+      } else {
+        noteRow.style.display = "none";
+      }
+
+      document.getElementById("statChecked").textContent = checked;
+      document.getElementById("statMissing").textContent = missing;
+      document.getElementById("progressBar").style.width = Math.round((checked / MEMBERS.length) * 100) + "%";
+
+      document.querySelector('[data-filter="all"]').textContent = `全部 (${MEMBERS.length})`;
+      document.querySelector('[data-filter="missing"]').textContent = `未到 (${missing})`;
+      document.querySelector('[data-filter="checked"]').textContent = `已到 (${checked})`;
+    }
+
+    function renderMembers() {
+      const list = document.getElementById("memberList");
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const set = getCheckedSet(state.activeSpotId);
+      list.innerHTML = "";
+
+      const filtered = MEMBERS.filter(m => {
+        const isChecked = set.has(m.no);
+        if (currentFilter === "checked" && !isChecked) return false;
+        if (currentFilter === "missing" && isChecked) return false;
+        if (q) {
+          const hay = `${m.no} ${m.name} ${m.mobile} ${m.tel}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:32px;color:#64748b;">沒有符合條件的團員</div>`;
+        return;
+      }
+
+      filtered.forEach(m => {
+        const isChecked = set.has(m.no);
+        const card = document.createElement("div");
+        card.className = "member-card" + (isChecked ? " checked" : "");
+
+        let phonesHtml = "";
+        const svgMobile = `<svg class="icon-svg sm" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`;
+        const svgTel = `<svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`;
+        if (m.mobile) {
+          const cleanM = m.mobile.replace(/[^0-9+]/g, "");
+          phonesHtml += `<a class="phone-link" href="tel:${cleanM}">${svgMobile}${escapeHtml(m.mobile)}</a>`;
+        }
+        if (m.tel) {
+          const cleanT = m.tel.replace(/[^0-9+]/g, "");
+          const telDial = cleanT.length <= 8 ? "02" + cleanT : cleanT;
+          phonesHtml += `<a class="phone-link tel" href="tel:${telDial}">${svgTel}${escapeHtml(m.tel)}</a>`;
+        }
+        if (!m.mobile && !m.tel) {
+          phonesHtml = `<span class="no-phone">未留聯絡電話</span>`;
+        }
+
+        card.innerHTML = `
+          <div class="member-info">
+            <div class="member-head">
+              <span class="member-no">${m.no}</span>
+              <span class="member-name">${escapeHtml(m.name)}</span>
+            </div>
+            <div class="phones">${phonesHtml}</div>
+          </div>
+          <button class="check-btn" onclick="toggleMember(${m.no})">
+            ${isChecked ? "✔ 已到" : "點名"}
+          </button>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function copyReport() {
+      const spot = getActiveSpot();
+      const set = getCheckedSet(spot.id);
+      const missing = MEMBERS.filter(m => !set.has(m.no));
+      const now = new Date().toLocaleTimeString("zh-TW", { hour12: false, hour: "2-digit", minute: "2-digit" });
+      let text = `【12/12 夫婦團契 新竹峨眉一日遊點名】\n📍 站點：${spot.name}（${now}）\n✅ 已到：${set.size} / ${MEMBERS.length} 人\n`;
+      if (missing.length === 0) {
+        text += "🎉 全員已到齊！";
+      } else {
+        text += `⏳ 未到（${missing.length} 人）：\n`;
+        text += missing.map(m => `- ${m.no}. ${m.name}${m.mobile ? " (" + m.mobile + ")" : (m.tel ? " (" + m.tel + ")" : "")}`).join("\n");
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("已複製點名報告，可直接貼到 LINE！"));
+      } else {
+        prompt("請複製以下點名報告：", text);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    function renderAll() {
+      renderSpots();
+      renderStats();
+      renderMembers();
+    }
+
+    initContactsResponsive();
+    renderAll();
+  </script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

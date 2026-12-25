@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>67歲退休持股終極精簡版：月保底3.5萬股息＋0二代健保＋美股一張不賣 (2026-12-01)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --primary: #1e3a8a;
+    --accent: #0284c7;
+    --success: #15803d;
+    --danger: #b91c1c;
+    --warning: #b45309;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    margin: 0;
+    padding: 24px 16px;
+  }
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: #fff;
+    padding: 28px 32px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  header h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.72rem;
+  }
+  header p {
+    margin: 4px 0;
+    opacity: 0.92;
+    font-size: 0.95rem;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .kpi-title {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .kpi-val {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 6px 0;
+  }
+  .kpi-sub {
+    font-size: 0.82rem;
+    color: var(--success);
+    font-weight: 600;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    overflow-x: auto;
+  }
+  h2 {
+    color: var(--primary);
+    font-size: 1.28rem;
+    margin-top: 0;
+    border-left: 5px solid var(--accent);
+    padding-left: 12px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    margin-top: 12px;
+  }
+  th, td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+  }
+  th:nth-child(1), th:nth-child(2), th:nth-child(3),
+  td:nth-child(1), td:nth-child(2), td:nth-child(3) {
+    text-align: left;
+  }
+  th {
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tr:hover {
+    background: #f8fafc;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .b-sell { background: #fee2e2; color: #991b1b; }
+  .b-buy { background: #dcfce7; color: #166534; }
+  .b-def { background: #e0f2fe; color: #075985; }
+  .b-hold { background: #f1f5f9; color: #475569; }
+  .b-tax { background: #fef3c7; color: #92400e; }
+  .price-buy { color: #15803d; font-weight: 700; }
+  .price-sell { color: #b91c1c; font-weight: 700; }
+  .up-val { color: #b91c1c; font-weight: 700; }
+  .dn-val { color: #15803d; font-weight: 700; }
+  .alert-box {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin: 14px 0;
+    font-size: 0.92rem;
+  }
+  .success-box {
+    background: #f0fdf4;
+    border-left: 4px solid #16a34a;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin: 14px 0;
+    font-size: 0.92rem;
+  }
+  .warn-box {
+    background: #fffbeb;
+    border-left: 4px solid #d97706;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin: 14px 0;
+    font-size: 0.92rem;
+  }
+  .bar-wrap {
+    background: #e2e8f0;
+    border-radius: 6px;
+    height: 12px;
+    width: 110px;
+    display: inline-block;
+    vertical-align: middle;
+    overflow: hidden;
+  }
+  .bar-fill {
+    background: linear-gradient(90deg, #0284c7, #15803d);
+    height: 100%;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>🛡️ 67歲退休終極精簡版：月保底 3.5 萬股息 ＋ 0 元二代健保 ＋ 美股一張不賣！</h1>
+      <p>最新更新：2026-12-01 12:38 ｜ 依您「每月 3.5 萬股息即可」需求全面簡化：<strong>唯一只賣 00403A</strong>，完整保留 00646/00662 複利成長、保有 220 萬+定存、12個月全保底 ≧ 35,382 元！</p>
+    </div>
+    <button onclick="location.href=location.pathname+'?v='+Date.now()" style="background:#38bdf8;color:#0f172a;border:none;padding:10px 16px;border-radius:8px;font-weight:800;cursor:pointer;font-size:0.9rem;box-shadow:0 2px 8px rgba(0,0,0,0.2);">🔄 點此強制更新最新數據</button>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-title">12/01 總資產 (股債1,464.9萬 + 定存約287.9萬)</div>
+      <div class="kpi-val">1,752.8 萬元</div>
+      <div class="kpi-sub">較 11/20 低谷 7 天累計大賺 +89.5 萬元！</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">🎯 1～12月「最低月」保底領息</div>
+      <div class="kpi-val" style="color:#15803d;">35,382 元/月</div>
+      <div class="kpi-sub">全年股債息 63.20 萬 (月均 52,668 元)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">🛡️ 稅務與健保最優化</div>
+      <div class="kpi-val" style="color:#b45309;">0 元二代健保</div>
+      <div class="kpi-sub">5檔個股全壓 &lt;2萬・00646/00662 0息免稅複利</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">💰 超高現金安全防線</div>
+      <div class="kpi-val">保留 220 萬+ 定存</div>
+      <div class="kpi-sub">不用動定存即可達月領 3.5 萬，生活零壓力！</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 零、 終極精簡作戰計畫（只做「一賣、兩補」，其餘 12 檔全部輕鬆躺贏！）</h2>
+    <div class="success-box">
+      <strong>💡 為什麼這個方案最棒？</strong><br>
+      您目前（已含昨日買的 39 張 00919）全年股債配息已達 <strong>59.23 萬元（月均 4.94 萬）</strong>，早已超過「每月 3.5 萬」需求！<br>
+      ・<strong>❌ 美股雙雄（<code>00646</code> 19張 ＋ <code>00662</code> 45.9張）一張都不用賣！</strong> 不配息 = 0 綜所稅、0 二代健保、淨值自動複利抗通膨。<br>
+      ・<strong>❌ 5 檔個股（<code>富邦金</code>、<code>國泰金</code>、<code>新保</code>、<code>中保科</code>、<code>台灣大</code>）統統不用加買、免開新倉！</strong> 單筆領息全數壓在 0.95萬~1.84萬（100% 0 二代健保）。<br>
+      ・<strong>❌ <code>288 萬定存</code> 不必急著解約 120 萬！</strong> 保留 <strong>220 萬～260 萬純現金定存</strong>在身邊，安心度爆表。
+    </div>
+    <div class="warn-box">
+      <strong>📋 唯一要執行的「極簡 3 步驟」（12/01 起適用）：</strong><br>
+      1. <strong>【唯一賣出】<code>00403A 主動統一升級50</code>（剩 76 張｜現價 <code>8.67</code> 暴漲 +4.21%）</strong>：趁今天遠超月線 (8.22)，在 <strong><code>8.65 ~ 8.70 元</code> 全數出清 76 張</strong>，直接收回 <strong><code>65.9 萬元</code>現金</strong>！<br>
+      2. <strong>【補齊月月 ≧ 3.5 萬】用剛賣出的 65.9 萬，只補這 2 檔高股息（僅花 ~49 萬，完全不動用定存、還多出 16.8 萬現金！）</strong>：<br>
+      　・<code>00878</code>（31 → <strong>41 張，補 +10 張</strong>）：等拉回 5 日線 <strong><code>29.50 ~ 29.80 元</code></strong> 買（約 29.8 萬）→ 3、6、9、12 月保底突破 <strong><code>35,382 元/月</code></strong>！<br>
+      　・<code>0056</code>（20 → <strong>24 張，補 +4 張</strong>）：等拉回 5 日線 <strong><code>47.90 ~ 48.30 元</code></strong> 買（約 19.3 萬）→ 5、11 月保底突破 <strong><code>35,638 元/月</code></strong>！<br>
+      3. <strong>【剩餘資金輕鬆強化防震與成長（選配）】</strong>：賣出剩餘的 16.8 萬 ＋ 少量定存（仍保留 220 萬+定存）：<br>
+      　・<strong>今日現價可買</strong>：<code>00687B 國泰20年美債</code>（今現價 <strong><code>27.60</code> 精準踩月線</strong>）加買 <strong>+10 張</strong>（約 27.6 萬 → 共 28 張），終身 0 健保、0 綜所稅！<br>
+      　・<strong>未來拉回再買</strong>：<code>0050</code> 等拉回月線 <strong><code>95.0 ~ 95.5 元</code></strong> 加買 <strong>+4 張</strong>（約 38 萬 → 共 28 張），增強長期資本增值。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>一、 15 檔持股 12/01（11:34）即時報價、完整均線與【極簡版】操作總表</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>極簡燈號</th>
+          <th>代號</th>
+          <th>股票名稱</th>
+          <th>目前庫存</th>
+          <th>目標張數</th>
+          <th>12/01現價</th>
+          <th>今日漲跌</th>
+          <th>5日線(MA5)</th>
+          <th>月線(MA20)</th>
+          <th>季線(MA60)</th>
+          <th>年線(MA240)</th>
+          <th>單筆領息(健保)</th>
+          <th style="text-align:left;">極簡版具體操作指令</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:#fff1f2;">
+          <td><span class="badge b-sell">🔴 唯一賣出！</span></td>
+          <td><strong>00403A</strong></td>
+          <td>主動統一升級50</td>
+          <td><strong>76.0 張</strong></td>
+          <td><strong>0 張</strong> (-76)</td>
+          <td><strong>8.67</strong></td>
+          <td class="up-val">+4.21%</td>
+          <td>8.05</td>
+          <td><strong>8.22</strong></td>
+          <td>9.70</td>
+          <td>10.01*</td>
+          <td>—</td>
+          <td style="text-align:left;"><strong>今日暴漲+4.21%超標！</strong> 現價 <strong>8.65~8.70 全數出清</strong>，收回 65.9 萬</td>
+        </tr>
+        <tr style="background:#f0fdf4;">
+          <td><span class="badge b-buy">🟢 現價可買</span></td>
+          <td><strong>00687B</strong></td>
+          <td>國泰20年美債</td>
+          <td><strong>18.0 張</strong></td>
+          <td><strong>28.0 張</strong> (+10)</td>
+          <td><strong>27.60</strong></td>
+          <td class="dn-val">-0.29%</td>
+          <td>27.79</td>
+          <td><strong>27.60</strong></td>
+          <td>26.89</td>
+          <td>27.78</td>
+          <td class="price-buy">8,470/季 (0健保)</td>
+          <td style="text-align:left;"><strong>精準踩月線(27.60)！</strong> 現價 <strong>買進 +10張</strong> (約27.6萬)，海外債終身免健保</td>
+        </tr>
+        <tr style="background:#f0fdf4;">
+          <td><span class="badge b-def">⏳ 拉回補10張</span></td>
+          <td><strong>00878</strong></td>
+          <td>國泰永續高股息</td>
+          <td><strong>31.0 張</strong></td>
+          <td><strong>41.0 張</strong> (+10)</td>
+          <td><strong>30.30</strong></td>
+          <td class="up-val">+1.54%</td>
+          <td><strong>29.50</strong></td>
+          <td>31.13</td>
+          <td>33.60</td>
+          <td>28.64</td>
+          <td class="price-buy">21,525/季 (免扣*)</td>
+          <td style="text-align:left;">不追30元！拉回 <strong>29.50~29.80 買 +10張</strong>，讓 3/6/9/12 月穩破 3.53 萬</td>
+        </tr>
+        <tr style="background:#f0fdf4;">
+          <td><span class="badge b-def">⏳ 拉回補4張</span></td>
+          <td><strong>0056</strong></td>
+          <td>元大高股息</td>
+          <td><strong>20.0 張</strong></td>
+          <td><strong>24.0 張</strong> (+4)</td>
+          <td><strong>49.47</strong></td>
+          <td class="up-val">+2.66%</td>
+          <td><strong>47.91</strong></td>
+          <td>49.86</td>
+          <td>54.50</td>
+          <td>46.62</td>
+          <td class="price-buy">21,780/季 (免扣*)</td>
+          <td style="text-align:left;">不追高！拉回 <strong>47.90~48.30 買 +4張</strong>，讓 5/11 月穩破 3.56 萬</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-def">⏳ 拉回補4張</span></td>
+          <td><strong>0050</strong></td>
+          <td>台灣50</td>
+          <td><strong>24.0 張</strong></td>
+          <td><strong>28.0 張</strong> (+4)</td>
+          <td><strong>99.70</strong></td>
+          <td class="up-val">+2.89%</td>
+          <td>94.43</td>
+          <td><strong>95.37</strong></td>
+          <td>104.89</td>
+          <td>92.08</td>
+          <td class="price-buy">37,800/半年</td>
+          <td style="text-align:left;">24張續抱大賺 (+36.6萬)！等拉回 <strong>月線 95.0~95.5 再買 +4張</strong></td>
+        </tr>
+        <tr>
+          <td><span class="badge b-hold">💎 一張不賣！</span></td>
+          <td><strong>00646</strong></td>
+          <td>元大S&amp;P500</td>
+          <td><strong>19.0 張</strong></td>
+          <td><strong>19.0 張 (不動)</strong></td>
+          <td><strong>76.40</strong></td>
+          <td class="up-val">+0.13%</td>
+          <td>75.60</td>
+          <td>76.68</td>
+          <td>77.34</td>
+          <td>72.95</td>
+          <td class="price-buy">0元配息 (0稅)</td>
+          <td style="text-align:left;"><strong>完整保留！</strong> 0 所得稅、0 二代健保之長期複利核心引擎</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-hold">💎 一張不賣！</span></td>
+          <td><strong>00662</strong></td>
+          <td>富邦NASDAQ</td>
+          <td><strong>45.9 張</strong></td>
+          <td><strong>45.9 張 (不動)</strong></td>
+          <td><strong>23.00</strong></td>
+          <td class="up-val">+0.79%</td>
+          <td>22.52</td>
+          <td>22.96</td>
+          <td>24.00</td>
+          <td>22.64</td>
+          <td class="price-buy">0元配息 (0稅)</td>
+          <td style="text-align:left;"><strong>完整保留！</strong> 0 所得稅、0 二代健保之科技複利核心引擎</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-hold">🛡️ 達標不動</span></td>
+          <td><strong>00919</strong></td>
+          <td>群益高股息</td>
+          <td><strong>39.0 張</strong></td>
+          <td><strong>39.0 張 (不動)</strong></td>
+          <td><strong>29.02</strong></td>
+          <td class="up-val">+0.35%</td>
+          <td>28.67</td>
+          <td>29.78</td>
+          <td>31.46</td>
+          <td>27.37</td>
+          <td class="price-buy">25,448/季 (免扣*)</td>
+          <td style="text-align:left;">昨日買 7 張已完全足夠！1/4/7/10 月已達 4.78 萬，無須再買</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-hold">🛡️ 終身0健保</span></td>
+          <td><strong>00772B</strong></td>
+          <td>中信公司債</td>
+          <td><strong>77.0 張</strong></td>
+          <td><strong>77.0 張 (不動)</strong></td>
+          <td><strong>32.85</strong></td>
+          <td class="dn-val">-0.27%</td>
+          <td>32.97</td>
+          <td>32.91</td>
+          <td>32.28</td>
+          <td>33.43</td>
+          <td class="price-buy">10,010/月 (0健保)</td>
+          <td style="text-align:left;"><strong>維持 77 張一張不賣</strong>，海外月配債終身免二代健保</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-hold">🛡️ 終身0健保</span></td>
+          <td><strong>00773B</strong></td>
+          <td>中信金融債</td>
+          <td><strong>27.0 張</strong></td>
+          <td><strong>27.0 張 (不動)</strong></td>
+          <td><strong>35.09</strong></td>
+          <td class="dn-val">-0.40%</td>
+          <td>35.24</td>
+          <td>35.21</td>
+          <td>34.52</td>
+          <td>35.71</td>
+          <td class="price-buy">3,848/月 (0健保)</td>
+          <td style="text-align:left;"><strong>維持 27 張不動</strong>，海外月配債終身免二代健保</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-tax">🛡️ 免健保不動</span></td>
+          <td><strong>9925</strong></td>
+          <td>新保</td>
+          <td><strong>9.10 張</strong></td>
+          <td><strong>9.10 張 (不動)</strong></td>
+          <td><strong>39.55</strong></td>
+          <td class="up-val">+0.25%</td>
+          <td>39.63</td>
+          <td>39.48</td>
+          <td>39.52</td>
+          <td>40.32</td>
+          <td class="price-buy">18,200/年 (0健保)</td>
+          <td style="text-align:left;">免健保上限 9.99 張，<strong>維持 9.1 張不動最安全</strong></td>
+        </tr>
+        <tr>
+          <td><span class="badge b-tax">🛡️ 免健保不動</span></td>
+          <td><strong>9917</strong></td>
+          <td>中保科</td>
+          <td><strong>3.351 張</strong></td>
+          <td><strong>3.351 張 (不動)</strong></td>
+          <td><strong>104.50</strong></td>
+          <td class="dn-val">-0.48%</td>
+          <td>104.50</td>
+          <td>104.97</td>
+          <td>106.27</td>
+          <td>105.38</td>
+          <td class="price-buy">18,191/年 (0健保)</td>
+          <td style="text-align:left;">免健保上限 3.68 張，<strong>維持 3.351 張不動最安全</strong></td>
+        </tr>
+        <tr>
+          <td><span class="badge b-tax">🛡️ 免健保不動</span></td>
+          <td><strong>3045</strong></td>
+          <td>台灣大</td>
+          <td><strong>2.00 張</strong></td>
+          <td><strong>2.00 張 (不動)</strong></td>
+          <td><strong>124.50</strong></td>
+          <td>0.00%</td>
+          <td>124.00</td>
+          <td>127.62</td>
+          <td>126.08</td>
+          <td>114.61</td>
+          <td class="price-buy">9,489/年 (0健保)</td>
+          <td style="text-align:left;">免健保上限 4.21 張，<strong>維持 2 張不動即可</strong></td>
+        </tr>
+        <tr>
+          <td><span class="badge b-tax">🛡️ 免健保不動</span></td>
+          <td><strong>2881 / 2882</strong></td>
+          <td>富邦金 / 國泰金</td>
+          <td><strong>4.0 / 5.244 張</strong></td>
+          <td><strong>維持不動</strong></td>
+          <td><strong>140.5 / 102.0</strong></td>
+          <td class="dn-val">-0.35 / -2.39%</td>
+          <td>138.5 / 102.7</td>
+          <td>147.4 / 106.7</td>
+          <td>152.1 / 110.7</td>
+          <td>117.5 / 90.9</td>
+          <td class="price-buy">1.70萬 / 1.84萬 (0健保)</td>
+          <td style="text-align:left;">雙雙精準壓在 2 萬免稅線內，<strong>維持不動領 8 月大紅包</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.8rem;color:#64748b;margin-top:8px;">*註：高股息 ETF（00878 / 0056 / 00919）配息組成含 50%~80% 收益平準金與資本利得（免計二代健保），單季 54C 股利所得均遠低於 2 萬元門檻，實質免扣 2.11% 二代健保。</p>
+  </div>
+
+  <div class="card">
+    <h2>二、 1～12 月【極簡雙引擎版】領息日曆（每個月保底 ≧ 35,382 元・美股一張不賣！）</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>月份</th>
+          <th>當月自動入帳標的 (極簡版目標張數)</th>
+          <th>【最新現況】*(00919 39張)*</th>
+          <th>【極簡版完成後】</th>
+          <th>對比 35,000 目標</th>
+          <th style="text-align:left;">現金流視覺化比例與安心備註</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1 月</strong></td>
+          <td>00772B(77) + 00773B(27) + 00919(39) + <strong>00687B(28)</strong></td>
+          <td>44,750 元</td>
+          <td class="price-buy">47,775 元</td>
+          <td class="price-buy">✅ +12,775 元</td>
+          <td style="text-align:left;"><div class="bar-wrap"><div class="bar-fill" style="width:40%"></div></div> 農曆年前紅包充裕</td>
+        </tr>
+        <tr>
+          <td><strong>2 月</strong></td>
+          <td>00772B(77) + 00773B(27) + <strong>0056(24)</strong> + <strong>0050(28)</strong></td>
+          <td>64,408 元</td>
+          <td class="price-buy">73,438 元</td>
+          <td class="price-buy">✅ +38,438 元</td>
+          <td style="text-align:left;"><div class="bar-wrap"><div class="bar-fill" style="width:62%"></div></div> 0050 上半年配息小高峰</td>
+        </tr>
+        <tr>
+          <td><strong>3 月</strong></td>
+          <td>00772B(77) + 00773B(27) + <strong>00878(41)</strong></td>
+          <td>34,806 元</td>
+          <td class="price-buy">35,382 元</td>
+          <td class="price-buy">✅ 精準達標！</td>
+          <td style="text-align:left;"><div class="bar-wrap"><div class="bar-fill" style="width:30%"></div></div> 補 10 張 00878 穩穩跨過 3.5 萬門檻</td>
+        </tr>
+        <tr>
+          <td><strong>4 月</strong></td>
+          <td>00772B(77) + 00773B(27) + 00919(39) + <strong>00687B(28)</strong></td>
+          <td>44,750 元</td>
+          <td class="price-buy">47,775 元</td>
+          <td class="price-buy">✅ +12,775 元</td>
+          <td style="text-align:left;"><div class="bar-wrap"><div class="bar-fill" style="width:40%"></div></div> 牌照稅/房屋稅季無壓力</td>
+        </tr>
+        <tr>
+          <td><strong>5 月</strong></td>
+          <td>00772B(77) + 00773B(27) + <strong>0056(24)</strong></td>
+          <td>32,008 元</td>
+          <td class="price-buy">35,638 元</td>
+          <td class="price-buy">✅ 精準達標！</td>
+          <td style="text-align:left;"><div class="bar-wrap"><div class="bar-fill" style="width:30%"></div></div> 補 4 張 0056 穩穩跨過 3.5 萬門檻</td>
+        </tr>
+        <tr>
+          <td><strong>6 月</strong></td>
+          <td>00772B(77) + 00773B(27) + <strong>00878(41)</strong></td>
+          <td>34,806 元</td>
+          <td class="price-buy">35,382 元</td>
+          <td class="price-buy">✅ 精準達標！</td>
+          <td style="text-align:left;"><div class="bar-wrap"><div class="bar-fill" style="width:30%"></div></div> 端午節慶與日常家用</td>
+        </tr>
+        <tr>
+          <td><strong>7 月</strong></td>
+          <td>00772B + 00773B + 00919 + 00687B(28) + <strong>新保(9.1) + 中保科(3.35)</strong></td>
+          <td>81,141 元</td>
+          <td class="price-buy">84,166 元</td>
+          <td class="price-buy">✅ +49,166 元</td>
+          <td style="text-align:left;"><div class="bar-wrap"><div class="bar-fill" style="width:71%"></div></div> 🛡️ 保全雙雄 0 健保大紅包</td>
+        </tr>
+        <tr>
+          <td><strong>8 月</strong></td>
+          <td>00772B + 00773B + 0056(24) + 0050(28) + <strong>富邦金 + 國泰金 + 台灣大(2)</strong></td>
+          <td>109,250 元</td>
+          <td class="price-buy">118,280 元</td>
+          <td class="price-buy">✅ +83,280 元</td>
+          <td style="text-align:left;"><div class="bar-wrap"><div class="bar-fill" style="width:100%"></div></div> 🏆 全年最高峰近 12 萬 (0 健保)</td>
+        </tr>
+        <tr>
+          <td><strong>9 月</strong></td>
+          <td>00772B(77) + 00773B(27) + <strong>00878(41)</strong></td>
+          <td>34,806 元</td>
+          <td class="price-buy">35,382 元</td>
+          <td class="price-buy">✅ 精準達標！</td>
+          <td style="text-align:left;"><div class="bar-wrap"><div class="bar-fill" style="width:30%"></div></div> 中秋節慶與日常家用</td>
+        </tr>
+        <tr>
+          <td><strong>10 月</strong></td>
+          <td>00772B(77) + 00773B(27) + 00919(39) + <strong>00687B(28)</strong></td>
+          <td>44,750 元</td>
+          <td class="price-buy">47,775 元</td>
+          <td class="price-buy">✅ +12,775 元</td>
+          <td style="text-align:left;"><div class="bar-wrap"><div class="bar-fill" style="width:40%"></div></div> 秋季旅遊基金充裕</td>
+        </tr>
+        <tr>
+          <td><strong>11 月</strong></td>
+          <td>00772B(77) + 00773B(27) + <strong>0056(24)</strong></td>
+          <td>32,008 元</td>
+          <td class="price-buy">35,638 元</td>
+          <td class="price-buy">✅ 精準達標！</td>
+          <td style="text-align:left;"><div class="bar-wrap"><div class="bar-fill" style="width:30%"></div></div> 地價稅與年末採買</td>
+        </tr>
+        <tr>
+          <td><strong>12 月</strong></td>
+          <td>00772B(77) + 00773B(27) + <strong>00878(41)</strong></td>
+          <td>34,806 元</td>
+          <td class="price-buy">35,382 元</td>
+          <td class="price-buy">✅ 精準達標！</td>
+          <td style="text-align:left;"><div class="bar-wrap"><div class="bar-fill" style="width:30%"></div></div> 平安跨年與年終聚餐</td>
+        </tr>
+        <tr style="background:#f1f5f9; font-weight:800;">
+          <td><strong>股債年息合計</strong></td>
+          <td><strong>12個月全保底 ≧ 3.53萬・0二代健保・美股一張不賣！</strong></td>
+          <td style="color:#0284c7;"><strong>592,290 元</strong><br><span style="font-size:0.8rem;">(月均 49,357 元)</span></td>
+          <td class="price-buy" style="font-size:1.05rem;"><strong>632,014 元</strong><br><span style="font-size:0.8rem;color:#15803d;">(月均 52,668 元)</span></td>
+          <td class="price-buy"><strong>最低月 35,382 元</strong></td>
+          <td style="text-align:left;"><strong>另握 220 萬+ 純定存 (年息 ~3.7萬) ＋ 完整美股 00646 / 00662 複利成長！</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

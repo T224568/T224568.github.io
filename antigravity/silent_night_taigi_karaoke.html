@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎤 Gong-sun Tou — 平安暝 聖誕暝(台語) | 雙音軌卡拉 OK</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap');
+    body { font-family: 'Noto Sans TC', system-ui, sans-serif; background: #070b14; color: #f8fafc; overflow: hidden; }
+    .bg-stage { background-image: url(''); background-size: cover; background-position: center; animation: slowZoom 28s ease-in-out infinite alternate; }
+    @keyframes slowZoom { 0% { transform: scale(1); } 100% { transform: scale(1.06); } }
+    .ktv-stroke { text-shadow: -2px -2px 0 #0b0907, 2px -2px 0 #0b0907, -2px 2px 0 #0b0907, 2px 2px 0 #0b0907, 0 4px 14px rgba(0,0,0,.85); }
+    .glass-bar { background: rgba(10,15,28,.72); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.12); }
+  </style>
+</head>
+<body class="h-screen w-screen flex flex-col justify-between relative select-none">
+  <video id="bg-video" class="fixed inset-0 w-full h-full object-cover pointer-events-none z-0" src="https://media.jktai123.com/ig_videos/silent_night_taigi_kenburns_bg.mp4" preload="auto" muted loop playsinline></video>
+  <div class="fixed inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/20 to-slate-950/90 pointer-events-none z-0"></div>
+
+  <header class="relative z-20 flex flex-wrap items-center justify-between gap-3 px-4 md:px-8 py-3.5">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-400 to-rose-500 flex items-center justify-center shadow-lg text-slate-950">
+        <i class="fa-solid fa-microphone-lines text-lg"></i>
+      </div>
+      <div>
+        <h1 class="text-base md:text-lg font-bold text-white ktv-stroke">Gong-sun Tou — 平安暝 聖誕暝(台語)</h1>
+        <p class="text-xs text-amber-300/90">雙音軌互動卡拉 OK ‧ 逐字變色版</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="glass-bar rounded-xl p-1 flex items-center gap-1 ">
+        <button id="mode-orig" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 shadow">🎤 原唱導唱</button>
+        <button id="mode-inst" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white">🎵 純伴奏 (消人聲)</button>
+      </div>
+      <button id="btn-drawer" class="glass-bar px-3 py-2 rounded-xl text-xs text-slate-200 hover:text-amber-300"><i class="fa-solid fa-list-ul mr-1"></i>點歌歌詞</button>
+      <button id="btn-fs" class="glass-bar px-3 py-2 rounded-xl text-xs text-slate-200 hover:text-amber-300"><i class="fa-solid fa-expand"></i></button>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-1 flex flex-col items-center justify-end pb-8 md:pb-14 px-4 md:px-12 text-center">
+    <div id="countdown-box" class="h-10 mb-3 flex items-center justify-center gap-3 text-teal-300 text-2xl md:text-3xl font-black tracking-widest opacity-0 transition-opacity ktv-stroke">● ● ●</div>
+    <div id="main-line-wrap" class="relative inline-block max-w-full text-2xl sm:text-4xl md:text-6xl font-black leading-snug">
+      <span class="text-white ktv-stroke">♪ 準備歡唱：平安暝 聖誕暝(台語) ♪</span>
+    </div>
+    <div id="next-line-box" class="mt-4 md:mt-6 text-sm sm:text-lg md:text-2xl font-semibold text-slate-200/80 ktv-stroke min-h-[2rem]">點擊下方播放鍵或按空白鍵開始歡唱</div>
+  </main>
+
+  <footer class="relative z-20 px-4 md:px-8 pb-4 md:pb-6">
+    <div class="glass-bar rounded-2xl px-4 md:px-6 py-3 max-w-5xl mx-auto flex flex-col gap-2.5">
+      <div class="flex items-center gap-3 text-xs font-mono text-slate-300">
+        <span id="time-cur" class="w-11 text-right">00:00</span>
+        <input id="seek-bar" type="range" min="0" max="236.3" step="0.05" value="0" class="flex-1 h-1.5 bg-slate-700/80 rounded-lg appearance-none cursor-pointer accent-amber-400" />
+        <span id="time-tot" class="w-11">00:00</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="btn-prev" class="w-9 h-9 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-200 flex items-center justify-center"><i class="fa-solid fa-backward-step"></i></button>
+          <button id="btn-play" class="w-11 h-11 rounded-full bg-gradient-to-tr from-amber-400 to-rose-500 text-slate-950 font-bold flex items-center justify-center shadow-lg"><i id="icon-play" class="fa-solid fa-play ml-0.5"></i></button>
+          <button id="btn-next" class="w-9 h-9 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-200 flex items-center justify-center"><i class="fa-solid fa-forward-step"></i></button>
+          <button id="btn-replay" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700"><i class="fa-solid fa-rotate-left mr-1"></i>重唱本句</button>
+        </div>
+        <div class="flex items-center gap-3">
+          <select id="rate-select" class="bg-slate-800/90 text-slate-200 text-xs rounded-lg px-2 py-1.5 border border-slate-700">
+            <option value="0.9">0.9x 慢板</option><option value="1" selected>1.0x 原速</option><option value="1.1">1.1x 輕快</option>
+          </select>
+          <button id="btn-loop" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 text-slate-300 text-xs border border-slate-700"><i class="fa-solid fa-repeat"></i></button>
+          <div class="flex items-center gap-1.5">
+            <i id="vol-icon" class="fa-solid fa-volume-low text-slate-300 text-xs w-4"></i>
+            <input id="vol-bar" type="range" min="0" max="1" step="0.01" value="0.15" class="w-20 h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-amber-400" title="音量 (預設 15%)" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <aside id="lyrics-drawer" class="fixed top-0 right-0 h-full w-80 sm:w-96 glass-bar z-30 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+      <h2 class="font-bold text-amber-300">點擊歌詞跳唱</h2>
+      <button id="btn-close-drawer" class="w-8 h-8 rounded-lg hover:bg-white/10 text-slate-300"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="drawer-list" class="flex-1 overflow-y-auto p-3 space-y-1.5"></div>
+  </aside>
+
+  <audio id="audio-orig" preload="auto" crossorigin="anonymous"><source src="https://media.jktai123.com/ig_videos/silent_night_taigi.mp3" type="audio/mpeg" /></audio>
+  <audio id="audio-inst" preload="auto" crossorigin="anonymous"><source src="https://media.jktai123.com/ig_videos/silent_night_taigi_karaoke_bgm.mp3" type="audio/mpeg" /></audio>
+
+  <script>
+    const LYRICS = [
+  {
+    "start": 0.0,
+    "end": 16.7,
+    "text": "♪ 前奏 ♪",
+    "words": [],
+    "instrumental": true
+  },
+  {
+    "start": 16.7,
+    "end": 20.31,
+    "text": "平安暝",
+    "words": [
+      {
+        "w": "平",
+        "s": 16.7,
+        "e": 17.58
+      },
+      {
+        "w": "安",
+        "s": 17.58,
+        "e": 18.23
+      },
+      {
+        "w": "暝",
+        "s": 18.23,
+        "e": 20.31
+      }
+    ],
+    "instrumental": false
+  },
+  {
+    "start": 20.31,
+    "end": 23.96,
+    "text": "聖誕暝",
+    "words": [
+      {
+        "w": "聖",
+        "s": 20.31,
+        "e": 21.05
+      },
+      {
+        "w": "誕",
+        "s": 21.05,
+        "e": 22.38
+      },
+      {
+        "w": "暝",
+        "s": 22.38,
+        "e": 23.96
+      }
+    ],
+    "instrumental": false
+  },
+  {
+    "start": 23.96,
+    "end": 31.95,
+    "text": "真安靜",
+    "words": [
+      {
+        "w": "真",
+        "s": 23.96,
+        "e": 27.27
+      },
+      {
+        "w": "安",
+        "s": 27.27,
+        "e": 28.53
+      },
+      {
+        "w": "靜",
+        "s": 28.53,
+        "e": 31.95
+      }
+    ],
+    "instrumental": false
+  },
+  {
+    "start": 31.95,
+    "end": 39.77,
+    "text": "真光明",
+    "words": [
+      {
+        "w": "真",
+        "s": 31.95,
+        "e": 32.84
+      },
+      {
+        "w": "光",
+        "s": 32.84,
+        "e": 37.66
+      },
+      {
+        "w": "明",
+        "s": 37.66,
+        "e": 39.77
+      }
+    ],
+    "instrumental": false
+  },
+  {
+    "start": 39.77,
+    "end": 47.98,
+    "text": "光照老母照嬰孩",
+    "words": [
+      {
+        "w": "光",
+        "s": 39.77,
+        "e": 41.52
+      },
+      {
+        "w": "照",
+        "s": 41.52,
+        "e": 42.75
+      },
+      {
+        "w": "老",
+        "s": 42.75,
+        "e": 44.13
+      },
+      {
+        "w": "母",
+        "s": 44.13,
+        "e": 45.47
+      },
+      {
+        "w": "照",
+        "s": 45.47,
+        "e": 46.29
+      },
+      {
+        "w": "嬰",
+        "s": 46.29,
+        "e": 47.38
+      },
+      {
+        "w": "孩",
+        "s": 47.38,
+        "e": 47.98
+      }
+    ],
+    "instrumental": false
+  },
+  {
+    "start": 47.98,
+    "end": 55.43,
+    "text": "真溫純閣真可愛",
+    "words": [
+      {
+        "w": "真",
+        "s": 47.98,
+        "e": 48.78
+      },
+      {
+        "w": "溫",
+        "s": 48.78,
+        "e": 50.84
+      },
+      {
+        "w": "純",
+        "s": 50.84,
+        "e": 51.52
+      },
+      {
+        "w": "閣",
+        "s": 51.52,
+        "e": 52.88
+      },
+      {
+        "w": "真",
+        "s": 52.88,
+        "e": 53.94
+      },
+      {
+        "w": "可",
+        "s": 53.94,
+        "e": 54.49
+      },
+      {
+        "w": "愛",
+        "s": 54.49,
+        "e": 55.43
+      }
+    ],
+    "instrumental": false
+  },
+  {
+    "start": 55.43,
+    "end": 62.8,
+    "text": "上帝賜安眠",
+    "words": [
+      {
+        "w": "上",
+        "s": 55.43,
+        "e": 56.6
+      },
+      {
+        "w": "帝",
+        "s": 56.6,
+        "e": 57.73
+      },
+      {
+        "w": "賜",
+        "s": 57.73,
+        "e": 59.18
+      },
+      {
+        "w": "安",
+        "s": 59.18,
+        "e": 60.19
+      },
+      {
+        "w": "眠",
+        "s": 60.19,
+        "e": 62.8
+      }
+    ],
+    "instrumental": false
+  },
+  {
+    "start": 62.8,
+    "end": 65.8,
+    "text": "♪ 間奏 ♪",
+    "words": [],
+    "instrumental": true
+  },
+  {
+    "start": 65.8,
+    "end": 68.61,
+    "text": "平安暝 聖誕暝",
+    "words": [
+      {
+        "w": "平",
+        "s": 65.8,
+        "e": 66.45
+      },
+      {
+        "w": "安",
+        "s": 66.45,
+        "e": 66.86
+      },
+      {
+        "w": "暝",
+        "s": 66.86,
+        "e": 67.24
+      },
+      {
+        "w": "聖",
+        "s": 67.24,
+        "e": 67.92
+      },
+      {
+        "w": "誕",
+        "s": 67.92,
+        "e": 68.22
+      },
+      {
+        "w": "暝",
+        "s": 68.22,
+        "e": 68.61
+      }
+    ],
+    "instrumental": false
+  },
+  {
+    "start": 68.61,
+    "end": 74.34,
+    "text": "眾牧者大驚惶",
+    "words": [
+      {
+        "w": "眾",
+        "s": 68.61,
+        "e": 71.07
+      },
+      {
+        "w": "牧",
+        "s": 71.07,
+        "e": 71.84
+      },
+      {
+        "w": "者",
+        "s": 71.84,
+        "e": 72.33
+      },
+      {
+        "w": "大",
+        "s": 72.33,
+        "e": 73.1
+      },
+      {
+        "w": "驚",
+        "s": 73.1,
+        "e": 73.53
+      },
+      {
+        "w": "惶",
+        "s": 73.53,
+        "e": 74.34
+      }
+    ],
+    "instrumental": false
+  },
+  {
+    "start": 74.34,
+    "end": 81.39,
+    "text": "忽然天頂光映映",
+    "words": [
+      {
+        "w": "忽",
+        "s": 74.34,
+        "e": 75.31
+      },
+      {
+        "w": "然",
+        "s": 75.31,
+        "e": 76.54
+      },
+      {
+        "w": "天",
+        "s": 76.54,
+        "e": 77.34
+      },
+      {
+        "w": "頂",
+        "s": 77.34,
+        "e": 78.59
+      },
+      {
+        "w": "光",
+        "s": 78.59,
+        "e": 79.46
+      },
+      {
+        "w": "映",
+        "s": 79.46,
+        "e": 80.37
+      },
+      {
+        "w": "映",
+        "s": 80.37,
+        "e": 81.39
+      }
+    ],
+    "instrumental": false
+  },
+  {
+    "start": 81.39,
+    "end": 89.28,
+    "text": "天軍唱哈利路亞",
+    "words": [
+      {
+        "w": "天",
+        "s": 81.39,
+        "e": 82.35
+      },
+      {
+        "w": "軍",
+        "s": 82.35,
+        "e": 83.9
+      },
+      {
+        "w": "唱",
+        "s": 83.9,
+        "e": 85.05
+      },
+      {
+        "w": "哈",
+        "s": 85.05,
+        "e": 85.66
+      },
+      {
+        "w": "利",
+        "s": 85.66,
+        "e": 86.6
+      },
+      {
+        "w": "路",
+        "s": 86.6,
+        "e": 87.52
+      },
+      {
+        "w": "亞",
+        "s": 87.52,
+        "e": 89.28
+      }
+    ],
+    "instrumental": false
+  },
+  {
+    "start": 89.28,
+    "end": 97.4,
+    "text": "今暝主降生",
+    "words": [
+      {
+        "w": "今",
+        "s": 89.28,
+        "e": 92.54
+      },
+      {
+        "w": "暝",
+        "s": 92.54,
+        "e": 93.68
+      },
+      {
+        "w": "主",
+        "s": 93.68,
+        "e": 94.61
+      },
+      {
+        "w": "降",
+        "s": 94.61,
+        "e": 95.8
+      },
+      {
+        "w": "生",
+        "s": 95.8,
+        "e": 97.4
+      }
+    ],
+    "instrumental": false
+  },
+  {
+    "start": 97.4,
+    "end": 101.46,
+    "text": "平安暝 聖誕暝",
+    "words": [
+      {
+        "w": "平",
+        "s": 97.4,
+        "e": 98.11
+      },
+      {
+        "w": "安",
+        "s": 98.11,
+        "e": 98.66
+      },
+      {
+        "w": "暝",
+        "s": 98.66,
+        "e": 99.16
+      },
+      {
+        "w": "聖",
+        "s": 99.16,
+        "e": 99.88
+      },
+      {
+        "w": "誕",
+        "s": 99.88,
+        "e": 100.86
+      },
+      {
+        "w": "暝",
+        "s": 100.86,
+        "e": 101.46
+      }
+    ],
+    "instrumental": false
+  },
+  {
+    "start": 101.46,
+    "end": 109.83,
+    "text": "聖嬰兒 媠無比",
+    "words": [
+      {
+        "w": "聖",
+        "s": 101.46,
+        "e": 102.39
+      },
+      {
+        "w": "嬰",
+        "s": 102.39,
+        "e": 103.11
+      },
+      {
+        "w": "兒",
+        "s": 103.11,
+        "e": 103.95
+      },
+      {
+        "w": "媠",
+        "s": 103.95,
+        "e": 107.13
+      },
+      {
+        "w": "無",
+        "s": 107.13,
+        "e": 108.62
+      },
+      {
+        "w": "比",
+        "s": 108.62,
+        "e": 109.83
+      }
+    ],
+    "instrumental": false
+  },
+  {
+    "start": 109.83,
+    "end": 118.89,
+    "text": "面貌榮光照四方",
+    "words": [
+      {
+        "w": "面",
+        "s": 109.83,
+        "e": 110.84
+      },
+      {
+        "w": "貌",
+        "s": 110.84,
+        "e": 111.47
+      },
+      {
+        "w": "榮",
+        "s": 111.47,
+        "e": 112.59
+      },
+      {
+        "w": "光",
+        "s": 112.59,
+        "e": 114.39
+      },
+      {
+        "w": "照",
+        "s": 114.39,
+        "e": 116.32
+      },
+      {
+        "w": "四",
+        "s": 116.32,
+        "e": 117.43
+      },
+      {
+        "w": "方",
+        "s": 117.43,
+        "e": 118.89
+      }
+    ],
+    "instrumental": false
+  },
+  {
+    "start": 118.89,
+    "end": 127.79,
+    "text": "救贖恩典極齊全",
+    "words": [
+      {
+        "w": "救",
+        "s": 118.89,
+        "e": 120.31
+      },
+      {
+        "w": "贖",
+        "s": 120.31,
+        "e": 121.28
+      },
+      {
+        "w": "恩",
+        "s": 121.28,
+        "e": 122.56
+      },
+      {
+        "w": "典",
+        "s": 122.56,
+        "e": 123.63
+      },
+      {
+        "w": "極",
+        "s": 123.63,
+        "e": 125.07
+      },
+      {
+        "w": "齊",
+        "s": 125.07,
+        "e": 126.31
+      },
+      {
+        "w": "全",
+        "s": 126.31,
+        "e": 127.79
+      }
+    ],
+    "instrumental": false
+  },
+  {
+    "start": 127.79,
+    "end": 136.63,
+    "text": "主耶穌降生",
+    "words": [
+      {
+        "w": "主",
+        "s": 127.79,
+        "e": 130.4
+      },
+      {
+        "w": "耶",
+        "s": 130.4,
+        "e": 133.51
+      },
+      {
+        "w": "穌",
+        "s": 133.51,
+        "e": 134.42
+      },
+      {
+        "w": "降",
+        "s": 134.42,
+        "e": 135.53
+      },
+      {
+        "w": "生",
+        "s": 135.53,
+        "e": 136.63
+      }
+    ],
+    "instrumental": false
+  },
+  {
+    "start": 136.63,
+    "end": 157.08,
+    "text": "主耶穌降生",
+    "words": [
+      {
+        "w": "主",
+        "s": 136.63,
+        "e": 139.73
+      },
+      {
+        "w": "耶",
+        "s": 139.73,
+        "e": 153.94
+      },
+      {
+        "w": "穌",
+        "s": 153.94,
+        "e": 154.51
+      },
+      {
+        "w": "降",
+        "s": 154.51,
+        "e": 155.77
+      },
+      {
+        "w": "生",
+        "s": 155.77,
+        "e": 157.08
+      }
+    ],
+    "instrumental": false
+  },
+  {
+    "start": 157.08,
+    "end": 225.3,
+    "text": "平安暝 聖誕暝",
+    "words": [
+      {
+        "w": "平",
+        "s": 157.08,
+        "e": 158.82
+      },
+      {
+        "w": "安",
+        "s": 158.82,
+        "e": 159.27
+      },
+      {
+        "w": "暝",
+        "s": 159.27,
+        "e": 160.05
+      },
+      {
+        "w": "聖",
+        "s": 160.05,
+        "e": 161.42
+      },
+      {
+        "w": "誕",
+        "s": 161.42,
+        "e": 162.24
+      },
+      {
+        "w": "暝",
+        "s": 162.24,
+        "e": 225.3
+      }
+    ],
+    "instrumental": false
+  },
+  {
+    "start": 225.3,
+    "end": 236.3,
+    "text": "♪ 尾奏 ♪",
+    "words": [],
+    "instrumental": true
+  }
+];
+    const audioOrig = document.getElementById('audio-orig');
+    const audioInst = document.getElementById('audio-inst');
+    audioOrig.volume = 0.15;
+    audioInst.volume = 0.15;
+    let trackMode = 'orig', activeAudio = audioOrig, isLoop = false, activeIdx = -1, tokenBoxes = [];
+
+    const mainWrap = document.getElementById('main-line-wrap'), nextBox = document.getElementById('next-line-box'),
+          countdownBox = document.getElementById('countdown-box'), iconPlay = document.getElementById('icon-play'),
+          seekBar = document.getElementById('seek-bar'), timeCur = document.getElementById('time-cur'),
+          timeTot = document.getElementById('time-tot'), volBar = document.getElementById('vol-bar'),
+          drawer = document.getElementById('lyrics-drawer'), drawerList = document.getElementById('drawer-list');
+
+    const fmtTime = s => !isFinite(s) ? '00:00' : `${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+
+    drawerList.innerHTML = LYRICS.map((it, idx) => `<button data-idx="${idx}" class="drawer-item w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-white/10 flex items-start gap-2.5 text-sm text-slate-300"><span class="text-xs font-mono text-amber-400/80 mt-0.5 shrink-0">${fmtTime(it.start)}</span><span>${it.text}</span></button>`).join('');
+    drawerList.querySelectorAll('.drawer-item').forEach(b => b.onclick = () => { jumpTo(LYRICS[+b.dataset.idx].start); drawer.classList.add('translate-x-full'); });
+    document.getElementById('btn-drawer').onclick = () => drawer.classList.remove('translate-x-full');
+    document.getElementById('btn-close-drawer').onclick = () => drawer.classList.add('translate-x-full');
+
+    function renderLineDOM(idx) {
+      const item = LYRICS[idx]; if (!item) return;
+      if (item.instrumental || !item.words?.length) {
+        mainWrap.innerHTML = `<span class="text-cyan-300 ktv-stroke">${item.text}</span>`;
+        tokenBoxes = [];
+      } else {
+        mainWrap.innerHTML = item.words.map(w =>
+          `<span class="relative inline-block whitespace-pre"><span class="text-white ktv-stroke">${w.w}</span><span class="kw-gold absolute inset-0 text-[#FFD426] ktv-stroke pointer-events-none" style="clip-path: inset(0 100% 0 0)">${w.w}</span></span>`
+        ).join('');
+        const golds = mainWrap.querySelectorAll('.kw-gold');
+        tokenBoxes = item.words.map((w, i) => ({ s: w.s, e: w.e, el: golds[i] }));
+      }
+      nextBox.textContent = idx + 1 < LYRICS.length ? (LYRICS[idx+1].instrumental ? LYRICS[idx+1].text : `下一句：${LYRICS[idx+1].text}`) : '♪ 感謝歡唱 ♪';
+      drawerList.querySelectorAll('.drawer-item').forEach((el, i) => {
+        el.classList.toggle('bg-amber-400/20', i === idx); el.classList.toggle('text-amber-300', i === idx);
+      });
+    }
+
+    function updateFrame() {
+      const t = activeAudio.currentTime; seekBar.value = t; timeCur.textContent = fmtTime(t);
+      let found = 0;
+      for (let i = 0; i < LYRICS.length; i++) {
+        if (t >= LYRICS[i].start && t < LYRICS[i].end) { found = i; break; }
+        if (t >= LYRICS[i].end) found = i;
+      }
+      if (found !== activeIdx) { activeIdx = found; renderLineDOM(activeIdx); }
+      const cur = LYRICS[activeIdx];
+      if (cur?.instrumental && activeIdx + 1 < LYRICS.length && !LYRICS[activeIdx+1].instrumental && cur.end - t > 0 && cur.end - t <= 3.0) {
+        countdownBox.textContent = '● '.repeat(Math.min(3, Math.floor(cur.end - t) + 1)).trim();
+        countdownBox.style.opacity = '1';
+      } else countdownBox.style.opacity = '0';
+
+      for (const tb of tokenBoxes) {
+        let p = 0;
+        if (t >= tb.e) p = 100;
+        else if (t > tb.s) p = ((t - tb.s) / Math.max(0.01, tb.e - tb.s)) * 100;
+        tb.el.style.clipPath = `inset(0 ${(100 - p).toFixed(1)}% 0 0)`;
+      }
+      if (!activeAudio.paused) requestAnimationFrame(updateFrame);
+    }
+
+    const bgVideo = document.getElementById('bg-video');
+    const syncBgVideo = (t, shouldPlay) => {
+      if (!bgVideo) return;
+      if (isFinite(bgVideo.duration) && bgVideo.duration > 0 && Math.abs(bgVideo.currentTime - (t % bgVideo.duration)) > 0.6) {
+        bgVideo.currentTime = t % bgVideo.duration;
+      }
+      bgVideo.playbackRate = activeAudio.playbackRate;
+      if (shouldPlay && bgVideo.paused) bgVideo.play().catch(() => {});
+      else if (!shouldPlay && !bgVideo.paused) bgVideo.pause();
+    };
+    const playActive = () => { activeAudio.play(); iconPlay.className = 'fa-solid fa-pause'; syncBgVideo(activeAudio.currentTime, true); requestAnimationFrame(updateFrame); };
+    const pauseActive = () => { activeAudio.pause(); iconPlay.className = 'fa-solid fa-play ml-0.5'; syncBgVideo(activeAudio.currentTime, false); };
+    const jumpTo = t => { activeAudio.currentTime = Math.max(0, t); syncBgVideo(activeAudio.currentTime, !activeAudio.paused); updateFrame(); if (activeAudio.paused) playActive(); };
+
+    function switchTrack(mode) {
+      if (mode === trackMode) return;
+      const was = !activeAudio.paused, t = activeAudio.currentTime, r = activeAudio.playbackRate;
+      activeAudio.pause(); trackMode = mode; activeAudio = mode === 'orig' ? audioOrig : audioInst;
+      activeAudio.volume = parseFloat(volBar.value); activeAudio.playbackRate = r; activeAudio.loop = isLoop; activeAudio.currentTime = t;
+      document.getElementById('mode-orig').className = mode === 'orig' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 shadow' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white';
+      document.getElementById('mode-inst').className = mode === 'inst' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-400 text-slate-950 shadow' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white';
+      was ? playActive() : updateFrame();
+    }
+
+    document.getElementById('mode-orig').onclick = () => switchTrack('orig');
+    document.getElementById('mode-inst').onclick = () => switchTrack('inst');
+    document.getElementById('btn-play').onclick = () => activeAudio.paused ? playActive() : pauseActive();
+    document.getElementById('btn-prev').onclick = () => jumpTo(LYRICS[Math.max(0, activeIdx - 1)].start);
+    document.getElementById('btn-next').onclick = () => jumpTo(LYRICS[Math.min(LYRICS.length - 1, activeIdx + 1)].start);
+    document.getElementById('btn-replay').onclick = () => jumpTo(LYRICS[Math.max(0, activeIdx)].start);
+    seekBar.oninput = () => { activeAudio.currentTime = parseFloat(seekBar.value); syncBgVideo(activeAudio.currentTime, !activeAudio.paused); updateFrame(); };
+    volBar.oninput = () => { const v = parseFloat(volBar.value); audioOrig.volume = audioInst.volume = v; };
+    document.getElementById('rate-select').onchange = e => { audioOrig.playbackRate = audioInst.playbackRate = parseFloat(e.target.value); if (bgVideo) bgVideo.playbackRate = parseFloat(e.target.value); };
+    document.getElementById('btn-loop').onclick = e => { isLoop = !isLoop; audioOrig.loop = audioInst.loop = isLoop; e.currentTarget.classList.toggle('text-amber-300', isLoop); };
+    document.getElementById('btn-fs').onclick = () => !document.fullscreenElement ? document.documentElement.requestFullscreen() : document.exitFullscreen();
+    [audioOrig, audioInst].forEach(el => {
+      el.onloadedmetadata = () => { seekBar.max = el.duration || 236.3; timeTot.textContent = fmtTime(el.duration || 236.3); };
+      el.onended = () => !isLoop && pauseActive();
+    });
+    window.onkeydown = e => {
+      if (e.code === 'Space') { e.preventDefault(); activeAudio.paused ? playActive() : pauseActive(); }
+      else if (e.code === 'ArrowLeft') jumpTo(LYRICS[Math.max(0, activeIdx - 1)].start);
+      else if (e.code === 'ArrowRight') jumpTo(LYRICS[Math.min(LYRICS.length - 1, activeIdx + 1)].start);
+      else if (e.key === 'r' || e.key === 'R') jumpTo(LYRICS[Math.max(0, activeIdx)].start);
+    };
+    renderLineDOM(0);
+  </script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

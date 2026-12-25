@@ -1,0 +1,2381 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-phase="focus">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>25:00 · 準備專注｜番茄鐘工作法</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8F6F1;
+      --surface: #FFFFFF;
+      --surface-subtle: #F3EFE6;
+      --border: #E7E2D8;
+      --border-strong: #D5CEC0;
+      --text: #1F1D1A;
+      --text-muted: #6B655D;
+      --text-soft: #8A8378;
+      --accent: #C84B31;
+      --accent-hover: #B13E26;
+      --accent-soft: #F9EAE6;
+      --accent-ring-bg: #EFEAE0;
+      --warn-bg: #FEF6E6;
+      --warn-border: #E9CF9B;
+      --warn-text: #8A5A10;
+      --ok-bg: #E8F3EC;
+      --ok-text: #275B3E;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(31, 29, 26, 0.04);
+      --shadow-md: 0 6px 20px rgba(31, 29, 26, 0.05);
+      --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-phase="short"] {
+      --accent: #3D7A5A;
+      --accent-hover: #316449;
+      --accent-soft: #E8F2EC;
+    }
+
+    html[data-phase="long"] {
+      --accent: #2F667A;
+      --accent-hover: #255263;
+      --accent-soft: #E7F0F4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 20px 48px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: clamp(1.125rem, 2vw, 1.35rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      min-height: 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .stat-pill .mono-num {
+      font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+
+    /* Main Asymmetric Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .card-badge {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Timer Card */
+    .timer-card {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .phase-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 4px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .phase-tab {
+      min-height: 44px;
+      border-radius: 9px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .phase-tab.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+
+    .active-target-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      font-size: 0.875rem;
+    }
+
+    .active-target-label {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .active-target-name {
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .active-target-progress {
+      font-family: "DM Mono", monospace;
+      font-size: 0.8125rem;
+      color: var(--accent);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* Ring */
+    .ring-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 0 4px;
+    }
+
+    .ring-wrapper {
+      position: relative;
+      width: min(280px, 72vw);
+      height: min(280px, 72vw);
+      display: grid;
+      place-items: center;
+    }
+
+    .ring-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: var(--accent-ring-bg);
+      stroke-width: 8;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 8;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 250ms linear, stroke var(--transition);
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .phase-kicker {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .time-display {
+      font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(2.75rem, 6vw, 3.75rem);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .cycle-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .cycle-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: background-color var(--transition), transform var(--transition);
+    }
+
+    .cycle-dot.done {
+      background: var(--accent);
+    }
+
+    .cycle-dot.current {
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      transform: scale(1.15);
+    }
+
+    .rest-tip {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      color: var(--text);
+      font-size: 0.875rem;
+      text-align: center;
+      max-width: 400px;
+      border: 1px solid var(--border);
+    }
+
+    /* Controls */
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      min-height: 48px;
+      min-width: 156px;
+      padding: 0 24px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 1rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-danger-outline {
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 12px;
+      background: var(--surface);
+      color: #A63622;
+      border: 1px solid #E3B6AD;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-danger-outline.confirming {
+      background: #A63622;
+      color: #FFFFFF;
+      border-color: #A63622;
+    }
+
+    .btn-secondary {
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      background: #EAE4D7;
+    }
+
+    /* Presets & Settings */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    .preset-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .preset-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .preset-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .custom-panel {
+      display: none;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .custom-panel.open {
+      display: grid;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .field input {
+      width: 100%;
+      min-height: 44px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-family: "DM Mono", monospace;
+      font-size: 0.9375rem;
+    }
+
+    .toggles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .control-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .control-box-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .control-box-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Switch */
+    .switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-slider {
+      position: absolute;
+      inset: 0;
+      background: #CFC8BA;
+      border-radius: 999px;
+      transition: background-color var(--transition);
+    }
+
+    .switch-slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+      transition: transform var(--transition);
+    }
+
+    .switch input:checked + .switch-slider {
+      background: var(--accent);
+    }
+
+    .switch input:checked + .switch-slider::before {
+      transform: translateX(20px);
+    }
+
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .audio-select {
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.8125rem;
+      flex: 1;
+      min-width: 110px;
+    }
+
+    .volume-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .volume-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      min-height: 28px;
+    }
+
+    .volume-val {
+      font-family: "DM Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      width: 38px;
+      text-align: right;
+    }
+
+    .mini-btn {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+
+    .mini-btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    /* Tasks Card */
+    .task-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .task-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .text-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.9375rem;
+    }
+
+    .est-picker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .est-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px 6px;
+    }
+
+    .est-stepper button {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .est-stepper button:hover {
+      background: var(--surface);
+    }
+
+    .est-stepper span {
+      font-family: "DM Mono", monospace;
+      font-size: 0.875rem;
+      min-width: 48px;
+      text-align: center;
+    }
+
+    .btn-add {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      background: var(--text);
+      color: #FFFFFF;
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .btn-add:hover {
+      background: #36322D;
+    }
+
+    .split-warning {
+      display: none;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 0.8125rem;
+      line-height: 1.45;
+    }
+
+    .split-warning.visible {
+      display: block;
+    }
+
+    .task-list, .note-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .task-item.active-task {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .task-item.done .task-name {
+      text-decoration: line-through;
+      color: var(--text-soft);
+    }
+
+    .check-btn {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+    }
+
+    .task-item.done .check-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .task-main {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .task-name {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .task-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: "DM Mono", monospace;
+    }
+
+    .task-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .empty-state {
+      padding: 18px 12px;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--text-soft);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    /* Parking Lot Notes */
+    .note-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      font-size: 0.875rem;
+    }
+
+    .note-item.resolved .note-text {
+      text-decoration: line-through;
+      color: var(--text-soft);
+    }
+
+    .note-text {
+      flex: 1;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .note-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .note-pill-btn {
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .note-pill-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Summary Card */
+    .summary-card {
+      margin-top: 24px;
+    }
+
+    .summary-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .metric-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .metric-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .metric-value {
+      font-family: "DM Mono", monospace;
+      font-size: 1.375rem;
+      font-weight: 500;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    .calibration-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cal-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.8125rem;
+    }
+
+    .cal-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .cal-tag.exact { background: var(--ok-bg); color: var(--ok-text); }
+    .cal-tag.under { background: var(--warn-bg); color: var(--warn-text); }
+    .cal-tag.over { background: #EEF2F5; color: #365768; }
+
+    /* Guide Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 29, 26, 0.35);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: min(440px, 100vw);
+      height: 100%;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .guide-step {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .guide-step h4 {
+      margin: 0 0 4px;
+      font-size: 0.9375rem;
+    }
+
+    .guide-step p {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 959px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .toggles-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .custom-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .app-shell {
+        padding: 16px 14px 40px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .task-input-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="13" r="8"></circle>
+            <path d="M12 9v4l2.5 2.5"></path>
+            <path d="M9 3h6"></path>
+            <path d="M12 3v2"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">番茄鐘專注工作台</h1>
+          <p class="brand-sub">專注 25 分、短休 5 分，每 4 輪長休一次</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="stat-pill" aria-label="今日完成統計">
+          <span>今日完成</span>
+          <span class="mono-num" id="headerDoneCount">0</span>
+          <span>顆 ·</span>
+          <span class="mono-num" id="headerMinutes">0</span>
+          <span>分鐘</span>
+        </div>
+        <button type="button" class="btn-ghost" id="notifyBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span id="notifyBtnText">桌面通知</span>
+        </button>
+        <button type="button" class="btn-ghost" id="openGuideBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 16v-4"></path>
+            <path d="M12 8h.01"></path>
+          </svg>
+          <span>5 步驟指南</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- Left: Timer Core -->
+      <section class="card timer-card" aria-label="專注計時器">
+        <div class="phase-tabs" role="tablist" aria-label="計時階段">
+          <button type="button" class="phase-tab active" data-phase-btn="focus" role="tab" aria-selected="true">專注</button>
+          <button type="button" class="phase-tab" data-phase-btn="short" role="tab" aria-selected="false">短休息</button>
+          <button type="button" class="phase-tab" data-phase-btn="long" role="tab" aria-selected="false">長休息</button>
+        </div>
+
+        <div class="active-target-banner">
+          <div>
+            <div class="active-target-label">目前專注目標</div>
+            <div class="active-target-name" id="activeTaskName">尚未指定任務（可從右側點選）</div>
+          </div>
+          <div class="active-target-progress" id="activeTaskProgress">—</div>
+        </div>
+
+        <div class="ring-stage">
+          <div class="ring-wrapper">
+            <svg class="ring-svg" viewBox="0 0 240 240" aria-hidden="true">
+              <circle class="ring-track" cx="120" cy="120" r="106"></circle>
+              <circle class="ring-progress" id="ringProgress" cx="120" cy="120" r="106"></circle>
+            </svg>
+            <div class="ring-center">
+              <div class="phase-kicker" id="phaseKicker">專注時段 · 擋干擾</div>
+              <div class="time-display" id="timeDisplay">25:00</div>
+              <div class="cycle-dots" id="cycleDots" aria-label="循環進度"></div>
+            </div>
+          </div>
+          <div class="rest-tip" id="restTip" hidden></div>
+        </div>
+
+        <div class="timer-controls">
+          <button type="button" class="btn-primary" id="primaryActionBtn">開始專注</button>
+          <button type="button" class="btn-danger-outline" id="voidBtn" hidden>中斷作廢</button>
+          <button type="button" class="btn-secondary" id="resetBtn">重設</button>
+          <button type="button" class="btn-secondary" id="skipBtn">跳到下一段</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="preset-row">
+          <span class="section-label">循環節奏預設</span>
+          <div class="preset-pills" role="group" aria-label="循環節奏">
+            <button type="button" class="preset-btn active" data-preset="classic">經典 25/5/15</button>
+            <button type="button" class="preset-btn" data-preset="flow">心流 50/10/20</button>
+            <button type="button" class="preset-btn" data-preset="deep">長時 60/10/25</button>
+            <button type="button" class="preset-btn" data-preset="custom">自訂</button>
+          </div>
+        </div>
+
+        <div class="custom-panel" id="customPanel">
+          <div class="field">
+            <label for="cfgFocus">專注 (分)</label>
+            <input type="number" id="cfgFocus" min="5" max="120" value="25" />
+          </div>
+          <div class="field">
+            <label for="cfgShort">短休 (分)</label>
+            <input type="number" id="cfgShort" min="1" max="30" value="5" />
+          </div>
+          <div class="field">
+            <label for="cfgLong">長休 (分)</label>
+            <input type="number" id="cfgLong" min="5" max="60" value="15" />
+          </div>
+          <div class="field">
+            <label for="cfgRounds">長休週期 (輪)</label>
+            <input type="number" id="cfgRounds" min="2" max="8" value="4" />
+          </div>
+        </div>
+
+        <div class="toggles-grid">
+          <div class="control-box">
+            <div class="control-box-top">
+              <span class="control-box-title">嚴格模式（不暫停）</span>
+              <label class="switch" aria-label="切換嚴格模式">
+                <input type="checkbox" id="strictToggle" checked />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+            <div class="control-box-desc" id="strictDesc">
+              專注中不提供暫停；若被迫中斷則作廢重算，雜事請記在右側便條紙。
+            </div>
+          </div>
+
+          <div class="control-box">
+            <div class="control-box-top">
+              <span class="control-box-title">提示音與專注白噪音</span>
+              <button type="button" class="mini-btn" id="testChimeBtn">試聽鐘聲</button>
+            </div>
+            <div class="audio-controls">
+              <select class="audio-select" id="ambientSelect" aria-label="專注白噪音">
+                <option value="off">白噪音：關閉</option>
+                <option value="rain">白噪音：細雨</option>
+                <option value="wind">白噪音：柔和風聲</option>
+              </select>
+              <button type="button" class="mini-btn" id="muteBtn">靜音</button>
+            </div>
+            <div class="volume-row">
+              <span class="control-box-desc">音量</span>
+              <input type="range" id="volumeSlider" min="0" max="100" value="15" aria-label="音量大小" />
+              <span class="volume-val" id="volumeVal">15%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Tasks & Parking Lot -->
+      <div class="side-stack">
+        <section class="card" aria-label="今日任務與預估">
+          <div class="card-header">
+            <div class="card-title-group">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+              <h2 class="card-title">今日任務與預估</h2>
+            </div>
+            <button type="button" class="mini-btn" id="clearDoneTasksBtn">清除已完成</button>
+          </div>
+
+          <form class="task-form" id="taskForm">
+            <div class="task-input-row">
+              <input type="text" class="text-input" id="taskInput" placeholder="輸入要專注處理的單一任務..." maxlength="80" />
+              <button type="submit" class="btn-add">加入</button>
+            </div>
+            <div class="est-picker">
+              <span class="section-label">預估番茄數（1 顆 = 1 輪專注）</span>
+              <div class="est-stepper">
+                <button type="button" id="estMinusBtn" aria-label="減少預估">-</button>
+                <span id="estValueLabel">1 顆</span>
+                <button type="button" id="estPlusBtn" aria-label="增加預估">+</button>
+              </div>
+            </div>
+            <div class="split-warning" id="splitWarning">
+              超過 4 個番茄鐘的大任務容易拖延或失焦，建議先拆成更小的具體步驟再開始。
+            </div>
+          </form>
+
+          <ul class="task-list" id="taskList"></ul>
+        </section>
+
+        <section class="card" aria-label="干擾便條紙">
+          <div class="card-header">
+            <div class="card-title-group">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              <h2 class="card-title">干擾便條紙</h2>
+            </div>
+            <span class="card-badge">先寫下，休息再處理</span>
+          </div>
+
+          <form class="task-form" id="noteForm">
+            <div class="task-input-row">
+              <input type="text" class="text-input" id="noteInput" placeholder="突然想到的雜事或訊息，按 Enter 暫存..." maxlength="100" />
+              <button type="submit" class="btn-add">記下</button>
+            </div>
+          </form>
+
+          <ul class="note-list" id="noteList"></ul>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bottom: Daily Calibration Summary -->
+    <section class="card summary-card" aria-label="收工時間感對照">
+      <div class="card-header">
+        <div class="card-title-group">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <h2 class="card-title">收工對照：預估 vs 實際</h2>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="mini-btn" id="copyReportBtn">複製今日日報</button>
+          <button type="button" class="mini-btn" id="resetTodayBtn">重置今日統計</button>
+        </div>
+      </div>
+
+      <div class="summary-metrics">
+        <div class="metric-box">
+          <div class="metric-label">完成番茄鐘</div>
+          <div class="metric-value" id="sumCompleted">0</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">專注總時長</div>
+          <div class="metric-value" id="sumMinutes">0 分</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">中斷作廢次數</div>
+          <div class="metric-value" id="sumVoided">0</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">任務預估 / 實際</div>
+          <div class="metric-value" id="sumEstActual">0 / 0</div>
+        </div>
+      </div>
+
+      <div class="calibration-list" id="calibrationList"></div>
+    </section>
+  </div>
+
+  <!-- 5-Step Guide Drawer -->
+  <div class="drawer-backdrop" id="guideBackdrop" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-label="番茄鐘 5 步驟操作指南">
+      <div class="card-header" style="margin-bottom:4px;">
+        <h2 class="card-title">番茄鐘基本操作 5 步驟</h2>
+        <button type="button" class="mini-btn" id="closeGuideBtn">關閉</button>
+      </div>
+      <div class="guide-step">
+        <h4>1. 列任務、做預估</h4>
+        <p>在右側列出今天要做的事並預估番茄數。超過 4 顆的大任務建議先拆小，避免無從下手。</p>
+      </div>
+      <div class="guide-step">
+        <h4>2. 設 25 分鐘計時</h4>
+        <p>點選一個任務設為目前目標，啟動計時器，專心處理單一任務。</p>
+      </div>
+      <div class="guide-step">
+        <h4>3. 擋干擾、不暫停</h4>
+        <p>專注期間想到雜事，立刻寫進「干擾便條紙」等休息再處理；若被迫中斷，按「中斷作廢」重算。</p>
+      </div>
+      <div class="guide-step">
+        <h4>4. 短休息 3～5 分鐘</h4>
+        <p>時間到立刻停手，離開螢幕走動、喝水或伸展，別拿來滑手機或繼續趕工。</p>
+      </div>
+      <div class="guide-step">
+        <h4>5. 長休息與收工對照</h4>
+        <p>連續完成 4 輪後進行 15～30 分鐘長休息；一天結束時對照預估與實際差多少，校準時間感。</p>
+      </div>
+      <div class="guide-step">
+        <h4>實用調整技巧</h4>
+        <p>若 25 分鐘容易打斷心流，可切換上方「心流 50/10/20」、「長時 60/10/25」或自行微調分鐘數。</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "pomodoro_workspace_v1";
+      const CIRCUMFERENCE = 2 * Math.PI * 106;
+
+      const PRESETS = {
+        classic: { focus: 25, short: 5, long: 15, rounds: 4 },
+        flow: { focus: 50, short: 10, long: 20, rounds: 4 },
+        deep: { focus: 60, short: 10, long: 25, rounds: 4 }
+      };
+
+      const REST_TIPS = {
+        short: "短休息建議：離開螢幕起身走動、喝水或伸展肩頸，別拿來滑手機。",
+        long: "長休息建議：已完成一輪循環！遠離工作區散步、閉目養神或補充點心，讓大腦徹底恢復。"
+      };
+
+      const todayStr = () => {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      };
+
+      const defaultState = () => ({
+        date: todayStr(),
+        preset: "classic",
+        durations: { ...PRESETS.classic },
+        strictMode: true,
+        volume: 0.15,
+        muted: false,
+        ambient: "off",
+        phase: "focus",
+        completedInCycle: 0,
+        todayCompleted: 0,
+        todayMinutes: 0,
+        todayVoided: 0,
+        activeTaskId: null,
+        tasks: [],
+        notes: []
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          const merged = { ...defaultState(), ...parsed };
+          if (merged.date !== todayStr()) {
+            merged.date = todayStr();
+            merged.todayCompleted = 0;
+            merged.todayMinutes = 0;
+            merged.todayVoided = 0;
+            merged.completedInCycle = 0;
+          }
+          if (typeof merged.volume !== "number" || merged.volume < 0 || merged.volume > 1) {
+            merged.volume = 0.15;
+          }
+          return merged;
+        } catch {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      let timerRunning = false;
+      let timerPaused = false;
+      let remainingSeconds = state.durations[state.phase] * 60;
+      let endTimeMs = null;
+      let tickInterval = null;
+      let voidConfirmTimer = null;
+      let estDraft = 1;
+
+      // Audio engine (Web Audio API, default 15%)
+      let audioCtx = null;
+      let ambientNodes = null;
+
+      function ensureAudioCtx() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function effectiveVolume() {
+        return state.muted ? 0 : state.volume;
+      }
+
+      function playChime() {
+        const ctx = ensureAudioCtx();
+        const vol = effectiveVolume();
+        if (!ctx || vol <= 0) return;
+
+        const now = ctx.currentTime;
+        const notes = state.phase === "focus" ? [523.25, 659.25, 783.99] : [659.25, 523.25];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(Math.max(0.001, vol * 0.6), now + idx * 0.14 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.65);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.7);
+        });
+      }
+
+      function stopAmbient() {
+        if (ambientNodes) {
+          try {
+            ambientNodes.source.stop();
+            ambientNodes.source.disconnect();
+            ambientNodes.filter.disconnect();
+            ambientNodes.gain.disconnect();
+          } catch {}
+          ambientNodes = null;
+        }
+      }
+
+      function updateAmbient() {
+        const shouldPlay = state.ambient !== "off" && timerRunning && state.phase === "focus" && !state.muted && state.volume > 0;
+        if (!shouldPlay) {
+          stopAmbient();
+          return;
+        }
+        if (ambientNodes && ambientNodes.type === state.ambient) {
+          ambientNodes.gain.gain.setTargetAtTime(effectiveVolume() * 0.55, audioCtx.currentTime, 0.08);
+          return;
+        }
+        stopAmbient();
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+
+        const bufferSize = ctx.sampleRate * 2;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        let lastOut = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          lastOut = (lastOut + 0.04 * white) / 1.04;
+          data[i] = lastOut * 2.5;
+        }
+
+        const source = ctx.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = state.ambient === "rain" ? "bandpass" : "lowpass";
+        filter.frequency.value = state.ambient === "rain" ? 1100 : 420;
+        filter.Q.value = state.ambient === "rain" ? 0.6 : 0.9;
+
+        const gain = ctx.createGain();
+        gain.gain.value = effectiveVolume() * 0.55;
+
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        source.start();
+
+        ambientNodes = { source, filter, gain, type: state.ambient };
+      }
+
+      // DOM refs
+      const el = {
+        html: document.documentElement,
+        ringProgress: document.getElementById("ringProgress"),
+        timeDisplay: document.getElementById("timeDisplay"),
+        phaseKicker: document.getElementById("phaseKicker"),
+        cycleDots: document.getElementById("cycleDots"),
+        restTip: document.getElementById("restTip"),
+        primaryActionBtn: document.getElementById("primaryActionBtn"),
+        voidBtn: document.getElementById("voidBtn"),
+        resetBtn: document.getElementById("resetBtn"),
+        skipBtn: document.getElementById("skipBtn"),
+        activeTaskName: document.getElementById("activeTaskName"),
+        activeTaskProgress: document.getElementById("activeTaskProgress"),
+        customPanel: document.getElementById("customPanel"),
+        cfgFocus: document.getElementById("cfgFocus"),
+        cfgShort: document.getElementById("cfgShort"),
+        cfgLong: document.getElementById("cfgLong"),
+        cfgRounds: document.getElementById("cfgRounds"),
+        strictToggle: document.getElementById("strictToggle"),
+        strictDesc: document.getElementById("strictDesc"),
+        ambientSelect: document.getElementById("ambientSelect"),
+        muteBtn: document.getElementById("muteBtn"),
+        volumeSlider: document.getElementById("volumeSlider"),
+        volumeVal: document.getElementById("volumeVal"),
+        testChimeBtn: document.getElementById("testChimeBtn"),
+        taskForm: document.getElementById("taskForm"),
+        taskInput: document.getElementById("taskInput"),
+        estMinusBtn: document.getElementById("estMinusBtn"),
+        estPlusBtn: document.getElementById("estPlusBtn"),
+        estValueLabel: document.getElementById("estValueLabel"),
+        splitWarning: document.getElementById("splitWarning"),
+        taskList: document.getElementById("taskList"),
+        clearDoneTasksBtn: document.getElementById("clearDoneTasksBtn"),
+        noteForm: document.getElementById("noteForm"),
+        noteInput: document.getElementById("noteInput"),
+        noteList: document.getElementById("noteList"),
+        headerDoneCount: document.getElementById("headerDoneCount"),
+        headerMinutes: document.getElementById("headerMinutes"),
+        sumCompleted: document.getElementById("sumCompleted"),
+        sumMinutes: document.getElementById("sumMinutes"),
+        sumVoided: document.getElementById("sumVoided"),
+        sumEstActual: document.getElementById("sumEstActual"),
+        calibrationList: document.getElementById("calibrationList"),
+        copyReportBtn: document.getElementById("copyReportBtn"),
+        resetTodayBtn: document.getElementById("resetTodayBtn"),
+        notifyBtn: document.getElementById("notifyBtn"),
+        notifyBtnText: document.getElementById("notifyBtnText"),
+        openGuideBtn: document.getElementById("openGuideBtn"),
+        closeGuideBtn: document.getElementById("closeGuideBtn"),
+        guideBackdrop: document.getElementById("guideBackdrop"),
+        toast: document.getElementById("toast")
+      };
+
+      el.ringProgress.style.strokeDasharray = String(CIRCUMFERENCE);
+
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2400);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {}
+      }
+
+      function formatMMSS(sec) {
+        const s = Math.max(0, Math.ceil(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+      }
+
+      function phaseDurationSec(phase = state.phase) {
+        return Math.max(1, state.durations[phase]) * 60;
+      }
+
+      function phaseLabel(phase = state.phase) {
+        if (phase === "focus") return timerRunning ? "專注中" : "準備專注";
+        if (phase === "short") return "短休息";
+        return "長休息";
+      }
+
+      function renderTimer() {
+        el.html.setAttribute("data-phase", state.phase);
+        const total = phaseDurationSec();
+        const clamped = Math.max(0, Math.min(total, remainingSeconds));
+        const ratio = 1 - clamped / total;
+        el.ringProgress.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - ratio));
+
+        const formatted = formatMMSS(clamped);
+        el.timeDisplay.textContent = formatted;
+        document.title = `${formatted} · ${phaseLabel()}｜番茄鐘`;
+
+        if (state.phase === "focus") {
+          el.phaseKicker.textContent = state.strictMode ? "專注時段 · 擋干擾" : "專注時段 · 彈性模式";
+          el.restTip.hidden = true;
+        } else {
+          el.phaseKicker.textContent = state.phase === "short" ? "短休息 · 離開螢幕" : "長休息 · 大腦恢復";
+          el.restTip.textContent = REST_TIPS[state.phase];
+          el.restTip.hidden = false;
+        }
+
+        // Phase tabs
+        document.querySelectorAll("[data-phase-btn]").forEach((btn) => {
+          const active = btn.dataset.phaseBtn === state.phase;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+
+        // Cycle dots
+        const rounds = Math.max(2, state.durations.rounds || 4);
+        el.cycleDots.innerHTML = "";
+        for (let i = 0; i < rounds; i++) {
+          const dot = document.createElement("span");
+          dot.className = "cycle-dot";
+          if (i < state.completedInCycle) dot.classList.add("done");
+          else if (i === state.completedInCycle && state.phase === "focus") dot.classList.add("current");
+          el.cycleDots.appendChild(dot);
+        }
+
+        // Primary & Void buttons
+        if (timerRunning) {
+          if (state.strictMode && state.phase === "focus") {
+            el.primaryActionBtn.textContent = "專注計時中";
+            el.primaryActionBtn.disabled = true;
+            el.primaryActionBtn.style.opacity = "0.85";
+            el.voidBtn.hidden = false;
+          } else {
+            el.primaryActionBtn.textContent = "暫停";
+            el.primaryActionBtn.disabled = false;
+            el.primaryActionBtn.style.opacity = "1";
+            el.voidBtn.hidden = true;
+          }
+        } else {
+          el.primaryActionBtn.disabled = false;
+          el.primaryActionBtn.style.opacity = "1";
+          if (timerPaused) {
+            el.primaryActionBtn.textContent = "繼續";
+          } else {
+            el.primaryActionBtn.textContent = state.phase === "focus" ? "開始專注" : "開始休息";
+          }
+          el.voidBtn.hidden = true;
+        }
+
+        // Active task banner
+        const activeTask = state.tasks.find((t) => t.id === state.activeTaskId);
+        if (activeTask) {
+          el.activeTaskName.textContent = activeTask.title;
+          el.activeTaskProgress.textContent = `${activeTask.actual} / ${activeTask.est} 顆`;
+        } else {
+          el.activeTaskName.textContent = "尚未指定任務（可從右側點選）";
+          el.activeTaskProgress.textContent = "—";
+        }
+      }
+
+      function renderSettings() {
+        document.querySelectorAll("[data-preset]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.preset === state.preset);
+        });
+        el.customPanel.classList.toggle("open", state.preset === "custom");
+        el.cfgFocus.value = state.durations.focus;
+        el.cfgShort.value = state.durations.short;
+        el.cfgLong.value = state.durations.long;
+        el.cfgRounds.value = state.durations.rounds;
+
+        el.strictToggle.checked = state.strictMode;
+        el.strictDesc.textContent = state.strictMode
+          ? "專注中不提供暫停；若被迫中斷則作廢重算，雜事請記在右側便條紙。"
+          : "彈性模式：允許暫停與繼續，適合需隨時應對突發狀況的時段。";
+
+        el.ambientSelect.value = state.ambient;
+        const pct = Math.round(state.volume * 100);
+        el.volumeSlider.value = pct;
+        el.volumeVal.textContent = `${pct}%`;
+        el.muteBtn.textContent = state.muted ? "解除靜音" : "靜音";
+      }
+
+      function renderTasks() {
+        el.taskList.innerHTML = "";
+        if (state.tasks.length === 0) {
+          el.taskList.innerHTML = `<li class="empty-state">尚未加入任務。先列出 1~3 件今天要完成的事並預估番茄數。</li>`;
+          return;
+        }
+
+        state.tasks.forEach((task) => {
+          const li = document.createElement("li");
+          li.className = "task-item";
+          if (task.id === state.activeTaskId) li.classList.add("active-task");
+          if (task.done) li.classList.add("done");
+
+          const checkBtn = document.createElement("button");
+          checkBtn.type = "button";
+          checkBtn.className = "check-btn";
+          checkBtn.setAttribute("aria-label", task.done ? "標記未完成" : "標記完成");
+          checkBtn.innerHTML = task.done
+            ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+            : "";
+          checkBtn.addEventListener("click", () => {
+            task.done = !task.done;
+            saveState();
+            renderTasks();
+            renderSummary();
+          });
+
+          const mainBtn = document.createElement("button");
+          mainBtn.type = "button";
+          mainBtn.className = "task-main";
+          mainBtn.innerHTML = `<span class="task-name"></span><span class="task-meta">實作 ${task.actual} / 預估 ${task.est} 顆</span>`;
+          mainBtn.querySelector(".task-name").textContent = task.title;
+          mainBtn.addEventListener("click", () => {
+            state.activeTaskId = state.activeTaskId === task.id ? null : task.id;
+            saveState();
+            renderTasks();
+            renderTimer();
+          });
+
+          const actions = document.createElement("div");
+          actions.className = "task-actions";
+
+          const minusBtn = document.createElement("button");
+          minusBtn.type = "button";
+          minusBtn.className = "icon-btn";
+          minusBtn.textContent = "−";
+          minusBtn.title = "減少預估";
+          minusBtn.addEventListener("click", () => {
+            if (task.est > 1) {
+              task.est -= 1;
+              saveState();
+              renderTasks();
+              renderTimer();
+              renderSummary();
+            }
+          });
+
+          const plusBtn = document.createElement("button");
+          plusBtn.type = "button";
+          plusBtn.className = "icon-btn";
+          plusBtn.textContent = "+";
+          plusBtn.title = "增加預估";
+          plusBtn.addEventListener("click", () => {
+            if (task.est < 12) {
+              task.est += 1;
+              saveState();
+              renderTasks();
+              renderTimer();
+              renderSummary();
+            }
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "icon-btn";
+          delBtn.setAttribute("aria-label", "刪除任務");
+          delBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+          delBtn.addEventListener("click", () => {
+            state.tasks = state.tasks.filter((t) => t.id !== task.id);
+            if (state.activeTaskId === task.id) state.activeTaskId = null;
+            saveState();
+            renderTasks();
+            renderTimer();
+            renderSummary();
+          });
+
+          actions.append(minusBtn, plusBtn, delBtn);
+          li.append(checkBtn, mainBtn, actions);
+          el.taskList.appendChild(li);
+        });
+      }
+
+      function renderNotes() {
+        el.noteList.innerHTML = "";
+        if (state.notes.length === 0) {
+          el.noteList.innerHTML = `<li class="empty-state">專注時突然想到的雜事或聯絡事項，先記在這裡，休息時再處理。</li>`;
+          return;
+        }
+
+        state.notes.forEach((note) => {
+          const li = document.createElement("li");
+          li.className = "note-item";
+          if (note.resolved) li.classList.add("resolved");
+
+          const span = document.createElement("span");
+          span.className = "note-text";
+          span.textContent = note.text;
+
+          const actions = document.createElement("div");
+          actions.className = "note-actions";
+
+          const toTaskBtn = document.createElement("button");
+          toTaskBtn.type = "button";
+          toTaskBtn.className = "note-pill-btn";
+          toTaskBtn.textContent = "轉為任務";
+          toTaskBtn.addEventListener("click", () => {
+            const newTask = {
+              id: `t_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+              title: note.text,
+              est: 1,
+              actual: 0,
+              done: false
+            };
+            state.tasks.unshift(newTask);
+            if (!state.activeTaskId) state.activeTaskId = newTask.id;
+            state.notes = state.notes.filter((n) => n.id !== note.id);
+            saveState();
+            renderNotes();
+            renderTasks();
+            renderTimer();
+            renderSummary();
+            showToast("已將便條轉為今日任務");
+          });
+
+          const resolveBtn = document.createElement("button");
+          resolveBtn.type = "button";
+          resolveBtn.className = "note-pill-btn";
+          resolveBtn.textContent = note.resolved ? "復原" : "已處理";
+          resolveBtn.addEventListener("click", () => {
+            note.resolved = !note.resolved;
+            saveState();
+            renderNotes();
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "icon-btn";
+          delBtn.setAttribute("aria-label", "刪除便條");
+          delBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+          delBtn.addEventListener("click", () => {
+            state.notes = state.notes.filter((n) => n.id !== note.id);
+            saveState();
+            renderNotes();
+          });
+
+          actions.append(toTaskBtn, resolveBtn, delBtn);
+          li.append(span, actions);
+          el.noteList.appendChild(li);
+        });
+      }
+
+      function renderSummary() {
+        el.headerDoneCount.textContent = state.todayCompleted;
+        el.headerMinutes.textContent = state.todayMinutes;
+        el.sumCompleted.textContent = state.todayCompleted;
+        el.sumMinutes.textContent = `${state.todayMinutes} 分`;
+        el.sumVoided.textContent = state.todayVoided;
+
+        const totalEst = state.tasks.reduce((acc, t) => acc + t.est, 0);
+        const totalAct = state.tasks.reduce((acc, t) => acc + t.actual, 0);
+        el.sumEstActual.textContent = `${totalEst} / ${totalAct}`;
+
+        el.calibrationList.innerHTML = "";
+        const tracked = state.tasks.filter((t) => t.actual > 0 || t.done);
+        if (tracked.length === 0) {
+          el.calibrationList.innerHTML = `<span class="section-label">完成任務或番茄鐘後，這裡會顯示每項任務的預估偏差校準。</span>`;
+          return;
+        }
+
+        tracked.forEach((t) => {
+          const chip = document.createElement("div");
+          chip.className = "cal-chip";
+          const diff = t.actual - t.est;
+          let tagText = "預估精準";
+          let tagClass = "exact";
+          if (diff > 0) {
+            tagText = `低估 +${diff}`;
+            tagClass = "under";
+          } else if (diff < 0) {
+            tagText = `高估 ${diff}`;
+            tagClass = "over";
+          }
+          const titleSpan = document.createElement("span");
+          titleSpan.textContent = `${t.title} (${t.actual}/${t.est})`;
+          const tagSpan = document.createElement("span");
+          tagSpan.className = `cal-tag ${tagClass}`;
+          tagSpan.textContent = tagText;
+          chip.append(titleSpan, tagSpan);
+          el.calibrationList.appendChild(chip);
+        });
+      }
+
+      // Timer engine
+      function stopInterval() {
+        if (tickInterval) {
+          clearInterval(tickInterval);
+          tickInterval = null;
+        }
+      }
+
+      function notifyUser(title, body) {
+        if ("Notification" in window && Notification.permission === "granted") {
+          try {
+            new Notification(title, { body });
+          } catch {}
+        }
+      }
+
+      function handlePhaseComplete() {
+        stopInterval();
+        timerRunning = false;
+        timerPaused = false;
+        endTimeMs = null;
+        updateAmbient();
+        playChime();
+
+        if (state.phase === "focus") {
+          state.todayCompleted += 1;
+          state.todayMinutes += state.durations.focus;
+          state.completedInCycle += 1;
+
+          const activeTask = state.tasks.find((t) => t.id === state.activeTaskId);
+          if (activeTask) activeTask.actual += 1;
+
+          const rounds = Math.max(2, state.durations.rounds || 4);
+          if (state.completedInCycle >= rounds) {
+            state.phase = "long";
+            state.completedInCycle = 0;
+            notifyUser("完成一輪循環！", `已專注 ${rounds} 個番茄鐘，開始 ${state.durations.long} 分鐘長休息。`);
+            showToast(`完成第 ${rounds} 輪，進入長休息`);
+          } else {
+            state.phase = "short";
+            notifyUser("專注結束，休息一下", `離開螢幕動一動，短休息 ${state.durations.short} 分鐘。`);
+            showToast("專注完成！進入短休息");
+          }
+        } else {
+          state.phase = "focus";
+          notifyUser("休息結束", "準備好開始下一個專注番茄鐘了嗎？");
+          showToast("休息結束，回到專注時段");
+        }
+
+        remainingSeconds = phaseDurationSec();
+        saveState();
+        renderTimer();
+        renderTasks();
+        renderSummary();
+      }
+
+      function startTimer() {
+        ensureAudioCtx();
+        if (timerRunning) return;
+        timerRunning = true;
+        timerPaused = false;
+        endTimeMs = Date.now() + remainingSeconds * 1000;
+        updateAmbient();
+        renderTimer();
+
+        stopInterval();
+        tickInterval = setInterval(() => {
+          const left = (endTimeMs - Date.now()) / 1000;
+          if (left <= 0) {
+            remainingSeconds = 0;
+            handlePhaseComplete();
+          } else {
+            remainingSeconds = left;
+            renderTimer();
+          }
+        }, 250);
+      }
+
+      function pauseTimer() {
+        if (!timerRunning) return;
+        remainingSeconds = Math.max(0, (endTimeMs - Date.now()) / 1000);
+        timerRunning = false;
+        timerPaused = true;
+        endTimeMs = null;
+        stopInterval();
+        updateAmbient();
+        renderTimer();
+      }
+
+      function resetTimer() {
+        stopInterval();
+        timerRunning = false;
+        timerPaused = false;
+        endTimeMs = null;
+        remainingSeconds = phaseDurationSec();
+        resetVoidConfirm();
+        updateAmbient();
+        renderTimer();
+      }
+
+      function switchPhase(nextPhase) {
+        if (timerRunning && state.strictMode && state.phase === "focus") {
+          showToast("嚴格模式專注中，若要中止請按「中斷作廢」");
+          return;
+        }
+        state.phase = nextPhase;
+        saveState();
+        resetTimer();
+      }
+
+      function resetVoidConfirm() {
+        clearTimeout(voidConfirmTimer);
+        voidConfirmTimer = null;
+        el.voidBtn.classList.remove("confirming");
+        el.voidBtn.textContent = "中斷作廢";
+      }
+
+      // Event listeners
+      document.querySelectorAll("[data-phase-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => switchPhase(btn.dataset.phaseBtn));
+      });
+
+      el.primaryActionBtn.addEventListener("click", () => {
+        if (timerRunning) {
+          if (!(state.strictMode && state.phase === "focus")) pauseTimer();
+        } else {
+          startTimer();
+        }
+      });
+
+      el.voidBtn.addEventListener("click", () => {
+        if (!el.voidBtn.classList.contains("confirming")) {
+          el.voidBtn.classList.add("confirming");
+          el.voidBtn.textContent = "確定作廢？";
+          voidConfirmTimer = setTimeout(resetVoidConfirm, 3000);
+          return;
+        }
+        state.todayVoided += 1;
+        saveState();
+        resetTimer();
+        renderSummary();
+        showToast("已作廢本輪番茄鐘，重整後再出發");
+      });
+
+      el.resetBtn.addEventListener("click", () => {
+        if (timerRunning && state.strictMode && state.phase === "focus") {
+          showToast("嚴格模式專注中，請使用「中斷作廢」");
+          return;
+        }
+        resetTimer();
+      });
+
+      el.skipBtn.addEventListener("click", () => {
+        if (timerRunning && state.strictMode && state.phase === "focus") {
+          showToast("嚴格模式專注中，無法直接跳過");
+          return;
+        }
+        stopInterval();
+        timerRunning = false;
+        timerPaused = false;
+        endTimeMs = null;
+        state.phase = state.phase === "focus" ? "short" : "focus";
+        remainingSeconds = phaseDurationSec();
+        updateAmbient();
+        saveState();
+        renderTimer();
+      });
+
+      // Presets & Custom
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.preset;
+          state.preset = key;
+          if (PRESETS[key]) {
+            state.durations = { ...PRESETS[key] };
+          }
+          saveState();
+          renderSettings();
+          if (!timerRunning && !timerPaused) {
+            remainingSeconds = phaseDurationSec();
+            renderTimer();
+          }
+        });
+      });
+
+      [
+        [el.cfgFocus, "focus", 5, 120],
+        [el.cfgShort, "short", 1, 30],
+        [el.cfgLong, "long", 5, 60],
+        [el.cfgRounds, "rounds", 2, 8]
+      ].forEach(([input, key, min, max]) => {
+        input.addEventListener("change", () => {
+          const val = Math.max(min, Math.min(max, Number(input.value) || min));
+          input.value = val;
+          state.durations[key] = val;
+          saveState();
+          if (!timerRunning && !timerPaused) {
+            remainingSeconds = phaseDurationSec();
+            renderTimer();
+          }
+        });
+      });
+
+      el.strictToggle.addEventListener("change", () => {
+        state.strictMode = el.strictToggle.checked;
+        saveState();
+        renderSettings();
+        renderTimer();
+      });
+
+      el.ambientSelect.addEventListener("change", () => {
+        state.ambient = el.ambientSelect.value;
+        saveState();
+        updateAmbient();
+      });
+
+      el.volumeSlider.addEventListener("input", () => {
+        state.volume = Number(el.volumeSlider.value) / 100;
+        if (state.volume > 0 && state.muted) state.muted = false;
+        saveState();
+        renderSettings();
+        updateAmbient();
+      });
+
+      el.muteBtn.addEventListener("click", () => {
+        state.muted = !state.muted;
+        saveState();
+        renderSettings();
+        updateAmbient();
+      });
+
+      el.testChimeBtn.addEventListener("click", () => {
+        playChime();
+        showToast("已播放提示鐘聲");
+      });
+
+      // Task form
+      function updateEstDraft(val) {
+        estDraft = Math.max(1, Math.min(8, val));
+        el.estValueLabel.textContent = `${estDraft} 顆`;
+        el.splitWarning.classList.toggle("visible", estDraft > 4);
+      }
+
+      el.estMinusBtn.addEventListener("click", () => updateEstDraft(estDraft - 1));
+      el.estPlusBtn.addEventListener("click", () => updateEstDraft(estDraft + 1));
+
+      el.taskForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = el.taskInput.value.trim();
+        if (!title) return;
+        const newTask = {
+          id: `t_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          title,
+          est: estDraft,
+          actual: 0,
+          done: false
+        };
+        state.tasks.push(newTask);
+        if (!state.activeTaskId) state.activeTaskId = newTask.id;
+        el.taskInput.value = "";
+        updateEstDraft(1);
+        saveState();
+        renderTasks();
+        renderTimer();
+        renderSummary();
+      });
+
+      el.clearDoneTasksBtn.addEventListener("click", () => {
+        const before = state.tasks.length;
+        state.tasks = state.tasks.filter((t) => !t.done);
+        if (!state.tasks.some((t) => t.id === state.activeTaskId)) {
+          state.activeTaskId = state.tasks[0]?.id || null;
+        }
+        if (state.tasks.length !== before) {
+          saveState();
+          renderTasks();
+          renderTimer();
+          renderSummary();
+          showToast("已清除完成任務");
+        }
+      });
+
+      // Notes form
+      el.noteForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = el.noteInput.value.trim();
+        if (!text) return;
+        state.notes.unshift({
+          id: `n_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          text,
+          resolved: false
+        });
+        el.noteInput.value = "";
+        saveState();
+        renderNotes();
+      });
+
+      // Summary actions
+      el.copyReportBtn.addEventListener("click", async () => {
+        const lines = [
+          `## 番茄鐘專注日報 (${state.date})`,
+          `- 完成番茄鐘：${state.todayCompleted} 顆（專注 ${state.todayMinutes} 分鐘）`,
+          `- 中斷作廢：${state.todayVoided} 次`,
+          "",
+          "### 任務預估 vs 實際",
+          ...(state.tasks.length
+            ? state.tasks.map((t) => `- [${t.done ? "x" : " "}] ${t.title}：實際 ${t.actual} / 預估 ${t.est} 顆`)
+            : ["- （無任務紀錄）"])
+        ];
+        try {
+          await navigator.clipboard.writeText(lines.join("\n"));
+          showToast("已複製今日專注日報");
+        } catch {
+          showToast("無法存取剪貼簿，請手動複製");
+        }
+      });
+
+      el.resetTodayBtn.addEventListener("click", () => {
+        state.todayCompleted = 0;
+        state.todayMinutes = 0;
+        state.todayVoided = 0;
+        state.completedInCycle = 0;
+        saveState();
+        renderTimer();
+        renderSummary();
+        showToast("已重置今日統計");
+      });
+
+      // Notification permission
+      function refreshNotifyText() {
+        if (!("Notification" in window)) {
+          el.notifyBtnText.textContent = "不支援通知";
+          return;
+        }
+        if (Notification.permission === "granted") el.notifyBtnText.textContent = "通知已開啟";
+        else if (Notification.permission === "denied") el.notifyBtnText.textContent = "通知已封鎖";
+        else el.notifyBtnText.textContent = "桌面通知";
+      }
+
+      el.notifyBtn.addEventListener("click", async () => {
+        if (!("Notification" in window)) return;
+        if (Notification.permission === "default") {
+          await Notification.requestPermission();
+        }
+        refreshNotifyText();
+      });
+
+      // Guide drawer
+      function setGuideOpen(open) {
+        el.guideBackdrop.classList.toggle("open", open);
+        el.guideBackdrop.setAttribute("aria-hidden", String(!open));
+      }
+
+      el.openGuideBtn.addEventListener("click", () => setGuideOpen(true));
+      el.closeGuideBtn.addEventListener("click", () => setGuideOpen(false));
+      el.guideBackdrop.addEventListener("click", (e) => {
+        if (e.target === el.guideBackdrop) setGuideOpen(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && el.guideBackdrop.classList.contains("open")) {
+          setGuideOpen(false);
+        }
+      });
+
+      // Initial render
+      refreshNotifyText();
+      renderSettings();
+      renderTimer();
+      renderTasks();
+      renderNotes();
+      renderSummary();
+    })();
+  </script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

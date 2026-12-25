@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大樓管委會收支管理系統｜標準使用 SOP 手冊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1e3a5f;
+      --accent: #0ea5e9;
+      --income: #059669;
+      --warn: #d97706;
+      --purple: #7c3aed;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: #fff;
+      padding: 28px 24px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.16);
+    }
+    .hero-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .hero h1 { margin: 0; font-size: 1.45rem; }
+    .hero p { margin: 4px 0 0; color: #cbd5e1; font-size: 0.9rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 9px; font-size: 0.86rem; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: none; font-family: inherit;
+    }
+    .btn-light { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-light:hover { background: rgba(255,255,255,0.26); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .container { max-width: 980px; margin: 24px auto 60px; padding: 0 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+    }
+    h2 {
+      margin: 0 0 12px; font-size: 1.15rem; color: var(--primary);
+      display: flex; align-items: center; gap: 8px;
+      padding-bottom: 8px; border-bottom: 2px solid var(--surface-alt);
+    }
+    h3 { margin: 16px 0 6px; font-size: 0.98rem; color: var(--text); }
+    ol, ul { margin: 6px 0 12px 20px; padding: 0; }
+    li { margin-bottom: 6px; font-size: 0.93rem; }
+    code {
+      background: #f1f5f9; color: #0f172a; padding: 2px 6px; border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em;
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .mini-box {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; font-size: 0.88rem;
+    }
+    .mini-box strong { display: block; margin-bottom: 4px; color: var(--primary); }
+    .callout {
+      padding: 12px 15px; border-radius: 10px; font-size: 0.9rem; margin: 12px 0;
+      border-left: 4px solid var(--accent); background: #f0f9ff;
+    }
+    .callout.warn { border-left-color: var(--warn); background: #fffbeb; }
+    .callout.ok { border-left-color: var(--income); background: #ecfdf5; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 8px; }
+    th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--surface-alt); color: var(--text-muted); font-weight: 600; }
+    @media (max-width: 760px) { .grid-3 { grid-template-columns: 1fr; } }
+    @media print {
+      body { background: #fff; }
+      .no-print { display: none !important; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>📘 大樓管委會收支管理系統｜標準使用 SOP 手冊</h1>
+        <p>適用：Google Sheet 雙向同步・6 樓×4 戶(24 戶)・1F 差異費率・輪值免收・手機平板跨裝置記帳</p>
+      </div>
+      <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn btn-accent" href="https://fun.jktai123.com/antigravity/%E5%A4%A7%E6%A8%93%E7%AE%A1%E5%A7%94%E6%9C%83%E6%94%B6%E6%94%AF%E7%AE%A1%E7%90%86%E7%B3%BB%E7%B5%B1.html" target="_blank">🚀 開啟收支系統</a>
+        <button class="btn btn-light" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>🎯 一、三種使用身分與連結說明</h2>
+      <div class="grid-3">
+        <div class="mini-box">
+          <strong>1. 主委／財委管理版（電腦）</strong>
+          首次綁定 Google Sheet、調整棟別費率、指派輪值免收、登錄收支與產出報表。
+        </div>
+        <div class="mini-box">
+          <strong>2. 幹部共同記帳連結（手機/平板）</strong>
+          網址帶 <code>?gas=...</code>。點開免再貼設定網址，手機／平板可直接登錄繳費與記帳，即時雙向同步。
+        </div>
+        <div class="mini-box">
+          <strong>3. 住戶唯讀查詢連結（LINE 群組）</strong>
+          網址帶 <code>?mode=resident&amp;gas=...</code>。隱藏所有編輯按鈕與姓名，僅供住戶即時查詢公費餘額、明細與自家繳費狀態。
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🔗 二、首次建置：連結 Google Sheet（僅需設定一次）</h2>
+      <ol>
+        <li>開一個空白的 <strong>Google 試算表</strong>（例：<code>復旦管理費</code>）。</li>
+        <li>點選試算表上方選單「<strong>擴充功能</strong>」→「<strong>Apps Script</strong>」。</li>
+        <li>回到收支系統網頁，點左上角「<strong>⚪ 尚未連線 Sheet</strong>」→ 點「<strong>複製 Apps Script 程式碼</strong>」。</li>
+        <li>回到 Apps Script 編輯器，全選清空後貼上程式碼並按儲存（<code>Cmd+S</code> / <code>Ctrl+S</code>）。</li>
+        <li>點右上角「<strong>部署</strong>」→「<strong>新增部署作業</strong>」：
+          <ul>
+            <li>選取類型：<strong>網頁應用程式</strong></li>
+            <li>執行身分：<strong>我</strong></li>
+            <li>誰可以存取：務必選「<strong>所有人</strong>」（手機與住戶才讀得到）</li>
+          </ul>
+        </li>
+        <li>複製產生的 Web App 網址（結尾為 <code>/exec</code>），貼回系統的網址欄位，點「<strong>💾 儲存連線設定</strong>」。</li>
+        <li>點「<strong>🔍 新分頁測試權限</strong>」，若看到 <code>{"ok":true,...}</code> 即代表權限正確；接著點「<strong>⬆️ 立即寫入 Sheet</strong>」，試算表會自動建立 <code>系統設定</code>、<code>住戶名冊</code>、<code>收支明細</code>、<code>固定合約</code> 4 個工作表。</li>
+      </ol>
+      <div class="callout warn">
+        <strong>更新腳本提醒：</strong> 日後若重新複製新版 Apps Script 程式碼貼回編輯器，請點「部署 → 管理部署作業 → 編輯（鉛筆圖示）→ 版本選『<strong>新版本</strong>』→ 部署」，新功能才會生效（網址維持不變）。
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>⚙️ 三、開新帳與社區費率／輪值設定</h2>
+      <h3>1. 設定社區與樓層費率</h3>
+      <ol>
+        <li>點右上角「<strong>⚙️ 棟別費率</strong>」。</li>
+        <li>確認「4 戶門牌/棟別前綴」（預設 <code>55,57,65,67</code>）與「總樓層數」（預設 <code>6</code> 樓）。</li>
+        <li>設定「<strong>1F 住戶預設月費</strong>」與「<strong>2F~6F 住戶預設月費</strong>」，以及「<strong>期初交接公費餘額</strong>」。</li>
+        <li>（選填）若需全部重算，勾選「同時套用新費率到所有現有住戶」後儲存；個別 1F 戶別不同費率可在住戶卡片單獨修改。</li>
+      </ol>
+      <h3>2. 指派輪值主委／財委（免收當期管理費）</h3>
+      <ul>
+        <li>在「<strong>⚙️ 棟別費率</strong>」最下方，直接於「<strong>👑 本期輪值主委戶別</strong>」與「<strong>💼 本期輪值財委戶別</strong>」下拉選擇戶別並儲存。</li>
+        <li>被指派戶別會自動標示紫色「<strong>免收</strong>」徽章（實收 <code>NT$ 0</code>），原月費金額保留不變，明年換屆改選其他戶即可自動恢復收費。</li>
+      </ul>
+      <h3>3. 正式開帳前清空範例資料</h3>
+      <ul>
+        <li>點「<strong>⚙️ 棟別費率</strong>」→ 左下角「<strong>🧹 清空繳費與帳本（開新帳）</strong>」。</li>
+        <li>系統會保留 24 戶架構、費率與輪值名單，將所有一般住戶重設為「⏳ 待繳」並清空範例收支明細。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🏘️ 四、日常作業：住戶繳費登錄與收支記帳</h2>
+      <table>
+        <thead>
+          <tr><th>作業項目</th><th>操作位置與步驟</th><th>注意事項</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>登錄住戶繳費</strong></td>
+            <td>切換至「<strong>🏘️ 住戶收繳 (6樓×4戶)</strong>」→ 點該戶「<strong>💳 登錄繳費 / 設定</strong>」→ 選週期（月繳/半年繳/年繳）與方式（🏦 轉帳 / 💵 現金）→ 儲存。</td>
+            <td>預設勾選「同時寫入收支明細帳本」，儲存後會自動新增一筆管理費收入並同步到 Google Sheet。</td>
+          </tr>
+          <tr>
+            <td><strong>調整 1F 特殊月費</strong></td>
+            <td>點該 1F 住戶「<strong>💳 登錄繳費 / 設定</strong>」→ 修改「單月管理費 (NT$)」→ 儲存。</td>
+            <td>半年繳／年繳金額會自動依該戶月費 ×6 或 ×12 重新計算。</td>
+          </tr>
+          <tr>
+            <td><strong>新增支出／雜項收入</strong></td>
+            <td>切換至「<strong>📒 收支明細帳本</strong>」→ 填寫日期、類型、科目、項目、請/入款人、付款方式（轉帳/現金）、金額與備註 → 點「新增入帳」。</td>
+            <td>表格會自動依日期計算每筆「累計餘額」。</td>
+          </tr>
+          <tr>
+            <td><strong>固定合約月度核銷</strong></td>
+            <td>切換至「<strong>📑 固定合約與預算</strong>」→ 點對應項目右側「<strong>核銷入帳</strong>」。</td>
+            <td>自動依上方選擇的月份寫入該筆固定支出。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>📱 五、手機／平板共同記帳與住戶公開查帳</h2>
+      <ol>
+        <li><strong>幹部用手機／平板記帳：</strong>點左上「<strong>🟢 已連線 Sheet</strong>」→ 點「<strong>📱 複製幹部共同記帳連結（可輸入）</strong>」，傳到自己的 LINE 並加到手機桌面書籤，點開即可直接輸入同步。</li>
+        <li><strong>公開給住戶即時查詢：</strong>點上方「<strong>🔗 分享住戶查詢</strong>」，系統會自動複製「本月財務快報 ＋ 住戶唯讀查詢連結」，直接貼到社區 LINE 群組。</li>
+        <li><strong>即時同步機制：</strong>開啟頁面、切換分頁或每 30 秒自動從試算表拉取最新資料；多人同時編輯時，後端 <code>LockService</code> 會自動排隊寫入避免衝突。</li>
+      </ol>
+      <div class="callout ok">
+        <strong>住戶隱私保護：</strong> 透過 <code>?mode=resident</code> 開啟的住戶查詢頁面，會自動隱藏住戶姓名與所有新增／編輯／刪除／設定按鈕，住戶可用「🔍 查戶別 (如 55/1F)」快速確認自家繳費期間。
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>📊 六、月底結算與報表輸出</h2>
+      <ul>
+        <li><strong>月份切換：</strong>使用上方月份下拉選單切換指定月份或「全部月份（累計）」。</li>
+        <li><strong>LINE 月報公告：</strong>在「<strong>📊 財務總覽與月報</strong>」點擊「<strong>📋 複製 LINE 公告文案</strong>」一鍵貼到群組。</li>
+        <li><strong>保存與簽核：</strong>點上方「<strong>📥 匯出 CSV</strong>」下載 Excel 明細，或點「<strong>🖨️ 列印 PDF</strong>」產出附「主任委員／財務委員／監察委員」簽核欄的正式月報表。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🛠️ 七、常見問題快速排錯 (FAQ)</h2>
+      <ul>
+        <li><strong>手機／住戶打開顯示「即時載入失敗」？</strong><br>請到試算表 <code>Apps Script → 部署 → 管理部署作業</code>，確認「誰可以存取」為「<strong>所有人</strong>」，並用系統內的「🔍 新分頁測試權限」確認可直接看到 JSON 資料。</li>
+        <li><strong>為什麼手機看到的是舊資料？</strong><br>點上方「<strong>🔄 重新整理</strong>」即可強制從 Google Sheet 拉取最新狀態；若剛在別台裝置修改，系統也會在 30 秒內自動同步。</li>
+        <li><strong>Google Sheet 上看到 <code>2026-12</code> 變成長串英文時間？</strong><br>請確認已更新為最新版的 Apps Script（含 <code>formatPeriodCell</code>）並部署「新版本」，網頁端亦會自動轉換顯示為 <code>2026-12</code>。</li>
+      </ul>
+    </section>
+  </main>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎹 ChordCatch AI 鋼琴家教｜自動重複・放慢・分手練・帶我練</title>
+<style>
+  :root {
+    --bg: #0b0f19;
+    --surface: #131a2a;
+    --surface-2: #1b2438;
+    --border: #2a364f;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --left: #f97316;       /* 橘色：左手 */
+    --left-dim: rgba(249, 115, 22, 0.45);
+    --right: #10b981;      /* 綠色：右手 */
+    --right-dim: rgba(16, 185, 129, 0.45);
+    --gold: #f59e0b;
+    --purple: #8b5cf6;
+    --cyan: #38bdf8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+    background: var(--bg); color: var(--text);
+    line-height: 1.5;
+  }
+  .app { max-width: 1280px; margin: 0 auto; padding: 16px 16px 48px; }
+
+  /* Header */
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px 18px; margin-bottom: 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand h1 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+  .badge {
+    font-size: 0.75rem; padding: 3px 9px; border-radius: 999px;
+    background: rgba(16,185,129,0.15); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.3);
+  }
+  .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  select, .btn {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 9px; padding: 7px 12px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    transition: all 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover, select:hover { border-color: var(--cyan); }
+  .btn-primary { background: var(--gold); color: #0f172a; border-color: var(--gold); }
+  .btn-primary:hover { background: #fbbf24; }
+  .btn-guide { background: linear-gradient(135deg, #7c3aed, #2563eb); border-color: #8b5cf6; color: #fff; }
+  .btn-guide.active { box-shadow: 0 0 18px rgba(139, 92, 246, 0.55); }
+  .btn-active { background: #1e293b; border-color: var(--cyan); color: var(--cyan); }
+
+  /* Video + Piano Aligned Stage */
+  .stage-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 14px; margin-bottom: 14px; overflow: hidden;
+  }
+  .video-wrap {
+    position: relative; width: 100%; max-height: 280px; min-height: 140px;
+    background: #070a12; border-radius: 10px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 8px; border: 1px solid #1e293b;
+  }
+  video {
+    max-width: 100%; max-height: 280px; display: none;
+    transform-origin: center center;
+  }
+  .video-placeholder {
+    text-align: center; padding: 24px 16px; color: var(--muted); font-size: 0.88rem;
+  }
+  .video-placeholder strong { color: #e2e8f0; display: block; margin-bottom: 6px; font-size: 0.98rem; }
+  .align-bar {
+    display: none; flex-wrap: wrap; gap: 14px; align-items: center;
+    font-size: 0.78rem; color: var(--muted); padding: 4px 4px 8px;
+  }
+  .align-bar.show { display: flex; }
+  .align-bar input[type="range"] { width: 110px; accent-color: var(--cyan); }
+
+  /* Piano Keyboard */
+  .piano-scroll {
+    width: 100%; overflow-x: auto; padding-bottom: 6px;
+  }
+  .piano {
+    position: relative; height: 158px; min-width: 920px; width: 100%;
+    background: #090d16; border-radius: 8px; border: 1px solid #263147;
+    user-select: none; display: flex;
+  }
+  .key-white {
+    flex: 1; height: 100%; background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+    border-right: 1px solid #94a3b8; border-radius: 0 0 5px 5px;
+    position: relative; cursor: pointer; transition: background 0.06s;
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+    padding-bottom: 6px; color: #64748b; font-size: 0.65rem; font-weight: 700;
+  }
+  .key-white:last-child { border-right: none; }
+  .key-black {
+    position: absolute; top: 0; height: 60%; width: 1.75%;
+    background: linear-gradient(180deg, #1e293b 0%, #020617 100%);
+    border: 1px solid #334155; border-radius: 0 0 4px 4px;
+    z-index: 3; cursor: pointer; transition: background 0.06s;
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+    padding-bottom: 5px; color: #fff; font-size: 0.62rem; font-weight: 700;
+  }
+
+  /* Hand & Sustain States */
+  .key-white.active-L-bright { background: #fb923c !important; box-shadow: inset 0 -6px 14px rgba(234,88,12,0.7), 0 0 16px var(--left); color: #fff; }
+  .key-white.active-L-hold   { background: #fed7aa !important; color: #9a3412; }
+  .key-white.active-R-bright { background: #34d399 !important; box-shadow: inset 0 -6px 14px rgba(5,150,105,0.7), 0 0 16px var(--right); color: #fff; }
+  .key-white.active-R-hold   { background: #a7f3d0 !important; color: #065f46; }
+
+  .key-black.active-L-bright { background: #f97316 !important; box-shadow: 0 0 14px var(--left); }
+  .key-black.active-L-hold   { background: #c2410c !important; }
+  .key-black.active-R-bright { background: #10b981 !important; box-shadow: 0 0 14px var(--right); }
+  .key-black.active-R-hold   { background: #047857 !important; }
+
+  .finger-pill {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: rgba(15, 23, 42, 0.85); color: #fff; font-size: 0.7rem; font-weight: 800;
+    margin-bottom: 3px; border: 1px solid rgba(255,255,255,0.4);
+  }
+
+  /* Legend */
+  .legend {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    margin-top: 10px; font-size: 0.8rem; color: var(--muted);
+  }
+  .legend-items { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+
+  /* Controls & Guided Mode Banner */
+  .controls-grid {
+    display: grid; grid-template-columns: 1fr auto; gap: 14px; margin-bottom: 14px;
+  }
+  @media (max-width: 820px) { .controls-grid { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+  }
+  .transport { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .speed-group, .hand-group { display: inline-flex; gap: 4px; background: #0b0f19; padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+  .seg-btn {
+    background: transparent; border: none; color: var(--muted); padding: 5px 10px; border-radius: 7px;
+    font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  }
+  .seg-btn.active { background: #1e293b; color: #fff; }
+  .seg-btn.active-L { background: rgba(249,115,22,0.22); color: #fdba74; }
+  .seg-btn.active-R { background: rgba(16,185,129,0.22); color: #6ee7b7; }
+
+  /* Guide Banner */
+  .guide-banner {
+    display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    background: linear-gradient(90deg, rgba(124,58,237,0.22), rgba(37,99,235,0.18));
+    border: 1px solid #6d28d9; border-radius: 12px; padding: 12px 16px; margin-bottom: 14px;
+  }
+  .guide-banner.show { display: flex; }
+  .guide-steps { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .g-step {
+    padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+    background: rgba(15,23,42,0.6); color: var(--muted); border: 1px solid var(--border);
+  }
+  .g-step.current { background: var(--purple); color: #fff; border-color: #c4b5fd; }
+  .g-step.done { background: rgba(16,185,129,0.2); color: #6ee7b7; border-color: rgba(16,185,129,0.4); }
+
+  /* Bar / Measure Selector */
+  .bars-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+  .bars-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 10px;
+  }
+  .bar-card {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; cursor: pointer; transition: all 0.15s; position: relative;
+  }
+  .bar-card:hover { border-color: var(--cyan); }
+  .bar-card.selected { border-color: var(--gold); background: rgba(245,158,11,0.12); box-shadow: 0 0 0 1px var(--gold); }
+  .bar-card.playing-now { border-color: var(--cyan); }
+  .bar-card.mastered { border-color: var(--right); }
+  .bar-num { font-size: 0.85rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .bar-chord { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+  .bar-check {
+    background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: var(--muted);
+    border-radius: 6px; padding: 2px 6px; font-size: 0.72rem; cursor: pointer;
+  }
+  .bar-card.mastered .bar-check { background: var(--right); color: #052e16; border-color: var(--right); font-weight: 700; }
+
+  .hidden-input { display: none; }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="brand">
+      <h1>🎹 ChordCatch AI 鋼琴家教</h1>
+      <span class="badge" id="volBadge">🔉 預設音量 15%</span>
+    </div>
+    <div class="top-actions">
+      <select id="presetSelect" title="切換內建教材"></select>
+      <label class="btn" title="載入手機或 YouTube 下載的鋼琴影片">
+        🎬 載入影片
+        <input type="file" id="videoFileInput" class="hidden-input" accept="video/*">
+      </label>
+      <label class="btn" title="載入 build_piano_practice.py 產出的 notes.json">
+        📄 載入 JSON
+        <input type="file" id="jsonFileInput" class="hidden-input" accept=".json">
+      </label>
+      <a class="btn" href="https://fun.jktai123.com/antigravity/piano_learning_hub.html" target="_blank">🏠 鋼琴總入口</a>
+    </div>
+  </div>
+
+  <!-- Stage: Aligned Video + Virtual Keyboard -->
+  <div class="stage-card">
+    <div class="video-wrap" id="videoWrap">
+      <video id="teacherVideo" playsinline></video>
+      <div class="video-placeholder" id="videoPlaceholder">
+        <strong>👆 上方對齊區：可點右上角「🎬 載入影片」放入老師或自己拍的鋼琴影片</strong>
+        目前使用內建示範曲與高音質 Web Audio 鋼琴合成器（預設音量 15%）<br>
+        下方琴鍵會即時亮起：橘色＝左手、綠色＝右手、數字＝建議指法（1拇指～5小指）
+      </div>
+    </div>
+    <div class="align-bar" id="alignBar">
+      <span>📐 影片與琴鍵上下對齊微調：</span>
+      <label>水平位移 <input type="range" id="offsetX" min="-200" max="200" value="0"></label>
+      <label>縮放 <input type="range" id="scaleVideo" min="70" max="150" value="100"></label>
+      <button class="btn" id="resetAlignBtn" style="padding:3px 8px;font-size:0.75rem;">重設</button>
+    </div>
+
+    <div class="piano-scroll">
+      <div class="piano" id="pianoBoard"></div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-items">
+        <span><i class="dot" style="background:var(--left);"></i>左手（橘色：剛按最亮 → 壓著變暗 → 放開熄滅）</span>
+        <span><i class="dot" style="background:var(--right);"></i>右手（綠色：1=拇指 5=小指）</span>
+      </div>
+      <div id="timeDisplay" style="font-variant-numeric: tabular-nums;">00:00.0 / 00:00.0</div>
+    </div>
+  </div>
+
+  <!-- Guided Practice Banner -->
+  <div class="guide-banner" id="guideBanner">
+    <div>
+      <div style="font-weight:700;font-size:0.95rem;margin-bottom:4px;">🧭 「帶我練」自動引導進行中</div>
+      <div class="guide-steps" id="guideSteps">
+        <span class="g-step" data-stage="0">1. 左手慢練 (0.75x)</span>
+        <span class="g-step" data-stage="1">2. 右手慢練 (0.75x)</span>
+        <span class="g-step" data-stage="2">3. 雙手慢速 (0.75x)</span>
+        <span class="g-step" data-stage="3">4. 原速挑戰 (1.0x)</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="btn btn-primary" id="guideNextBtn">✓ 這階段練熟了，進下一步</button>
+      <button class="btn" id="guideStopBtn">結束引導</button>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls-grid">
+    <div class="panel transport">
+      <button class="btn btn-primary" id="playPauseBtn">▶ 播放練習</button>
+      <button class="btn" id="stopBtn">⏹ 停止</button>
+      <button class="btn btn-guide" id="guideToggleBtn">✨ 帶我練</button>
+
+      <div class="speed-group" title="練習速度">
+        <button class="seg-btn speed-btn" data-speed="0.5">0.5x</button>
+        <button class="seg-btn speed-btn" data-speed="0.75">0.75x</button>
+        <button class="seg-btn speed-btn" data-speed="0.85">0.85x</button>
+        <button class="seg-btn speed-btn active" data-speed="1">1.0x</button>
+      </div>
+
+      <div class="hand-group" title="分手顯示過濾">
+        <button class="seg-btn hand-btn active" data-hand="both">雙手</button>
+        <button class="seg-btn hand-btn" data-hand="L">只練左手</button>
+        <button class="seg-btn hand-btn" data-hand="R">只練右手</button>
+      </div>
+    </div>
+
+    <div class="panel transport">
+      <label style="font-size:0.82rem;color:var(--muted);display:flex;align-items:center;gap:8px;">
+        🔉 音量 <input type="range" id="volumeSlider" min="0" max="100" value="15" style="width:90px;accent-color:var(--gold);">
+        <span id="volLabel" style="min-width:34px;color:var(--text);font-weight:600;">15%</span>
+      </label>
+      <label style="font-size:0.82rem;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer;">
+        <input type="checkbox" id="loopToggle" checked style="accent-color:var(--gold);"> 循環選取小節
+      </label>
+    </div>
+  </div>
+
+  <!-- Bars / Measures -->
+  <div class="panel">
+    <div class="bars-header">
+      <div style="font-weight:700;font-size:0.95rem;">🎼 小節分段練習（單點循環該小節；多選可按住 Shift 點選起訖小節）</div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" id="selectAllBarsBtn" style="padding:4px 10px;font-size:0.78rem;">全選整首</button>
+      </div>
+    </div>
+    <div class="bars-grid" id="barsGrid"></div>
+  </div>
+</div>
+
+<script>
+/* __CUSTOM_SONG_INJECT__ */
+
+// Built-in Demo Songs
+const PRESET_SONGS = [
+  {
+    title: "Merry Christmas Mr. Lawrence（示範片段）",
+    bpm: 88,
+    beatsPerBar: 4,
+    barsMeta: [
+      { bar: 1, chord: "Fmaj7 → G" },
+      { bar: 2, chord: "Em7 → Am" },
+      { bar: 3, chord: "Fmaj7 → G" },
+      { bar: 4, chord: "Am9（主旋律高潮）" }
+    ],
+    notes: [
+      // Bar 1 (0.00 - 2.72s, beat = 0.68s)
+      { t: 0.00, d: 1.25, midi: 53, hand: "L", finger: 5 },
+      { t: 0.00, d: 1.25, midi: 60, hand: "L", finger: 1 },
+      { t: 0.00, d: 0.65, midi: 69, hand: "R", finger: 2 },
+      { t: 0.68, d: 0.65, midi: 72, hand: "R", finger: 4 },
+      { t: 1.36, d: 1.25, midi: 55, hand: "L", finger: 5 },
+      { t: 1.36, d: 1.25, midi: 62, hand: "L", finger: 1 },
+      { t: 1.36, d: 0.65, midi: 74, hand: "R", finger: 5 },
+      { t: 2.04, d: 0.65, midi: 72, hand: "R", finger: 4 },
+      // Bar 2
+      { t: 2.72, d: 1.25, midi: 52, hand: "L", finger: 5 },
+      { t: 2.72, d: 1.25, midi: 59, hand: "L", finger: 1 },
+      { t: 2.72, d: 0.65, midi: 71, hand: "R", finger: 3 },
+      { t: 3.40, d: 0.65, midi: 69, hand: "R", finger: 2 },
+      { t: 4.08, d: 1.25, midi: 57, hand: "L", finger: 4 },
+      { t: 4.08, d: 1.25, midi: 64, hand: "L", finger: 1 },
+      { t: 4.08, d: 1.25, midi: 69, hand: "R", finger: 2 },
+      // Bar 3
+      { t: 5.44, d: 1.25, midi: 53, hand: "L", finger: 5 },
+      { t: 5.44, d: 1.25, midi: 60, hand: "L", finger: 1 },
+      { t: 5.44, d: 0.45, midi: 69, hand: "R", finger: 1 },
+      { t: 5.90, d: 0.45, midi: 72, hand: "R", finger: 3 },
+      { t: 6.35, d: 0.45, midi: 76, hand: "R", finger: 5 },
+      { t: 6.80, d: 1.25, midi: 55, hand: "L", finger: 5 },
+      { t: 6.80, d: 1.25, midi: 62, hand: "L", finger: 1 },
+      { t: 6.80, d: 0.65, midi: 74, hand: "R", finger: 4 },
+      { t: 7.48, d: 0.65, midi: 72, hand: "R", finger: 3 },
+      // Bar 4
+      { t: 8.16, d: 2.40, midi: 45, hand: "L", finger: 5 },
+      { t: 8.16, d: 2.40, midi: 52, hand: "L", finger: 2 },
+      { t: 8.16, d: 2.40, midi: 57, hand: "L", finger: 1 },
+      { t: 8.16, d: 1.20, midi: 71, hand: "R", finger: 3 },
+      { t: 9.52, d: 1.20, midi: 69, hand: "R", finger: 2 }
+    ]
+  },
+  {
+    title: "如鹿切慕溪水 As the Deer（C大調敬拜司琴練習）",
+    bpm: 76,
+    beatsPerBar: 4,
+    barsMeta: [
+      { bar: 1, chord: "C → G/B" },
+      { bar: 2, chord: "Am → Am/G" },
+      { bar: 3, chord: "F → G" },
+      { bar: 4, chord: "C（解決休止）" }
+    ],
+    notes: [
+      // Bar 1 (beat ~ 0.79s, bar ~ 3.16s)
+      { t: 0.00, d: 1.45, midi: 48, hand: "L", finger: 5 },
+      { t: 0.00, d: 1.45, midi: 55, hand: "L", finger: 1 },
+      { t: 0.00, d: 0.72, midi: 64, hand: "R", finger: 2 },
+      { t: 0.79, d: 0.72, midi: 67, hand: "R", finger: 4 },
+      { t: 1.58, d: 1.45, midi: 47, hand: "L", finger: 5 },
+      { t: 1.58, d: 1.45, midi: 55, hand: "L", finger: 1 },
+      { t: 1.58, d: 0.72, midi: 62, hand: "R", finger: 1 },
+      { t: 2.37, d: 0.72, midi: 67, hand: "R", finger: 4 },
+      // Bar 2
+      { t: 3.16, d: 1.45, midi: 45, hand: "L", finger: 5 },
+      { t: 3.16, d: 1.45, midi: 52, hand: "L", finger: 1 },
+      { t: 3.16, d: 1.45, midi: 69, hand: "R", finger: 5 },
+      { t: 4.74, d: 1.45, midi: 43, hand: "L", finger: 5 },
+      { t: 4.74, d: 1.45, midi: 52, hand: "L", finger: 1 },
+      { t: 4.74, d: 0.72, midi: 67, hand: "R", finger: 4 },
+      { t: 5.53, d: 0.72, midi: 64, hand: "R", finger: 2 },
+      // Bar 3
+      { t: 6.32, d: 1.45, midi: 41, hand: "L", finger: 5 },
+      { t: 6.32, d: 1.45, midi: 48, hand: "L", finger: 1 },
+      { t: 6.32, d: 0.72, midi: 65, hand: "R", finger: 3 },
+      { t: 7.11, d: 0.72, midi: 64, hand: "R", finger: 2 },
+      { t: 7.90, d: 1.45, midi: 43, hand: "L", finger: 5 },
+      { t: 7.90, d: 1.45, midi: 50, hand: "L", finger: 1 },
+      { t: 7.90, d: 1.45, midi: 62, hand: "R", finger: 1 },
+      // Bar 4
+      { t: 9.48, d: 2.80, midi: 48, hand: "L", finger: 5 },
+      { t: 9.48, d: 2.80, midi: 55, hand: "L", finger: 2 },
+      { t: 9.48, d: 2.80, midi: 60, hand: "L", finger: 1 },
+      { t: 9.48, d: 2.80, midi: 64, hand: "R", finger: 2 },
+      { t: 9.48, d: 2.80, midi: 67, hand: "R", finger: 4 }
+    ]
+  }
+];
+
+if (window.__CUSTOM_SONG__) {
+  PRESET_SONGS.unshift(window.__CUSTOM_SONG__);
+}
+
+// State
+let currentSong = PRESET_SONGS[0];
+let speed = 1.0;
+let handFilter = "both"; // both | L | R
+let isPlaying = false;
+let currentTime = 0;
+let lastFrameTs = null;
+let rafId = null;
+let selectedBars = new Set([1]);
+let lastClickedBar = 1;
+let masteredBars = new Set();
+let triggeredNoteKeys = new Set();
+let guideActive = false;
+let guideStage = 0; // 0: L slow, 1: R slow, 2: both slow, 3: both 1x
+let volumeLevel = 0.15; // 15% default!
+
+// Audio Context (Default Gain 0.15)
+let audioCtx = null;
+let masterGain = null;
+
+function ensureAudio() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AC();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = volumeLevel;
+    masterGain.connect(audioCtx.destination);
+  }
+  if (audioCtx.state === "suspended") audioCtx.resume();
+}
+
+function midiToFreq(midi) {
+  return 440 * Math.pow(2, (midi - 69) / 12);
+}
+
+function playPianoTone(midi, duration) {
+  if (videoEl.src && !videoEl.muted && videoEl.readyState >= 2) return; // avoid double audio when video has sound
+  ensureAudio();
+  const now = audioCtx.currentTime;
+  const osc1 = audioCtx.createOscillator();
+  const osc2 = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+
+  osc1.type = "triangle";
+  osc2.type = "sine";
+  osc1.frequency.setValueAtTime(midiToFreq(midi), now);
+  osc2.frequency.setValueAtTime(midiToFreq(midi) * 2, now);
+
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.linearRampToValueAtTime(0.38, now + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + Math.max(0.25, duration * 1.15));
+
+  osc1.connect(gain);
+  osc2.connect(gain);
+  gain.connect(masterGain);
+
+  osc1.start(now);
+  osc2.start(now);
+  osc1.stop(now + Math.max(0.3, duration * 1.2));
+  osc2.stop(now + Math.max(0.3, duration * 1.2));
+}
+
+// Build 61-Key Piano (C2 = 36 to C7 = 96)
+const START_MIDI = 36;
+const END_MIDI = 96;
+const keyElements = new Map();
+const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+const IS_BLACK = [false, true, false, true, false, false, true, false, true, false, true, false];
+
+function buildPiano() {
+  const board = document.getElementById("pianoBoard");
+  board.innerHTML = "";
+  keyElements.clear();
+
+  let whiteCount = 0;
+  for (let m = START_MIDI; m <= END_MIDI; m++) {
+    if (!IS_BLACK[m % 12]) whiteCount++;
+  }
+
+  let whiteIdx = 0;
+  for (let m = START_MIDI; m <= END_MIDI; m++) {
+    const pc = m % 12;
+    const label = NOTE_NAMES[pc] + (Math.floor(m / 12) - 1);
+    const el = document.createElement("div");
+
+    if (!IS_BLACK[pc]) {
+      el.className = "key-white";
+      el.innerHTML = `<span class="finger-slot"></span><span>${pc === 0 ? label : ""}</span>`;
+      board.appendChild(el);
+      whiteIdx++;
+    } else {
+      el.className = "key-black";
+      const leftPct = ((whiteIdx - 0.35) / whiteCount) * 100;
+      el.style.left = leftPct + "%";
+      el.innerHTML = `<span class="finger-slot"></span>`;
+      board.appendChild(el);
+    }
+
+    el.addEventListener("mousedown", () => playPianoTone(m, 0.6));
+    keyElements.set(m, el);
+  }
+}
+
+// Bar / Timing Helpers
+function getBarDuration() {
+  const bpm = currentSong.bpm || 90;
+  const beats = currentSong.beatsPerBar || 4;
+  return (60 / bpm) * beats;
+}
+
+function getTotalDuration() {
+  if (videoEl.src && videoEl.duration && isFinite(videoEl.duration)) {
+    return videoEl.duration;
+  }
+  const maxNoteEnd = currentSong.notes.reduce((acc, n) => Math.max(acc, n.t + n.d), 0);
+  const barDur = getBarDuration();
+  return Math.max(barDur, Math.ceil(maxNoteEnd / barDur) * barDur);
+}
+
+function getLoopBounds() {
+  const barDur = getBarDuration();
+  const bars = Array.from(selectedBars).sort((a, b) => a - b);
+  if (!bars.length) return { start: 0, end: getTotalDuration() };
+  return {
+    start: (bars[0] - 1) * barDur,
+    end: Math.min(getTotalDuration(), bars[bars.length - 1] * barDur)
+  };
+}
+
+function renderBars() {
+  const grid = document.getElementById("barsGrid");
+  grid.innerHTML = "";
+  const barDur = getBarDuration();
+  const totalBars = Math.max(1, Math.ceil(getTotalDuration() / barDur));
+
+  for (let b = 1; b <= totalBars; b++) {
+    const meta = (currentSong.barsMeta || []).find(x => x.bar === b);
+    const card = document.createElement("div");
+    card.className = "bar-card" +
+      (selectedBars.has(b) ? " selected" : "") +
+      (masteredBars.has(b) ? " mastered" : "");
+    card.dataset.bar = b;
+    card.innerHTML = `
+      <div class="bar-num">
+        <span>第 ${b} 小節</span>
+        <button class="bar-check" title="標記為已熟練">${masteredBars.has(b) ? "✓ 已熟" : "打勾"}</button>
+      </div>
+      <div class="bar-chord">${meta ? meta.chord : `${((b-1)*barDur).toFixed(1)}s – ${(b*barDur).toFixed(1)}s`}</div>
+    `;
+
+    card.addEventListener("click", (e) => {
+      if (e.target.classList.contains("bar-check")) {
+        if (masteredBars.has(b)) masteredBars.delete(b);
+        else masteredBars.add(b);
+        renderBars();
+        return;
+      }
+      if (e.shiftKey && lastClickedBar) {
+        const lo = Math.min(lastClickedBar, b);
+        const hi = Math.max(lastClickedBar, b);
+        selectedBars.clear();
+        for (let k = lo; k <= hi; k++) selectedBars.add(k);
+      } else {
+        selectedBars.clear();
+        selectedBars.add(b);
+        lastClickedBar = b;
+      }
+      currentTime = (Math.min(...selectedBars) - 1) * barDur;
+      if (videoEl.src) videoEl.currentTime = currentTime;
+      triggeredNoteKeys.clear();
+      renderBars();
+      updateKeyboardVisuals(currentTime);
+    });
+    grid.appendChild(card);
+  }
+}
+
+function updateKeyboardVisuals(t) {
+  keyElements.forEach((el) => {
+    el.classList.remove("active-L-bright", "active-L-hold", "active-R-bright", "active-R-hold");
+    const slot = el.querySelector(".finger-slot");
+    if (slot) slot.innerHTML = "";
+  });
+
+  currentSong.notes.forEach((n, idx) => {
+    if (handFilter !== "both" && n.hand !== handFilter) return;
+    if (t >= n.t && t <= n.t + n.d) {
+      const el = keyElements.get(n.midi);
+      if (!el) return;
+      const isBright = (t - n.t) < 0.18;
+      const cls = `active-${n.hand || "R"}-${isBright ? "bright" : "hold"}`;
+      el.classList.add(cls);
+      const slot = el.querySelector(".finger-slot");
+      if (slot && n.finger) {
+        slot.innerHTML = `<span class="finger-pill">${n.finger}</span>`;
+      }
+      if (isPlaying && !triggeredNoteKeys.has(idx)) {
+        triggeredNoteKeys.add(idx);
+        playPianoTone(n.midi, n.d / speed);
+      }
+    }
+  });
+
+  const total = getTotalDuration();
+  document.getElementById("timeDisplay").textContent = `${formatTime(t)} / ${formatTime(total)}`;
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = (sec % 60).toFixed(1).padStart(4, "0");
+  return `${String(m).padStart(2, "0")}:${s}`;
+}
+
+// Playback Loop
+function tick(ts) {
+  if (!isPlaying) return;
+  if (lastFrameTs === null) lastFrameTs = ts;
+  const dt = ((ts - lastFrameTs) / 1000) * speed;
+  lastFrameTs = ts;
+
+  if (videoEl.src && !videoEl.paused) {
+    currentTime = videoEl.currentTime;
+  } else {
+    currentTime += dt;
+  }
+
+  const loopEnabled = document.getElementById("loopToggle").checked;
+  const bounds = getLoopBounds();
+
+  if (currentTime >= bounds.end) {
+    if (loopEnabled) {
+      currentTime = bounds.start;
+      triggeredNoteKeys.clear();
+      if (videoEl.src) videoEl.currentTime = bounds.start;
+    } else {
+      stopPlayback();
+      return;
+    }
+  }
+
+  updateKeyboardVisuals(currentTime);
+  rafId = requestAnimationFrame(tick);
+}
+
+function startPlayback() {
+  ensureAudio();
+  const bounds = getLoopBounds();
+  if (currentTime < bounds.start || currentTime >= bounds.end) {
+    currentTime = bounds.start;
+  }
+  isPlaying = true;
+  lastFrameTs = null;
+  triggeredNoteKeys.clear();
+  document.getElementById("playPauseBtn").textContent = "⏸ 暫停";
+  if (videoEl.src) {
+    videoEl.currentTime = currentTime;
+    videoEl.playbackRate = speed;
+    videoEl.play().catch(() => {});
+  }
+  rafId = requestAnimationFrame(tick);
+}
+
+function pausePlayback() {
+  isPlaying = false;
+  if (rafId) cancelAnimationFrame(rafId);
+  document.getElementById("playPauseBtn").textContent = "▶ 播放練習";
+  if (videoEl.src) videoEl.pause();
+}
+
+function stopPlayback() {
+  pausePlayback();
+  const bounds = getLoopBounds();
+  currentTime = bounds.start;
+  triggeredNoteKeys.clear();
+  if (videoEl.src) videoEl.currentTime = currentTime;
+  updateKeyboardVisuals(currentTime);
+}
+
+// Guided Practice ("帶我練")
+function applyGuideStage(stage) {
+  guideStage = stage;
+  document.querySelectorAll(".g-step").forEach((el, idx) => {
+    el.classList.toggle("current", idx === stage);
+    el.classList.toggle("done", idx < stage);
+  });
+
+  if (stage === 0) { setHand("L"); setSpeed(0.75); }
+  else if (stage === 1) { setHand("R"); setSpeed(0.75); }
+  else if (stage === 2) { setHand("both"); setSpeed(0.75); }
+  else if (stage === 3) { setHand("both"); setSpeed(1.0); }
+
+  if (!isPlaying) startPlayback();
+}
+
+function setSpeed(val) {
+  speed = val;
+  document.querySelectorAll(".speed-btn").forEach(b => {
+    b.classList.toggle("active", parseFloat(b.dataset.speed) === val);
+  });
+  if (videoEl.src) videoEl.playbackRate = val;
+}
+
+function setHand(val) {
+  handFilter = val;
+  document.querySelectorAll(".hand-btn").forEach(b => {
+    b.classList.remove("active", "active-L", "active-R");
+    if (b.dataset.hand === val) {
+      b.classList.add(val === "L" ? "active-L" : val === "R" ? "active-R" : "active");
+    }
+  });
+  updateKeyboardVisuals(currentTime);
+}
+
+// DOM Wiring
+const videoEl = document.getElementById("teacherVideo");
+videoEl.volume = 0.15; // 預設音量 15%
+
+document.getElementById("playPauseBtn").addEventListener("click", () => {
+  isPlaying ? pausePlayback() : startPlayback();
+});
+document.getElementById("stopBtn").addEventListener("click", stopPlayback);
+
+document.querySelectorAll(".speed-btn").forEach(b => {
+  b.addEventListener("click", () => setSpeed(parseFloat(b.dataset.speed)));
+});
+document.querySelectorAll(".hand-btn").forEach(b => {
+  b.addEventListener("click", () => setHand(b.dataset.hand));
+});
+
+document.getElementById("volumeSlider").addEventListener("input", (e) => {
+  volumeLevel = parseInt(e.target.value, 10) / 100;
+  document.getElementById("volLabel").textContent = `${e.target.value}%`;
+  document.getElementById("volBadge").textContent = `🔉 預設音量 ${e.target.value}%`;
+  videoEl.volume = volumeLevel;
+  if (masterGain) masterGain.gain.value = volumeLevel;
+});
+
+document.getElementById("guideToggleBtn").addEventListener("click", () => {
+  guideActive = !guideActive;
+  document.getElementById("guideBanner").classList.toggle("show", guideActive);
+  document.getElementById("guideToggleBtn").classList.toggle("active", guideActive);
+  if (guideActive) applyGuideStage(0);
+});
+
+document.getElementById("guideNextBtn").addEventListener("click", () => {
+  if (guideStage < 3) {
+    applyGuideStage(guideStage + 1);
+  } else {
+    // Mark selected bar mastered and advance to next bar
+    selectedBars.forEach(b => masteredBars.add(b));
+    const maxB = Math.max(...selectedBars);
+    const barDur = getBarDuration();
+    const totalBars = Math.max(1, Math.ceil(getTotalDuration() / barDur));
+    if (maxB < totalBars) {
+      selectedBars.clear();
+      selectedBars.add(maxB + 1);
+      lastClickedBar = maxB + 1;
+      currentTime = maxB * barDur;
+      renderBars();
+      applyGuideStage(0);
+    } else {
+      guideActive = false;
+      document.getElementById("guideBanner").classList.remove("show");
+      renderBars();
+      pausePlayback();
+      alert("🎉 恭喜完成整首「帶我練」練習！");
+    }
+  }
+});
+
+document.getElementById("guideStopBtn").addEventListener("click", () => {
+  guideActive = false;
+  document.getElementById("guideBanner").classList.remove("show");
+  document.getElementById("guideToggleBtn").classList.remove("active");
+});
+
+document.getElementById("selectAllBarsBtn").addEventListener("click", () => {
+  const barDur = getBarDuration();
+  const totalBars = Math.max(1, Math.ceil(getTotalDuration() / barDur));
+  selectedBars.clear();
+  for (let b = 1; b <= totalBars; b++) selectedBars.add(b);
+  currentTime = 0;
+  renderBars();
+  updateKeyboardVisuals(0);
+});
+
+// Local Video & JSON Loaders
+document.getElementById("videoFileInput").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  videoEl.src = URL.createObjectURL(file);
+  videoEl.style.display = "block";
+  videoEl.volume = volumeLevel;
+  document.getElementById("videoPlaceholder").style.display = "none";
+  document.getElementById("alignBar").classList.add("show");
+  videoEl.onloadedmetadata = () => {
+    renderBars();
+    updateKeyboardVisuals(0);
+  };
+});
+
+document.getElementById("jsonFileInput").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      currentSong = JSON.parse(reader.result);
+      selectedBars = new Set([1]);
+      masteredBars.clear();
+      stopPlayback();
+      renderBars();
+      updateKeyboardVisuals(0);
+    } catch (err) {
+      alert("JSON 格式錯誤：" + err.message);
+    }
+  };
+  reader.readAsText(file);
+});
+
+// Alignment Controls
+function updateVideoTransform() {
+  const x = document.getElementById("offsetX").value;
+  const s = document.getElementById("scaleVideo").value / 100;
+  videoEl.style.transform = `translateX(${x}px) scale(${s})`;
+}
+document.getElementById("offsetX").addEventListener("input", updateVideoTransform);
+document.getElementById("scaleVideo").addEventListener("input", updateVideoTransform);
+document.getElementById("resetAlignBtn").addEventListener("click", () => {
+  document.getElementById("offsetX").value = 0;
+  document.getElementById("scaleVideo").value = 100;
+  updateVideoTransform();
+});
+
+// Presets Init
+const presetSelect = document.getElementById("presetSelect");
+PRESET_SONGS.forEach((s, i) => {
+  const opt = document.createElement("option");
+  opt.value = i;
+  opt.textContent = `🎵 ${s.title}`;
+  presetSelect.appendChild(opt);
+});
+presetSelect.addEventListener("change", (e) => {
+  currentSong = PRESET_SONGS[parseInt(e.target.value, 10)];
+  selectedBars = new Set([1]);
+  masteredBars.clear();
+  stopPlayback();
+  renderBars();
+  updateKeyboardVisuals(0);
+});
+
+// Init
+buildPiano();
+renderBars();
+updateKeyboardVisuals(0);
+</script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

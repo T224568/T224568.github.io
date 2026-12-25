@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>品陽大苑社區 LINE 每日掃描與裝修追蹤（2026 Q4+）</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: #151d2e;
+      --card-border: #23314d;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.15);
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --code-bg: #0f172a;
+      --sidebar-width: 260px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      display: flex;
+      min-height: 100vh;
+    }
+    
+    /* 側邊導航欄 */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: #0d1424;
+      border-right: 1px solid var(--card-border);
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+    }
+    .sidebar-header {
+      padding: 20px 16px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .sidebar-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sidebar-subtitle {
+      font-size: 12px;
+      color: var(--accent);
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+    .nav-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 8px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      margin-bottom: 4px;
+      transition: all 0.2s;
+    }
+    .nav-item:hover {
+      background: var(--card-bg);
+      color: var(--text);
+    }
+    .nav-item.active {
+      background: var(--accent-glow);
+      color: var(--accent);
+      font-weight: 600;
+      border-left: 3px solid var(--accent);
+    }
+    .nav-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .badge-latest {
+      font-size: 10px;
+      padding: 2px 6px;
+      background: var(--accent);
+      color: #0b0f19;
+      border-radius: 4px;
+      font-weight: 700;
+      margin-left: auto;
+    }
+
+    /* 主內容區 */
+    .main-content {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      max-width: 1050px;
+      padding: 32px 40px;
+    }
+    
+    /* 頂部看板 */
+    .dashboard-header {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .main-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .main-desc {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .stat-card-link {
+      text-decoration: none;
+      display: block;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .stat-card-link:hover {
+      border-color: #38bdf8;
+      background: #182236;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(56, 189, 248, 0.15);
+    }
+    .link-hint {
+      font-size: 13px;
+      color: #38bdf8;
+      margin-left: 4px;
+    }
+    .header-action-bar {
+      margin: 16px 0 20px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-external-tracker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(30, 64, 175, 0.4));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .btn-external-tracker:hover {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(30, 64, 175, 0.6));
+      border-color: #38bdf8;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(56, 189, 248, 0.25);
+    }
+    .sidebar-quick-btn {
+      display: block;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 6px;
+      color: #38bdf8;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .sidebar-quick-btn:hover {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: #38bdf8;
+      color: #fff;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* 搜尋過濾 */
+    .search-bar {
+      margin-bottom: 24px;
+      display: flex;
+      gap: 12px;
+    }
+    .search-input {
+      flex: 1;
+      padding: 12px 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* 每日摘要卡片 */
+    .summary-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      margin-bottom: 32px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      scroll-margin-top: 30px;
+    }
+    .card-latest {
+      border-color: rgba(56, 189, 248, 0.4);
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.1);
+    }
+    .card-header {
+      background: #111a2d;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-date {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .btn-copy {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-copy:hover {
+      background: var(--accent);
+      color: #0b0f19;
+      border-color: var(--accent);
+    }
+    .card-body {
+      padding: 24px;
+      font-size: 14.5px;
+      color: #cbd5e1;
+    }
+    
+    .entry-title {
+      font-size: 20px;
+      color: #fff;
+      margin-bottom: 16px;
+      font-weight: 700;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+    }
+    .section-title {
+      font-size: 16px;
+      color: #e2e8f0;
+      margin: 20px 0 12px 0;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sub-title {
+      font-size: 15px;
+      color: #93c5fd;
+      margin: 16px 0 10px 0;
+      font-weight: 600;
+    }
+    .info-list {
+      list-style: none;
+      margin-bottom: 16px;
+      background: #0f172a;
+      padding: 14px 18px;
+      border-radius: 8px;
+      border: 1px solid #1e293b;
+    }
+    .info-list li {
+      margin-bottom: 6px;
+      font-size: 13.5px;
+    }
+    .info-list li:last-child { margin-bottom: 0; }
+    .numbered-item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+    .item-num {
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--card-border);
+      margin: 20px 0;
+    }
+    .para {
+      margin-bottom: 12px;
+    }
+    code {
+      background: var(--code-bg);
+      color: #38bdf8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 13px;
+    }
+    strong {
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 左側時間軸導航 -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-title">🏢 品陽大苑巡檢</div>
+      <div class="sidebar-subtitle">2026 Q4 起累計（支援 2027+）</div>
+      <a href="https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html" target="_blank" rel="noopener noreferrer" class="sidebar-quick-btn">🛠️ 公設缺失追蹤系統 ↗</a>
+    </div>
+    <nav class="nav-list" id="navList">
+      
+    <a href="#entry-20261221-0" class="nav-item active" onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-12-21 ~ 2026-12-22</span>
+      <span class="badge-latest">LATEST 最新</span>
+    </a>
+    
+    <a href="#entry-20261216-1" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-12-16 ~ 2026-12-20</span>
+      
+    </a>
+    
+    <a href="#entry-20261213-2" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-12-13 ~ 2026-12-16</span>
+      
+    </a>
+    
+    <a href="#entry-20261208-3" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-12-08 ~ 2026-12-13</span>
+      
+    </a>
+    
+    <a href="#entry-20261205-4" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-12-05 ~ 2026-12-08</span>
+      
+    </a>
+    
+    <a href="#entry-20261203-5" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-12-03 ~ 2026-12-05</span>
+      
+    </a>
+    
+    <a href="#entry-20261130-6" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-11-30 ~ 2026-12-03</span>
+      
+    </a>
+    
+    <a href="#entry-20261128-7" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-11-28 ~ 2026-11-30</span>
+      
+    </a>
+    
+    <a href="#entry-20261125-8" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-11-25 ~ 2026-11-28</span>
+      
+    </a>
+    
+    <a href="#entry-20261123-9" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-11-23 ~ 2026-11-25</span>
+      
+    </a>
+    
+    <a href="#entry-20261120-10" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-11-20 ~ 2026-11-23</span>
+      
+    </a>
+    
+    <a href="#entry-20261114-11" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-11-14 ~ 2026-11-20</span>
+      
+    </a>
+    
+    <a href="#entry-20261111-12" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-11-11 ~ 2026-11-13</span>
+      
+    </a>
+    
+    <a href="#entry-20261108-13" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-11-08 ~ 2026-11-11</span>
+      
+    </a>
+    
+    <a href="#entry-20261106-14" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-11-06 ~ 2026-11-07</span>
+      
+    </a>
+    
+    <a href="#entry-20261102-15" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-11-02 ~ 2026-11-06</span>
+      
+    </a>
+    
+    <a href="#entry-20261029-16" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-10-29 ~ 2026-11-02</span>
+      
+    </a>
+    
+    <a href="#entry-20261028-17" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-10-28 ~ 2026-10-29</span>
+      
+    </a>
+    
+    <a href="#entry-20261023-18" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-10-23</span>
+      
+    </a>
+    
+    <a href="#entry-20261022-19" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-10-22</span>
+      
+    </a>
+    
+    <a href="#entry-20261021-20" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-10-21</span>
+      
+    </a>
+    
+    <a href="#entry-20261020-21" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-10-20</span>
+      
+    </a>
+    
+    <a href="#entry-20261019-22" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-10-19</span>
+      
+    </a>
+    
+    <a href="#entry-20261018-23" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-10-18</span>
+      
+    </a>
+    
+    <a href="#entry-20261017-24" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-10-17</span>
+      
+    </a>
+    
+    <a href="#entry-20261016-25" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-10-16</span>
+      
+    </a>
+    
+    <a href="#entry-20261015-26" class="nav-item " onclick="selectNav(this)">
+      <span class="nav-dot"></span>
+      <span class="nav-date">2026-10-15</span>
+      
+    </a>
+    
+    </nav>
+  </aside>
+
+  <!-- 右側內容 -->
+  <main class="main-content">
+    <header class="dashboard-header">
+      <h1 class="main-title">📊 品陽大苑社區 LINE 每日掃描與公設裝修追蹤</h1>
+      <p class="main-desc">本系統採用單一檔案跨年累加 (Push) 架構，自 2026 Q4 起所有定時巡檢、重大水電缺失與管委會進度自動歸檔於此專冊（支援 2027 及以後年度）。</p>
+      
+      <div class="header-action-bar">
+        <a href="https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html" target="_blank" rel="noopener noreferrer" class="btn-external-tracker">
+          <span>🛠️ 開啟社區公設缺失與修繕追蹤系統 (DEF-001 ~ DEF-102)</span>
+          <span style="font-size: 16px; color: #38bdf8;">↗</span>
+        </a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">累計巡檢</div>
+          <div class="stat-value">27 <span style="font-size:14px; color:var(--text-muted)">期</span></div>
+        </div>
+        <a href="https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html" target="_blank" rel="noopener noreferrer" class="stat-card stat-card-link" title="點擊開啟線上公設缺失追蹤系統">
+          <div class="stat-label">系統總立案數 <span class="link-hint">↗</span></div>
+          <div class="stat-value">102 <span style="font-size:14px; color:var(--text-muted)">筆 (DEF-102)</span></div>
+        </a>
+        <div class="stat-card">
+          <div class="stat-label">最新巡檢日期</div>
+          <div class="stat-value" style="font-size:17px;">2026-12-21 ~ 2026-12-22</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">重大公設議題</div>
+          <div class="stat-value" style="font-size:16px; color:var(--danger);">燈控異常 / 死鼠衛生 / 水錘效應 / 曬衣架換新</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="search-bar">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 快速搜尋關鍵字（例如：門禁、對講機、曬衣架、生鏽、水錘、崁燈、電梯、主委...）" onkeyup="filterCards()">
+    </div>
+
+    <section id="cardsContainer">
+      
+    <article id="entry-20261221-0" class="summary-card card-latest">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-12-21 ~ 2026-12-22</span>
+          <span class="badge-latest">LATEST 最新</span>
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261221-0')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-12-21 ~ 2026-12-22)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-12-23 05:56</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知（97人）</li>
+<li><strong>檢閱區間</strong>：2026-12-21 00:00 至 2026-12-22 23:59（第 27 期・無障礙電梯 16F 按鈕故障通報與外牆清洗進度更新）</li>
+<li><strong>公設缺失系統</strong>：[社區公設缺失與修繕追蹤系統 (DEF-001 ~ DEF-102)](https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html)</li>
+<li><strong>社區公告系統</strong>：[社區公告系統 (ANN-2026-0001 ~ ANN-2026-0049)](https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html#announcements)</li>
+<li><strong>關鍵事件分類</strong>：無障礙電梯中之無障礙按鈕盤 16F 按鈕故障（全新立案 <code>DEF-102</code>）、外牆清洗作業進度更新（<code>ANN-2026-0039</code> 更新）、獨立書店推薦交流（一般社群聊天）。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">一、全新公設缺失通報【DEF-102】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【全新立案 DEF-102】無障礙電梯中之無障礙按鈕盤 16F 按鈕故障</strong></div></div>
+<ul class="info-list">
+<li><strong>提報人</strong>：<code>總幹事隋志宏</code>（12/22 4:34 附照）</li>
+<li><strong>具體狀況</strong>：匯報無障礙電梯中之無障礙按鈕盤中 16F 按鈕故障已報修並標示（附現場照片），請住戶注意。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">二、重大社區公告與工程進度【ANN-2026-0039】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【ANN-2026-0039 外牆清洗作業進度更新】</strong>：</div></div>
+<p class="para">- 12/22 10:10 <code>總幹事隋志宏</code> 通報三元街側外牆清洗作業，因工班問題暫停施作清洗側門外中庭作業（和平西路二段 98 巷的側面內）。目前完成進度：中庭排煙窗面、ㄇ型牆側面，已完成；清洗機及設備暫放於側門邊。</p>
+      </div>
+    </article>
+    
+    <article id="entry-20261216-1" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-12-16 ~ 2026-12-20</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261216-1')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-12-16 ~ 2026-12-20)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-12-20 20:35</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知（97人）</li>
+<li><strong>檢閱區間</strong>：2026-12-16 21:10 至 2026-12-20 20:35（第 26 期・B3 門把新刮痕與 B4 過濾設備查驗立案、曬衣架 12/18–19 現場更換、外牆清洗中庭續作、健身房 12/21 實施與紗窗團購子聊天室成立）</li>
+<li><strong>公設缺失系統</strong>：[社區公設缺失與修繕追蹤系統 (DEF-001 ~ DEF-101)](https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html)</li>
+<li><strong>社區公告系統</strong>：[社區公告系統 (ANN-2026-0001 ~ ANN-2026-0049)](https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html#announcements)</li>
+<li><strong>關鍵事件分類</strong>：B3 梯廳深色門把嚴重刮傷（全新立案 <code>DEF-100</code>）、B4 蓄水池入水過濾設備竣工圖資欠缺、位置說法不一及開放空間防護疑慮（全新立案 <code>DEF-101</code>）、裝潢戶別清單建檔與建商／公設廠商納管檢討（<code>DEF-099</code> 更新）、曬衣架葉片 12/18–19 到府更換施作（<code>DEF-084</code> 更新）、4F/16F 排煙窗警報測試暨 2F 媽媽教室門戶維護（全新公告 <code>ANN-2026-0048</code>）、成立「品陽大苑 - 紗窗團購」子聊天室（全新公告 <code>ANN-2026-0049</code>）、外牆清洗中庭排煙窗面完成暨 12/18 續洗（<code>ANN-2026-0039</code> 更新）、議案四健身房 06:00–23:00 預計 12/21 實施（<code>ANN-2026-0047</code> 更新）。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">一、全新公設缺失通報【DEF-100 ～ DEF-101】暨既有缺失追蹤【DEF-084、DEF-099】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【全新立案 DEF-100】B3 梯廳深色門把新刮痕與施工進出管制疏漏</strong></div></div>
+<ul class="info-list">
+<li><strong>提報人</strong>：<code>15F-5 謝先生</code>（12/17 22:17 附照）</li>
+<li><strong>具體狀況</strong>：B3 梯廳深色門把近期出現多道明顯新刮痕，呼籲管委會與物業落實進出管制，否則修補後仍會持續受損。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>【全新立案 DEF-101】B4 社區入水過濾設備圖資欠缺、說法不一及開放空間防護疑慮</strong></div></div>
+<ul class="info-list">
+<li><strong>提報人</strong>：<code>14F-3 廖小姐</code>（12/18 08:33）、<code>21F-1</code>（12/18 12:27）、<code>16之一 陳宅</code>（12/18 21:31）</li>
+<li><strong>具體狀況與處置</strong>：</li>
+</ul>
+<p class="para">- <code>14F-3 廖小姐</code> 詢問社區入水處過濾系統及濾芯維護預算；<code>17F-3 李主委</code>（11:24）確認設備尚未完成點交；<code>總幹事隋志宏</code>（12:20）更正確認「僅地下 4 樓水池台北自來水公司接入社區處設有過濾設備」，並附設備照片、17 秒現場影片及 B4 監控畫面截圖（13:04）。</p>
+<p class="para">- <code>21F-1</code> 關切該設備位處開放空間似任何人可觸碰；<code>16之一 陳宅</code> 指出先前林副總曾稱無過濾網、如今說法前後不一，建議要求建商提供<strong>完整給水系統竣工圖及原廠規格書</strong>，並將過濾設備功能、運作狀態、維護紀錄及進出水壓差一併納入<strong>第三方機電查驗</strong>，以釐清多戶水壓異常與忽冷忽熱問題。</p>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>【DEF-099 裝潢保護措施與納管制度追蹤】</strong>：</div></div>
+<p class="para">- 12/17 <code>5F之2 Audi</code> 建議於群組或電梯公告欄揭露裝潢中戶別，督導「良福物業管理」落實社區裝潢辦法。</p>
+<p class="para">- 12/18 13:47 <code>17F-3 李先生</code> 長文說明國霖已完成各樓層梯廳檢查（除少數樓層因保護措施尚未驗收外，其餘由品陽持續修繕），將要求相關單位及裝潢戶重新施作公共區域保護措施，並指示總幹事統計裝潢戶別與施工期間更新至群組記事本（13:48）。</p>
+<p class="para">- 12/18 晚間 <code>16之一 陳宅</code> 建議管理對象應同步涵蓋<strong>建商修繕、公設維護及園藝施工等人員</strong>，並完整留存國霖現有缺失清冊與照片證據。</p>
+<div class="numbered-item"><span class="item-num">4.</span><div><strong>【DEF-084 陽台曬衣架葉片現場更換（12/18～12/19）】</strong>：</div></div>
+<p class="para">- <code>1F 秘書</code>（12/17 19:54）說明師傅更換時間每戶約 20～30 分鐘；12/19 09:58 通報廠商已到場逐戶更換葉片（當日施作至 17:00，仍可致電櫃檯預約，並協助 <code>6F-3 陳太太劉</code> 預約 14:30 更換）。</p>
+<hr class="divider">
+<h4 class="section-title">二、重大社區公告與工程進度【ANN-2026-0039、0047～0049】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【ANN-2026-0039 外牆清洗作業進度】</strong>：</div></div>
+<p class="para">- 12/17 08:27 <code>總幹事隋志宏</code> 通報因安全考量當日暫停側門外中庭作業；已完成進度為中庭排煙窗面、ㄇ型牆側面 RF 層～7 樓部份。</p>
+<p class="para">- 12/18 <code>總幹事隋志宏</code> 通報恢復施作側門外中庭（和平西路二段 98 巷側面內），並對未達標準區塊加強重洗，住戶請改由大門進出。</p>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>【全新公告 ANN-2026-0048】4F/16F 排煙窗警報測試暨 2F 媽媽教室門戶維護</strong>：</div></div>
+<p class="para">- 12/17 <code>總幹事隋志宏</code> 回報 2 樓媽媽教室對外門戶開關門撞擊聲過大問題，已於 12/16 請品陽蘇主任維護完成並持續觀察中。</p>
+<p class="para">- 12/18 14:05 <code>1F 秘書</code> 通報品陽林副總現場測試 4F 與 16F 排煙窗警報，提醒住戶勿驚慌。</p>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>【ANN-2026-0047 議案四實施進度】</strong>：</div></div>
+<p class="para">- 12/18 <code>10F之5</code> 詢問健身房延長開放時間實施日；<code>17F-3 李先生</code>（11:26）回覆已請總幹事儘速完成會議紀錄，預計下週一（12/21）發布公告並同步實施（06:00～23:00）。</p>
+<div class="numbered-item"><span class="item-num">4.</span><div><strong>【全新公告 ANN-2026-0049】社群子聊天室成立暨生活通報</strong>：</div></div>
+<p class="para">- 12/17 10:22 <code>17F-3 李先生</code> 採納 <code>6F-6 戴先生</code> 建議，正式成立「<strong>品陽大苑 - 紗窗團購</strong>」子聊天室（已有 31 名成員）分流防霾紗窗團購討論；<code>21F-1</code> 持續協調歐博防霾紗窗團購優惠。</p>
+<p class="para">- 12/18 11:15 <code>5F-3 簡良璄</code> 轉傳里長通知，歡迎住戶至里辦公室領取 2027 年曆、月曆、日曆及桌曆。</p>
+      </div>
+    </article>
+    
+    <article id="entry-20261213-2" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-12-13 ~ 2026-12-16</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261213-2')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-12-13 ~ 2026-12-16)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-12-16 21:10</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知（97人）</li>
+<li><strong>檢閱區間</strong>：2026-12-13 20:50 至 2026-12-16 21:10（第 25 期・梯廳與緊急客梯地板刮傷、外牆清洗 12/16 施工與 12/17 蜘蛛人作業預告、陽台防霾捲軸團購接龍與歐博 vs 普特絲雙廠實報）</li>
+<li><strong>公設缺失系統</strong>：[社區公設缺失與修繕追蹤系統 (DEF-001 ~ DEF-099)](https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html)</li>
+<li><strong>社區公告系統</strong>：[社區公告系統 (ANN-2026-0001 ~ ANN-2026-0047)](https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html#announcements)</li>
+<li><strong>關鍵事件分類</strong>：梯廳及緊急客梯地板刮傷與美容破損復現（全新立案 <code>DEF-099</code>）、和平西路二段 98 巷側外牆清洗 12/14–15 因風大順延並於 12/16 施作、預告 12/17 採蜘蛛人作業（<code>ANN-2026-0039</code> 更新）、12/14 緊急客梯更換 1F 不鏽鋼面板補充說明（<code>ANN-2026-0046</code> 更新）、陽台防霾捲軸紗窗社區團購說明會接龍逾 24 戶暨歐博（Oubo）vs 普特絲（Poll-tex）雙廠實測報價討論。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">一、全新公設缺失通報【DEF-099】與裝潢防護制度建言</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【全新立案 DEF-099】各樓層梯廳及緊急用客梯地板刮傷、美容破損復現（12/16 晚間）</strong></div></div>
+<ul class="info-list">
+<li><strong>提報人</strong>：<code>15F-5 謝先生</code>（20:24 附 5 張照）、<code>8F-2 陳小姐</code>、<code>20F 陳先生</code>（21:06）、<code>5F-2 Audi</code>（21:09）</li>
+<li><strong>具體狀況</strong>：<code>15F-5 謝先生</code> 反映梯廳及梯廳外地板出現多處明顯刮痕，建議調閱監視器查明肇因；<code>8F-2 陳小姐</code> 指出三台電梯目前僅剩一台殘障梯設有保護；<code>20F 陳先生</code> 補充緊急用客梯地板亦遭刮花，且先前美容填補之破損再度跑出。</li>
+<li><strong>住戶制度建言（<code>5F-2 Audi</code>）</strong>：針對點交期間裝潢責任歸屬不清，建議管委會由四面向落實管理：① <strong>裝潢保證金與屋主連帶切結</strong>、② <strong>強制雙層保護工程（PP板＋木夾板）驗收後始准開工</strong>、③ <strong>嚴格門禁配證與指定貨梯動線管制</strong>、④ <strong>點交期間巡檢拍照存證建立基線</strong>。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">二、外牆清洗與電梯工程進度更新【ANN-2026-0039、ANN-2026-0046】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【ANN-2026-0039 外牆清洗進度】</strong>：</div></div>
+<p class="para">- <code>12/14</code>（10:31 總幹事）：因風過大問題順延一天至 <code>12/15</code>。</p>
+<p class="para">- <code>12/15</code>（總幹事）：因風過大再順延一天至 <code>12/16</code>。</p>
+<p class="para">- <code>12/16</code>（10:40、17:15 總幹事）：今日正式施作和平西路二段 98 巷側面（附 3 張吊籠實景照）；預告明日 <strong>12/17（四）</strong> 繼續施作中庭（和平西路二段 98 巷側面內）蜘蛛人作業，請 A1/B1 住戶留意陽台防護，清洗機暫放側門邊，住戶請改由大門進出。</p>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>【ANN-2026-0046 1F 梯廳不鏽鋼面板更換】</strong>：</div></div>
+<p class="para">- <code>12/14</code>（10:31 總幹事）：緊急客梯更換 1 樓梯廳處不鏽鋼面板無管制，完成後請住戶出入 1F 梯廳時務必留意。</p>
+<hr class="divider">
+<h4 class="section-title">三、社區生活與團購討論：陽台防霾捲軸紗窗雙廠比價</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>團購說明會接龍（12/16 全天）</strong>：<code>21F-1</code> 發起「陽台防霾捲軸紗窗團購說明會」意願接龍（截至晚間已逾 <strong>24 戶</strong> 報名），並商請 <code>17F-3 李主委</code> 協助確認一樓交誼廳或二樓媽媽教室場地及電梯張貼公告事宜，規劃安排廠商同日說明比較。</div></div>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>雙廠牌實測報價對照</strong>：</div></div>
+<ul class="info-list">
+<li><strong>Oubo 歐博</strong>：針對 <code>208+265×112</code>（約 59 才）L 型陽台報原價未稅 <strong>107,100 元</strong>（30 戶團購未稅 <strong>77,150 元</strong>，立料/補板/包管另計）；另對 <code>270+190×120</code>（約 61 才）報原價未稅 <strong>109,900 元</strong>（年終烤漆五折後 <strong>100,750 元</strong>）。主打轉角無中柱。</li>
+<li><strong>Poll-tex 普特絲</strong>：<code>21F-1</code> 以同一張陽台照片實測詢價，單陽台初估 <strong>164,000～169,000 元</strong>（兩陽台 <strong>324,000～329,000 元</strong>）；且 L 型陽台<strong>必須設置固定中柱</strong>。提供社區團購含工帶料含稅折扣：5 戶（材料 95 折、烤漆 8 折）、10 戶（材料 9 折、烤漆 7 折）、20 戶（材料 85 折、烤漆 5 折）、30 戶（材料 8 折、烤漆免費）。</li>
+<li><strong>管委會規範現況</strong>：<code>21F-1</code> 引述目前規定為「住戶自行決定，若被檢舉則須自行負責」。</li>
+</ul>
+      </div>
+    </article>
+    
+    <article id="entry-20261208-3" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-12-08 ~ 2026-12-13</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261208-3')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-12-08 ~ 2026-12-13)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-12-13 20:50</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知（94人）</li>
+<li><strong>檢閱區間</strong>：2026-12-08 05:45 至 2026-12-13 20:50（第 24 期・第二屆管委會區權會投票結果、水錘與曬衣架排程公告、北國霖 12/8 點交與外牆／梯廳美容進度、7F-5 粉塵誤報與客梯面板更換）</li>
+<li><strong>公設缺失系統</strong>：[社區公設缺失與修繕追蹤系統 (DEF-001 ~ DEF-098)](https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html)</li>
+<li><strong>社區公告系統</strong>：[社區公告系統 (ANN-2026-0001 ~ ANN-2026-0047)](https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html#announcements)</li>
+<li><strong>關鍵事件分類</strong>：第一屆第二次區權會投票結果公告（第二屆 5 位正取＋2 位備取委員、EMS 系統與華城廠商通過、健身房延至 06:00-23:00，全新公告 <code>ANN-2026-0047</code>）、梯廳美容施工噴漆殘留與 4F 牆面噴濺污染（全新立案 <code>DEF-098</code>）、水錘聲 12/13 起修繕與曬衣架葉片 12/18-19 更換通知（全新公告 <code>ANN-2026-0045</code>、<code>DEF-084</code>/<code>DEF-090</code> 更新）、無障礙及緊急客梯依序停用更換 1F 不鏽鋼面板（全新公告 <code>ANN-2026-0046</code>）、12/8 北國霖公設點交與 18F 煙霧測試（<code>ANN-2026-0043</code> 更新）、外牆清洗和平西路側因風大順延至 12/14（<code>ANN-2026-0039</code> 更新）、7F-5 裝潢粉塵觸發火警與 20F 客梯風扇提醒。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">一、全新公設與施工品質缺失【DEF-098】暨既有缺失進度更新【DEF-084、DEF-090】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【全新立案 DEF-098】各樓層梯廳美容施工後地面噴漆殘留與牆面噴濺污染（4F、5F、8F）</strong></div></div>
+<ul class="info-list">
+<li><strong>提報人</strong>：<code>8F-1 劉先生</code>（12/8 08:20）、<code>5F-3 簡良璄</code>（12/8 08:25）、<code>4F-5 康小姐</code>（12/10 07:35 附照）</li>
+<li><strong>具體狀況</strong>：12/8 <code>8F-1 劉先生</code> 與 <code>5F-3 簡良璄</code> 反映 8 樓完成美容後地面仍留有黑色油漆/噴漆殘留，導致鞋底沾污並踩進住戶家門地板；12/10 <code>4F-5 康小姐</code> 附照通報 4F 梯廳窗戶下方牆面出現明顯黑色噴濺痕跡及地面垃圾未清理。</li>
+<li><strong>處理進度</strong>：<code>1F 秘書</code> 於 12/10 08:43 先行安排清潔大哥處理並轉告負責廠商，並於 <strong>09:53 附照回報 4F 已由廠商復原完成</strong>。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>【DEF-084 陽台曬衣架葉片更換排程更新】</strong></div></div>
+<p class="para">- <code>1F 秘書</code>（12/10 11:28）正式公告（<code>ANN-2026-0045</code>）：預計於 <strong>12/18（五）至 12/19（六）</strong> 進行曬衣架葉片更換作業，請有需求住戶至一樓櫃檯登記可配合時間。</p>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>【DEF-090 水錘聲問題修繕排程更新】</strong></div></div>
+<p class="para">- <code>1F 秘書</code>（12/10 11:28）正式公告（<code>ANN-2026-0045</code>）：水錘聲問題預計自 <strong>12/13 起</strong> 開始安排修繕作業，將由廠商個別聯繫住戶確認到府修繕時間，請有需求住戶至一樓櫃檯登記方便配合的平日時間。</p>
+<hr class="divider">
+<h4 class="section-title">二、區權會投票結果與選制討論【ANN-2026-0047】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【全新公告 ANN-2026-0047】第一屆第二次區分所有權人會議投票結果（12/12 公布、大廳公告三日）</strong></div></div>
+<ul class="info-list">
+<li><strong>第二屆管委會選舉結果</strong>（排序不分投票高低）：</li>
+<li><strong>正取委員（5 位）</strong>：<code>4F-6 劉先生</code>、<code>5F-6 鍾先生</code>、<code>9F-5 成先生</code>、<code>15F-2 李先生</code>、<code>16F-1 陳先生</code>。</li>
+<li><strong>備取委員（2 位）</strong>：<code>4F-1 葉先生</code>、<code>17F-3 李先生</code>。</li>
+<li><strong>四大議案投票結果</strong>：</li>
+<li><strong>議案一（是否增購冷凍/冷藏櫃）</strong>：<strong>不同意</strong>。</li>
+<li><strong>議案二（是否增設 EMS 管理系統）</strong>：<strong>同意</strong>。</li>
+<li><strong>議案三（社區意向選擇 EMS 管理系統廠商）</strong>：<strong>華城</strong>。</li>
+<li><strong>議案四（社區健身房延長開放時間早上六點至夜間 23 點）</strong>：<strong>同意</strong>。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>會前選制與規範溝通（12/8～12/11）</strong>：</div></div>
+<p class="para">- <code>8F-2 陳小姐</code>（12/8）提議準備不記名同意/不同意選票；<code>4F-6 劉先生</code>、<code>21F-1</code>（12/10）關切委員選舉由 6 票改為 3 票之依據，<code>17F-3 李主委</code> 回應將於 12/12 正式選舉前先由出席住戶共同表決每戶票數，並建議將新增監委與選制納入社區規約。</p>
+<p class="para">- <code>14F-6 Wendy</code>（12/11）詢問委託書代理規定，獲李主委確認可親自出席並受託代理其他戶（須附正式委託書，受託戶數及區分所有權比例不得超過全體 1/5）。</p>
+<p class="para">- <code>17F-3 李先生</code>（12/11 15:04）分享「電動車充電樁設置及管理辦法」Google 雲端硬碟資料夾供住戶會前參閱。</p>
+<hr class="divider">
+<h4 class="section-title">三、重大工程進度與社區公告【ANN-2026-0039、0043～0046】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【ANN-2026-0043 北國霖 12/8 公設複驗點交執行】</strong>：12/8 09:09 秘書通報點交作業正式開始，16:04 進行 18F 煙霧偵測器測試（並提前告知住戶勿慌張）。</div></div>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>【ANN-2026-0039 外牆清洗進度】</strong>：12/8 因點交作業暫停一次；12/9 因施作班問題順延；12/10 開洗「和平西路二段 98 巷側面」（總幹事附吊籠實景照）；12/11 因風過大再順延一天至 <strong>12/14（一）</strong> 施作，請 A1/B1 住戶配合防護並改由大門進出。</div></div>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>【ANN-2026-0044 梯廳美容進度】</strong>：12/10 總幹事回報梯廳美容進度已到達地下室並逐層向下施作。</div></div>
+<div class="numbered-item"><span class="item-num">4.</span><div><strong>【全新公告 ANN-2026-0046】無障礙客梯與緊急客梯依序臨時停用（12/11）</strong>：12/11 下午 13:00 起無障礙客梯臨時停用更換 1 樓梯廳處不鏽鋼面板，完成後接續更換緊急客梯面板。</div></div>
+<hr class="divider">
+<h4 class="section-title">四、消防安全、設備巡檢與財報盤點</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>7F-5 裝潢粉塵觸發消防警報（12/11 11:05）</strong>：11:05 大樓發報消防警報，經排查為 <code>7F-5</code> 裝潢粉塵過大所致，11:15 復歸系統；<code>8F-1 翁小姐</code> 呼籲叮嚀裝潢戶包覆警報器，總幹事已告知該戶設計師及工班嗣後須提前通報。</div></div>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>客梯通風與群組實名</strong>：12/9 <code>20F 陳先生</code> 反映客梯（非殘障梯）內部風扇未開略悶，總幹事隨即開啟換氣扇；12/10～12/11 群組持續宣導未依樓層戶別命名之成員（如「易修」、「Sharon」）更新暱稱。</div></div>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>財務報表與規約雲端盤點</strong>：12/10 <code>8F-2 陳小姐</code> 提醒雲端硬碟目前財報僅上傳至 <strong>115 年 9 月份</strong>（10 月／11 月尚未發布）；<code>17F-3 李先生</code> 截圖說明社區規約可於雲端硬碟 <code>會議記錄 > 1150131_品陽大苑會議紀錄及規約_用印及簽核.pdf</code> 查閱。</div></div>
+      </div>
+    </article>
+    
+    <article id="entry-20261205-4" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-12-05 ~ 2026-12-08</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261205-4')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-12-05 ~ 2026-12-08)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-12-08 05:45</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知（91人）</li>
+<li><strong>檢閱區間</strong>：2026-12-05 08:55 至 2026-12-08 05:45（第 23 期・1F 大廳屋頂龜裂、高樓層天花板異音第三方檢測研議、北國霖 12/8 公設複驗與 8F 火警延遲處置追蹤）</li>
+<li><strong>公設缺失系統</strong>：[社區公設缺失與修繕追蹤系統 (DEF-001 ~ DEF-097)](https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html)</li>
+<li><strong>社區公告系統</strong>：[社區公告系統 (ANN-2026-0001 ~ ANN-2026-0044)](https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html#announcements)</li>
+<li><strong>關鍵事件分類</strong>：一樓大廳天花板屋頂裂縫（全新立案 <code>DEF-095</code>）、16F/16F-1/16F-2 多戶天花板重重撞擊異音與研擬第三方檢測（全新立案 <code>DEF-096</code>）、15 樓梯廳多處填縫不完整（全新立案 <code>DEF-097</code>）、北國霖 12/8 09:00 公設總檢驗收複驗注意事項（全新公告 <code>ANN-2026-0043</code>）、品陽建設樓層梯廳修繕美容作業延長施作至 12/16（全新公告 <code>ANN-2026-0044</code>）、和平西路側外牆清洗順延至 12/8（<code>ANN-2026-0039</code> 更新）、12/7 8F 火災警報響起與單人保全／緊急客梯查修致歉。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">一、全新重大公設缺失通報【DEF-095 ～ DEF-097】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【全新立案 DEF-095】一樓大廳天花板屋頂裂縫（維修孔位邊緣龜裂／住戶要求查明結構與滲水根因）</strong></div></div>
+<ul class="info-list">
+<li><strong>提報人</strong>：<code>20樓陳太太</code>（12/5 17:30 附照通報）、<code>16之一 陳宅</code>（建築室裝專業評估）、<code>17F-3 李先生</code></li>
+<li><strong>現場處置與建商說法</strong>：</li>
+</ul>
+<p class="para">- <code>17F-3 李主委</code>（12/5 19:03）當場請保全大哥於正下方放置三角錐圍設警示避開，週一正式通知品陽並請國霖列入追蹤。</p>
+<p class="para">- <code>總幹事隋志宏</code>（12/7 12:49）向品陽蘇主任詢問後回覆：該處係<strong>維修孔位邊緣龜裂</strong>，現正架設高空作業車以美容方式處理中。</p>
+<ul class="info-list">
+<li><strong>住戶專業建言</strong>：<code>16之一 陳宅</code> 指出應釐清是否涉及板材熱脹冷縮、接縫施工不良、填縫收縮、防水滲漏、吊掛系統或結構微幅變形，建議納入正式工程缺失清冊並查明根因，而非僅表面填補。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>【全新立案 DEF-096】高樓層多戶室內天花板不時傳出重重撞擊異音（16F、16F-1、16F-2 皆反映／研擬第三方專業檢測）</strong></div></div>
+<ul class="info-list">
+<li><strong>提報人</strong>：<code>16之一 陳宅</code>（12/5 18:57）、<code>16F</code> / <code>16F-1</code> / <code>16F-2</code> 住戶、<code>17F-3 李先生</code>（12/7 17:21 官方查證）</li>
+<li><strong>具體狀況</strong>：16 樓多戶反映天花板上方不時傳出重重撞擊聲，向品陽建設反映未獲明確回應；<code>17F-3 李主委</code> 公開確認 <strong>16F、16F-1 及 16F-2 皆有相同反映</strong>，正統計全棟其餘樓層住戶登記，若初步查驗仍無法釐清異音來源，管委會建議進一步<strong>委託第三方專業單位檢測</strong>，並依檢測結果釐清責任與檢測費用負擔，已交辦總幹事列入住戶反映事項追蹤紀錄。</li>
+</ul>
+<p class="para">- *(註：<code>15F-5 謝先生</code> 反映馬桶沖水時天花板水錘聲，總幹事確認已納入 <code>DEF-090</code> 紀錄無需重複登記。)*</p>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>【全新立案 DEF-097】15 樓梯廳飾板與牆面多處填縫不完整</strong></div></div>
+<ul class="info-list">
+<li><strong>提報人</strong>：<code>15F-2 黃小姐</code>（12/7 15:40 附照通報），要求提醒國霖公司列入公設待改缺失；<code>總幹事隋志宏</code>（15:41）已回覆收到並列入追蹤。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">二、全新重大社區公告【ANN-2026-0043 ～ ANN-2026-0044】暨工程進度【ANN-2026-0039】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【全新公告 ANN-2026-0043】社區公共設施總檢驗收複驗注意事項（12/8 09:00 北國霖進場複驗）</strong></div></div>
+<ul class="info-list">
+<li><strong>排定時程</strong>：<strong>115 年 12 月 8 日（星期二）上午 09:00</strong> 準時出發進行公設總檢驗收複驗工作（管委會、品陽建設與北國霖公司三方會同）。</li>
+<li><strong>配合事項</strong>：要求尚有裝潢保護的樓層（目前包含 <strong>7F</strong>）於 12/7 17:00 前提前拆除影響驗收之保護措施；複驗如再發現未達標由北國霖現場拍照紀錄追蹤；複驗測試期間若有警鈴、廣播警報或排煙風車啟動請勿慌張。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>【全新公告 ANN-2026-0044】品陽建設樓層梯廳修繕美容作業－延長施作公告（12/8～12/16）</strong></div></div>
+<ul class="info-list">
+<li><strong>延長期間</strong>：<strong>115 年 12 月 8 日至 12 月 16 日</strong>（每日 <code>08:00-12:00</code> 及 <code>13:00-17:00</code>），自頂樓（R 層）向下逐層施作金屬飾板、防火門及排煙窗美容作業；期間黏貼養生膠帶，完工後統一拆除，請住戶切勿私下拆除。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>【ANN-2026-0039 外牆清洗進度更新】</strong>：總幹事（12/7 08:31）公告原訂 12/7 轉往「和平西路二段 98 巷側面」之清洗作業，因施作人員身體不適<strong>順延一天至 12/8（二）</strong>施作，請 A1/B1 住戶配合防護並改由大門進出。</div></div>
+<hr class="divider">
+<h4 class="section-title">三、社區消防安全與人力調度檢討（8F 火災警報事件）</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>12/7 13:50「8 樓火災警報響起」事件與人力／緊急客梯追蹤</strong>：</div></div>
+<p class="para">- <code>8F-3 劉</code> 進行拆地板工程因粉塵觸發偵煙警報（隨即致歉並加強包覆）；<code>8F-2 曾先生</code> 詢問櫃檯是否可識別發報戶別，總幹事確認一樓消防授信副機可同步 B1 總機並精確顯示戶別（如 <code>8F A3</code>）。</p>
+<p class="para">- <code>總幹事隋志宏</code> 坦言事發當下因外出吃午飯、秘書調整休假，現場<strong>僅 1 名保全人力</strong>且<strong>緊急用客梯亦正在查修中</strong>，導致上下樓處理延誤、警報聲持續較久而致歉，凸顯尖峰與午休時段緊急應變人力及電梯妥善率仍須檢討。</p>
+<hr class="divider">
+      </div>
+    </article>
+    
+    <article id="entry-20261203-5" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-12-03 ~ 2026-12-05</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261203-5')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-12-03 ~ 2026-12-05)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-12-05 08:55</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知（91人）</li>
+<li><strong>檢閱區間</strong>：2026-12-03 06:15 至 2026-12-05 08:55（第 22 期・三元街外牆階段完工暨和平西路側預告、客梯晶化順延與排煙窗消防安全提醒）</li>
+<li><strong>公設缺失系統</strong>：[社區公設缺失與修繕追蹤系統 (DEF-001 ~ DEF-094)](https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html)</li>
+<li><strong>社區公告系統</strong>：[社區公告系統 (ANN-2026-0001 ~ ANN-2026-0042)](https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html#announcements)</li>
+<li><strong>關鍵事件分類</strong>：三元街側外牆清洗階段完工與 12/4 停工整備、預告下週一 12/7 轉往和平西路二段 98 巷側（A1/B1 戶）清洗並改走大門（<code>ANN-2026-0039</code> 更新）、20F 陳先生詢問陽台晾衣影響獲總幹事確認恐濺濕、品陽建設兩部客梯地面晶化作業順延至 12/4 施作（<code>ANN-2026-0042</code> 更新）、5F-3 簡先生提醒梯廳美容期間開啟排煙窗每日收工後應關閉以維消防安全。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">一、既有重大工程進度追蹤【ANN-2026-0039 外牆清洗暨 ANN-2026-0042 客梯晶化】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【ANN-2026-0039 三元街側外牆階段性完成暨 12/7 和平西路側清洗預告】</strong></div></div>
+<ul class="info-list">
+<li><strong>12/03 17:40 總幹事隋志宏發布階段性完工與後續調度</strong>：</li>
+</ul>
+<p class="para">- 隨附三元街側外牆清洗完成多角度實景照片及側門邊設備暫放圍設照片。</p>
+<ul class="info-list">
+<li><strong>12/04（五）停工一天</strong>：清洗機及相關設備暫放於側門邊。</li>
+<li><strong>預計 12/07（一）繼續施作</strong>：轉往「<strong>和平西路二段 98 巷側</strong>」進行清洗作業，請該側面之 <strong>A1 及 B1 住戶</strong>（每層靠該側面之住戶）確實依公告注意事項要求配合防護；<strong>12/07 當天請住戶改由大門進出</strong>。</li>
+<li><strong>陽台晾衣濺濕風險確認（20F 陳先生提問）</strong>：</li>
+</ul>
+<p class="para">- <code>20F 陳先生</code>（17:47）詢問下週清洗大樓側牆是否影響陽台掛曬衣物；<code>總幹事隋志宏</code>（17:51）回覆確認：「<strong>是的，恐有水珠濺濕衣物之可能!!</strong>」提醒該側住戶提前收妥或避開曬衣。</p>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>【ANN-2026-0042 兩部客梯地面晶化順延至 12/4 施作】</strong></div></div>
+<ul class="info-list">
+<li><strong>12/03 17:40 總幹事隋志宏補充通知</strong>：因 12/3 當日主要進行 <strong>1 樓梯廳美容及地面晶化作業</strong>，原定 12/3 施作之品陽建設「<strong>兩部客梯地面晶化作業（無障礙梯優先）</strong>」<strong>順延至 12/4（五）施作</strong>。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">二、社區消防安全提醒與記事本財報盤點</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>梯廳美容期間「排煙窗」消防安全設備開閉督導（5F-3 簡良璄提醒）</strong>：</div></div>
+<p class="para">- <code>5F-3 簡良璄</code>（12/03 晚間）附排煙窗開關與消防警語照片及說明截圖提醒：<strong>各樓層排煙窗屬於消防安全設備，平時應保持正常的待命狀態</strong>。近日大樓梯廳進行美容及地面晶化作業，因通風、散熱需求打開排煙窗，建請總幹事督導相關人員於<strong>每日工作結束後務必關閉排煙窗</strong>，以維護消防安全。</p>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>LINE 記事本與財報盤點</strong>：</div></div>
+<p class="para">- 經實地檢視 LINE 社群記事本，最新一筆仍為 <code>10月28日</code> 發布之 <code>#11509財務報表</code>（115 年 9 月份收支明細），<strong>10 月份財報尚未上傳</strong>；12/12 區權會意見提案單收件截止日為 <strong>12/08</strong>。</p>
+<hr class="divider">
+      </div>
+    </article>
+    
+    <article id="entry-20261130-6" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-11-30 ~ 2026-12-03</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261130-6')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-11-30 ~ 2026-12-03)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-12-03 06:15</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知（91人）</li>
+<li><strong>檢閱區間</strong>：2026-11-30 07:30 至 2026-12-03 06:15（第 21 期・區權會籌備召開、外牆開洗修正與電梯梯廳晶化美容追蹤）</li>
+<li><strong>公設缺失系統</strong>：[社區公設缺失與修繕追蹤系統 (DEF-001 ~ DEF-094)](https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html)</li>
+<li><strong>社區公告系統</strong>：[社區公告系統 (ANN-2026-0001 ~ ANN-2026-0042)](https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html#announcements)</li>
+<li><strong>關鍵事件分類</strong>：第一屆第二次區分所有權人會議 12/12 召開與開會通知領取（全新公告 <code>ANN-2026-0041</code>，12/8 提案截止）、品陽建設 12/3 兩部客梯地面晶化與梯廳美容作業（全新公告 <code>ANN-2026-0042</code>）、LINE 住戶群組實名名稱整頓移出未設定成員（全新公告 <code>ANN-2026-0040</code>）、外牆清洗進度追蹤暨工序更正為「由上往下洗」（<code>ANN-2026-0039</code> 更新）、雲端會議記錄權限修復、側門減速坡設置獲住戶肯定。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">一、全新重大社區公告【ANN-2026-0040 ～ ANN-2026-0042】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【全新公告 ANN-2026-0041】第一屆第二次品陽大苑社區區分所有權人會議開會通知書領取與議案公告（12/12 召開）</strong></div></div>
+<ul class="info-list">
+<li><strong>公告發布時間</strong>：115 年 12 月 1 日（由 <code>1F - 秘書</code> 發布正式開會通知書公文圖檔）</li>
+<li><strong>會議時間與地點</strong>：訂於 <strong>115 年 12 月 12 日（星期六）上午 09:30</strong> 辦理報到，地點於<strong>臺北市中正區三元街 85 號（社區 1 樓大廳）</strong>，品陽建設列席。</li>
+<li><strong>領取及回擲規範</strong>：</li>
+</ul>
+<p class="para">- 開會通知書及附件（會議流程及回執聯、出席委託書、提案單）已備妥於 <strong>1F 大廳管理室櫃檯</strong>，請區分所有權人前往簽名領取。</p>
+<p class="para">- 住戶若有意見提案，請填妥住戶意見提案單，並於 <strong>115 年 12 月 8 日前</strong>交回社區 1F 大廳櫃檯彙整。</p>
+<ul class="info-list">
+<li><strong>核心討論議案（含第二屆管委會改選）</strong>：</li>
+</ul>
+<p class="para">- （一）第一屆管理委員會財務收支及年度決算報告。</p>
+<p class="para">- （二）社區公共設施點交進度報告。</p>
+<p class="para">- （三）電動車輛充電設備設置辦法討論案。</p>
+<p class="para">- （四）後陽台加裝窗戶申請及相關規範討論。</p>
+<p class="para">- 暨選舉第二屆管理委員。</p>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>【全新公告 ANN-2026-0042】品陽建設通知：兩部客梯地面晶化與梯廳美容作業公告（12/3 施作）</strong></div></div>
+<ul class="info-list">
+<li><strong>公告發布時間</strong>：115 年 12 月 2 日（由 <code>總幹事隋志宏</code> 轉知）</li>
+<li><strong>施工項目與日期</strong>：品陽建設通知預計於 <strong>115 年 12 月 3 日（星期四）</strong> 進行<strong>兩部客梯地面晶化作業</strong>（無障礙電梯優先施作），同時全棟<strong>梯廳美容作業亦同步進行中</strong>。</li>
+<li><strong>住戶配合事項</strong>：施作期間請各位住戶<strong>儘可能改用貨梯</strong>，確保動線順暢並維護剛晶化完成之石材地面品質。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>【全新公告 ANN-2026-0040】LINE 住戶群組名稱設定期限截止與未設定成員移出公告</strong></div></div>
+<ul class="info-list">
+<li><strong>執行時間</strong>：115 年 11 月 30 日中午 12:00 截止執行（<code>17F-3 李先生</code> / 管理中心執行整頓，社群人數由 102 人精實至 <strong>91 人</strong>）。</li>
+<li><strong>規範說明</strong>：凡尚未依公告完成樓層戶別名稱設定之成員已暫時移出社群；後續若有重新加入需求，請至管理中心提出身分確認與名稱設定後，由管理中心協助重新邀請加入。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">二、既有重大工程進度追蹤【ANN-2026-0039 外牆清洗實作與工序優化】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【ANN-2026-0039 三元街側外牆清洗施工進度與工法由下往上更正為「由上往下」】</strong></div></div>
+<ul class="info-list">
+<li><strong>施工推展明細</strong>：</li>
+<li><strong>11/30</strong>：三元街側器材下午進場安裝，總幹事隋志宏會同廠商及大林組鐘先生確認施工細節；另 15A1/A2 鄭先生 11/30 吊車作業提醒後，於 10:45 完成前置吊掛作業。</li>
+<li><strong>12/01</strong>：原公告施工順序採由低樓層往上清洗，經 <code>8F-1 翁小姐</code> 提出專業疑問（由下往上洗恐導致上方污水滴落已洗淨之低樓層），總幹事承諾向廠商溝通後，<strong>12/01 上午 1F 秘書正式公告更正為「與品陽確認改採由上往下清洗方式」</strong>。13:00 起三元街側（A2、A3 戶，即每層之 <code>-1</code> 及 <code>-2</code>）正式開洗。</li>
+<li><strong>12/02</strong>：總幹事公布實景照片並持續三元街側清洗作業（<code>A1、A2 及 A3 住戶</code>，即每層本號、<code>-1</code> 及 <code>-2</code>），提醒住戶出門前緊閉門窗，並<strong>仍請住戶先改由側門進出</strong>以策安全。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">三、社區治理、雲端權限與鄰里通報</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>會議記錄雲端資料夾權限修復與 10 月財報盤點</strong>：</div></div>
+<p class="para">- <code>6F-6 戴先生</code> 於記事本留言提醒更新會議記錄至雲端資料夾；<code>17F-3 李主委</code> 立即回覆說明先前誤動權限導致連結無法開啟，<strong>現已更新開放權限讓所有住戶皆可開啟</strong>。</p>
+<p class="para">- 經檢視 LINE 記事本最新動態，最新一筆財務報表仍為 10/28 上傳之 <code>#11509財務報表</code>（9 月份收支明細），<strong>10 月份財報尚待發布</strong>（預計於 12/12 區權會前公告決算及財務收支）。</p>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>側門減速坡設置獲住戶肯定與里長協調感謝</strong>：</div></div>
+<p class="para">- <code>5F-3 簡良璘</code> 轉達里長對大家支持的感謝，<code>4F-2 鄭先生</code> 肯定社區側門減速坡改善非常有感、大幅提升出入安全性，<code>16之一 陳宅</code> 亦向里長積極協助處理社區周邊各項安全需求表達謝意。</p>
+<hr class="divider">
+      </div>
+    </article>
+    
+    <article id="entry-20261128-7" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-11-28 ~ 2026-11-30</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261128-7')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-11-28 ~ 2026-11-30)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-11-30 07:30</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知（102人）</li>
+<li><strong>檢閱區間</strong>：2026-11-28 06:30 至 2026-11-30 07:30（第 20 期・週末至週一跨日深度巡檢與公設全線維運）</li>
+<li><strong>公設缺失系統</strong>：[社區公設缺失與修繕追蹤系統 (DEF-001 ~ DEF-094)](https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html)</li>
+<li><strong>社區公告系統</strong>：[社區公告系統 (ANN-2026-0001 ~ ANN-2026-0039)](https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html#announcements)</li>
+<li><strong>關鍵事件分類</strong>：全新重大公告全棟外牆高壓清洗作業公告（全新公告 <code>ANN-2026-0039</code>）、後花園與側門公共照明夜間長明不滅迴路定時器跳脫（全新立案 <code>DEF-094</code>，與 <code>DEF-092</code> 燈控連鎖列管）、會議室原木長桌透明桌墊採購進度與管委會待辦追蹤制度建議、公設失物招領通報（短袖上衣認領結案）、記事本規約與會議記錄雲端化研議。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">一、全新重大社區公告【ANN-2026-0039】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【全新公告 ANN-2026-0039】全棟外牆清洗作業日程與住戶配合防護公告</strong></div></div>
+<ul class="info-list">
+<li><strong>公告發布時間</strong>：115 年 11 月 28 日（自 115 年 11 月 30 日至 12 月 30 日施作）</li>
+<li><strong>發布單位</strong>：品陽大苑管理委員會 / 萬成物業管理中心</li>
+<li><strong>作業範圍與施工動線</strong>：</li>
+</ul>
+<p class="para">- 本社區全棟外牆立面清洗作業正式展開，預計自 115/11/30 起至 115/12/30 止，平日施作時間為每日 08:00 至 17:00（中午 12:00~13:00 休息）。</p>
+<p class="para">- 清洗順序：三元街南側立面 ➔ 和平西路西側立面 ➔ 臨北側植栽景觀面 ➔ 臨東側路燈面。</p>
+<ul class="info-list">
+<li><strong>清洗機具與藥劑規格</strong>：</li>
+</ul>
+<p class="para">- 使用頂樓 R3F 洗窗機搭配高空吊掛作業，採用中性環保外牆專用清洗劑及高壓水柱進行立面髒污與水垢沖洗。</p>
+<ul class="info-list">
+<li><strong>住戶注意事項</strong>：</li>
+</ul>
+<p class="para">- 作業期間請全體住戶緊閉陽台及各房間門窗，避免高壓水霧與泥水噴濺入室內。</p>
+<p class="para">- 陽台外側請勿懸掛衣物、植栽或易受損物品，以維護高空作業人員工安及住戶私有財產安全。</p>
+<p class="para">- 中庭與臨路施工下方已拉設安全警戒線，行人與車輛進出請遵從現場交管人員指引。</p>
+<ul class="info-list">
+<li><strong>系統立案</strong>：正式納入社區公告系統 <strong><code>ANN-2026-0039</code></strong>。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">二、全新重大公設缺失通報【DEF-094】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【全新立案 DEF-094】全棟後花園夜間公共照明與側門步道走道燈長明不滅／定時器時間碼跳脫與燈控連鎖異常列管</strong></div></div>
+<ul class="info-list">
+<li><strong>提報人</strong>：15F-5 謝先生、16F 高小姐、5F-2 于小姐 / 管委會李主委（17F-3 李先生）官方處置</li>
+<li><strong>事件緣起</strong>：</li>
+</ul>
+<p class="para">- 15F-5 謝先生、16F 高小姐及 5F-2 于小姐相繼於群組通報：大樓後花園景觀照明及側門步道走道燈連續多日 24 小時全天候長明，即使白天艷陽高照亦未自動熄滅，不僅浪費社區公共電費，更易加速燈具燈泡光衰老化損耗。</p>
+<p class="para">- 高小姐指出先前已多次向物業反映此問題，卻遲未見根本改善。</p>
+<ul class="info-list">
+<li><strong>管委會處置與主委現場排查</strong>：</li>
+</ul>
+<p class="para">- 李主委於清晨巡檢時親自查驗燈控定時盤，發現後花園定時器之內部「時間碼跳掉」，導致啟閉時程完全錯亂而維持常開長明狀態。主委已於現場手動將定時器時間碼重新校準復歸。</p>
+<p class="para">- 住戶于小姐建請管委會評估未來側門走道及部分夜間步道可考慮改採「微波或紅外線人體感應燈」，無人通行時熄滅或降為微光，有人經過才點亮，既省電又能兼顧夜間通行安全。</p>
+<ul class="info-list">
+<li><strong>專業分析與連鎖風險關聯</strong>：</li>
+</ul>
+<p class="para">- 本案與第 19 期立案之 <strong><code>DEF-092</code>（全棟公共燈控系統線路異常毀損疑慮且非專業無法自主復歸）</strong> 具高度連鎖關聯性。燈控系統控制盤定時器頻繁跳碼或迴路異常，再次佐證弱電機房燈控模組或控制訊號配線穩定度不足，需列入建商與機電維保之後續重點檢測項目。</p>
+<ul class="info-list">
+<li><strong>系統立案</strong>：正式立案為 <strong><code>DEF-094</code></strong>（後花園與側門步道公共照明長明不滅／定時器跳碼已校準／連鎖 DEF-092 燈控列管）。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">三、社區行政交接、公設保護與生活通報</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>會議室原木大桌透明保護桌墊採購進度追蹤與待辦管理制度化</strong>：</div></div>
+<p class="para">- 8F-2 陳小姐於群組關切追問管委會與總幹事：先前早於 8/21 即已決議針對交誼廳／多功能會議室之昂貴實木大桌採購透明耐磨保護墊，以防公設木桌遭刮傷刮痕或污漬滲透損壞，但時隔數月至今仍未見鋪設。</p>
+<p class="para">- 總幹事隋志宏隨即回覆說明並坦承疏失：「抱歉！原木桌墊先前已丈量過尺寸，但因近期業務繁忙遺漏採購，下週會立即完成採購與鋪設。」</p>
+<p class="para">- 住戶陳小姐建請物業與管委會務必建立「例行性待辦事項追蹤清單 (To-Do Tracker)」，並於每次管委會開會前對帳落實，避免住戶交辦或管委會決議之公共維運事項一再遺漏。</p>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>公設失物招領與睦鄰互助</strong>：</div></div>
+<p class="para">- 李主委於大廳公設巡檢時拾獲一件男款休閒短袖上衣，已交由 1F 物業櫃檯暫存保管並於群組發布協尋；隨後 4F-2 張小姐確認為家人不慎遺落，已順利至櫃檯認領結案。</p>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>記事本公告規約與會議記錄雲端化研議</strong>：</div></div>
+<p class="para">- 住戶反映 LINE 記事本無法支援 PDF 檔案上傳預覽，導致區權會規約修正草案及歷次管委會詳細會議記錄查閱不便；物業中心表示將持續研議透過社區官方雲端空間或 QR Code 連結方式提供住戶直接下載完整高解析 PDF 文件。</p>
+<hr class="divider">
+      </div>
+    </article>
+    
+    <article id="entry-20261125-8" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-11-25 ~ 2026-11-28</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261125-8')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-11-25 ~ 2026-11-28)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-11-28 06:30</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知（102人）</li>
+<li><strong>檢閱區間</strong>：2026-11-25 23:30 至 2026-11-28 06:30（第 19 期・深夜至清晨深度巡檢與跨日綜合維運）</li>
+<li><strong>公設缺失系統</strong>：[社區公設缺失與修繕追蹤系統 (DEF-001 ~ DEF-093)](https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html)</li>
+<li><strong>關鍵事件分類</strong>：全棟公共燈控系統線路異常毀損疑慮且非專業無法自主復歸（全新立案 <code>DEF-092</code>）、地下室停車場公共區域死老鼠病媒衛生問題與車位雜物堆放（全新立案 <code>DEF-093</code>）、全區給排水制水閥異音水錘聲進展（<code>DEF-090</code> 16之一陳宅追問國霖估價進度並強烈要求管委會「寄發存證信函正式催告建商」）、曬衣架吊桿換新登記截止（<code>DEF-084</code> 登記截止轉入安排施工排程）、後陽台濃烈燒焦味排查完畢（烹煮氣味）、區權會前置作業籌備中（總幹事隋志宏致歉並改進會議記錄發布效率）、選舉公報信箱投遞完畢、記事本財務報表盤點（管委會最新維持 9 月份，10 月份待發布，已歸檔 06~09 月原圖共 4 期至 <code>/Volumes/512G/Antigravity/品陽財報/</code>）</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">一、全新重大公設缺失通報【DEF-092 & DEF-093】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【全新立案 DEF-092】全棟公共燈控系統故障跳脫、線路異常毀損疑慮且非專業無法自主復歸列管</strong></div></div>
+<ul class="info-list">
+<li><strong>提報人</strong>：8F-1 翁小姐 / 1F 秘書官方說明 / 品陽工務蘇主任</li>
+<li><strong>事件緣起</strong>：全棟公共區域燈控盤與照明控制迴路突發異常跳脫與故障，8F-1 翁小姐向物業中心反映，建請品陽工務蘇主任將燈控系統之操作方式與簡易復歸流程完整教導總幹事、秘書及日夜班警衛，以便日後遇燈控跳脫時物業人員能於第一時間自主復歸，避免公設陷入黑暗。</li>
+<li><strong>物業秘書官方回覆與蘇主任專業警示</strong>：</li>
+</ul>
+<p class="para">- 秘書回覆：「蘇主任表示<strong>本社區燈控系統相當複雜，且在不知道線路是否有毀損的情況下，強烈不建議非專業人士自行復歸，仍必須報修品陽工務處理</strong>。」</p>
+<ul class="info-list">
+<li><strong>專業分析與重大風險</strong>：</li>
+</ul>
+<p class="para">- 弱電照明與智能燈控系統在交屋初期若頻繁發生迴路異常，且原廠工程師直言「恐有線路毀損」，代表管道間或天花板內部控制配線存在<strong>外皮破損、絕緣不良、搭鐵短路或配線瑕疵</strong>之重大潛在工安隱患！</p>
+<p class="para">- 若線路已受損，強行或盲目手動復歸極易引發短路走火甚至電氣火災；然而物業完全無法自主簡易復歸，亦凸顯大樓公共機電受制於建商、維保移交不全之瑕疵。</p>
+<ul class="info-list">
+<li><strong>系統立案</strong>：正式立案為 <strong><code>DEF-092</code></strong>（全棟公共區域燈控盤迴路異常／線路毀損疑慮與無法自主復歸／建商維修後列管線路絕緣檢測）。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>【全新立案 DEF-093】地下室停車場公共區域死老鼠病媒衛生問題與車格外牆邊私人雜物堆放通報</strong></div></div>
+<ul class="info-list">
+<li><strong>提報人</strong>：18F 王小姐通報 / 管委會李主委（17F-3 李先生）官方嚴正公告</li>
+<li><strong>具體狀況</strong>：</li>
+</ul>
+<p class="para">- 18F 王小姐通報 B1~B3 地下室停車場公共區域發現死老鼠，散發異味並造成嚴重病媒蚊蟲與環境衛生疑慮；1F 秘書接獲通報後已指派清潔人員第一時間清除並完成全區漂白水消毒。</p>
+<p class="para">- 管委會李主委針對地下室巡檢狀況發布官方嚴正公告，嚴禁各住戶於地下室停車格外牆邊、梁柱旁及公共通行動線上堆放私人雜物、紙箱、廢棄家具等。</p>
+<ul class="info-list">
+<li><strong>管委會處置要求</strong>：</li>
+</ul>
+<p class="para">- 主委嚴正重申：地下室堆放雜物不僅嚴重孳生鼠患、引發惡臭及病媒傳播，更嚴重違反《公寓大廈管理條例》第 16 條及消防逃生安全法規。</p>
+<p class="para">- 要求各相關住戶限期自行清空移除，逾期管委會將依法強制清理並視同廢棄物清運，相關衍生清運費用由違規住戶自行負擔。</p>
+<ul class="info-list">
+<li><strong>系統立案</strong>：正式立案為 <strong><code>DEF-093</code></strong>（地下室停車場死老鼠衛生問題與車位外牆雜物限期清除／清潔已消毒完成並發布公告限期清空）。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">二、公設缺失與重大維保狀態持續推進【DEF-084 & DEF-090】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【DEF-084 曬衣架吊桿換新登記正式截止 / 轉入工程排程階段】</strong></div></div>
+<ul class="info-list">
+<li><strong>進度更新</strong>：全棟住戶登記陽台曬衣架黑色防鏽塗裝配件換新作業已於 <strong>115 年 11 月 27 日正式截止</strong>。</li>
+<li><strong>後續作業</strong>：管委會與物業中心已完成全棟登記戶數造冊，正式移交品陽建設工務組彙整備料，待建商排定到府施工時程後將由物業公告各戶施工梯次。狀態更新為「<strong>登記截止 / 待安排排程施工更換</strong>」。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>【DEF-090 全區給水制水閥與水管異音水錘效應 / 16之一陳宅追問國霖估價進度並強烈建議存證信函催告】</strong></div></div>
+<ul class="info-list">
+<li><strong>進度更新</strong>：</li>
+</ul>
+<p class="para">- 16之一 陳宅於群組追問國霖機電進場估價與提報檢測報價單之進度。</p>
+<p class="para">- 陳宅根據先前冷氣排水管漏水自費 35,000 元鑑定卻遭建商反悔拒賠之消保經驗，強烈向管委會李主委建言：<strong>「務必寄發存證信函正式書面催告品陽建設！」</strong>以白紙黑字律定建商之檢測責任、修繕義務與費用負擔期限，切莫僅憑建商口頭回覆，以免日後建商故技重施卸責拒付檢測與修復款項。</p>
+<p class="para">- 管委會目前持續追蹤國霖機電出具報價，並列入區權會及建商公設瑕疵重大交涉事項。狀態更新為「<strong>住戶要求寄發存證信函催告 / 待國霖估價</strong>」。</p>
+<hr class="divider">
+<h4 class="section-title">三、社區行政維運與重大生活動態</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【5F-2 後陽台濃烈燒焦味通報排查完畢】</strong></div></div>
+<p class="para">- 5F-2 于小姐夜間通報後陽台聞到極為濃烈刺鼻之燒焦異味，擔心發生火警；李主委接獲通報後立即責成當班保全人員全面巡視各樓層與管道間，經查確認為某住戶烹煮食物氣味隨排煙管道排出，現場無火災情事，排除危險警報。</p>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>【區權會前置作業籌備中 ＆ 總幹事致歉會議記錄發布效率】</strong></div></div>
+<p class="para">- 社區即將召開區分所有權人會議，針對住戶關切之第五次管委會會議記錄公告延誤問題，總幹事隋志宏於群組公開向全體住戶致歉，說明係因行政校對繁複致使發布延遲，並承諾日後定將優化流程、如期公告。</p>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>【公職人員選舉公報信箱投遞完畢】</strong></div></div>
+<p class="para">- 物業中心公告已將各戶選舉公報全數精確投入各戶專屬實體信箱，提醒全體住戶查收。</p>
+<div class="numbered-item"><span class="item-num">4.</span><div><strong>【記事本財務報表盤點總結】</strong></div></div>
+<p class="para">- 經對管委會記事本最新發布動態全量盤點，截至 11/28 最新發布之財務報表仍為 115 年 9 月份，10 月份財務報表管委會尚未正式公告發布。</p>
+<p class="para">- 社區歷次發布之 4 期財務報表原圖（06、07、08、09 月份）已 100% 完整採集並歸檔至 <code>/Volumes/512G/Antigravity/品陽財報/</code>。</p>
+<hr class="divider">
+      </div>
+    </article>
+    
+    <article id="entry-20261123-9" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-11-23 ~ 2026-11-25</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261123-9')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-11-23 ~ 2026-11-25)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-11-25 23:30</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知（102人）</li>
+<li><strong>檢閱區間</strong>：2026-11-23 13:40 至 2026-11-25 23:30（第 18 期・橫跨 3 日深度追蹤巡檢）</li>
+<li><strong>關鍵事件分類</strong>：全區制水閥異音水錘效應全面立案（全新立案 <code>DEF-090</code>）、3F主臥廁所馬桶未啟用夜間持續冒泡通氣缺失（全新立案 <code>DEF-091</code>）、16之一陳宅揭露消保官協商建商拒付鑑定費慘痛經歷（呼籲管委會務必與建商簽訂書面協議）、管理費轉移窩福系統與虛擬帳號防詐釋疑、管理中心電話正式公告（02-23331859）、曬衣架吊桿換新登記截止倒數（<code>DEF-084</code> 至 11/27 止）</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">一、全新重大公設缺失通報【DEF-090 & DEF-091】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【全新立案 DEF-090】大樓制水閥與水管劇烈異音及水錘聲（水錘效應）全面列管</strong></div></div>
+<ul class="info-list">
+<li><strong>提報人</strong>：多戶住戶反映、管委會李主委（17F-3 李先生）定調列管、16之一 陳宅法律建言</li>
+<li><strong>事件緣起</strong>：近期多戶住戶陸續反映室內制水閥及管道間給水立管出現持續性劇烈異音與震動，伴隨明顯水錘撞擊聲（水錘效應），嚴重影響住戶夜間睡眠安寧與管線接頭耐用度。</li>
+<li><strong>管委會李主委（17F-3 李先生）官方定調</strong>：</li>
+</ul>
+<p class="para">- 明確裁定：「關於制水閥異音及水錘聲的問題，管委會認為相關設備及原始施工均涉及建商交付責任，應由品陽建設負責查明原因並提出改善方案，而不應將檢測及改善責任轉由住戶或管委會承擔。」</p>
+<p class="para">- 「管委會將儘速正式發函品陽建設，要求針對異音原因、檢測方式、費用負擔及後續改善提出具體說明與處理時程，並持續追蹤後續處理進度。」</p>
+<p class="para">- 已與國霖機電討論戶內與管道間檢測方式並請廠商提供報價，預計本週出具報價單後進場排檢。</p>
+<ul class="info-list">
+<li><strong>16之一 陳宅消保實戰經驗與強烈示警</strong>：</li>
+</ul>
+<p class="para">- 陳宅揭露自身經歷：先前建商將 16 樓之 2 漏水責任推諉為其戶內冷氣排水管，陳宅自費 35,000 元委託「社團法人台灣防水工程技術協進會」專業鑑定，結果已明確排除冷氣排水管責任！然而昨日（11/24）與消保官進行協商時，品陽建設卻拒絕承擔該筆鑑定費用，理由竟是「鑑定結果僅能證明非冷氣排水管造成，尚不能證明為建商責任」；且 9/11 建商吳小姐在 LINE 承諾的事項，昨日協商時反悔僅願支付維修孔損壞費用！</p>
+<p class="para">- 陳宅強烈建議：「管委會在安排國霖機電進行戶內檢測前，務必與建商以<strong>書面確認費用歸屬、責任認定標準、修繕義務及完成期限</strong>，避免日後建商又以責任尚未釐清為由拒絕支付相關費用，最終由住戶或社區承擔。切勿僅憑建商口頭承諾便認為問題能獲得妥善處理！」</p>
+<ul class="info-list">
+<li><strong>系統立案</strong>：正式立案為 <strong><code>DEF-090</code></strong>（全區給排水管道間制水閥異音與水錘效應 / 管委會發函品陽建設並委託國霖檢測中）。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>【全新立案 DEF-091】3F主臥廁所馬桶未啟用夜間持續冒氣泡（排水通氣系統通病瑕疵）</strong></div></div>
+<ul class="info-list">
+<li><strong>提報人</strong>：3F-楊先生</li>
+<li><strong>具體狀況</strong>：3F 楊先生向主委與管理主任反映，主臥室廁所馬桶在完全沒有使用的情況下，夜間頻繁持續發出冒氣泡（咕嚕冒泡）聲響與水封波動現象。</li>
+<li><strong>專業分析</strong>：高層集合住宅馬桶冒泡通常因大樓排水通氣立管（Vent Stack）通氣不良、正負壓失衡或頂樓通氣閥失效導致水封負壓抽吸或正壓吐氣，除噪音外易導致臭氣回流與水封破壞。</li>
+<li><strong>系統立案</strong>：正式立案為 <strong><code>DEF-091</code></strong>（3F主臥衛浴馬桶夜間未用冒泡 / 已提報管委會排查通氣幹管流通性）。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">二、重大工程進展與社區運作動態</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【DEF-084 曬衣架吊桿鏽蝕全面更換登記截止倒數】</strong></div></div>
+<p class="para">- 秘書與總幹事隋志宏日前公告建商進料黑色防鏽塗裝配件更換作業，全棟登記截止日為 <strong>115 年 11 月 27 日（倒數 2 天）</strong>，管委會提醒尚未至櫃檯登記更換之住戶盡速前往登記。</p>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>【社區管理費轉移至窩福系統 ＆ 凱基銀行專戶防詐釋疑】</strong></div></div>
+<p class="para">- 針對 1F 孫先生對繳費單戶名由「品陽大苑管理委員會」變更為「凱基銀行受託信託專戶」之防詐質疑，主委李先生公告說明：</p>
+<p class="para">- 社區原國泰世華銀行南門分行帳戶（076-03-5009295）仍正常運作，並未變更。</p>
+<p class="para">- 10 月起改由窩福系統處理帳單與銷帳，各戶依專屬虛擬帳號入帳信託專戶，單據均蓋有管委會印章，管理中心提供即時查驗，請住戶安心繳納。</p>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>【管理中心專線電話正式公布】</strong></div></div>
+<p class="para">- 副主委簡良瓚公告管理室實體室內專線電話：<code>02-23331859</code>，方便住戶即時聯繫值班人員與總幹事。</p>
+<div class="numbered-item"><span class="item-num">4.</span><div><strong>【1F後花園景觀整建住戶好評】</strong></div></div>
+<p class="para">- 住戶 17F-5 Cherry 等對 1F 後花園維護及植栽美化給予高度肯定。</p>
+<hr class="divider">
+<h4 class="section-title">三、公設缺失系統同步清單</h4>
+<p class="para">| 系統編號 | 區域空間 | 具體位置 | 系統分類 | 處理狀態 | 本日最新進度更新 |</p>
+<p class="para">| :--- | :--- | :--- | :--- | :--- | :--- |</p>
+<p class="para">| <strong>DEF-090</strong> | 全區給排水 | 各戶管道間制水閥與給水幹管立管 | 給排水系統 | <strong>發函建商並委託國霖檢測中</strong> | <strong>【今日全新立案】</strong> 多戶反映給水制水閥異音水錘聲，李主委定調建商交付責任，管委會發函品陽並請國霖報價排檢。16之一陳宅示警務必簽訂書面責任協議。 |</p>
+<p class="para">| <strong>DEF-091</strong> | 專有部分 | 3F 主臥衛浴馬桶 | 給排水系統 | <strong>已提報管委會待查勘</strong> | <strong>【今日全新立案】</strong> 3F 楊先生反映主臥馬桶未用夜間持續冒氣泡，列管排查大樓排水通氣立管正負壓與流通性。 |</p>
+<p class="para">| <strong>DEF-084</strong> | 各戶陽台 | 曬衣架固定吊桿金屬片 | 土建五金 | <strong>登記更換中（倒數2天）</strong> | 建商黑色防鏽塗裝配件全棟登記更換作業，截止日至 115/11/27。 |</p>
+<p class="para">| <strong>DEF-089</strong> | RF頂樓屋突 | 頂樓屋突外牆及結構體 | 防水工程 | <strong>建商承諾排程改善中</strong> | 建商承諾 11 月底進場牆面清洗及防水處理，管委會持續追蹤原始施工圖說與驗收紀錄。 |</p>
+<p class="para">| <strong>DEF-086</strong> | 14樓梯廳 | 14樓梯廳電梯門口金屬門框 | 公設裝修 | <strong>美容修繕施工中</strong> | 品陽建設進場梯廳烤漆塗裝不均美容整改中（11/23~12/07 施作期）。 |</p>
+<hr class="divider">
+<p class="para">*報告產生時間：2026-11-25 23:30*</p>
+<p class="para">*線上系統即時檢視：[品陽大苑公設缺失線上追蹤系統](https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html)*</p>
+<h2 class="entry-title">品陽大苑社區 LINE 每日掃描與公設裝修追蹤（2026 第四季 Q4）</h2>
+<p class="para">> <strong>季度區間</strong>：2026-10-01 至 2026-12-31 ｜ <strong>模式</strong>：單一檔案累加 Push 記錄（最新在最前）</p>
+      </div>
+    </article>
+    
+    <article id="entry-20261120-10" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-11-20 ~ 2026-11-23</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261120-10')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-11-20 ~ 2026-11-23)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-11-23 13:40</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知（同步檢查「品陽大苑裝修討論」）</li>
+<li><strong>檢閱區間</strong>：2026-11-20 07:30 至 2026-11-23 13:30（第 17 期・橫跨 4 日深度追蹤巡檢）</li>
+<li><strong>關鍵事件分類</strong>：頂樓屋突防水未測試且現白華滲水瑕疵（全新立案 <code>DEF-089</code>）、管委身分衝突與利益迴避機制重大爭端（4F-6 劉先生、16之一陳宅質疑）、品陽建設全棟梯廳修繕美容施工公告（11/23~12/07 施作）、無障礙電梯異音震動報修日立永大完成平衡鏈條調整（<code>DEF-087</code>）、環保局清潔隊龍興里消毒通知</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">一、全新重大公設缺失通報【DEF-089】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【全新立案 DEF-089】頂樓屋突未納入防水測試 ＆ 出現白華滲水瑕疵爭端</strong></div></div>
+<ul class="info-list">
+<li><strong>提報人</strong>：4F-6 劉先生、16之一 陳宅、17F-3 李先生（主委說明）</li>
+<li><strong>事件緣起</strong>：4F-6 劉先生查閱第五次管委會例會紀錄臨時動議一決議，建商代表陳文謙委員宣稱「各項防水沒問題」，但當天開會列席鄰居現場勘查頂樓牆面已有諸多白華（吐白華）與滲水現象，品陽建設負責人當面承認防水有問題並承諾改善。</li>
+<li><strong>管委會李主委說明</strong>：</li>
+</ul>
+<p class="para">- 當初各項防水工程都有進行測試，但<strong>頂樓屋突部分並沒有納入測試範圍</strong>，而<strong>目前出現白華的地方也正是包含該區域</strong>！</p>
+<p class="para">- 品陽建設承諾改善，預計於 <strong>11 月底安排牆面清洗及防水處理</strong>，後續管委會也會持續追蹤。</p>
+<ul class="info-list">
+<li><strong>16之一 陳宅深入法律與專業質疑</strong>：</li>
+</ul>
+<p class="para">- 「頂樓屋突本來就是整棟建築防水系統的一部分，為什麼當初會被排除在防水測試範圍之外？即使不同部位採用不同檢測方式，也應有相對應的施工品質查驗及驗收紀錄。」</p>
+<p class="para">- 「建議管委會要求建商提出當初完整的防水施工圖說、測試範圍及驗收紀錄，釐清屋突是否曾另外進行檢測。既然目前已經出現白華等異常現象，更應<strong>先確認水分來源及防水缺失原因，再決定改善工法，而不是直接以清洗牆面及局部防水處理作為解決方案</strong>。」</p>
+<ul class="info-list">
+<li><strong>系統立案</strong>：正式立案為 <strong><code>DEF-089</code></strong>（RF頂樓屋突防水未測試且出現白華滲水瑕疵 / 列管建商查勘並出具圖說與驗收紀錄），三端系統同步完成。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">二、管委會治理與利益衝突重大爭端</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【建商代表兼任管委與利益迴避法制化爭端】</strong></div></div>
+<ul class="info-list">
+<li><strong>提出人</strong>：4F-6 劉先生、16之一 陳宅</li>
+<li><strong>爭端要點</strong>：</li>
+</ul>
+<p class="para">- 4F-6 劉先生質疑：陳文謙委員既是管理委員，理應替全體住戶爭取福利，卻在會議決議中自稱「本公司如何...」，一人兼具委員與建商兩個角色，是否存在利益衝突與利益迴避問題？</p>
+<p class="para">- 17F-3 李主委回應：品陽建設目前仍有保留戶具區分所有權人身分，經選舉當選可擔任一般委員；至於涉及建商自身施工品質或修繕責任議題，為避免角色混淆，後續將<strong>要求品陽建設另外指派其他非委員代表列席說明</strong>。</p>
+<p class="para">- 16之一 陳宅提出專業法律建言：區權人參選資格與涉及自身利益之「利益迴避」為二層次問題；即使具委員資格，參與自身公司施工瑕疵、修繕責任與賠償等議案時仍具明顯利益衝突。建議管委會檢視規約與相關法令，<strong>建立明確的利益關係揭露與迴避機制</strong>，確保決策透明並維護全體住戶權益。4F-6 劉先生贊同必要時提案至區分所有權人會議討論。</p>
+<hr class="divider">
+<h4 class="section-title">三、既定缺失修繕進展與工程公告</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【DEF-086 樓層梯廳修繕美容施工公告】115/11/23 ～ 115/12/07</strong></div></div>
+<ul class="info-list">
+<li><strong>公告人</strong>：總幹事 隋志宏（蓋管理委員會大印）</li>
+<li><strong>施工內容</strong>：品陽建設安排樓層梯廳進行修繕美容，作業項目包含<strong>全棟金屬門框、防火門及排煙室之美容作業</strong>。</li>
+<li><strong>時程與動線</strong>：自 <strong>115 年 11 月 23 日（今日起）至 12 月 07 日</strong>，每日 <code>08:00~12:00</code> 及 <code>13:00~17:00</code>，由頂樓（R 層）向下逐層施作。</li>
+<li><strong>系統進度</strong>：<code>DEF-086</code> 正式由「排程修繕」推進至「美容修繕施工中」。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>【DEF-087 無障礙電梯異音震動檢修】平衡鏈條調整完成</strong></div></div>
+<ul class="info-list">
+<li><strong>17F-3 李主委說明</strong>（11/20 晚間 23:36）：無障礙電梯因異音及震動聲緊急報修日立永大，維修人員初步檢查確認異音為<strong>平衡鏈條異常</strong>，經調整後目前運轉測試正常未再發現異音；另一台客梯亦一併檢查，貨梯排定下週一全面排檢。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>【第五次管理委員會議紀錄】</strong></div></div>
+<p class="para">- 總幹事 11/20 正式公告第五次委員會例會紀錄，包含電子圍籬合約到期續約案及 B1 側門法規動線確認案。</p>
+<hr class="divider">
+<h4 class="section-title">四、社區周邊環境與里民生活</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【龍興里清潔隊全區消毒通知】11/23 上午 08:00</strong></div></div>
+<p class="para">- 5F-3 簡良璘轉貼陳月容里長公告：環保局清潔隊於 11/23 上午 8 點至龍興里進行全區環境消毒（補辦因雨延期之消毒作業）。</p>
+<hr class="divider">
+<p class="para">*線上系統即時檢視：[品陽大苑公設缺失線上追蹤系統](https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html)（總計 89 筆：<code>DEF-001</code> ～ <code>DEF-089</code>）*</p>
+      </div>
+    </article>
+    
+    <article id="entry-20261114-11" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-11-14 ~ 2026-11-20</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261114-11')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-11-14 ~ 2026-11-20)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-11-20 07:30</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知（同步檢查「品陽大苑裝修討論」）</li>
+<li><strong>檢閱區間</strong>：2026-11-13 08:15 至 2026-11-20 07:30（第 16 期・橫跨 7 日全面深度巡檢）</li>
+<li><strong>關鍵事件分類</strong>：16F 無障礙電梯門開關異常卡滯與機車門異常（全新立案 <code>DEF-087</code>）、貨梯未刷卡直達各樓層權限異常與陌生男子闖入 B2 維安事件（全新立案 <code>DEF-088</code>）、12 月初公設複驗時程定案、10F 制水閥高頻異音（<code>DEF-043</code>）與 14F 烤漆（<code>DEF-086</code>）修繕追蹤、19F 空中花園私釘掛鉤發文限期 7 日改善（<code>DEF-085</code>）、管委會 115 年 06～09 月份全套財務報表下載歸檔完成</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">一、全新公設與門禁安全通報【DEF-087 & DEF-088】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【全新立案 DEF-087】16F 無障礙電梯門開關異常卡滯 & 機車門異常</strong></div></div>
+<ul class="info-list">
+<li><strong>提報人</strong>：16F-3 楊小姐、16之一 陳宅</li>
+<li><strong>現況說明</strong>：16 樓無障礙電梯門於早上 08:30 及 11:30 連續出現「開開關關、關不起來無法下樓」並卡在 16 樓顯示「電梯關門中」；同時車道機車進出口鐵門再度發生異常。</li>
+<li><strong>系統狀態</strong>：立案為 <code>DEF-087</code>，已回報管理中心通知電梯與門禁廠商檢修，納入 12 月初複驗重點。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>【全新立案 DEF-088】貨梯免刷卡直達各樓層 & 陌生男子闖入 B2 維安事件</strong></div></div>
+<ul class="info-list">
+<li><strong>提報人</strong>：4F-5 康小姐、17F-5 Cherry Jan</li>
+<li><strong>貨梯權限外洩</strong>：4F-5 康小姐反映貨梯無須刷電梯卡即可抵達各樓層。17F-3 李主委隨即確認<strong>已重新開啟刷卡模式</strong>，並告誡廠商及請總幹事留意。</li>
+<li><strong>陌生人闖入 B2 維安處置</strong>：傍晚近七點，警衛蘇先生於大廳盤查一名言詞不清的陌生男子時起爭執，該男子硬闖電梯跟隨下至 B2，後由警方到場處理。主委李先生說明已與警局聯繫了解（對方精神狀況不佳已請離），並針對多次發現 <strong>B1 門敞開</strong> 問題，指示保全提早關閉停車場大門及加強晚班警覺巡檢。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>【社區電梯連動運作方式說明】（1F 秘書公告）</strong></div></div>
+<p class="para">- 一般客梯與無障礙客梯具備連動功能：<strong>先按無障礙電梯時</strong>優先派遣無障礙梯（不會同時連動一般客梯）；<strong>先按一般客梯時</strong>依位置距離擇近派梯；<strong>一般貨梯</strong>為獨立作業不參與連動。</p>
+<hr class="divider">
+<h4 class="section-title">二、既定缺失修繕追蹤與 12 月初複驗定案</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【公設複驗時程定案】預計 12 月初進行複驗</strong></div></div>
+<ul class="info-list">
+<li><strong>17F-3 李主委說明</strong>：品陽建設並非拒絕修繕，依國霖上次會議建議，預計於初驗後 30 天即 <strong>12 月初進行公設複驗</strong>，現階段先落實修繕責任與完成期限追蹤，存證信函視複驗結果與建商改善情況再行評估。</li>
+<li><strong>16之一 陳宅建議</strong>：建議管委會事先確認客觀檢測數據、第三方參與機制與完整書面改善紀錄；另下週二將與消保官及品陽建設協商個人戶內瑕疵與賠償事宜。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>【DEF-043 制水閥高頻異音】10F 用水調整與新改善方案研擬</strong></div></div>
+<p class="para">- 16之一 陳宅反映制水閥再度出現高頻異音；總幹事回覆已安排 19:30 針對 10 樓制水閥進行實際用水調整；李主委補充建商已會同廠商研擬其他改善方案並預計近期施作。</p>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>【DEF-086 14F 電梯門框烤漆不均】排程 11 月底前美容工序</strong></div></div>
+<p class="para">- 總幹事隋志宏轉達品陽蘇主任回覆：仍有第二階段「美容工序」，預計於 <strong>11 月底前</strong>完成。</p>
+<div class="numbered-item"><span class="item-num">4.</span><div><strong>【DEF-085 19F 空中花園違規曬被】發文限期 7 日改善</strong></div></div>
+<p class="para">- 5F-3 簡良璘副主委巡檢發現仍有住戶違規於公共花園曬被單且柔性勸導無效，14F-6 Wendy 建議調閱監視器依罰則處理；17F-3 李主委回覆已告知該住戶將拆除掛鉤、請品陽協助移除，並發文通知限期 7 日改善。</p>
+<hr class="divider">
+<h4 class="section-title">三、工安、施工與社區環境</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【B4 地下室人孔蓋油漆施工及車道管制】11/19 (四) 09:00–13:00</strong></div></div>
+<p class="para">- 施工期間車道暫停進出，需進出車輛之住戶先洽管理中心協調暫停至 B2 空位。</p>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>【5F 室內裝潢誤觸警報 & 4F-2 露台掉落螺絲】</strong></div></div>
+<p class="para">- 下午 14:35 五樓警報響起（5F-5 陳小姐、5F-3 簡良璘、8F-1 翁小姐關切）；9F 唐先生說明為 5F 室內裝潢作業觸動偵測器，翌日將與總幹事進場檢查保護方式。</p>
+<p class="para">- 4F-2 鄭先生反映樓上施工掉落螺絲至露台，提醒注意施工安全防護。</p>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>【社區周邊交通】和平西路二段 98 巷口～三元街口減速丘完工</strong></div></div>
+<p class="para">- 5F-3 簡良璘副主委感謝陳月容里長協助，減速丘已順利施作完工。</p>
+<div class="numbered-item"><span class="item-num">4.</span><div><strong>【管委會財務報表全數下載歸檔】</strong></div></div>
+<p class="para">- 已於 LINE 記事本下載補齊 <code>115年07月份</code> 與 <code>115年08月份</code> 財務報表原圖，連同 <code>06月</code>、<code>09月</code> 共 4 期全數歸檔至 <code>/Volumes/512G/Antigravity/品陽財報/</code>。</p>
+<hr class="divider">
+<p class="para">*線上系統即時檢視：[品陽大苑公設缺失線上追蹤系統](https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html)（總計 88 筆：<code>DEF-001</code> ～ <code>DEF-088</code>）*</p>
+      </div>
+    </article>
+    
+    <article id="entry-20261111-12" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-11-11 ~ 2026-11-13</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261111-12')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-11-11 ~ 2026-11-13)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-11-13 08:15</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知</li>
+<li><strong>檢閱區間</strong>：2026-11-11 06:40 至 2026-11-13 08:15（橫跨 3 日全面深度巡檢與公設案件追蹤）</li>
+<li><strong>關鍵事件分類</strong>：各戶陽台曬衣架葉片鏽蝕更換全棟登記啟動（DEF-084 重大進展推進）、19樓空中公共花園私釘掛鉤曬被事件與公寓大廈管理條例規約重申（全新立案 DEF-085）、14樓梯廳電梯門口金屬烤漆不勻通報（全新立案 DEF-086）、全區公設缺失擴充至 86 筆並即時完成 Google Sheets 雙端鏡像備份、消防設備整改警報測試公告</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">一、重大公設進展【DEF-084 曬衣架吊桿金屬片鏽蝕全面啟動更換登記】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【DEF-084 曬衣架葉片更換登記正式公告】（11/12 09:19 秘書公告 / 09:32 總幹事補充說明）</strong></div></div>
+<ul class="info-list">
+<li><strong>事由與進度</strong>：針對 10/31 起全棟多戶住戶反映陽台手搖曬衣架兩側固定吊桿金屬片未啟用即嚴重銹蝕通病（DEF-084），品陽建設正式進料已作黑色防鏽塗裝處理之全新金屬葉片配件。</li>
+<li><strong>登記方式與期程</strong>：</li>
+<li><strong>秘書公告 (11/12 09:19)</strong>：社區櫃檯已開放登記曬衣架侵蝕更換表單，請有更換需求之住戶於秘書上班期間（早上 08:00 至下午 17:00）前往一樓櫃檯登記。</li>
+<li><strong>總幹事隋志宏 (11/12 09:32)</strong>：補充說明本次更換項目為「曬衣架葉片（吊桿兩側金屬固定片）」，檢附黑色防鏽樣品實物照片，登記截止日期至 <strong>民國 115 年 11 月 27 日止</strong>。</li>
+<li><strong>住戶反映與登記動態</strong>：</li>
+<li><strong>15F-5 謝先生 (11/12 10:24)</strong> 幽默反映：「生鏽應該是標配，建議不需更換的才登記比較快。」證實全棟普及性極高。</li>
+<li><strong>15A1A2 鄭先生 (11/12 13:58)</strong> 等住戶陸續回覆完成登記。</li>
+<li><strong>案件狀態推進</strong>：系統狀態由「待管委會會勘」更新至「登記更換中」，管委會與物業中心彙整清冊後將由廠商統一安排進場換裝。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">二、重大公設與外牆規約事件【DEF-085 19樓空中花園私釘掛鉤曬被事件】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【全新公設缺失立案 DEF-085】19樓空中花園外牆遭私釘掛鉤與違規曬被（11/12 14:10 ~ 15:00）</strong></div></div>
+<ul class="info-list">
+<li><strong>國霖初驗列管缺失</strong>：</li>
+<li><strong>5F-3 簡良璘（副主委） (11/12 14:10)</strong> 通報說明：10/19 國霖機電第一次公設初驗時，會勘人員核對建案原始施工圖說，即發現 19 樓空中公共花園外牆壁面遭擅自釘設 2 個金屬掛鉤（非品陽原始建造設計），現場品陽蘇主任亦確認完工點交前並無此掛鉤，國霖機電已正式列為公設缺失項目，要求品陽建設進場拔除並修補外牆。</li>
+<li><strong>住戶違規私設鏈條晾曬棉被</strong>：</li>
+</ul>
+<p class="para">- 11/12 中午副主委巡檢時，發現有住戶在該 2 個未拆除之掛鉤上擅自牽引金屬鏈條晾曬厚重棉被，侵占公共景觀空間。</p>
+<p class="para">- 副主委隨即拍照存證並於社區大群宣導：「公共花園是供住戶欣賞高空景色與植栽，並無規劃供大家晾曬衣被。我們的公共空間、設施需要大家共同維護，敬請各位好鄰居為大樓居住環境共盡心力，勿改變原有設計，謝謝🙏」</p>
+<ul class="info-list">
+<li><strong>及時巡查回復</strong>：</li>
+<li><strong>5F-3 簡良璘（副主委） (11/12 14:44)</strong>：再度上樓複查回報，該住戶已自行將棉被與鏈條收回。</li>
+<li><strong>法規依據與管委會職權引用</strong>：</li>
+<li><strong>15A1A2 鄭先生 (11/12 14:47 ~ 15:00)</strong> 援引《公寓大廈管理條例》第 8 條（公寓大廈周圍上下、外牆面、樓頂平臺，若變更構造或設置物品，應受規約或區分所有權人會議決議限制；違者管理負責人或管委會應予制止，經制止不遵從者報請主管機關依第 49 條第一項處罰，並應於一個月內回復原狀）及第 49 條罰則條文，明確提供管委會執法法理依據。</li>
+<li><strong>住戶共鳴支持</strong>：<strong>5F之2 Audi (11/12 14:16)</strong> 回應：「同意，支持維持公設的原貌，公共設施也不適合私自增設物品或挪作私用，支持社區的規範，大家一起遵守，才能保持我們社區的質感，感謝副主委🙏」。</li>
+<li><strong>列管方向</strong>：立案為 <code>DEF-085</code>，督促建商於公設修繕期內徹底拔除金屬掛鉤，並落實外牆防水補平，維護公共花園景觀與建築結構安全。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">三、公設外觀與裝修通報【DEF-086 14樓梯廳電梯門框金屬烤漆不勻】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【全新公設缺失立案 DEF-086】14樓梯廳電梯門口烤漆塗裝瑕疵（11/13 今日 07:35）</strong></div></div>
+<ul class="info-list">
+<li><strong>提報人</strong>：14F Bruce（Bruce_B3-14F）</li>
+<li><strong>通報現況</strong>：Bruce 檢附 14 樓梯廳現場照片通報「14樓這電梯門口烤漆好像不是很均勻」，畫面顯示電梯門框金屬表面出現明顯烤漆光斑、霧面色差與塗裝厚薄不勻情形。</li>
+<li><strong>系統立案</strong>：正式立案為 <code>DEF-086</code>，提請管委會與物業中心彙整移交品陽建設及三菱電梯/裝修工班重新打磨烤漆修繕。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">四、社區例行庶務與工程測試</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【消防設備整改警報測試公告】（11/10 總幹事隋志宏公告）</strong></div></div>
+<p class="para">- 總幹事隋志宏公告：11/10 品陽建設針對社區消防設備進行整改作業，測試期間若有消防警報聲發報為正常整改程序，請住戶安心勿驚慌。</p>
+<hr class="divider">
+<h4 class="section-title">五、公設缺失資料庫維護【全區 86 筆案件完整雲端同步】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【系統維護與 Google Sheet 鏡像備份 100% 齊全】</strong></div></div>
+<p class="para">- 本次巡檢新增 DEF-085（19F空中花園私釘掛鉤違規曬被）、DEF-086（14F梯廳電梯門框烤漆不勻），並推進 DEF-084（曬衣架葉片更換登記中）。全區公設缺失案件總數由 84 筆正式增至 <strong>86 筆</strong>。</p>
+<p class="para">- 已即時完成 Google Sheet「公設缺失追蹤清單」寫入，並經 <code>backup_pinyang_defects.js</code> 完整備份至「公設缺失備份」工作表，三端同步維持零誤差。</p>
+      </div>
+    </article>
+    
+    <article id="entry-20261108-13" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-11-08 ~ 2026-11-11</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261108-13')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-11-08 ~ 2026-11-11)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-11-11 06:40</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知</li>
+<li><strong>檢閱區間</strong>：2026-11-08 00:00 至 2026-11-11 06:40（橫跨 3 日深度巡檢與系統維護）</li>
+<li><strong>關鍵事件分類</strong>：國霖機電初驗報告書與住戶意見清冊雲端彙整進程、管委會正式函送品陽建商要求改善列管、全區公設缺失 84 筆系統每日定時維護與雙端鏡像備份穩定運作、窩福瓦斯抄表複核</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">一、重大公設與會議進程【國霖初驗報告正式進入建商改善期】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【國霖初驗兩大本報告書與住戶意見清冊彙整完竣】</strong></div></div>
+<ul class="info-list">
+<li><strong>管委會作業進度</strong>：管委會李主委與幹部團隊遵照承諾，將「國霖機電初驗兩大本完整報告書（涵蓋機電、消防、弱電、公共空間）」連同「會前全體住戶反映意見彙整清單」整理完竣並分流上傳至社區雲端硬碟，供全體區分所有權人下載閱覽。</li>
+<li><strong>改善要求與複驗機制</strong>：</li>
+</ul>
+<p class="para">- 管委會彙整各項初驗缺失項目，已正式發函要求品陽建設於規定期限內逐項進場修繕改善。</p>
+<p class="para">- 待品陽建商回覆改善對策並完成修繕後，將由管委會偕同國霖機電安排第二階段公設複驗作業，落實嚴格點交把關。</p>
+<hr class="divider">
+<h4 class="section-title">二、公設缺失資料庫維護【全區 84 筆案件穩定鏡像備份】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【系統維護與 Google Sheet 鏡像備份 100% 齊全】</strong></div></div>
+<p class="para">- 經每日排程維護腳本（<code>run_pinyang_daily_maintenance.sh</code>）持續連線監控，全區公設缺失立案總數維持 <strong>84 筆</strong>。</p>
+<p class="para">- 今日清晨（11/11 05:07）系統已全量自動同步並將 84 筆案件完整備份至「公設缺失備份」工作表，三端（主試算表、鏡像表、GitHub Pages 線上系統）資料保持零誤差同步。</p>
+<hr class="divider">
+<h4 class="section-title">三、社區生活與例行事務</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【115年11月份瓦斯度數抄報結算】</strong></div></div>
+<p class="para">- 11/03～11/09 窩福 APP 瓦斯度數抄表期程已截止，管理中心完成資料統計並針對少數未填報戶進行現場複核與提醒，確保本期公用瓦斯度數計費準確。</p>
+      </div>
+    </article>
+    
+    <article id="entry-20261106-14" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-11-06 ~ 2026-11-07</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261106-14')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-11-06 ~ 2026-11-07)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-11-07 22:45</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知</li>
+<li><strong>檢閱區間</strong>：2026-11-06 05:00 至 2026-11-07 22:45</li>
+<li><strong>關鍵事件分類</strong>：11/06國霖機電初驗檢討會議成果正式定調、兩大份初驗報告書與住戶意見彙整定於下週一前放雲端供全體瀏覽、管委會將逐項要求品陽建商改善後複驗、B4-24鄰里臨時車位借用互助</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">一、重大公設與會議進程【國霖機電初驗檢討報告公開流程】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【國霖機電初驗報告書下週一前上傳雲端供全體瀏覽】（11/07 10:05~10:09 住戶詢問與管委會定調）</strong></div></div>
+<ul class="info-list">
+<li><strong>16之一 陳宅</strong> 詢問：「請問今晚（昨晚）的會議會公告嗎？」</li>
+<li><strong>17F-3 主委李先生</strong> 正式回覆：「國霖出了兩份報告書，檔案內容較大，下週一前會放到雲端供大家瀏覽。」</li>
+<li><strong>4F-6 劉先生</strong> 進一步補充修繕複驗機制流程：</li>
+</ul>
+<p class="para">- 「會的，國霖會把今天的報告加上之前住戶反映的意見彙整交予管委會放在雲端供大家參考。」</p>
+<p class="para">- 「之後再逐項要求品陽改善，問題改善後再來進行複驗。」</p>
+<ul class="info-list">
+<li><strong>住戶正面迴響</strong>：16之一 陳宅回覆「太好了 感謝！期待修繕完成的那一天🙏」，住戶高度肯定管委會依序推進公設缺失修繕與複驗標準作業。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">二、公設維護與社區互助【鄰里車位借用】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【鄰里車位借用互助】（11/07 7F-2 Max 與 1F 孫先生）</strong></div></div>
+<ul class="info-list">
+<li><strong>7F-2 Max</strong> 詢問社區車位借用事宜並承諾「使用完後再在群組上通知，謝謝」。</li>
+<li><strong>1F 孫先生</strong> 熱心主動支援：「請問是哪戶哪樓需要臨停？我的車位（B4-24）有空，可以借停。」</li>
+</ul>
+<p class="para">- 後續順利使用完畢並回報群組致謝：「謝謝孫先生 車位已使用完畢」，展現社區良好互動秩序。</p>
+      </div>
+    </article>
+    
+    <article id="entry-20261102-15" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-11-02 ~ 2026-11-06</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261102-15')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-11-02 ~ 2026-11-06)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-11-06 05:00</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知</li>
+<li><strong>檢閱區間</strong>：2026-11-02 18:25 至 2026-11-06 05:00（橫跨 4 日全面補齊深度巡檢）</li>
+<li><strong>關鍵事件分類</strong>：國霖機電公設點交初驗報告會議定於今日(11/06)週五19:30召開、全棟水錘聲DEF-082建商提議減壓閥與16F高小姐公用給水三大根因專業建言、B1梯廳施工地面巡檢安全提醒、11/3~11/9窩福APP新一期瓦斯抄表登記</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">一、重大公設與會議進程【國霖機電初驗檢討會議今日召開】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【國霖機電公設點交初驗報告會議正式通知】（11/04 總幹事隋志宏公告）</strong></div></div>
+<ul class="info-list">
+<li><strong>會議時間</strong>：民國 115 年 11 月 06 日（週五，即今日）晚上 07:30</li>
+<li><strong>會議地點</strong>：本社區二樓戲劇教室</li>
+<li><strong>議程內容</strong>：國霖機電提報公設點交初驗報告</li>
+<li><strong>管委會說明</strong>：為使會議討論更具效率與深度，住戶如有相關公設問題或驗收意見，已請住戶預先提供總幹事彙整，管委會將於今晚會議中一併與國霖機電及建商進行逐項確認與討論。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">二、重大公設案件追蹤進度更新【DEF-082 全棟浴室水錘聲】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【DEF-082 全棟給水管路衝擊與水錘聲過大】（11/03 住戶深入探討與主委定調）</strong></div></div>
+<ul class="info-list">
+<li><strong>建商老闆提議與承諾</strong>：</li>
+<li><strong>Sharon (11/03 14:00)</strong>：反映剛好碰到建商老闆，老闆提議加裝馬桶減壓閥嘗試解決水錘聲，並口頭承諾願意處理止水閥高頻噪音問題。</li>
+<li><strong>14F-3 廖小姐 (11/03 14:12)</strong>：關切詢問建商老闆是否願意為全體住戶統一安裝減壓閥。</li>
+<li><strong>Sharon (11/03 15:51)</strong>：表示建商老闆有意願協助，但確實擔心是社區整體管路架構問題而非單一個案，將一併列管。</li>
+<li><strong>16F-高小姐專業水電工程技術建言 (11/03 14:18)</strong>：</li>
+</ul>
+<p class="para">- 指出「單靠住戶家中安裝水錘吸收器可能治標不治本，馬桶設備其實只是水流衝擊波下的受害者」。</p>
+<ul class="info-list">
+<li><strong>社區公用給水系統三大根本原因分析</strong>：</li>
+</ul>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>大樓主減壓閥故障或設定過高</strong>：導致全棟管路水壓普遍過高，關水瞬間產生極強烈水錘衝擊波。</div></div>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>水泵浦止回閥或水錘吸收器失效</strong>：泵浦啟動停止時水流反向倒衝，未被有效吸收，能量直接傳導至各戶室內管線。</div></div>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>管道間主給水管未牢固固定</strong>：主幹管缺乏防震橡膠墊或固定扣件鬆脫，水壓波動衝擊時直接撞擊大樓牆面產生結構共振噪音。</div></div>
+<p class="para">- 警示長期處於高壓衝擊下，除了生活噪音困擾，更容易加速各戶止水閥及牆內暗管接頭老化破裂受損。</p>
+<ul class="info-list">
+<li><strong>4F-6 劉先生質詢與 17F-3 李主委正式定調 (11/03 16:26 ~ 17:59)</strong>：</li>
+<li><strong>4F-6 劉先生</strong>詢問管委會上個月委請國霖機電初驗時，針對水壓異常之檢測結論，期盼作為後續向建商要求修繕之依據。</li>
+<li><strong>17F-3 主委李先生</strong>明確回覆定調：「目前預計於本週五召開國霖機電驗收報告檢討會議，屆時將依據國霖提出的驗收結果及相關檢測資料，進一步確認水壓異常的原因與改善方向。」</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">三、公設巡檢與物業例行公告</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【DEF-078 公設施工巡檢】B1梯廳地坪施作安全提醒 (11/02 20:09)</strong></div></div>
+<ul class="info-list">
+<li><strong>17F-3 主委李先生</strong>現場巡檢回報：「B1梯廳尚未施工完畢，請進出的住戶再小心留意地面，注意安全，謝謝。」並檢附現場保護板與施工照片，提醒住戶夜間通行防滑防絆。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>【物業例行公告】新一期瓦斯度數抄表登記 (11/03 10:25)</strong></div></div>
+<ul class="info-list">
+<li><strong>1F 秘書</strong>公告：新一期瓦斯抄表已於「窩福（Woof）」APP 系統上線開放登記，登記期限自 11/03 至 11/09 止，提醒全體住戶於期限內填報度數。</li>
+</ul>
+      </div>
+    </article>
+    
+    <article id="entry-20261029-16" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-10-29 ~ 2026-11-02</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261029-16')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-10-29 ~ 2026-11-02)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-11-02 18:30</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知</li>
+<li><strong>檢閱區間</strong>：2026-10-29 07:10 至 2026-11-02 18:25（橫跨 5 日全面補齊深度巡檢）</li>
+<li><strong>關鍵事件分類</strong>：一樓大門門禁對講機脫落全新立案 DEF-083、各戶陽台手搖曬衣架金屬吊桿未用即嚴重生鏽全棟通病立案 DEF-084、浴室水錘聲過大 DEF-082 管委會正式公告登記統計、大門門禁加裝防曬盒、B1梯廳地面晶化施作、新貼電梯樓層碼邊角翹起、第一屆第五次管委會會議召開</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">一、重大公設與設備缺失全新立案【DEF-083 & DEF-084】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【DEF-083】一樓正門門禁對講機自行脫落事件（施工不良背膠脫落）</strong></div></div>
+<ul class="info-list">
+<li><strong>提報人</strong>：1F 秘書、21F A1 BL、總幹事隋志宏</li>
+<li><strong>事發現況</strong>：</li>
+<li><strong>1F 秘書 (11/02 10:49)</strong>：通報「各位中戶午安～一樓大門的門禁對講機脫落，目前已經用膠帶暫時固定，已經報修宗亞，午後會來進維修，謝謝🙏」並附上特寫照片，對講機本體僅靠數條黃色膠帶克難黏附在石材門框柱上。</li>
+<li><strong>21F A1 BL (11/02 13:58)</strong>：關切詢問「請問發生什麼事了嗎？有人破壞嗎？」</li>
+<li><strong>總幹事隋志宏 (11/02 14:18)</strong>：現場勘查後明確定調官方結論：「<strong>@21F A1 BL 無人破壞，施工不良(黏貼固定不牢，自行脫落)!! 以上!!</strong>」</li>
+<li><strong>嚴重性與影響</strong>：</li>
+</ul>
+<p class="para">- 門禁對講機為全棟門禁安全第一道防線，設備原包商未依規範進行實體結構機械螺栓固定，僅採背膠黏貼，因重力、震動及溫差導致自然脫落。</p>
+<p class="para">- 若未及時用膠帶黏附恐整台摔落砸毀或傷及進出住戶訪客，屬重大原廠施工不良瑕疵。</p>
+<ul class="info-list">
+<li><strong>處置進度</strong>：</li>
+</ul>
+<p class="para">- 宗亞工程已於 11/02 下午進場檢修與重新固定，管委會與物業列管要求確保機械式穩固結構，防止二次脫落。</p>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>【DEF-084】各戶陽台手搖/升降曬衣架金屬吊桿未啟用即全面嚴重生鏽（防蝕不良全棟通病）</strong></div></div>
+<ul class="info-list">
+<li><strong>提報人</strong>：16F-3 李先生、17F-3 李主委、Bruce_B3-14F、4F-6 劉先生、18F-王小姐、5F-2 于小姐</li>
+<li><strong>問題現況</strong>：</li>
+<li><strong>16F-3 李先生 (10/31 09:51)</strong>：入住剛滿月餘，陽台附設之手搖升降曬衣架吊桿兩側金屬固定鐵件（尚未開始掛衣使用）即已全面嚴重紅褐色生銹變色（附高解析特寫相片），詢問是否全棟通病。</li>
+<li><strong>17F-3 李主委 (10/31 10:27)</strong>：立刻拍下自家陽台同位置鐵片特寫並回覆「我們的也差不多」，證實同棟高樓層亦全面銹蝕。</li>
+<li><strong>21F A1 BL (10/31 10:40)</strong>：指出「品質堪慮，另外風吹雨淋也是問題」，質疑建商標配設備耐候等級严重不足。</li>
+<li><strong>Bruce_B3-14F (10/31 11:28)</strong>：「一樣，怎麼防鏽處理都沒有，有點慘。」</li>
+<li><strong>4F-6 劉先生 (10/31 11:30)</strong>：「生銹+1，不正常！」</li>
+<li><strong>18F-王小姐 (10/31 11:57)</strong>：「生銹+1」</li>
+<li><strong>5F-2 于小姐 (10/31 19:45)</strong>：「生銹+1」</li>
+<li><strong>管委會處理決策</strong>：</li>
+</ul>
+<p class="para">- 主委已列管留存證據，由於陽台曬衣架屬建商全棟標配設備，鐵件完全未作有效防鏽熱浸鍍鋅或烤漆防蝕處理，將正式列入住戶交屋/公設瑕疵清單，要求品陽建設全量更換防鏽合格配件或進行原廠全面防蝕修復。</p>
+<hr class="divider">
+<h4 class="section-title">二、既有重大公設案件追蹤進度更新</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【DEF-082 全棟浴室水錘衝擊聲過大（管委會正式公告啟動住戶登記）】</strong></div></div>
+<ul class="info-list">
+<li><strong>1F 秘書正式公告 (10/31 17:03)</strong>：</li>
+</ul>
+<p class="para">- 「各位住戶好～最近許多住戶反應浴室的水錘聲過大的問題，目前社區會先登記有此問題的住戶資訊並統計完後會交由品陽建設統一處理/同時詢問國霖廠商的意見。</p>
+<ul class="info-list">
+<li><strong>登記方式</strong>：請住戶到大廳找秘書進行登記（秘書上班時間 8:00 ~ 17:00）。</li>
+<li><strong>登記期間</strong>：今日起至下週四 <strong>11月5號 (四) 17:00</strong> 止。謝謝🙏」</li>
+<li><strong>後續排程</strong>：管委會將彙整全棟受水錘影響之住戶戶數清冊，移交品陽建設並洽國霖機電於 11/06 初驗檢討會議上安排水壓量測與加裝水錘吸收器等具體對策。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>【DEF-078 車道與門禁設施改善】</strong></div></div>
+<ul class="info-list">
+<li><strong>門禁防曬保護盒加裝完成 (10/31 08:51 秘書回報)</strong>：宗亞工程已於 10/30 下午為社區正門門禁感應主機加裝專屬遮陽外盒，防止午後西曬陽光直射導致機器過熱當機。住戶感應門禁卡需先拉開把手外蓋。</li>
+<li><strong>門禁動線建議</strong>：20F-2 Chen、15F-2 黃小姐建議考量現行門禁感應器距正門過遠，建請未來評估於大門口增設人臉/刷卡落地立柱副機，5F-2 于小姐表態贊成。</li>
+<li><strong>B1梯廳地面晶化施作完成 (10/29 17:35 總幹事通知)</strong>：10/29 完成前置切縫與補平乾燥，10/30 上午順利完成 B1 梯廳及迴廊處地面晶化施作。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>【公設指示標示與電梯樓層碼耐候性】</strong></div></div>
+<ul class="info-list">
+<li><strong>公設標示到貨 (11/01 10:03 李主委回覆)</strong>：針對 5F-2 于小姐詢問 10/09 下單採購之標示進度，李主委說明標示已到貨，總幹事近期會完成黏貼。</li>
+<li><strong>電梯樓層碼翹起 (11/02 09:54 16-1 陳宅回報)</strong>：反映上週新貼的電梯樓層數字碼邊邊角角已出現翹起脫膠，需留意黏著牢固度與防潮耐候性。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">三、三端系統同步紀錄</h4>
+<ul class="info-list">
+<li><strong>Google Sheet 主表</strong>：總筆數推進至 <strong>84 筆</strong>（新增 DEF-083 門禁對講機脫落、DEF-084 曬衣架鐵片未用即銹；追加 DEF-082 秘書處登記公告進度）。</li>
+<li><strong>Google Sheet 鏡像備份</strong>：完成 84 筆全量同步備份至「公設缺失備份」工作表。</li>
+<li><strong>GitHub Pages 線上系統</strong>：最新原始碼與 JSON 已更新並自動推送至 GitHub（commit <code>28842b3</code>）。</li>
+<li><strong>季度累加長存檔</strong>：<code>品陽大苑社區LINE每日掃描摘要_2026Q4.md</code> 與 <code>.html</code> 全面同步累加更新並發佈至 <code>https://fun.jktai123.com/all_html.html</code>。</li>
+</ul>
+      </div>
+    </article>
+    
+    <article id="entry-20261028-17" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-10-28 ~ 2026-10-29</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261028-17')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-10-28 ~ 2026-10-29)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-10-29 07:10</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知</li>
+<li><strong>檢閱區間</strong>：2026-10-24 00:00 至 2026-10-29 07:00（橫跨 5 日深度巡檢）</li>
+<li><strong>關鍵事件分類</strong>：全棟水錘聲嚴重衝擊立案、颱風車道防撞欄杆電焊搶修完成、梯廳地面晶化作業、管委會第五次會議開會通知、客梯與崁燈列管進度更新</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">一、重大公設與水電缺失全新立案【DEF-082】</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【DEF-082】全棟給水管路衝擊與馬桶水錘聲嚴重問題</strong></div></div>
+<ul class="info-list">
+<li><strong>提報人</strong>：14F-3 廖小姐、15F-5 謝先生、Max、17F-3 李主委</li>
+<li><strong>問題現況</strong>：</li>
+<li><strong>Max (10/28 15:07)</strong>：水錘聲非常明顯，特別是馬桶沖水止水時產生劇烈撞擊震動，但其他水龍頭用水較不明顯。</li>
+<li><strong>14F-3 廖小姐 (10/28 16:15)</strong>：建議品陽全棟馬桶旁應全面加裝水錘吸收器。</li>
+<li><strong>15F-5 謝先生 (10/28 16:17)</strong>：15-5 也是同樣情況，擔心長時間下去對管道結構與接頭產生不可逆破壞。其實之前交屋時沒有水錘聲，近兩個月才開始出現。</li>
+<li><strong>專業分析報告 (15F-5 提供)</strong>：水管高壓震動將導致牆內及軟管接頭鬆脫滲水、甚至爆管風險；同時加速進水閥、三角止水閥等設備老化損壞。建議全面檢測門外減壓閥水壓（靜態水壓應在 1.5~2.5 kg/cm²）、加固管道間管夾與防震墊、更換緩降靜音進水閥或加裝水錘吸收器。</li>
+<li><strong>管委會處理決策</strong>：</li>
+<li><strong>17F-3 李主委 (10/28 14:05 公告)</strong> 明確指示：「<strong>3. 住戶反映水錘聲問題，將另行與國霖約定時間，討論後續檢查及處理方式。</strong>」已正式列入管委會列管缺失，將由國霖機電進場量測水壓並提出全棟改善對策。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">二、既有重大公設案件追蹤進度更新</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>【DEF-078 停車場車道設施與一樓側門保護】</strong></div></div>
+<ul class="info-list">
+<li><strong>颱風災情搶修</strong>：10/27(二) 21F A1 BL 回報車道黃色防撞欄杆一側基座受颱風強風拉扯斷裂傾倒；10/28(三) 秘書通報品陽蘇主任，下午總幹事隋志宏回報工班已完成切除與重新電焊修繕復歸。</li>
+<li><strong>側門保護工程</strong>：10/28 主委公告廠商預計 10/29 到場現勘，後續提供正式報價。</li>
+<li><strong>梯廳地面晶化作業</strong>：10/28 總幹事發布建商通知，10/29(四) 08:00 進行 B1 梯廳及迴廊地面晶化作業（工期約 4 小時），已提醒住戶留意濕滑。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>【DEF-080 客梯群控連動責任釐清】</strong></div></div>
+<p class="para">- 10/28 主委李先生正式公告：已請日立永大電梯與建商配合提供電梯連動及叫車邏輯之完整法規條文與技術說明。</p>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>【DEF-081 公共區域照明崁燈滲水與電氣安全】</strong></div></div>
+<p class="para">- 10/28 主委李先生正式公告：已請國霖機電正式列入初驗缺失追蹤表，列管建商於初驗檢討會議出具外牆與穿牆管線徹底防水改善方案。</p>
+<hr class="divider">
+<h4 class="section-title">三、管委會重大行政公告與會議排程</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>第一屆第五次管理委員會會議（開會通知單發布）</strong>：</div></div>
+<ul class="info-list">
+<li><strong>時間</strong>：115年10月30日（本週五）晚上 19:30</li>
+<li><strong>地點</strong>：本社區二樓媽媽教室</li>
+<li><strong>核心審議議題</strong>：</li>
+</ul>
+<p class="para">1. 社區電梯保養合約到期續約二年案（115年12月31日到期）</p>
+<p class="para">2. B1防災中心消防主機訊號延伸至一樓消防副機案</p>
+<p class="para">3. 審議 #11509 財務收支報表</p>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>國霖公設初驗報告檢討會議</strong>：預計下週五（11/06）與國霖召開，針對全區初驗缺失逐項檢討改善時程。</div></div>
+<hr class="divider">
+<h4 class="section-title">四、三端系統同步紀錄</h4>
+<ul class="info-list">
+<li><strong>Google Sheet 主表</strong>：總筆數推進至 82 筆（新增 DEF-082，追加 DEF-078, DEF-080, DEF-081 最新進度）。</li>
+<li><strong>Google Sheet 鏡像備份</strong>：完成 82 筆全量備份至「公設缺失備份」工作表。</li>
+<li><strong>GitHub Pages 線上系統</strong>：最新原始碼與 JSON 已更新並推送至 GitHub（commit <code>1767616</code> / <code>d088cc6</code>）。</li>
+</ul>
+      </div>
+    </article>
+    
+    <article id="entry-20261023-18" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-10-23</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261023-18')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-10-23)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-10-23 23:42</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知</li>
+<li><strong>檢閱區間</strong>：過去 24 小時（2026-10-22 19:30 ~ 2026-10-23 23:42）</li>
+<li><strong>發言概況</strong>：本日社群核心重大事件為<strong>颱風強降雨期間，15F 及 16F 連續爆發公共照明崁燈內部漏水滴水災情，引發電氣短路及觸電安全高度警戒</strong>，住戶專業指陳外牆與穿牆管線防水瑕疵，主委實勘並承諾於上班日諮詢國霖機電查驗。系統已正式立案建檔【DEF-081】。</li>
+</ul>
+<hr class="divider">
+<h3 class="sub-title">📌 一、 住戶討論與重大進展核心要點</h3>
+<h4 class="section-title">1. 【高樓層公共崁燈漏水與電氣短路危機】（下午 14:22 ~ 16:04）</h4>
+<ul class="info-list">
+<li><strong>15F-5 謝先生（14:22）</strong>：</li>
+</ul>
+<p class="para">- 「發現公共照明的坎燈會滴水出來，會不會有電線短路的風險？」</p>
+<p class="para">- 附 00:11 現場影片：15F 天花板公共照明崁燈邊緣雨水不斷持續滴落。</p>
+<ul class="info-list">
+<li><strong>16F-3 楊小姐（16:04）</strong>：</li>
+</ul>
+<p class="para">- 「我們這層也有此情形」</p>
+<p class="para">- 附 00:13 現場影片：16F 同一位置天花板崁燈內部同樣出現漏水滴落，證實為跨樓層共通性系統瑕疵。</p>
+<hr class="divider">
+<h4 class="section-title">2. 【防水技術協會專業研判與建商查驗訴求】（下午 16:11）</h4>
+<ul class="info-list">
+<li><strong>16之一 陳宅 發表專業研判與安全警示</strong>：</li>
+<li><strong>外牆穿牆管線滲漏根因剖析</strong>：</li>
+</ul>
+<p class="para">「日前社團法人台灣防水工程技術協會秘書長有至本社群查看漏水情形，16-2電視牆插座孔僅在下大雨時漏水，研判可能與<strong>外牆防水措施未確實施作</strong>，以及<strong>管線穿越牆體處未做好防水封堵</strong>有關，雨水可能沿著電線導管外側與牆體之間的縫隙滲入室內，因此漏水位置不一定就是實際進水位置。」</p>
+<ul class="info-list">
+<li><strong>電氣安全急迫風險</strong>：</li>
+</ul>
+<p class="para">「如今15樓及16樓又有住戶反映公共照明嵌燈滴水，除防水問題外，也<strong>涉及潛在的電氣安全風險</strong>。」</p>
+<ul class="info-list">
+<li><strong>具體管理訴求</strong>：</li>
+</ul>
+<p class="para">1. 建議管委會及物業儘速安排合格電氣人員確認公共照明安全性。</p>
+<p class="para">2. 請品陽建設針對<strong>外牆防水、管線穿越牆處及相關接縫進行完整查驗</strong>，釐清真正進水原因，提出具體改善方式及修繕時程。</p>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>嚴格要求避免僅針對出水位置表面修補</strong>，導致問題反覆發生。</div></div>
+<hr class="divider">
+<h4 class="section-title">3. 【主委實勘現場與後續諮詢國霖承諾】（下午 18:20）</h4>
+<ul class="info-list">
+<li><strong>17F-3 李先生（主委）</strong>：</li>
+</ul>
+<p class="para">- 親自巡查 17 樓現況並拍照回報：</p>
+<p class="para">「17樓目前看到的燈是正常，我們戶外燈也經歷了幾次颱風，看起來比較像是雨水沿著牆面滴下來。<strong>實際狀況等上班日再和國霖諮詢此現象，謝謝。</strong>」</p>
+<hr class="divider">
+<h3 class="sub-title">🛠️ 二、 工程進度與公設缺失追蹤動態（新增立案 DEF-081）</h3>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>新立案案件【DEF-081】15F、16F 公共照明崁燈漏水與電氣短路風險</strong>：</div></div>
+<ul class="info-list">
+<li><strong>區域空間</strong>：公共梯廳/陽台</li>
+<li><strong>具體位置</strong>：15F、16F 公共照明崁燈及戶外燈</li>
+<li><strong>系統分類</strong>：漏水滲水 / 電氣安全</li>
+<li><strong>缺失描述</strong>：颱風強降雨期間，15F 及 16F 公共照明崁燈連續發生內部滲水滴漏現象，存在電路受潮短路與用電安全風險。住戶專業研判疑似外牆防水不良及電氣管線穿牆處未施作有效防水封堵，雨水沿導管及結構縫隙滲入燈具。</li>
+<li><strong>處理狀態</strong>：管委會處理中</li>
+<li><strong>處理進度</strong>：主委實勘 17F 燈具尚正常但牆面有水滴；主委承諾將於上班日向國霖機電諮詢查驗；住戶要求建商徹底查驗外牆防水與穿牆管線封堵，提出具體修繕方案，禁止僅作表面修補。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>DEF-080 客梯群控連動</strong>：持續列管日立永大電梯與建商出具法規依據與連動改善方案。</div></div>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>DEF-078 側門保護工程</strong>：颱風期間暫停施工，待颱風後重新安排進場。</div></div>
+<hr class="divider">
+<h3 class="sub-title">📊 三、 系統數據與維護狀態</h3>
+<ul class="info-list">
+<li><strong>目前列管案件總數</strong>：<strong>81 筆</strong>（新增立案 DEF-081）</li>
+<li><strong>Google Sheet 鏡像備份</strong>：✅ 10/23 23:42 成功全量備份 81 筆至「公設缺失備份」工作表。</li>
+<li><strong>線上查詢系統同步</strong>：✅ GitHub Pages 已成功編譯並推送最新版本（commit <code>3d338a4</code>）。</li>
+<li><strong>常駐排程狀態</strong>：✅ 每日 23:00 LINE 定時掃描排程已重新常駐掛載（<code>task-8576</code>）。</li>
+</ul>
+      </div>
+    </article>
+    
+    <article id="entry-20261022-19" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-10-22</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261022-19')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-10-22)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-10-22 19:30</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知</li>
+<li><strong>檢閱區間</strong>：過去 24 小時（2026-10-21 23:00 ~ 2026-10-22 19:30）</li>
+<li><strong>發言概況</strong>：本日社群核心焦點為<strong>因應颱風來襲暫停一樓側門保護工程之管委會重大公告</strong>，以及<strong>物業防颱溫馨提示與門禁巡視管理</strong>。</li>
+</ul>
+<hr class="divider">
+<h3 class="sub-title">📌 一、 管委會公告與工程進度核心要點</h3>
+<h4 class="section-title">1. 【管委會公告：側門保護工程暫停通知】（下午 13:49）</h4>
+<ul class="info-list">
+<li><strong>17F-3 李先生（主委）正式發布</strong>：</li>
+</ul>
+<p class="para">- 「<strong>各位住戶您好：</strong></p>
+<p class="para">因應颱風即將來襲，考量側門保護工程若於颱風前完成，可能因強風及雨勢造成保護材料移位或損壞，因此決定<strong>暫停本次側門保護作業</strong>。</p>
+<p class="para">待颱風過後，將再安排廠商進場，完整施作側門保護措施，確保公共區域安全。（時間待確認）</p>
+<p class="para">下週如有裝潢廠商進料需求，請相關住戶及施工人員於進出側門時特別留意，避免碰撞或損壞側門及周邊設施。</p>
+<p class="para">也請總幹事協助提醒保全同仁，加強側門進出管理及現場巡視，留意裝潢進料過程，並適時提醒施工人員注意安全及公共設施保護。</p>
+<p class="para">造成不便，敬請見諒，感謝各位住戶的理解與配合。」</p>
+<hr class="divider">
+<h4 class="section-title">2. 【物業管理與防颱部署】（下午 14:15 ~ 18:15）</h4>
+<ul class="info-list">
+<li><strong>總幹事隋志宏即時承諾（14:15）</strong>：</li>
+</ul>
+<p class="para">- 「收到並謝謝主委！」，將責成現場保全加強側門動線巡視與進出管理。</p>
+<ul class="info-list">
+<li><strong>發布防颱溫馨提示（18:15）</strong>：</li>
+</ul>
+<p class="para">- 發布記事本「<strong>防颱公告-良福提供</strong>」，提醒住戶加強門窗緊閉、陽台盆栽固定移置與排水孔巡檢，做好防颱準備。</p>
+<hr class="divider">
+<h3 class="sub-title">🛠️ 二、 工程進度與公設缺失追蹤動態</h3>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>DEF-078 社區公設總檢與側門進料工程</strong>：</div></div>
+<p class="para">- 系統已於 DEF-078 追加「【10/22 防颱暫停進度】」，完整記錄因應颱風防護暫停側門保護作業，待颱風後重新安排施作日期；進料管制配套由現場保全加強巡檢防護。</p>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>DEF-080 客梯群控連動責任釐清</strong>：</div></div>
+<p class="para">- 持續列管日立永大電梯與建商出具法規依據與連動改善方案。</p>
+<hr class="divider">
+<h3 class="sub-title">📊 三、 系統數據與維護狀態</h3>
+<ul class="info-list">
+<li><strong>目前列管案件總數</strong>：<strong>80 筆</strong>（DEF-078 補充進度）</li>
+<li><strong>Google Sheet 鏡像備份</strong>：✅ 10/22 19:32 成功全量備份 80 筆至「公設缺失備份」工作表。</li>
+<li><strong>線上查詢系統同步</strong>：✅ GitHub Pages 已成功編譯並推送最新版本（commit <code>e6c5fa0</code>）。</li>
+<li><strong>常駐排程狀態</strong>：✅ 每日 23:00 LINE 定時掃描排程已重新掛載（<code>task-8525</code>）。</li>
+</ul>
+      </div>
+    </article>
+    
+    <article id="entry-20261021-20" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-10-21</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261021-20')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-10-21)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-10-21 21:45</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知</li>
+<li><strong>檢閱區間</strong>：過去 24 小時（2026-10-20 23:45 ~ 2026-10-21 21:45）</li>
+<li><strong>發言概況</strong>：本日社群討論高度熱烈，涵蓋<strong>電梯群控連動責任釐清</strong>、<strong>5個樓層逃生出口燈待修清單</strong>、<strong>屋頂漏水查驗質疑與機房門禁複查</strong>，以及<strong>裝潢廠商進料改由側門進入順延公文</strong>。</li>
+</ul>
+<hr class="divider">
+<h3 class="sub-title">📌 一、 住戶討論與重大進展核心要點</h3>
+<h4 class="section-title">1. 【重大機電爭議・新立案 DEF-080】客梯未群控連動之責任追究與法規查證（晚間 20:15 ~ 21:36）</h4>
+<ul class="info-list">
+<li><strong>16F-高小姐 正式質詢（20:15）</strong>：</li>
+</ul>
+<p class="para">- 「總幹事您好：先前您提到電梯無法連動是因為法規限制，惟兩台電梯未連動可能造成重複停靠及空跑，不僅影響住戶搭乘效率，也可能增加耗電及零件磨耗，長期增加維護成本。想請您協助向建商及電梯原廠確認：</p>
+<p class="para">1. 若確實是法規限制，請提供具體法規條文作為依據。</p>
+<p class="para">2. 若並非法規限制，而是設備配置或系統設定問題，請建商於驗收完成前確認並負責改善，不應由社區自行負擔費用。</p>
+<p class="para">目前社區仍在此建商驗收階段，建議趁此時釐清原因及責任，以保障全體住戶權益。」</p>
+<ul class="info-list">
+<li><strong>4F-6 劉先生 專業反饋（21:27）</strong>：</li>
+</ul>
+<p class="para">- 「法規限制應該是錯誤的認知，我住的舊大樓早就已經是連動很多年了。」</p>
+<ul class="info-list">
+<li><strong>總幹事隋志宏 正面承諾（21:36）</strong>：</li>
+</ul>
+<p class="para">- 「<strong>收到！將會積極要求日立永大電梯配合提供！</strong>」</p>
+<hr class="divider">
+<h4 class="section-title">2. 【公設待修清單彙整】A區逃生梯出口指示燈多樓層故障（中午 12:12）</h4>
+<ul class="info-list">
+<li><strong>總幹事隋志宏回報</strong>：</li>
+</ul>
+<p class="para">- 針對 16-1 陳宅反映「8樓安全指示燈壞了」，物業已全面巡檢並轉知品陽蘇主任（蘇稟森），品陽回覆將儘速安排工班修繕。</p>
+<ul class="info-list">
+<li><strong>待修繕樓層清單</strong>：<strong>A區逃生梯 8F、12F、13F、14F、15F 之逃生出口燈</strong>。</li>
+</ul>
+<hr class="divider">
+<h4 class="section-title">3. 【屋頂漏水查驗延宕質疑與機房門禁複查】（上午 10:00 ~ 中午 12:16）</h4>
+<ul class="info-list">
+<li><strong>R2 水箱門與機房門禁安全複查</strong>：</li>
+</ul>
+<p class="para">- 16-1 陳宅關切國霖總檢後的 R2 安全門是否復原。主委李先生（17F-3）指示保全巡查，總幹事於 12:16 回報：「<strong>已將 R層以及 B1層~B4層，重要機房之門禁上鎖關閉，全部複查完成！</strong>」</p>
+<ul class="info-list">
+<li><strong>屋頂漏水查驗質疑（10:38）</strong>：</li>
+</ul>
+<p class="para">- 16-1 陳宅引述國霖吳副總對話：「既然建商能夠安排外牆清洗作業，為何遲遲無法安排屋頂漏水及防水工程的相關查驗，以確認是否存在施工瑕疵？」</p>
+<hr class="divider">
+<h4 class="section-title">4. 【管委會正式公文】裝潢廠商改由一樓側門進入事宜順延（下午 17:34）</h4>
+<ul class="info-list">
+<li><strong>17F-3 主委李先生發布公文（具管委會大印）</strong>：</li>
+</ul>
+<p class="para">- 因一樓裝潢側門工程順延一天至 10/22 完成，裝潢廠商進料改由一樓側門進入之管制時程，順延一日至 <strong>10/23</strong> 起正式實施。</p>
+<hr class="divider">
+<h3 class="sub-title">🛠️ 二、 工程進度與公設缺失追蹤動態（新增立案 DEF-080）</h3>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>新立案案件【DEF-080】A 棟兩部客梯未設定群控連動</strong>：</div></div>
+<ul class="info-list">
+<li><strong>區域空間</strong>：公共電梯</li>
+<li><strong>具體位置</strong>：A棟兩部客梯</li>
+<li><strong>系統分類</strong>：電梯機電系統</li>
+<li><strong>缺失描述</strong>：兩部客梯未設定群控連動，造成重複停靠、電梯空跑、耗電及零件磨耗。先前物業稱係法規限制，住戶要求出具具體法規依據；若非條文限制，建商應於驗收前負責改善連動設定，不應由社區負擔費用。</li>
+<li><strong>處理進度</strong>：總幹事已承諾積極要求日立永大電梯與建商出具法規依據並研議連動改善方案。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>DEF-078 補充進度</strong>：</div></div>
+<p class="para">- 記錄 A區逃生梯 8F/12F/13F/14F/15F 出口指示燈故障通報品陽、重要機房門禁上鎖複查完成，以及裝潢側門進料順延至 10/23 實施。</p>
+<hr class="divider">
+<h3 class="sub-title">📊 三、 系統數據與維護狀態</h3>
+<ul class="info-list">
+<li><strong>目前列管案件總數</strong>：<strong>80 筆</strong>（新增 DEF-080，DEF-078 更新）</li>
+<li><strong>Google Sheet 鏡像備份</strong>：✅ 10/21 21:49 成功全量備份 80 筆至「公設缺失備份」工作表。</li>
+<li><strong>線上查詢系統同步</strong>：✅ GitHub Pages 已成功編譯並推送最新版本（commit <code>8fbeed8</code>）。</li>
+<li><strong>常駐排程狀態</strong>：✅ 每日 23:00 LINE 定時掃描排程已重新掛載（<code>task-8457</code>）。</li>
+</ul>
+      </div>
+    </article>
+    
+    <article id="entry-20261020-21" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-10-20</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261020-21')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-10-20)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-10-20 23:42</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知</li>
+<li><strong>檢閱區間</strong>：過去 24 小時（2026-10-19 23:00 ~ 2026-10-20 23:42）</li>
+<li><strong>發言概況</strong>：本日為「國霖全區公設總檢全面驗收」第二日（重大機電/停電/消防測試日），下午 15:00 總檢順利結束點交；隨後住戶提出 B1 下坡車道透明落地玻璃之全新安全議題，物業迅速應變，系統已正式立案建檔。</li>
+</ul>
+<hr class="divider">
+<h3 class="sub-title">📌 一、 住戶討論與重大進展核心要點</h3>
+<h4 class="section-title">1. 【國霖公設總檢驗收第二日】車道閘門測試與圓滿結束點交</h4>
+<ul class="info-list">
+<li><strong>住戶肯定管委會辛勞（上午 9:18）</strong>：</li>
+<li><strong>S Lin</strong>：「謝謝 你們辛苦了」，感謝管委會與工程團隊連日來的查驗付出。</li>
+<li><strong>車道防水閘門作動測試（下午 14:15 ~ 14:31）</strong>：</li>
+<li><strong>1F-秘書</strong>通報國霖與品陽現場實施車道防水閘門啟閉測試，短暫管制車輛通行，於 14:31 順利完成測試並全面恢復通行（對應 DEF-077 閘門機電連動驗收）。</li>
+<li><strong>國霖全區總檢正式結束點交（下午 15:23）</strong>：</li>
+<li><strong>1F-秘書公告</strong>：「<strong>今日 15:00 國霖已經結束點交 ～ 已將門禁、電梯管制復歸，謝謝各位住戶 ～</strong>」</li>
+</ul>
+<p class="para">- 為期兩天（10/19~10/20）的國霖機電全區公設總檢全面驗收正式完成現場查驗！後續將由國霖整理出具正式查驗報告，作為管委會向建商要求限期改善及安排複驗之法律依據。</p>
+<hr class="divider">
+<h4 class="section-title">2. 【全新公設安全議題】B1 開往 B2 車道旁透明落地玻璃防撞與會車視線安全（下午 16:21 ~ 18:07）</h4>
+<ul class="info-list">
+<li><strong>8F-1 翁小姐反映載貨防撞風險（下午 4:21）</strong>：</li>
+</ul>
+<p class="para">- 「總幹事您好！剛開車時下車庫經過B1，發現出入口牆壁拆了保護貼後是透明玻璃，因為那裡是裝潢師傅載運貨出入口，擔心會不小心撞擊破損，是否可以請品陽加強那裡照明或者安裝警示標語？麻煩您了！謝謝！」</p>
+<ul class="info-list">
+<li><strong>1F-秘書即時處置與回報（下午 4:59）</strong>：</li>
+</ul>
+<p class="para">- 「您好，我剛剛已經放了兩個三角錐在透明玻璃前方當臨時警示標誌，之後會再跟廠商討論是否有更好的方案，維護我們社區的公共區域及安全，謝謝🙏」（附 2 張現場三角錐警示照片）。</p>
+<ul class="info-list">
+<li><strong>4F-6 劉先生提出重大延伸會車盲點（下午 6:07）</strong>：</li>
+</ul>
+<p class="para">- 「<strong>之前還是白板牆時，我從B1開往B2時都會刻意與白板牆保持距離，可是也要保持警覺以免同時有從B2開往B1的車輛，會有會車的困擾，這個問題值得重視。</strong>」</p>
+<p class="para">- 指出該轉角處車道下坡會車視線盲區與緊迫寬度，伴隨透明玻璃的易碎風險，亟需建商與管委會全面評估安全防護。</p>
+<hr class="divider">
+<h3 class="sub-title">🛠️ 二、 工程進度與公設缺失追蹤動態（新增立案 DEF-079）</h3>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>新立案案件【DEF-079】B1 開往 B2 車道旁透明落地玻璃防撞與會車安全盲點</strong>：</div></div>
+<ul class="info-list">
+<li><strong>區域空間</strong>：地下室</li>
+<li><strong>具體位置</strong>：B1開往B2車道旁（裝潢貨運出入口）</li>
+<li><strong>系統分類</strong>：安全防護/車道動線</li>
+<li><strong>缺失描述</strong>：B1下B2車道旁出入口牆面保護拆除後為全透明落地玻璃，因該處為裝潢進出載貨動線，住戶反映易生推車碰撞破損危險；且轉角會車視線受阻，有會車困擾與行車安全疑慮，建議加強照明、防撞標語或會車改善方案。</li>
+<li><strong>處理進度</strong>：物業已先放置 2 個橘色三角錐作臨時警示；後續將與品陽建設及廠商討論加裝防撞標語/防爆膜、強化照明及評估會車反射鏡/警示防撞設施。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>DEF-078 補充進度</strong>：</div></div>
+<p class="para">- 記錄 10/20 完成車道防水閘門作動測試、下午 15:00 國霖總檢結束點交並復歸門禁電梯管制。</p>
+<hr class="divider">
+<h3 class="sub-title">📊 三、 系統數據與維護狀態</h3>
+<ul class="info-list">
+<li><strong>目前列管案件總數</strong>：<strong>79 筆</strong>（新增 DEF-079，DEF-078 追加總檢二日進度）</li>
+<li><strong>Google Sheet 鏡像備份</strong>：✅ 10/20 23:44 成功全量備份 79 筆至「公設缺失備份」工作表。</li>
+<li><strong>線上查詢系統同步</strong>：✅ GitHub Pages 已成功編譯並推送最新版本（commit <code>b828fad</code>）。</li>
+</ul>
+      </div>
+    </article>
+    
+    <article id="entry-20261019-22" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-10-19</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261019-22')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-10-19)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-10-19 23:05</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知</li>
+<li><strong>檢閱區間</strong>：過去 24 小時（2026-10-18 23:00 ~ 2026-10-19 23:00）</li>
+<li><strong>發言概況</strong>：本日為「國霖全區公設總檢驗收」進場首日，管委會、物業與多位住戶熱烈討論，互動涵蓋檢驗進度、現場修繕與重要公告。</li>
+</ul>
+<hr class="divider">
+<h3 class="sub-title">📌 一、 住戶討論與總檢進度核心要點</h3>
+<h4 class="section-title">1. 【國霖公設總檢進場首日】供水排水異常與戶內檢測評估（上午 10:02 ~ 11:11）</h4>
+<ul class="info-list">
+<li><strong>16之一 陳宅</strong>：</li>
+</ul>
+<p class="para">- 於樓梯間巧遇國霖機電吳副總，主動向其補充說明從上次會議至今社區供水系統陸續發生的異常狀況、住戶端實際遇到的跳泵震動問題，以及品陽建設過去將供水及排水異常歸類為「體感問題」的相關回應。</p>
+<p class="para">- 過程中主委剛好經過搭乘電梯，現場進行三方交流。國霖機電後續將再向管委會提出報價，<strong>評估增加住戶戶內供水及排水系統的檢測項目</strong>！陳宅期盼管委會持續追蹤第三方的檢測範圍、報價及執行時程，讓查驗更加完整透明。</p>
+<ul class="info-list">
+<li><strong>Sharon（上午 11:11）</strong>：引用陳宅發言致謝，並期盼「止水閥噪音能有所改善」。</li>
+<li><strong>15F-5 謝先生（上午 11:11）</strong>：詢問 15F 梯廳是否安排點交，並提醒現場裝修保護板尚未拆除，請總幹事協助督促施作中住戶。</li>
+</ul>
+<h4 class="section-title">2. 【公設修繕完成回報】9F 安全梯指示牌修繕結案（下午 4:09）</h4>
+<ul class="info-list">
+<li><strong>1F-秘書</strong>：回報「9F 安全梯內的指示牌 蘇主任已經修繕完成✅ 謝謝🙏」，並附上綠色避難方向指示燈修繕復原完工照。</li>
+</ul>
+<h4 class="section-title">3. 【梯廳保護拆除與清潔成果】（下午 5:36）</h4>
+<ul class="info-list">
+<li><strong>總幹事隋志宏</strong>：發布記事本（共 11 件照片），正式回報各樓層梯廳裝修保護拆除與大理石地面清潔作業已如期完工備檢。</li>
+</ul>
+<h4 class="section-title">4. 【B1 資源回收室回收桶失蹤排查】（下午 7:43 ~ 8:23）</h4>
+<ul class="info-list">
+<li><strong>16之一 陳宅</strong>（19:43）：反映「回收電池的桶子不見了耶」，附現場空角照片。</li>
+<li><strong>4F-2 鄭先生</strong>（19:57）：詢問「紙類回收桶也收起來了，是以後都不會有嗎？」。</li>
+<li><strong>17F-3 李先生（主委）</strong>（20:23）：親自到場巡視並手動推回！回覆：「紙類回收箱不知道為何被收到裡面，我剛剛先推出來了，明天再請總幹事一同和清潔公司確認。」附上綠色紙類回收箱已擺回定點的照片。住戶紛紛按讚感謝主委辛勞。</li>
+</ul>
+<h4 class="section-title">5. 【重大公告：明日 10/20 停電發電機與消防測試】（下午 8:28 ~ 8:30）</h4>
+<ul class="info-list">
+<li><strong>17F-3 李先生（主委）</strong>：</li>
+</ul>
+<p class="para">- 發布「公設點交項目及排程公告」記事本（共 8 件，附國霖機電總檢公告）。</p>
+<ul class="info-list">
+<li><strong>重要提醒</strong>：「<strong>提醒住戶明天會有多項機電設備測試，包含停電發電機/消防等。詳細項目和時間請參考記事本。請大家安排時間如有影響可提早出門。謝謝。</strong>」</li>
+<li><strong>8F-1 翁小姐</strong>（22:33）：「辛苦您們了！謝謝！」</li>
+</ul>
+<hr class="divider">
+<h3 class="sub-title">🛠️ 二、 工程進度與公設缺失追蹤動態</h3>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>DEF-078 社區公設總檢驗收進度更新</strong>：</div></div>
+<p class="para">- 系統已於 DEF-078 追加「【10/19 總檢首日進度】」，完整收錄梯廳拆保護清潔完成、9F指示牌修復、國霖戶內檢測評估報價及 10/20 停電測試公告。</p>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>明日重點工程與生活提醒（10/20 週一）</strong>：</div></div>
+<p class="para">- 國霖總檢第二日，全社區將進行重大機電測試（包含停電發電機切換、消防系統測試等）。</p>
+<hr class="divider">
+<h3 class="sub-title">📊 三、 系統數據與維護狀態</h3>
+<ul class="info-list">
+<li><strong>目前列管案件總數</strong>：78 筆</li>
+<li><strong>進度更新筆數</strong>：DEF-078 追加 10/19 總檢首日完整紀錄。</li>
+<li><strong>Google Sheet 鏡像備份</strong>：✅ 10/19 23:12 成功備份全量 78 筆至「公設缺失備份」工作表。</li>
+<li><strong>線上查詢系統同步</strong>：✅ GitHub Pages 已成功編譯並推送最新版本（commit <code>6c8dbec</code>）。</li>
+</ul>
+      </div>
+    </article>
+    
+    <article id="entry-20261018-23" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-10-18</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261018-23')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-10-18)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-10-18 23:05</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知</li>
+<li><strong>檢閱區間</strong>：過去 24 小時（2026-10-17 23:00 ~ 2026-10-18 23:00）</li>
+<li><strong>發言概況</strong>：本日有 1 位住戶反映公共設施管理問題（16F-高小姐 反映水管久置問題），另有新住戶「寬」加入社群；管委會與物業團隊本日尚無公開回覆。</li>
+</ul>
+<hr class="divider">
+<h3 class="sub-title">📌 一、 住戶討論核心要點</h3>
+<h4 class="section-title">【16F-高小姐】公共空間水管未依約撤除反映（10/17 傍晚）</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>問題緣起與現場實況</strong>：</div></div>
+<p class="para">- 16F-高小姐上傳社區現場照片（水管懸掛/放置於公共通道），幽默反諷為「<strong>社區水管裝置藝術XD</strong>」。</p>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>對管委會與物業之具體質疑</strong>：</div></div>
+<p class="para">- 發言：「*總幹事您好～想問一下這水管是準備要在這裡長期當裝置藝術了嗎？之前說要收，結果現在好像變成『國王的水管』一樣，只有住戶看得到、物業團隊都看不見，它存在感明明超強的啊😅*」</p>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>管理意涵</strong>：</div></div>
+<p class="para">- 點出物業管理團隊在公共設施現場清理之執行落差（曾承諾要收卻長期延宕），影響公共空間整潔與觀感。</p>
+<h4 class="section-title">【社群成員變動】</h4>
+<p class="para">- 新住戶以「寬」名義正式加入社群聊天室，目前社群成員維持 101 人。</p>
+<hr class="divider">
+<h3 class="sub-title">🛠️ 二、 工程進度與公設缺失追蹤動態</h3>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>梯廳裝修保護板拆除期限屆期（10/18 17:00 截止）</strong>：</div></div>
+<p class="para">- 管委會原通知 9 個受規範樓層（2F, 3F, 4F, 8F, 11F, 15F, 16F, 18F, 19F）裝修保護拆除期限為今日 10/18 17:00 前。</p>
+<p class="para">- 本日社群未見管委會發布各樓層梯廳巡檢確認報告，預計明日配合總檢一併勘驗。</p>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>全區公設總檢全面驗收即刻展開（10/19～10/20）</strong>：</div></div>
+<p class="para">- 明日 10/19（週一）起正式由第三方專業機構「國霖機電」進場，展開為期兩天的全區公共設施總檢驗收作業。</p>
+<p class="para">- 包含高樓層供水系統、機電設備、頂樓防水、消防設施與全區公設瑕疵進行全面查驗。</p>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>DEF-077 汽車道防水閘門石材更換工程</strong>：</div></div>
+<p class="para">- 原訂 10/17 施工，目前社群尚未公布驗收與完工成果，維持「修繕排程中」列管。</p>
+<hr class="divider">
+<h3 class="sub-title">📊 三、 系統數據與維護狀態</h3>
+<ul class="info-list">
+<li><strong>目前列管案件總數</strong>：78 筆（DEF-001 ~ DEF-078）</li>
+<li><strong>Google Sheet 鏡像備份</strong>：✅ 10/18 23:04 成功備份全量 78 筆至「公設缺失備份」工作表。</li>
+<li><strong>線上查詢系統同步</strong>：✅ GitHub Pages 資料保持 100% 同步最新狀態。</li>
+</ul>
+      </div>
+    </article>
+    
+    <article id="entry-20261017-24" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-10-17</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261017-24')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要 (2026-10-17)</h2>
+<ul class="info-list">
+<li><strong>掃描時間</strong>：2026-10-17 23:05</li>
+<li><strong>目標社群</strong>：品陽大苑社區｜公告與通知</li>
+<li><strong>檢閱區間</strong>：過去 24 小時（2026-10-16 23:00 ~ 2026-10-17 23:00）</li>
+<li><strong>發言概況</strong>：本日有重要住戶發言（共 1 位住戶，發布重大公開訴求聲明）。</li>
+</ul>
+<hr class="divider">
+<h3 class="sub-title">📌 一、 住戶討論核心要點</h3>
+<h4 class="section-title">【16之一 陳宅】公開聲明（上午 9:47）</h4>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>肯定管委會與基層付出</strong>：</div></div>
+<p class="para">- 特別感謝副主委積極向里長反映，順利促成社區外圍新路燈完工點亮，有效提升社區夜間照明與周邊安全。</p>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>點名建商、營造與機電三大高層負責人</strong>：</div></div>
+<ul class="info-list">
+<li><strong>品陽建設負責人</strong>：李鴻漢 董事長</li>
+<li><strong>營造單位</strong>：台灣大林組股份有限公司</li>
+<li><strong>機電工程單位</strong>：鐘鎰水電工程股份有限公司 林顯源 副總</li>
+</ul>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>直指社區三大核心工程缺失</strong>：</div></div>
+<ul class="info-list">
+<li><strong>高樓層供水異常</strong>：高樓層水壓不穩、跳泵或異常震動現象（對應案號：DEF-072、DEF-043 等）。</li>
+<li><strong>嚴重複雜滲漏水</strong>：頂樓天花板及共用牆面多處出現滲漏水現象。</li>
+<li><strong>公設瑕疵與驗收</strong>：各項公共設施瑕疵亟待改善，即將迎來國霖全區總檢驗收。</li>
+</ul>
+<div class="numbered-item"><span class="item-num">4.</span><div><strong>明確訴求與期待</strong>：</div></div>
+<p class="para">- 強烈呼籲相關負責單位必須勇於面對、儘速釐清確切原因。</p>
+<p class="para">- 正式提出<strong>檢測報告</strong>、<strong>具體改善方案</strong>及<strong>明確修繕時程</strong>，並持續追蹤直至改善完成。</p>
+<p class="para">- 強調「住戶所期待的並不是一再反映問題，而是問題能夠真正獲得解決」。</p>
+<hr class="divider">
+<h3 class="sub-title">🛠️ 二、 工程進度與公設缺失追蹤動態</h3>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>DEF-077 汽車道防水閘門石材更換工程</strong>：</div></div>
+<p class="para">- 原訂施工排程為今日（10/17 08:00~12:00）。</p>
+<p class="para">- 今日 LINE 社群未見管委會或總幹事發布完工成果照片或驗收報告，系統維持「修繕排程中」，待管委會回報後更新結案狀態。</p>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>各樓層梯廳保護板拆除倒數</strong>：</div></div>
+<p class="para">- 9 個受通知樓層（2F, 3F, 4F, 8F, 11F, 15F, 16F, 18F, 19F）裝修保護拆除期限為明日（10/18 17:00 前）。</p>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>公設總檢全面驗收</strong>：</div></div>
+<p class="para">- 預定 10/19（週日）～ 10/20（週一）由國霖機電進場執行全區公設總檢驗收。</p>
+<hr class="divider">
+<h3 class="sub-title">📊 三、 系統數據與維護狀態</h3>
+<ul class="info-list">
+<li><strong>目前列管案件總數</strong>：78 筆</li>
+<li><strong>Google Sheet 鏡像備份</strong>：✅ 10/17 23:08 成功備份全量 78 筆至「公設缺失備份」工作表。</li>
+<li><strong>線上查詢系統同步</strong>：✅ GitHub Pages 資料保持 100% 同步最新狀態。</li>
+</ul>
+      </div>
+    </article>
+    
+    <article id="entry-20261016-25" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-10-16</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261016-25')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要（2026-10-16）</h2>
+<p class="para">> <strong>檢閱區間</strong>：2026-10-15 23:00 ～ 2026-10-16 23:00</p>
+<p class="para">> <strong>檢閱社群</strong>：LINE「品陽大苑社區｜公告與通知」</p>
+<p class="para">> <strong>系統狀態</strong>：全系統維持 <strong>78 筆</strong>案件（<code>DEF-001</code> ～ <code>DEF-078</code>），三端（Google Sheet 主表、鏡像備份表、GitHub Pages 系統）已 100% 同步完成。</p>
+<hr class="divider">
+<h3 class="sub-title">📌 今日社群討論重點摘要</h3>
+<h4 class="section-title">1. 1F大廳與B1梯廳保護拆除及清潔完成（下午 18:13 總幹事回報）</h4>
+<ul class="info-list">
+<li><strong>發布人</strong>：總幹事 隋志宏</li>
+<li><strong>進度說明</strong>：呼應 10/15 主委公告之「10/16 拆除 B1 梯廳保護」排程，10/16 下午已如期順利拆除 1F 大廳及 B1 梯廳之裝潢保護木板/瓦楞板，並徹底完成大理石地面清潔，發布 4 張實景照片備存，全力備戰 <strong>10/19～10/20 國霖機電全區公設總檢驗收</strong>。</li>
+<li><strong>缺失關聯</strong>：已同步更新至 <strong><code>DEF-078</code></strong>（社區公共設施總檢驗收與梯廳/動線配套）最新進度。</li>
+</ul>
+<h4 class="section-title">2. 訪客臨停規則與身障車位管理（下午 18:36～19:29 住戶提問與主委回覆）</h4>
+<ul class="info-list">
+<li><strong>提問住戶</strong>：TT（下午 18:36）</li>
+</ul>
+<p class="para">- 詢問 B1 兩格身障停車位使用規定、社區是否有提供訪客臨時停車位及大樓停車管理制度。</p>
+<ul class="info-list">
+<li><strong>主委回覆</strong>：17F-3 李先生（下午 19:01、19:23）</li>
+</ul>
+<p class="para">- 貼出社區規約「肆、停車管理」條文。</p>
+<ul class="info-list">
+<li><strong>臨時停車證</strong>：目前管委會尚未印製準備好，若住戶親友有訪客臨停需求，請先親洽大廳管理員登記開放借停。</li>
+<li><strong>車道哨警衛</strong>：針對住戶 21F A1 BL 追問「是否有車道哨警衛」，主委說明目前物業人力配置<strong>沒有車道哨警衛</strong>，請住戶統一聯絡管理中心保全大哥處理。</li>
+<li><strong>住戶回饋</strong>：TT 感謝主委即時清楚釋疑。</li>
+</ul>
+<h4 class="section-title">3. 大樓外圍周邊路燈完工點亮（下午 19:41～20:01 社區公共改善成果）</h4>
+<ul class="info-list">
+<li><strong>發布人</strong>：5F-3 簡良瓚（下午 19:41 上傳路燈實景照片）</li>
+<li><strong>內容重點</strong>：大樓旁邊巷道新路燈工程已正式完工大放光明，特別發文感謝里長督促完成（獲得 10 位住戶熱烈按讚回響）。</li>
+<li><strong>住戶致謝</strong>：TT（下午 19:55）特別感謝副主委持續向里長反應需求、一路追蹤工程進度並更新照片，也盛讚陳里長辦事效率極高，讓社區周邊夜間行走更加安全光明。5F-3 簡良瓚與 happy 等住戶陸續留言比讚肯定。</li>
+<li><strong>夜間動態</strong>：20:01 後至 23:00 社群無其他新發言。</li>
+</ul>
+<hr class="divider">
+<h3 class="sub-title">🛠️ 公設缺失資料庫重大追蹤更新</h3>
+<p class="para">| 系統編號 | 區域空間 | 具體位置 | 系統分類 | 處理狀態 | 本日最新進度更新 |</p>
+<p class="para">| :--- | :--- | :--- | :--- | :--- | :--- |</p>
+<p class="para">| <strong>DEF-078</strong> | 全區公設 | 梯廳、B1梯廳、1F側門動線 | 公設總檢 | <strong>排程驗收中</strong> | <strong>【10/16 18:13 總幹事回報】</strong>：1F 大廳及 B1 梯廳保護拆除與現場大理石地面清潔已如期順利完工，並發布 4 張照片備存，全力配合 10/19-20 總檢驗收。 |</p>
+<p class="para">| <strong>DEF-077</strong> | 車道/外圍 | 汽車道旁防水閘門周遭 | 土建石材 | <strong>修繕排程中</strong> | 提醒明日 <strong>10/17（六）08:00～12:00</strong> 施工更換破損石材，車道不封閉維持通行。 |</p>
+<hr class="divider">
+<p class="para">*報告產生時間：2026-10-16 23:07*</p>
+<p class="para">*線上系統即時檢視：[品陽大苑公設缺失線上追蹤系統](https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html)*</p>
+      </div>
+    </article>
+    
+    <article id="entry-20261015-26" class="summary-card ">
+      <div class="card-header">
+        <div class="header-left">
+          <span class="calendar-icon">📅</span>
+          <span class="header-date">2026-10-15</span>
+          
+        </div>
+        <div class="header-actions">
+          <button class="btn-copy" onclick="copyCardText('entry-20261015-26')">📋 複製內容</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <h2 class="entry-title">品陽大苑社區 LINE 每日掃描摘要（2026-10-15）</h2>
+<p class="para">> <strong>檢閱區間</strong>：2026-10-14 23:00 ～ 2026-10-15 23:00</p>
+<p class="para">> <strong>檢閱社群</strong>：LINE「品陽大苑社區｜公告與通知」</p>
+<p class="para">> <strong>系統狀態</strong>：案件總數更新至 <strong>78 筆</strong>（<code>DEF-001</code> ～ <code>DEF-078</code>），三端（Google Sheet 主表、鏡像備份表、GitHub Pages 系統）已 100% 同步完成。</p>
+<hr class="divider">
+<h3 class="sub-title">📌 今日社群討論重點摘要</h3>
+<h4 class="section-title">1. 裝潢施工防護宣導（上午 8:16）</h4>
+<ul class="info-list">
+<li><strong>發布人</strong>：管委會管理中心</li>
+<li><strong>內容重點</strong>：提醒各戶裝潢施工廠商，施工期間務必緊閉玄關門與大門，以防粉塵擴散至公共梯廳及噪音干擾鄰居。</li>
+<li><strong>住戶回饋</strong>：5F-2 等住戶呼應落實公德心，維護梯廳整潔。</li>
+</ul>
+<h4 class="section-title">2. 消防安全設備複查（上午 9:20）</h4>
+<ul class="info-list">
+<li><strong>執行單位</strong>：國霖機電</li>
+<li><strong>內容重點</strong>：進場執行 115 年度消防安全設備複測作業，針對社區全區警報器、排煙設備及廣播系統進行測試。</li>
+</ul>
+<h4 class="section-title">3. 車道防水閘門石材更換工程（下午 6:18 總幹事施工公告）</h4>
+<ul class="info-list">
+<li><strong>發布人</strong>：總幹事 隋志宏（蓋管理中心公告章）</li>
+<li><strong>施工內容</strong>：車道旁防水閘門周遭石材破損，安排拆除並更換大、小石材各一片。</li>
+<li><strong>施工時程</strong>：<strong>115 年 10 月 17 日（星期六）08:00 ～ 12:00</strong></li>
+<li><strong>交通配套</strong>：施工期間車道<strong>不封閉</strong>，車輛可正常進出，行經施工區請減速慢行並聽從現場工人引導。</li>
+<li><strong>系統建檔</strong>：已立案為 <strong><code>DEF-077</code></strong>（土建石材 / 修繕排程中）。</li>
+</ul>
+<h4 class="section-title">4. 社區公共設施總檢驗收重大公文（下午 7:20 主委正式公文）</h4>
+<ul class="info-list">
+<li><strong>發布人</strong>：主任委員 17F-3 李先生（蓋品陽大苑管委會大印）</li>
+<li><strong>公文重點</strong>：</li>
+</ul>
+<div class="numbered-item"><span class="item-num">1.</span><div><strong>總檢驗收排程</strong>：定於 <strong>10/19、10/20（日、一）08:30 集合</strong>，09:00 由國霖機電正式開始檢測。</div></div>
+<div class="numbered-item"><span class="item-num">2.</span><div><strong>梯廳保護拆除配合</strong>：為確認梯廳現況，目前尚有保護的 <strong>9 個樓層</strong>（<code>2F</code>、<code>4F</code>、<code>5F</code>、<code>7F</code>、<code>12F</code>、<code>16F</code>、<code>18F</code>、<code>19F</code>、<code>21F</code>），請住戶於 <strong>10/18 17:00 前</strong>提前拆除保護；待 10/20 完成驗收後再施作新保護。</div></div>
+<div class="numbered-item"><span class="item-num">3.</span><div><strong>裝潢暫停進料管制</strong>：為避免影響驗收，所有裝潢工班自 <strong>10/16 12:00 起至 10/21 17:00 止全面暫停進料</strong>，預計 <strong>10/22 恢復進料</strong>。</div></div>
+<div class="numbered-item"><span class="item-num">4.</span><div><strong>B1 保護拆除與側門動線配套</strong>：</div></div>
+<p class="para">- B1 梯廳保護於 10/16 拆除，10/19-20 總檢。</p>
+<p class="para">- 要求品陽建設於 <strong>10/16 前</strong>優先修補完成「一樓客梯至側門（含鐵門段）」動線。</p>
+<p class="para">- 10/19-20 檢驗若確認一樓至側門無缺失，預計 10/21 重新施作保護，<strong>10/22 起裝潢進料改由一樓側門進出</strong>。</p>
+<div class="numbered-item"><span class="item-num">5.</span><div><strong>缺失佐證與複驗</strong>：驗收當天由國霖機電現場拍照存證並列冊，作為後續修繕與複驗時程依據。</div></div>
+<ul class="info-list">
+<li><strong>系統建檔</strong>：已立案為 <strong><code>DEF-078</code></strong>（公設總檢 / 排程驗收中）。</li>
+</ul>
+<h4 class="section-title">5. 裝潢管制補充提醒（下午 7:22）</h4>
+<ul class="info-list">
+<li><strong>發布人</strong>：主委 17F-3 李先生</li>
+<li><strong>內容重點</strong>：再次提醒住戶 10/16 下午 B1 拆除保護，10/16 12:00 ～ 10/21 暫停進料，請裝潢戶配合。</li>
+<li><strong>夜間動態</strong>：19:22 至 23:00 社群無其他新發言。</li>
+</ul>
+<hr class="divider">
+<h3 class="sub-title">🛠️ 公設缺失系統同步清單</h3>
+<p class="para">| 系統編號 | 區域空間 | 具體位置 | 系統分類 | 處理狀態 | 缺失描述 / 重大進度 |</p>
+<p class="para">| :--- | :--- | :--- | :--- | :--- | :--- |</p>
+<p class="para">| <strong>DEF-074</strong> | 專有部份 | 85號3F | 給排水系統 | 建商查勘中 | 馬桶排水問題（補正立案編號） |</p>
+<p class="para">| <strong>DEF-075</strong> | 地下室 | B4安全門 | 土建五金 | 已立案待修 | B4安全門因漏水潮濕導致無法正常關閉（補正立案編號） |</p>
+<p class="para">| <strong>DEF-076</strong> | 1F後花園 | 後花園地面 | 給排水系統 | 待處理 | 後花園雨後積水，需將地面鋪平防積水（序號順延校正） |</p>
+<p class="para">| <strong>DEF-077</strong> | 車道/外圍 | 汽車道旁防水閘門周遭 | 土建石材 | <strong>修繕排程中</strong> | <strong>今日新增</strong>：車道防水閘門破損石材更換，排定 10/17（六）08:00~12:00 施工 |</p>
+<p class="para">| <strong>DEF-078</strong> | 全區公設 | 梯廳、B1梯廳、1F側門動線 | 公設總檢 | <strong>排程驗收中</strong> | <strong>今日新增</strong>：10/19~10/20 國霖公設總檢驗收，列管 9 樓層拆保護與 10/16~21 暫停進料 |</p>
+<hr class="divider">
+<p class="para">*報告產生時間：2026-10-15 23:18*</p>
+<p class="para">*線上系統即時檢視：[品陽大苑公設缺失追蹤系統](https://www.jktai123.com/Gemini/pinyang_defect_tracker/index.html)*</p>
+      </div>
+    </article>
+    
+    </section>
+  </main>
+
+  <script>
+    function selectNav(elem) {
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      elem.classList.add('active');
+    }
+
+    function filterCards() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.summary-card');
+      cards.forEach(c => {
+        const text = c.innerText.toLowerCase();
+        c.style.display = text.includes(query) ? '' : 'none';
+      });
+    }
+
+    function copyCardText(cardId) {
+      const card = document.getElementById(cardId);
+      if (card) {
+        navigator.clipboard.writeText(card.innerText).then(() => {
+          alert('已成功複製該日摘要內容！');
+        });
+      }
+    }
+  </script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

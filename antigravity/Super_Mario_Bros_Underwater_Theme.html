@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super_Mario_Bros_Underwater_Theme — 全能同步樂譜・瀑布流・簡譜練習</title>
+  <script src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@1.8.8/build/opensheetmusicdisplay.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      position: relative;
+      z-index: 30;
+      padding: 10px 14px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .player-card {
+      width: 100%;
+      max-width: 1120px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .seek-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 4px;
+    }
+    .seek-chip {
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.76rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      cursor: pointer;
+    }
+    .seek-chip:hover { background: #0284c7; color: #fff; border-color: #38bdf8; }
+    .float-pill {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid #38bdf8;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+    .float-pill.show { display: inline-flex; }
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .title-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 8px;
+    }
+    .title-wrap h1 {
+      margin: 0;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+    .title-meta { font-size: 0.74rem; color: var(--muted); white-space: nowrap; }
+    .compact-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      flex-wrap: nowrap;
+    }
+    .compact-bar audio {
+      flex: 1;
+      min-width: 140px;
+      height: 32px;
+    }
+    .mode-select {
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid #38bdf8;
+      background: #0284c7;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      max-width: 135px;
+    }
+    .drawer {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(51, 65, 85, 0.7);
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+    .drawer.open { display: flex; }
+    .controls, .practice-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn, .tab-btn, .speed-btn, .key-btn, .hand-btn, .mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #334155;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.primary, .tab-btn.active, .speed-btn.active, .key-btn.active, .hand-btn.active, .mini-btn.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+    }
+    .mini-btn.warn { background: #b45309; border-color: #f59e0b; }
+    .chk-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .badge-status {
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: #38bdf8;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .badge-status.wait { color: #fbbf24; border-color: #f59e0b; }
+
+    /* 可切換 61 鍵鋼琴 */
+    .piano-dock {
+      display: none;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .piano-dock.open { display: block; }
+    .piano-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .active-notes-badge {
+      color: #38bdf8;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .piano-scroll { overflow-x: auto; padding-bottom: 2px; }
+    .piano-keys {
+      position: relative;
+      height: 76px;
+      min-width: 780px;
+      margin: 0 auto;
+      user-select: none;
+    }
+    .key-white {
+      position: absolute;
+      top: 0;
+      height: 74px;
+      background: #f8fafc;
+      border: 1px solid #94a3b8;
+      border-radius: 0 0 4px 4px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 3px;
+      font-size: 9px;
+      color: #64748b;
+      cursor: pointer;
+    }
+    .key-black {
+      position: absolute;
+      top: 0;
+      height: 44px;
+      background: #1e293b;
+      border: 1px solid #020617;
+      border-radius: 0 0 3px 3px;
+      z-index: 2;
+      cursor: pointer;
+    }
+    .key-white.active-L { background: #fb923c; color: #fff; border-color: #ea580c; }
+    .key-black.active-L { background: #f97316; border-color: #fdba74; }
+    .key-white.active-R { background: #4ade80; color: #052e16; border-color: #16a34a; }
+    .key-black.active-R { background: #22c55e; border-color: #86efac; }
+
+    main {
+      flex: 1;
+      padding: 14px 12px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .sheet-card {
+      width: 100%;
+      max-width: 1120px;
+      background: #fff;
+      color: #0f172a;
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      overflow-x: auto;
+    }
+    .status-msg {
+      text-align: center;
+      padding: 24px;
+      color: #475569;
+      font-size: 0.94rem;
+    }
+    #pdf-view, #jianpu-view, #waterfall-view {
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+    }
+    .waterfall-card {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      overflow-x: auto;
+    }
+    .wf-stage {
+      min-width: 780px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    #wfCanvas {
+      width: 100%;
+      height: 340px;
+      display: block;
+      background: linear-gradient(180deg, #020617 0%, #0f172a 100%);
+      border-radius: 8px 8px 0 0;
+    }
+    body.split-mode {
+      height: 100dvh;
+      overflow: hidden;
+    }
+    body.split-mode main {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      padding: 8px 10px 10px;
+    }
+    body.split-mode .player-card {
+      flex-shrink: 0;
+      margin-bottom: 8px;
+      padding: 8px 10px;
+    }
+    .waterfall-card.pinned {
+      flex-shrink: 0;
+      margin-bottom: 8px;
+    }
+    .sheet-card.split-scroll {
+      flex: 1;
+      min-height: 160px;
+      overflow-y: auto;
+    }
+    .wf-piano {
+      position: relative;
+      height: 68px;
+      width: 100%;
+      background: #020617;
+      border-top: 2px solid #38bdf8;
+      border-radius: 0 0 8px 8px;
+      user-select: none;
+    }
+    .wf-legend {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    #pdf-view {
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    canvas.pdf-page {
+      max-width: 100%;
+      height: auto !important;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      background: #fff;
+    }
+    .jianpu-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .jianpu-meta { font-size: 0.9rem; color: #334155; font-weight: 600; }
+    .jianpu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 12px 10px;
+    }
+    .jp-bar {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 24px 10px 8px;
+      background: #f8fafc;
+      position: relative;
+      break-inside: avoid;
+    }
+    .jp-bar-head {
+      position: absolute;
+      top: 4px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+    }
+    .jp-bar-num { color: #94a3b8; font-weight: 600; }
+    .jp-chord {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .jp-notes {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+    }
+    .jp-note {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      padding: 3px 5px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+      line-height: 1.05;
+    }
+    .jp-note:hover { background: #e2e8f0; }
+    .jp-note.active {
+      background: #0284c7;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.45);
+    }
+    .jp-dot { font-size: 0.65rem; line-height: 0.5; height: 6px; }
+    .jp-acc { font-size: 0.72rem; vertical-align: super; margin-right: 1px; }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      header, .jianpu-toolbar .key-btn, .jianpu-toolbar .btn { display: none !important; }
+      .sheet-card { box-shadow: none; padding: 0; }
+      .jp-bar { border-color: #94a3b8; background: #fff; }
+      .jp-note.active { background: transparent; color: #000; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-wrap" style="width:auto;flex:1;min-width:200px;">
+      <a class="mini-btn" href="piano_scores_hub.html" title="返回樂曲典藏庫">← 典藏庫</a>
+      <h1>🎼 Super_Mario_Bros_Underwater_Theme</h1>
+      <span class="title-meta">152 BPM・15%</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <select id="modeSelect" class="mode-select" aria-label="切換檢視模式">
+        <option value="wf_score">🎬 瀑布流＋五線譜</option>
+        <option value="wf_jianpu">🌊 瀑布流＋簡譜</option>
+        <option value="score">🎼 純五線譜</option>
+        <option value="waterfall">🌊 純瀑布流</option>
+        <option value="jianpu">🔢 純簡譜</option>
+        <option value="pdf">📄 PDF</option>
+      </select>
+      <button class="mini-btn" id="btnToggleDrawer">⚙️ 選項</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="playerCard" class="player-card">
+      <div class="compact-bar">
+        <audio id="bgmPlayer" controls preload="metadata" src="Super_Mario_Bros_Underwater_Theme.mp3?v=20261225_10"></audio>
+      </div>
+      <div id="seekChips" class="seek-chips"></div>
+
+      <div id="advDrawer" class="drawer">
+        <div class="controls">
+          <button class="speed-btn" data-rate="0.5">0.5x</button>
+          <button class="speed-btn" data-rate="0.75">0.75x</button>
+          <button class="speed-btn active" data-rate="1">1.0x</button>
+          <a class="btn primary" href="Super_Mario_Bros_Underwater_Theme.pdf?v=20261225_10" target="_blank" rel="noopener">下載 PDF</a>
+          <a class="btn" href="Super_Mario_Bros_Underwater_Theme.musicxml?v=20261225_10" download>MusicXML</a>
+          <a class="btn" href="https://www.youtube.com/watch?v=9HimHmFp0og" target="_blank" rel="noopener">🔗 原始來源</a>
+        </div>
+        <div class="practice-bar">
+          <button class="hand-btn active" data-hand="ALL">👐 雙手</button>
+          <button class="hand-btn" data-hand="R">🖐️ 右手</button>
+          <button class="hand-btn" data-hand="L">🤚 左手</button>
+          <label class="chk-opt"><input type="checkbox" id="synthChk" /> 🎹 單手合成導音</label>
+          <span style="color:#475569;">|</span>
+          <button class="mini-btn" id="btnLoopA">設起點 A</button>
+          <button class="mini-btn" id="btnLoopB">設終點 B</button>
+          <label class="chk-opt"><input type="checkbox" id="loopChk" /> 🔁 A-B循環</label>
+          <label class="chk-opt"><input type="checkbox" id="rampChk" /> 📈 漸進加速</label>
+          <span id="loopInfo" style="color:#94a3b8;"></span>
+          <span style="color:#475569;">|</span>
+          <label class="chk-opt"><input type="checkbox" id="metroChk" /> 🥁 節拍器</label>
+          <label class="chk-opt"><input type="checkbox" id="autoScrollChk" checked /> 📜 自動捲動</label>
+          <label class="chk-opt"><input type="checkbox" id="showPianoChk" /> 🎹 頂部鋼琴</label>
+          <span style="color:#475569;">|</span>
+          <label class="chk-opt"><input type="checkbox" id="waitChk" /> ⏳ 等我彈</label>
+          <button class="mini-btn" id="btnMidi">🔌 USB-MIDI</button>
+          <button class="mini-btn" id="btnMic">🎤 麥克風</button>
+          <span id="waitStatus" class="badge-status" style="display:none;"></span>
+        </div>
+      </div>
+
+      <div id="pianoDock" class="piano-dock">
+        <div class="piano-info">
+          <span>🎹 即時彈奏位置（點擊琴鍵可發聲／觸發 Wait Mode）：<span id="activeNotesText" class="active-notes-badge">—</span></span>
+        </div>
+        <div class="piano-scroll">
+          <div id="pianoKeys" class="piano-keys"></div>
+        </div>
+      </div>
+    </section>
+    <div id="waterfall-view" class="waterfall-card">
+      <div class="wf-legend">
+        <span>🌊 Synthesia 瀑布流鋼琴模式（橘色＝左手低音 / 綠色＝右手高音｜點擊琴鍵可試音或通過「等我彈」）</span>
+        <span id="wfActiveText" class="active-notes-badge">—</span>
+      </div>
+      <div class="wf-stage">
+        <canvas id="wfCanvas"></canvas>
+        <div id="wfPiano" class="wf-piano"></div>
+      </div>
+    </div>
+
+    <div id="score-view" class="sheet-card">
+      <div id="osmd-status" class="status-msg">⏳ 正在載入 MusicXML 動態樂譜與游標（約 2~4 秒）...</div>
+      <div id="osmd-container"></div>
+    </div>
+
+    <div id="jianpu-view" class="sheet-card">
+      <div class="jianpu-toolbar">
+        <div class="jianpu-meta">🔢 Super_Mario_Bros_Underwater_Theme 數字簡譜＋每小節和弦標記（點擊音符跳轉播放）</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button class="key-btn active" data-root="60" data-name="C">1 = C（原調推薦）</button>
+          <button class="btn primary" id="btnDlJianpuTxt">⬇️ 下載簡譜 (.txt)</button>
+          <button class="btn" id="btnPrintJianpu">🖨️ 列印 / 存簡譜 PDF</button>
+        </div>
+      </div>
+      <div id="jianpu-grid" class="jianpu-grid"></div>
+    </div>
+
+    <div id="pdf-view">
+      <div id="pdf-status" class="status-msg" style="color:#94a3b8;">⏳ 正在載入 PDF 五線譜...</div>
+    </div>
+  </main>
+
+  <button id="floatPill" class="float-pill" type="button">▶ 0:00</button>
+
+  <script>
+    const ALL_NOTES = [[0.15,0.268,62],[0.418,0.291,61],[0.441,0.268,64],[0.709,0.22,72],[0.709,0.255,66],[0.709,0.266,64],[0.709,0.243,61],[0.964,0.28,67],[0.964,0.28,59],[0.975,0.232,64],[1.243,0.232,72],[1.243,0.277,69],[1.243,0.243,67],[1.243,0.161,64],[1.243,0.255,60],[1.498,0.314,61],[1.52,0.257,69],[1.8,0.22,74],[1.811,0.314,71],[1.811,0.161,62],[1.973,0.152,62],[2.125,0.314,71],[2.125,1.418,62],[2.405,0.489,43],[2.439,0.455,71],[2.439,0.441,64],[2.439,0.455,55],[2.893,0.393,74],[2.893,1.684,71],[2.893,1.498,65],[2.893,1.498,55],[2.893,0.325,43],[3.809,0.511,74],[3.82,0.234,43],[4.391,0.291,67],[4.391,0.243,65],[4.391,0.291,55],[4.682,0.266,79],[4.682,0.602,67],[4.716,0.859,48],[4.739,0.78,76],[5.007,0.486,55],[5.123,0.255,79],[5.273,0.325,60],[5.575,0.768,75],[5.575,0.268,66],[5.575,0.802,47],[5.818,0.268,59],[5.832,0.545,54],[5.843,0.523,66],[6.1,0.195,59],[6.366,0.766,76],[6.377,1.045,48],[6.657,0.58,55],[6.9,0.255,72],[7.168,0.15,52],[7.307,0.232,67],[7.307,0.15,55],[7.318,0.43,52],[7.457,0.28,69],[7.457,0.152,55],[7.584,0.141,71],[7.609,0.209,64],[7.609,0.407,55],[7.736,0.28,72],[7.736,0.209,69],[7.736,0.15,60],[7.748,0.268,52],[7.886,0.13,74],[8.005,0.859,48],[8.016,0.814,76],[8.016,0.139,74],[8.016,0.452,64],[8.016,0.268,55],[8.016,0.732,52],[8.284,0.557,55],[8.295,0.195,74],[8.55,0.232,72],[8.561,0.314,60],[8.852,0.602,75],[8.852,0.568,66],[8.864,0.836,47],[9.107,0.325,54],[9.42,0.291,77],[9.42,0.139,66],[9.42,0.232,59],[9.432,0.257,69],[9.7,0.534,48],[9.711,0.836,76],[9.884,0.245,36],[9.945,0.823,55],[10.234,0.22,72],[10.234,0.441,60],[10.234,0.964,48],[10.525,0.755,52],[10.768,0.616,55],[10.955,0.243,64],[11.059,0.186,60],[11.209,0.152,67],[11.245,0.139,60],[11.28,0.164,52],[11.361,0.802,50],[11.373,0.686,74],[11.373,0.768,65],[11.373,0.686,62],[11.384,0.255,55],[11.407,0.384,43],[11.639,0.514,55],[11.907,0.814,59],[12.186,0.814,49],[12.198,0.523,73],[12.198,0.814,64],[12.198,0.732,61],[12.455,0.452,54],[12.732,0.361,58],[13.011,0.952,65],[13.023,0.789,74],[13.023,0.884,62],[13.023,0.93,50],[13.3,0.78,55],[13.557,0.291,59],[13.834,1.534,47],[13.848,0.452,59],[14.0,0.707,67],[14.08,0.545,55],[14.15,0.291,69],[14.3,0.234,59],[14.43,0.139,72],[14.441,0.232,69],[14.568,0.139,72],[14.707,0.407,74],[14.707,0.848,50],[14.718,0.859,65],[14.718,0.523,62],[14.998,0.545,55],[15.252,0.291,59],[15.543,0.559,67],[15.543,0.548,59],[15.543,0.266,55],[15.543,0.548,47],[15.809,0.514,55],[16.08,0.255,69],[16.091,0.266,59],[16.091,0.255,47],[16.368,0.802,48],[16.38,0.743,76],[16.625,0.243,55],[16.902,0.302,72],[16.902,0.198,60],[17.159,0.825,43],[17.17,0.814,48],[17.343,0.361,60],[17.716,0.257,60],[17.877,0.152,67],[17.973,0.161,79],[17.984,0.789,76],[17.984,0.859,48],[17.984,0.65,43],[18.239,0.605,55],[18.402,0.302,67],[18.541,0.28,64],[18.832,0.823,79],[18.843,0.616,74],[18.843,0.243,55],[18.843,0.175,48],[19.018,0.625,47],[19.03,0.139,59],[19.086,0.545,55],[19.355,0.523,62],[19.655,0.234,79],[19.655,0.548,73],[19.655,0.839,46],[19.889,0.825,55],[20.191,0.291,61],[20.482,0.289,79],[20.493,0.859,49],[20.493,0.452,46],[20.77,0.418,81],[20.77,0.443,79],[20.77,0.489,57],[21.05,0.268,64],[21.214,0.15,79],[21.352,0.534,77],[21.352,0.78,74],[21.352,0.382,62],[21.352,0.78,50],[21.618,0.455,57],[21.677,0.339,86],[21.875,0.291,65],[22.155,0.777,73],[22.166,0.825,77],[22.166,0.28,65],[22.166,0.336,61],[22.166,0.825,49],[22.445,0.498,57],[22.677,0.314,65],[22.991,0.823,77],[22.991,0.8,72],[22.991,0.523,65],[22.991,0.836,48],[23.002,0.302,60],[23.245,0.5,57],[23.514,0.3,65],[23.814,0.268,77],[23.814,0.189,65],[23.814,0.327,59],[23.827,0.802,47],[24.07,0.373,79],[24.07,0.511,55],[24.082,0.198,77],[24.316,0.184,65],[24.5,0.268,65],[24.63,0.3,48],[24.63,1.068,36],[24.641,0.43,76],[24.641,0.58,72],[24.93,0.511,55],[24.93,0.511,48],[25.175,0.314,64],[25.489,0.395,69],[25.489,0.289,65],[25.5,0.266,43],[25.766,0.291,43],[25.777,0.28,71],[25.777,0.28,65],[26.057,0.314,77],[26.057,0.302,71],[26.057,0.245,65],[26.057,0.548,43],[26.07,0.255,55],[26.359,0.164,71],[26.37,0.152,76],[26.37,0.141,53],[26.511,0.15,53],[26.523,0.139,76],[26.523,0.22,71],[26.661,0.407,76],[26.661,0.441,53],[26.732,0.198,43],[26.743,0.359,71],[27.102,0.152,71],[27.102,0.152,65],[27.102,0.164,53],[27.102,0.152,47],[27.255,2.289,48],[27.266,0.65,72],[27.266,2.173,64],[27.266,0.348,60],[27.266,1.116,53],[30.45,0.277,62],[30.45,0.266,50],[30.727,0.268,61],[30.727,0.28,49],[30.75,0.418,64],[30.995,0.173,61],[31.007,0.289,66],[31.007,0.243,48],[31.261,0.268,47],[31.273,0.257,59],[31.53,0.268,48],[31.541,0.22,69],[31.798,0.198,61],[31.798,0.209,49],[31.809,0.209,70],[32.075,0.175,83],[32.075,0.175,71],[32.075,0.22,50],[32.25,0.22,83],[32.25,0.186,71],[32.25,0.186,62],[32.295,0.141,50],[32.436,0.393,71],[32.436,0.382,62],[32.436,0.382,50],[32.807,0.568,43],[32.83,0.234,76],[32.83,0.28,71],[32.9,2.486,31],[33.295,0.405,74],[33.364,0.268,71],[33.375,0.78,43],[34.155,0.186,43],[34.341,0.37,43],[34.711,1.011,43],[35.282,0.302,50],[35.559,0.293,41],[35.675,0.166,59],[35.816,0.268,48],[35.852,0.266,40],[36.234,0.441,45],[36.734,0.382,43],[36.734,0.291,36],[36.745,0.209,79],[36.745,0.325,76],[36.955,0.209,48],[37.175,0.464,60],[37.175,0.15,52],[37.175,0.395,48],[37.57,0.186,48],[37.966,0.232,75],[37.966,0.161,47],[37.966,0.314,42],[37.977,0.709,35],[38.373,0.209,63],[38.766,0.152,59],[38.766,0.314,47],[39.184,0.314,43],[39.184,0.325,36],[39.195,0.223,79],[39.195,0.35,76],[39.418,0.15,48],[39.58,0.361,48],[39.941,0.325,60],[39.941,0.348,48],[40.325,0.207,47],[40.325,0.766,40],[40.464,0.8,28],[40.695,0.22,69],[40.707,0.373,60],[40.718,0.175,55],[40.893,0.452,55],[40.905,0.591,64],[41.055,0.373,52],[41.08,0.232,72],[41.08,0.173,60],[41.091,0.336,40],[41.218,0.15,74],[41.252,0.164,60],[41.416,0.57,43],[41.427,0.593,52],[41.427,0.373,48],[41.439,0.139,79],[41.439,0.209,76],[41.439,0.455,36],[41.577,0.141,40],[41.705,0.211,64],[41.8,0.243,48],[41.811,0.384,72],[42.17,0.141,64],[42.17,0.209,36],[42.182,0.28,48],[42.195,0.289,72],[42.195,0.184,55],[42.577,0.359,75],[42.589,0.28,42],[42.6,0.698,35],[42.984,0.395,47],[42.995,0.232,63],[43.38,0.373,47],[43.391,0.325,59],[43.391,0.302,54],[43.448,0.141,35],[43.741,0.37,43],[43.752,0.195,76],[43.752,0.209,48],[43.984,0.464,36],[44.145,0.28,64],[44.145,0.257,52],[44.518,0.475,48],[44.53,0.382,60],[44.53,0.395,55],[44.623,0.266,36],[44.959,1.198,43],[44.993,1.232,31],[45.75,0.464,64],[46.157,0.927,62],[46.157,1.068,43],[46.389,0.22,71],[46.586,0.184,77],[46.736,0.175,71],[46.934,0.161,77],[47.109,0.22,77],[47.109,0.184,71],[47.305,0.489,85],[47.305,1.116,61],[47.468,0.373,70],[47.491,0.384,76],[47.677,0.373,66],[47.841,0.382,70],[47.875,0.384,76],[48.05,0.545,66],[48.223,0.384,70],[48.259,0.186,76],[48.341,0.22,42],[48.445,0.15,86],[48.457,1.114,62],[48.595,0.814,86],[48.63,0.418,71],[48.85,0.164,67],[48.861,0.152,79],[48.886,0.545,77],[49.048,0.361,71],[49.141,0.441,79],[49.175,0.57,67],[49.409,0.195,71],[49.443,0.35,77],[49.605,0.57,59],[49.805,0.232,71],[49.816,0.359,79],[49.991,0.195,81],[50.175,0.198,83],[50.175,0.616,59],[50.186,0.489,81],[50.257,0.475,71],[50.373,0.373,84],[50.768,0.161,86],[50.768,0.15,67],[50.78,0.198,62],[50.93,0.373,86],[50.966,0.209,77],[50.977,0.814,62],[51.0,0.895,43],[51.045,0.141,71],[51.161,0.186,79],[51.175,0.173,77],[51.186,0.161,71],[51.348,0.373,77],[51.348,0.35,71],[51.545,0.373,79],[51.545,0.42,67],[51.698,0.489,71],[51.72,0.384,77],[51.907,0.395,43],[51.918,0.198,79],[51.918,0.198,55],[52.105,0.161,77],[52.105,0.198,74],[52.116,0.37,79],[52.116,0.359,67],[52.116,0.359,55],[52.186,0.314,71],[52.302,0.289,74],[52.302,0.393,62],[52.302,0.314,43],[52.475,0.152,67],[52.475,0.407,55],[52.5,0.184,71],[52.695,0.455,77],[52.695,0.43,62],[52.882,0.348,55],[52.905,0.268,43],[53.173,0.161,79],[53.173,0.325,76],[53.173,0.418,48],[53.184,0.382,43],[53.323,0.152,36],[53.566,0.27,52],[53.591,0.791,48],[53.848,0.325,52],[53.916,1.986,36],[54.241,0.78,43],[54.382,0.348,60],[54.382,1.845,48],[54.52,0.186,52],[54.636,0.384,64],[55.148,0.198,72],[55.193,0.675,60],[55.625,0.266,72],[55.834,0.289,64],[55.868,0.291,60],[56.136,0.161,91],[56.136,0.243,79],[56.148,0.614,43],[56.227,0.198,36],[56.577,0.15,79],[56.786,0.65,36],[56.843,0.943,48],[56.995,0.87,52],[57.205,0.489,60],[57.761,0.164,91],[57.761,0.209,79],[57.773,0.141,64],[57.832,1.382,35],[58.18,1.08,43],[58.332,0.209,50],[58.598,0.743,47],[58.609,0.452,59],[58.761,0.195,62],[58.957,0.339,62],[59.061,0.245,59],[59.341,0.186,79],[59.341,0.477,47],[59.818,1.266,46],[59.982,0.209,55],[60.259,0.441,58],[60.411,0.15,70],[60.468,0.28,73],[60.561,0.15,70],[60.711,0.455,70],[60.827,0.327,91],[61.155,0.311,91],[61.155,0.952,79],[61.166,0.139,70],[61.282,0.895,41],[61.536,0.28,53],[61.548,0.305,81],[62.025,0.22,53],[62.107,0.15,79],[62.316,0.198,89],[62.316,0.441,77],[62.316,0.407,45],[62.316,0.266,38],[62.63,0.198,57],[62.757,1.023,41],[62.816,0.139,38],[62.907,0.268,52],[63.048,0.139,74],[63.059,0.348,62],[63.186,0.175,74],[63.198,0.243,50],[63.314,0.559,45],[63.361,0.523,74],[63.373,0.209,86],[63.466,0.466,77],[63.932,0.509,77],[63.932,0.359,37],[63.943,0.43,80],[64.28,0.15,49],[64.441,0.325,61],[64.441,1.164,49],[64.766,0.245,73],[64.766,0.791,61],[65.011,0.289,73],[65.616,0.673,43],[65.616,0.58,36],[65.627,0.568,77],[66.243,0.15,48],[66.243,0.8,41],[66.323,0.57,36],[66.348,0.718,45],[66.359,0.673,53],[66.405,0.627,48],[66.52,0.455,57],[66.893,0.173,65],[66.939,0.139,43],[67.077,0.477,77],[67.077,0.78,43],[67.091,0.15,50],[67.182,0.861,31],[67.495,0.13,79],[67.857,0.466,43],[68.043,0.164,77],[68.286,0.257,76],[68.286,0.164,48],[68.298,1.268,36],[68.323,0.639,43],[68.589,0.43,79],[69.775,0.314,36],[70.25,0.407,65],[70.25,0.336,43],[70.261,0.35,69],[70.645,0.314,74],[70.645,0.407,71],[70.645,0.139,55],[70.645,0.418,43],[71.052,0.441,77],[71.052,0.464,71],[71.064,0.452,43],[71.505,0.407,50],[71.516,0.164,71],[71.516,0.175,65],[71.516,0.186,43],[71.68,0.22,71],[71.691,0.291,76],[71.691,0.209,65],[71.702,0.198,43],[71.9,0.93,71],[71.9,0.918,65],[71.9,0.964,43],[71.911,0.523,50],[73.341,0.373,71],[73.341,0.384,65],[73.341,0.361,43],[73.352,0.291,31],[73.77,0.22,43],[73.77,0.452,36],[73.782,0.336,72],[73.793,0.302,64],[74.282,0.5,52],[74.293,0.477,48],[74.293,0.164,43],[74.491,0.175,36],[74.77,0.405,48],[74.77,0.336,43],[74.782,0.232,52],[74.816,0.325,36],[75.28,0.536,43],[75.291,0.282,71],[75.339,0.373,31],[75.805,0.498,47],[75.816,0.314,59],[75.816,0.22,50],[75.816,0.486,43],[76.302,0.234,62],[76.302,0.441,50],[76.302,0.395,47],[76.302,0.361,43],[76.664,0.161,43],[76.825,0.35,72],[76.825,0.35,52],[76.825,0.152,48],[76.825,0.627,43],[76.825,1.116,36],[76.952,0.734,64],[77.548,0.195,52],[78.011,0.464,36],[78.034,0.268,55],[78.034,0.605,48],[78.045,0.407,72],[78.045,0.22,60],[78.639,0.766,48],[78.65,0.441,72],[78.65,0.755,60],[78.661,0.232,88],[79.382,0.291,36],[79.405,0.534,60],[79.405,0.534,48],[79.405,0.384,43],[79.939,0.43,60],[79.939,0.616,48],[79.986,0.336,43],[80.555,0.384,60],[80.555,2.139,48],[80.577,0.257,43],[80.682,0.477,36],[80.834,0.198,52],[82.007,0.43,36],[82.786,0.139,88],[82.936,0.22,91],[83.645,0.418,96],[83.936,0.291,91],[85.295,0.325,96],[85.295,0.941,91],[85.411,0.28,43],[85.539,0.593,88],[86.932,0.675,88],[87.002,0.477,91],[87.316,0.268,35],[87.875,0.289,35]];
+    const MELODY = [[0.15,0.268,62],[0.418,0.291,64],[0.709,0.266,72],[0.964,0.28,67],[1.243,0.277,72],[1.498,0.314,69],[1.8,0.314,74],[1.973,0.152,62],[2.125,1.418,71],[2.405,0.489,71],[2.893,1.684,74],[3.809,0.511,74],[4.391,0.291,67],[4.682,0.859,79],[5.007,0.486,55],[5.123,0.255,79],[5.273,0.325,60],[5.575,0.802,75],[5.818,0.545,66],[6.1,0.195,59],[6.366,1.045,76],[6.657,0.58,55],[6.9,0.255,72],[7.168,0.15,52],[7.307,0.43,67],[7.457,0.28,69],[7.584,0.407,71],[7.736,0.28,72],[7.886,0.13,74],[8.005,0.859,76],[8.284,0.557,74],[8.55,0.314,72],[8.852,0.836,75],[9.107,0.325,54],[9.42,0.291,77],[9.7,0.836,76],[9.884,0.823,55],[10.234,0.964,72],[10.525,0.755,52],[10.768,0.616,55],[10.955,0.243,64],[11.059,0.186,60],[11.209,0.164,67],[11.361,0.802,74],[11.639,0.514,55],[11.907,0.814,59],[12.186,0.814,73],[12.455,0.452,54],[12.732,0.361,58],[13.011,0.952,74],[13.3,0.78,55],[13.557,0.291,59],[13.834,1.534,59],[14.0,0.707,67],[14.08,0.545,69],[14.3,0.234,59],[14.43,0.232,72],[14.568,0.139,72],[14.707,0.859,74],[14.998,0.545,55],[15.252,0.291,59],[15.543,0.559,67],[15.809,0.514,55],[16.08,0.266,69],[16.368,0.802,76],[16.625,0.243,55],[16.902,0.302,72],[17.159,0.825,48],[17.343,0.361,60],[17.716,0.257,60],[17.877,0.152,67],[17.973,0.859,79],[18.239,0.605,55],[18.402,0.302,67],[18.541,0.28,64],[18.832,0.823,79],[19.018,0.625,59],[19.355,0.523,62],[19.655,0.839,79],[19.889,0.825,55],[20.191,0.291,61],[20.482,0.859,79],[20.77,0.489,81],[21.05,0.268,64],[21.214,0.15,79],[21.352,0.78,77],[21.618,0.455,86],[21.875,0.291,65],[22.155,0.825,77],[22.445,0.498,57],[22.677,0.314,65],[22.991,0.836,77],[23.245,0.5,57],[23.514,0.3,65],[23.814,0.802,77],[24.07,0.511,79],[24.316,0.184,65],[24.5,0.268,65],[24.63,1.068,76],[24.93,0.511,55],[25.175,0.314,64],[25.489,0.395,69],[25.766,0.291,71],[26.057,0.548,77],[26.359,0.164,76],[26.511,0.22,76],[26.661,0.441,76],[26.743,0.359,71],[27.102,0.164,71],[27.255,2.289,72],[30.45,0.277,62],[30.727,0.418,64],[30.995,0.289,66],[31.261,0.268,59],[31.53,0.268,69],[31.798,0.209,70],[32.075,0.22,83],[32.25,0.22,83],[32.436,0.393,71],[32.807,0.568,76],[32.9,2.486,31],[33.295,0.78,74],[34.155,0.186,43],[34.341,0.37,43],[34.711,1.011,43],[35.282,0.302,50],[35.559,0.293,41],[35.675,0.166,59],[35.816,0.268,48],[36.234,0.441,45],[36.734,0.382,79],[36.955,0.209,48],[37.175,0.464,60],[37.57,0.186,48],[37.966,0.709,75],[38.373,0.209,63],[38.766,0.314,59],[39.184,0.35,79],[39.418,0.15,48],[39.58,0.361,48],[39.941,0.348,60],[40.325,0.766,47],[40.464,0.8,28],[40.695,0.373,69],[40.893,0.591,64],[41.055,0.373,72],[41.218,0.164,74],[41.416,0.593,79],[41.577,0.141,40],[41.705,0.211,64],[41.8,0.384,72],[42.17,0.289,72],[42.577,0.698,75],[42.984,0.395,63],[43.38,0.373,59],[43.741,0.37,76],[43.984,0.464,36],[44.145,0.28,64],[44.518,0.475,60],[44.623,0.266,36],[44.959,1.232,43],[45.75,0.464,64],[46.157,1.068,62],[46.389,0.22,71],[46.586,0.184,77],[46.736,0.175,71],[46.934,0.161,77],[47.109,0.22,77],[47.305,1.116,85],[47.468,0.384,76],[47.677,0.373,66],[47.841,0.384,76],[48.05,0.545,66],[48.223,0.384,76],[48.341,0.22,42],[48.445,1.114,86],[48.595,0.814,86],[48.85,0.545,79],[49.048,0.361,71],[49.141,0.57,79],[49.409,0.35,77],[49.605,0.57,59],[49.805,0.359,79],[49.991,0.195,81],[50.175,0.616,83],[50.257,0.475,71],[50.373,0.373,84],[50.768,0.198,86],[50.93,0.895,86],[51.045,0.141,71],[51.161,0.186,79],[51.348,0.373,77],[51.545,0.42,79],[51.698,0.489,77],[51.907,0.395,79],[52.105,0.37,79],[52.186,0.314,71],[52.302,0.393,74],[52.475,0.407,71],[52.695,0.455,77],[52.882,0.348,55],[53.173,0.418,79],[53.323,0.152,36],[53.566,0.791,52],[53.848,1.986,52],[54.241,0.78,43],[54.382,1.845,60],[54.52,0.186,52],[54.636,0.384,64],[55.148,0.675,72],[55.625,0.266,72],[55.834,0.291,64],[56.136,0.614,91],[56.227,0.198,36],[56.577,0.15,79],[56.786,0.943,48],[56.995,0.87,52],[57.205,0.489,60],[57.761,1.382,91],[58.18,1.08,43],[58.332,0.209,50],[58.598,0.743,59],[58.761,0.195,62],[58.957,0.339,62],[59.061,0.245,59],[59.341,0.477,79],[59.818,1.266,46],[59.982,0.209,55],[60.259,0.441,58],[60.411,0.28,73],[60.561,0.15,70],[60.711,0.455,70],[60.827,0.327,91],[61.155,0.952,91],[61.282,0.895,41],[61.536,0.305,81],[62.025,0.22,53],[62.107,0.15,79],[62.316,0.441,89],[62.63,0.198,57],[62.757,1.023,41],[62.907,0.268,52],[63.048,0.348,74],[63.186,0.243,74],[63.314,0.559,86],[63.466,0.466,77],[63.932,0.509,80],[64.28,0.15,49],[64.441,1.164,61],[64.766,0.791,73],[65.011,0.289,73],[65.616,0.673,77],[66.243,0.8,48],[66.348,0.718,53],[66.52,0.455,57],[66.893,0.173,65],[67.077,0.78,77],[67.182,0.861,31],[67.495,0.13,79],[67.857,0.466,43],[68.043,0.164,77],[68.286,1.268,76],[68.589,0.43,79],[69.775,0.314,36],[70.25,0.407,69],[70.645,0.418,74],[71.052,0.464,77],[71.505,0.407,71],[71.68,0.291,76],[71.9,0.964,71],[73.341,0.384,71],[73.77,0.452,72],[74.282,0.5,52],[74.491,0.175,36],[74.77,0.405,52],[75.28,0.536,71],[75.805,0.498,59],[76.302,0.441,62],[76.664,0.161,43],[76.825,1.116,72],[76.952,0.734,64],[77.548,0.195,52],[78.011,0.605,72],[78.639,0.766,88],[79.382,0.534,60],[79.939,0.616,60],[80.555,2.139,60],[80.682,0.477,36],[80.834,0.198,52],[82.007,0.43,36],[82.786,0.139,88],[82.936,0.22,91],[83.645,0.418,96],[83.936,0.291,91],[85.295,0.941,96],[85.411,0.28,43],[85.539,0.593,88],[86.932,0.675,91],[87.316,0.268,35],[87.875,0.289,35]];
+    const BAR_CHORDS = {"1":"A7","2":"G7","3":"G7","4":"B","5":"Cmaj7","6":"Cmaj7","7":"C","8":"G7","9":"G7","10":"G7","11":"Cmaj7","12":"C","13":"D#7","14":"Dm","15":"C#maj7","16":"Cmaj7","17":"G7","18":"Fmaj7","20":"Bm7","21":"G","22":"G","23":"Dm7","24":"C","25":"Cmaj7","26":"Am7","27":"Cmaj7","28":"Cmaj7","29":"C","30":"G7","31":"Gm7","32":"Cmaj7","33":"G7","34":"Cmaj7","35":"C","36":"C","37":"Cmaj7","38":"Bmaj7","39":"Gm7","40":"Dm","41":"C#","42":"C#maj7","43":"Am7","44":"C","45":"G7","46":"G7","47":"Cmaj7","48":"Cmaj7","49":"Cmaj7","50":"C","51":"C","52":"C","53":"C","55":"C","56":"Cmaj7"};
+    const SONG_SLUG = "Super_Mario_Bros_Underwater_Theme";
+    const SONG_TITLE = "Super_Mario_Bros_Underwater_Theme";
+    const SONG_BPM = 152.0;
+    const NOTE_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+    const midiName = (m) => NOTE_NAMES[m % 12] + (Math.floor(m / 12) - 1);
+    const midiToFreq = (m) => 440 * Math.pow(2, (m - 69) / 12);
+
+    const player = document.getElementById('bgmPlayer');
+    if (player) player.volume = 0.15;
+
+    // --- 快速跳轉段落按鈕（仿 seekTo 段落膠囊）+ 捲動懸浮播放鈕 ---
+    const seekChipsEl = document.getElementById('seekChips');
+    const floatPill = document.getElementById('floatPill');
+    const playerCard = document.getElementById('playerCard');
+    const fmtTime = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
+    (function buildSeekChips() {
+      if (!ALL_NOTES.length) return;
+      const maxT = ALL_NOTES[ALL_NOTES.length - 1][0];
+      const barSec = (60 / SONG_BPM) * 4;
+      const totalBars = Math.max(1, Math.ceil(maxT / barSec));
+      const stepBars = totalBars > 48 ? 12 : 8;
+      for (let b = 1; b <= totalBars; b += stepBars) {
+        const sec = Math.max(0, (b - 1) * barSec);
+        const chip = document.createElement('button');
+        chip.className = 'seek-chip';
+        chip.textContent = `m.${b} (${fmtTime(sec)})`;
+        chip.addEventListener('click', () => {
+          player.currentTime = sec;
+          resetWaitPointer(sec);
+          if (player.paused) player.play().catch(() => {});
+        });
+        seekChipsEl.appendChild(chip);
+      }
+    })();
+
+    function updateFloatPill() {
+      if (!playerCard) return;
+      const rect = playerCard.getBoundingClientRect();
+      floatPill.classList.toggle('show', rect.bottom < 0);
+      floatPill.textContent = (player.paused ? '▶ ' : '⏸ ') + fmtTime(player.currentTime);
+    }
+    window.addEventListener('scroll', updateFloatPill, { passive: true });
+    floatPill.addEventListener('click', () => {
+      if (player.paused) player.play().catch(() => {});
+      else player.pause();
+      updateFloatPill();
+    });
+
+    // --- Web Audio 引擎（節拍器 + 鋼琴合成導音，預設 15% 音量）---
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function playSynthNote(midi, dur = 0.35) {
+      const ctx = getAudioCtx();
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(midiToFreq(midi), now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.15, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + Math.min(1.2, Math.max(0.15, dur)));
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + Math.min(1.25, Math.max(0.2, dur)));
+    }
+    function playMetroClick(accent = false) {
+      const ctx = getAudioCtx();
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(accent ? 1200 : 880, now);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.07);
+    }
+
+    // --- 倍速與分手過濾 ---
+    const RATES = [0.5, 0.75, 1];
+    function setRate(r) {
+      player.playbackRate = r;
+      document.querySelectorAll('.speed-btn').forEach(b => {
+        b.classList.toggle('active', parseFloat(b.dataset.rate) === r);
+      });
+    }
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => setRate(parseFloat(btn.dataset.rate)));
+    });
+
+    let handFilter = 'ALL'; // ALL | L | R
+    function handMatch(midi) {
+      if (handFilter === 'ALL') return true;
+      return handFilter === 'L' ? midi < 60 : midi >= 60;
+    }
+    document.querySelectorAll('.hand-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.hand-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        handFilter = btn.dataset.hand;
+        drawWaterfall(player.currentTime);
+        syncPianoToTime(player.currentTime);
+      });
+    });
+
+    // --- A-B 循環 + 漸進加速 + 節拍器 ---
+    let loopA = null, loopB = null;
+    const loopChk = document.getElementById('loopChk');
+    const rampChk = document.getElementById('rampChk');
+    const loopInfo = document.getElementById('loopInfo');
+    const metroChk = document.getElementById('metroChk');
+    const synthChk = document.getElementById('synthChk');
+    let lastBeatIdx = -1;
+    let lastSynthNoteIdx = -1;
+
+    function updateLoopLabel() {
+      if (loopA === null && loopB === null) { loopInfo.textContent = ''; return; }
+      const aStr = loopA !== null ? loopA.toFixed(1) + 's' : '?';
+      const bStr = loopB !== null ? loopB.toFixed(1) + 's' : '?';
+      loopInfo.textContent = `[${aStr} ~ ${bStr}]`;
+    }
+    document.getElementById('btnLoopA').addEventListener('click', () => {
+      loopA = player.currentTime;
+      if (loopB !== null && loopB <= loopA) loopB = null;
+      updateLoopLabel();
+    });
+    document.getElementById('btnLoopB').addEventListener('click', () => {
+      loopB = player.currentTime;
+      if (loopA === null) loopA = 0;
+      if (loopB > loopA) loopChk.checked = true;
+      updateLoopLabel();
+    });
+
+    function checkLoopAndMetro(t) {
+      if (loopChk.checked && loopA !== null && loopB !== null && loopB > loopA && t >= loopB) {
+        player.currentTime = loopA;
+        lastSynthNoteIdx = -1;
+        if (rampChk.checked) {
+          const curIdx = RATES.indexOf(player.playbackRate);
+          const nextRate = curIdx >= 0 && curIdx < RATES.length - 1 ? RATES[curIdx + 1] : RATES[0];
+          setRate(nextRate);
+        }
+      }
+      if (metroChk.checked && !player.paused) {
+        const beatSec = 60 / SONG_BPM;
+        const bIdx = Math.floor(t / beatSec);
+        if (bIdx !== lastBeatIdx) {
+          lastBeatIdx = bIdx;
+          playMetroClick(bIdx % 4 === 0);
+        }
+      }
+      if (synthChk.checked && !player.paused) {
+        for (let i = Math.max(0, lastSynthNoteIdx + 1); i < ALL_NOTES.length; i++) {
+          const [nt, nd, midi] = ALL_NOTES[i];
+          if (nt > t + 0.02) break;
+          if (nt >= t - 0.06 && handMatch(midi)) playSynthNote(midi, nd);
+          lastSynthNoteIdx = i;
+        }
+      }
+    }
+
+    // --- Wait Mode 等我彈（MIDI / 麥克風 / 螢幕點擊琴鍵）---
+    const waitChk = document.getElementById('waitChk');
+    const waitStatus = document.getElementById('waitStatus');
+    let waitingNotes = new Set(); // 等待中的音高 (pitch class % 12 或 exact midi)
+    let waitNoteIdx = 0;
+    let passedNoteIdx = -1;
+
+    function resetWaitPointer(t) {
+      waitingNotes.clear();
+      waitNoteIdx = 0;
+      while (waitNoteIdx < ALL_NOTES.length && ALL_NOTES[waitNoteIdx][0] < t - 0.05) waitNoteIdx++;
+      passedNoteIdx = waitNoteIdx - 1;
+      waitStatus.style.display = waitChk.checked ? 'inline-block' : 'none';
+      waitStatus.classList.remove('wait');
+      if (waitChk.checked) waitStatus.textContent = '⏳ 等我彈待命中';
+    }
+    waitChk.addEventListener('change', () => resetWaitPointer(player.currentTime));
+
+    function onUserPlayedMidi(midi) {
+      if (!waitChk.checked || waitingNotes.size === 0) return;
+      const pc = midi % 12;
+      for (const target of Array.from(waitingNotes)) {
+        if (target === midi || target % 12 === pc) waitingNotes.delete(target);
+      }
+      if (waitingNotes.size === 0) {
+        waitStatus.classList.remove('wait');
+        waitStatus.textContent = '✅ 彈對了！繼續';
+        if (player.paused) player.play().catch(() => {});
+      } else {
+        waitStatus.textContent = '⏳ 等待彈奏：' + Array.from(waitingNotes).map(midiName).join(' + ');
+      }
+    }
+
+    function checkWaitMode(t) {
+      if (!waitChk.checked || player.paused) return;
+      while (waitNoteIdx < ALL_NOTES.length && ALL_NOTES[waitNoteIdx][0] <= t + 0.03) {
+        const [nt, , midi] = ALL_NOTES[waitNoteIdx];
+        if (waitNoteIdx > passedNoteIdx && handMatch(midi)) {
+          // 收集同一拍點（0.06s 內）需要彈的音
+          const cluster = [midi];
+          let j = waitNoteIdx + 1;
+          while (j < ALL_NOTES.length && ALL_NOTES[j][0] - nt <= 0.06) {
+            if (handMatch(ALL_NOTES[j][2])) cluster.push(ALL_NOTES[j][2]);
+            j++;
+          }
+          passedNoteIdx = j - 1;
+          waitNoteIdx = j;
+          waitingNotes = new Set(cluster);
+          player.pause();
+          waitStatus.style.display = 'inline-block';
+          waitStatus.classList.add('wait');
+          waitStatus.textContent = '⏳ 等待彈奏：' + cluster.map(midiName).join(' + ');
+          return;
+        }
+        waitNoteIdx++;
+      }
+    }
+
+    // Web MIDI 連接
+    document.getElementById('btnMidi').addEventListener('click', async () => {
+      if (!navigator.requestMIDIAccess) { alert('此瀏覽器不支援 Web MIDI，請使用電腦版 Chrome 或改用麥克風對音。'); return; }
+      try {
+        const access = await navigator.requestMIDIAccess();
+        let count = 0;
+        for (const input of access.inputs.values()) {
+          count++;
+          input.onmidimessage = (msg) => {
+            const [cmd, note, vel] = msg.data;
+            if ((cmd & 0xf0) === 0x90 && vel > 0) onUserPlayedMidi(note);
+          };
+        }
+        waitStatus.style.display = 'inline-block';
+        waitStatus.textContent = count ? `🔌 已連接 ${count} 台 MIDI 琴` : '⚠️ 未偵測到 MIDI 鍵盤';
+      } catch (e) { alert('無法存取 MIDI 裝置：' + e.message); }
+    });
+
+    // 麥克風即時音高偵測 (Autocorrelation)
+    let micStream = null, micTimer = null;
+    document.getElementById('btnMic').addEventListener('click', async () => {
+      const btn = document.getElementById('btnMic');
+      if (micStream) {
+        micStream.getTracks().forEach(tr => tr.stop());
+        micStream = null; clearInterval(micTimer);
+        btn.classList.remove('active');
+        btn.textContent = '🎤 麥克風對音';
+        return;
+      }
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const ctx = getAudioCtx();
+        const src = ctx.createMediaStreamSource(micStream);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 2048;
+        src.connect(analyser);
+        const buf = new Float32Array(analyser.fftSize);
+        btn.classList.add('active');
+        btn.textContent = '🎤 收音中 (點此停)';
+        waitStatus.style.display = 'inline-block';
+        waitStatus.textContent = '🎤 麥克風已啟動';
+
+        micTimer = setInterval(() => {
+          analyser.getFloatTimeDomainData(buf);
+          let rms = 0;
+          for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
+          if (Math.sqrt(rms / buf.length) < 0.015) return;
+          // 簡易自相關求基頻
+          let bestOffset = -1, bestCorr = 0;
+          const minLag = Math.floor(ctx.sampleRate / 1100);
+          const maxLag = Math.floor(ctx.sampleRate / 65);
+          for (let lag = minLag; lag <= maxLag; lag++) {
+            let corr = 0;
+            for (let i = 0; i < buf.length - lag; i++) corr += buf[i] * buf[i + lag];
+            if (corr > bestCorr) { bestCorr = corr; bestOffset = lag; }
+          }
+          if (bestOffset > 0) {
+            const freq = ctx.sampleRate / bestOffset;
+            const midi = Math.round(69 + 12 * Math.log2(freq / 440));
+            if (midi >= 36 && midi <= 96) onUserPlayedMidi(midi);
+          }
+        }, 80);
+      } catch (e) { alert('無法開啟麥克風：' + e.message); }
+    });
+
+    // --- 共用建構 61 鍵鋼琴輔助 ---
+    function buildPianoDOM(container, keyMap, isBlackFn, whiteH, blackH, onClickMidi) {
+      const START_MIDI = 36, END_MIDI = 96;
+      const whiteCount = Array.from({ length: END_MIDI - START_MIDI + 1 }, (_, i) => START_MIDI + i).filter(m => !isBlackFn(m)).length;
+      let wIdx = 0;
+      const wFrac = 1 / whiteCount;
+      const geo = new Map();
+      for (let m = START_MIDI; m <= END_MIDI; m++) {
+        const el = document.createElement('div');
+        let lf, wf;
+        if (!isBlackFn(m)) {
+          lf = wIdx * wFrac; wf = wFrac;
+          el.className = 'key-white';
+          el.style.left = (lf * 100) + '%'; el.style.width = (wf * 100) + '%';
+          el.style.height = whiteH + 'px';
+          if (m % 12 === 0) el.textContent = midiName(m);
+          wIdx++;
+        } else {
+          lf = (wIdx - 0.34) * wFrac; wf = wFrac * 0.68;
+          el.className = 'key-black';
+          el.style.left = (lf * 100) + '%'; el.style.width = (wf * 100) + '%';
+          el.style.height = blackH + 'px';
+        }
+        el.addEventListener('click', () => { playSynthNote(m, 0.3); onClickMidi(m); });
+        container.appendChild(el);
+        keyMap.set(m, el);
+        geo.set(m, { lf, wf, black: isBlackFn(m) });
+      }
+      return geo;
+    }
+
+    // --- 可切換 61 鍵頂部鋼琴 ---
+    const pianoDock = document.getElementById('pianoDock');
+    const showPianoChk = document.getElementById('showPianoChk');
+    const pianoEl = document.getElementById('pianoKeys');
+    const activeNotesText = document.getElementById('activeNotesText');
+    const keyMap = new Map();
+    let pianoBuilt = false, prevActive = new Set();
+    const isBlack = (m) => [1, 3, 6, 8, 10].includes(m % 12);
+
+    showPianoChk.addEventListener('change', () => {
+      if (showPianoChk.checked) {
+        if (!pianoBuilt) { pianoBuilt = true; buildPianoDOM(pianoEl, keyMap, isBlack, 74, 44, onUserPlayedMidi); }
+        pianoDock.classList.add('open');
+        syncPianoToTime(player.currentTime);
+      } else {
+        pianoDock.classList.remove('open');
+      }
+    });
+
+    function syncPianoToTime(t) {
+      if (!showPianoChk.checked || !pianoBuilt) return;
+      const nowActive = new Map();
+      for (let i = 0; i < ALL_NOTES.length; i++) {
+        const [nt, nd, midi] = ALL_NOTES[i];
+        if (nt > t) break;
+        if (nt + nd >= t && handMatch(midi)) nowActive.set(midi, midi < 60 ? 'active-L' : 'active-R');
+      }
+      for (const m of prevActive) if (!nowActive.has(m)) { const k = keyMap.get(m); if (k) k.classList.remove('active-L', 'active-R'); }
+      const names = [];
+      for (const [m, cls] of nowActive) { const k = keyMap.get(m); if (k) { k.classList.remove('active-L', 'active-R'); k.classList.add(cls); } names.push(midiName(m)); }
+      prevActive = new Set(nowActive.keys());
+      activeNotesText.textContent = names.length ? names.slice(0, 6).join(' · ') : '—';
+    }
+
+    // --- 進階選項抽屜與下拉模式切換（播放時自動收合以放大樂譜區）---
+    const advDrawer = document.getElementById('advDrawer');
+    const btnToggleDrawer = document.getElementById('btnToggleDrawer');
+    const modeSelect = document.getElementById('modeSelect');
+    const scoreView = document.getElementById('score-view');
+    const waterfallView = document.getElementById('waterfall-view');
+    const jianpuView = document.getElementById('jianpu-view');
+    const pdfView = document.getElementById('pdf-view');
+    let pdfLoaded = false;
+
+    btnToggleDrawer.addEventListener('click', () => {
+      const isOpen = advDrawer.classList.toggle('open');
+      btnToggleDrawer.classList.toggle('active', isOpen);
+      btnToggleDrawer.textContent = isOpen ? '🔼 收合' : '⚙️ 選項';
+    });
+
+    function setTab(which) {
+      modeSelect.value = which;
+      scoreView.style.display = 'none';
+      waterfallView.style.display = 'none';
+      jianpuView.style.display = 'none';
+      pdfView.style.display = 'none';
+      const showWf = (which === 'waterfall' || which === 'wf_score' || which === 'wf_jianpu');
+      const showScore = (which === 'score' || which === 'wf_score');
+      const showJianpu = (which === 'jianpu' || which === 'wf_jianpu');
+
+      const isCombined = showWf && (showScore || showJianpu);
+      document.body.classList.toggle('split-mode', isCombined);
+      waterfallView.classList.toggle('pinned', isCombined);
+      scoreView.classList.toggle('split-scroll', isCombined);
+      jianpuView.classList.toggle('split-scroll', isCombined);
+
+      if (showWf) {
+        waterfallView.style.display = 'block';
+        waterfallView.style.marginBottom = isCombined ? '8px' : '0';
+        wfCanvas.style.height = isCombined ? '145px' : '340px';
+        const keyH = isCombined ? 62 : 80;
+        const bKeyH = isCombined ? 38 : 48;
+        if (!wfBuilt) { wfBuilt = true; wfKeyGeo = buildPianoDOM(wfPiano, wfKeyMap, isBlack, keyH, bKeyH, onUserPlayedMidi); }
+        wfPiano.style.height = (keyH + 2) + 'px';
+        resizeWfCanvas();
+        drawWaterfall(player.currentTime);
+      }
+      if (showScore) scoreView.style.display = 'block';
+      if (showJianpu) jianpuView.style.display = 'block';
+      if (which === 'pdf') { pdfView.style.display = 'flex'; if (!pdfLoaded) loadPdf(); }
+    }
+    modeSelect.addEventListener('change', (e) => setTab(e.target.value));
+
+    // --- Synthesia 瀑布流鋼琴 ---
+    const wfCanvas = document.getElementById('wfCanvas');
+    const wfPiano = document.getElementById('wfPiano');
+    const wfActiveText = document.getElementById('wfActiveText');
+    const wfKeyMap = new Map();
+    let wfKeyGeo = new Map(), wfBuilt = false, wfPrevActive = new Set();
+    let wfCw = 780, wfCh = 145;
+
+    function resizeWfCanvas() {
+      if (waterfallView.style.display === 'none') return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = wfCanvas.getBoundingClientRect();
+      wfCw = Math.max(780, Math.round(rect.width) || 780);
+      wfCh = Math.round(rect.height) || 145;
+      wfCanvas.width = wfCw * dpr;
+      wfCanvas.height = wfCh * dpr;
+    }
+    window.addEventListener('resize', resizeWfCanvas);
+
+    function drawWaterfall(t) {
+      if (waterfallView.style.display === 'none' || !wfBuilt) return;
+      const dpr = window.devicePixelRatio || 1;
+      const cw = wfCw, ch = wfCh;
+      const ctx = wfCanvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cw, ch);
+
+      const LOOKAHEAD = 3.0;
+      const pxPerSec = ch / LOOKAHEAD;
+
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+      ctx.lineWidth = 1;
+      for (let m = 36; m <= 96; m += 12) {
+        const g = wfKeyGeo.get(m);
+        if (g) { const x = g.lf * cw; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, ch); ctx.stroke(); }
+      }
+
+      const nowActive = new Map();
+      for (let i = 0; i < ALL_NOTES.length; i++) {
+        const [nt, nd, midi] = ALL_NOTES[i];
+        if (nt > t + LOOKAHEAD) break;
+        if (nt + nd < t - 0.05 || !handMatch(midi)) continue;
+        if (nt <= t && nt + nd >= t) nowActive.set(midi, midi < 60 ? 'active-L' : 'active-R');
+
+        const g = wfKeyGeo.get(midi);
+        if (!g) continue;
+        const x = g.lf * cw + 1;
+        const w = Math.max(4, g.wf * cw - 2);
+        const yBottom = ch - (nt - t) * pxPerSec;
+        const h = Math.max(6, nd * pxPerSec);
+        const isLeft = midi < 60;
+        const activeNow = (nt <= t && nt + nd >= t);
+        ctx.fillStyle = isLeft
+          ? (activeNow ? '#fdba74' : (g.black ? '#ea580c' : '#f97316'))
+          : (activeNow ? '#86efac' : (g.black ? '#16a34a' : '#22c55e'));
+        ctx.beginPath();
+        ctx.roundRect(x, yBottom - h, w, h, 4);
+        ctx.fill();
+      }
+
+      for (const m of wfPrevActive) if (!nowActive.has(m)) { const k = wfKeyMap.get(m); if (k) k.classList.remove('active-L', 'active-R'); }
+      const names = [];
+      for (const [m, cls] of nowActive) { const k = wfKeyMap.get(m); if (k) { k.classList.remove('active-L', 'active-R'); k.classList.add(cls); } names.push(midiName(m)); }
+      wfPrevActive = new Set(nowActive.keys());
+      wfActiveText.textContent = names.length ? names.slice(0, 6).join(' · ') : '—';
+    }
+
+    // --- 簡譜生成（含每小節和弦標記）+ 同步 + 下載 ---
+    const SCALE_MAP = {
+      0: ['1', ''], 1: ['1', '#'], 2: ['2', ''], 3: ['2', '#'], 4: ['3', ''],
+      5: ['4', ''], 6: ['4', '#'], 7: ['5', ''], 8: ['5', '#'], 9: ['6', ''],
+      10: ['6', '#'], 11: ['7', '']
+    };
+    let jpRootMidi = 60;
+    let jpKeyName = "C";
+    let jpNoteEls = [];
+    let jpBarsText = [];
+    let activeJpIdx = -1;
+    let lastJpScrollMs = 0;
+
+    function renderJianpu() {
+      const grid = document.getElementById('jianpu-grid');
+      grid.innerHTML = '';
+      jpNoteEls = []; jpBarsText = []; activeJpIdx = -1;
+
+      const barSec = (60 / SONG_BPM) * 4;
+      const bars = new Map();
+      MELODY.forEach((ev, idx) => {
+        const barIdx = Math.floor(ev[0] / barSec) + 1;
+        if (!bars.has(barIdx)) bars.set(barIdx, []);
+        bars.get(barIdx).push({ idx, t: ev[0], midi: ev[2] });
+      });
+
+      for (const [barNum, items] of bars.entries()) {
+        const barEl = document.createElement('div');
+        barEl.className = 'jp-bar';
+        const chord = BAR_CHORDS[String(barNum)] || '';
+        const headEl = document.createElement('div');
+        headEl.className = 'jp-bar-head';
+        headEl.innerHTML = `<span class="jp-bar-num">#${barNum}</span>` + (chord ? `<span class="jp-chord">${chord}</span>` : '');
+        barEl.appendChild(headEl);
+
+        const notesWrap = document.createElement('div');
+        notesWrap.className = 'jp-notes';
+        const txtTokens = [];
+
+        for (const it of items) {
+          const diff = it.midi - jpRootMidi;
+          const oct = Math.floor(diff / 12);
+          const semitone = ((diff % 12) + 12) % 12;
+          const [deg, acc] = SCALE_MAP[semitone];
+          const octMark = oct > 0 ? "'".repeat(Math.min(oct, 2)) : (oct < 0 ? ".".repeat(Math.min(-oct, 2)) : "");
+          txtTokens.push(`${acc}${deg}${octMark}`);
+
+          const nEl = document.createElement('span');
+          nEl.className = 'jp-note';
+          nEl.title = `${it.t.toFixed(2)}s`;
+          nEl.innerHTML =
+            `<span class="jp-dot">${oct > 0 ? '•'.repeat(Math.min(oct, 2)) : ''}</span>` +
+            `<span>${acc ? '<span class="jp-acc">' + acc + '</span>' : ''}${deg}</span>` +
+            `<span class="jp-dot">${oct < 0 ? '•'.repeat(Math.min(-oct, 2)) : ''}</span>`;
+          nEl.addEventListener('click', () => {
+            player.currentTime = it.t;
+            resetWaitPointer(it.t);
+            if (player.paused) player.play().catch(() => {});
+          });
+          notesWrap.appendChild(nEl);
+          jpNoteEls[it.idx] = nEl;
+        }
+        const chordLabel = chord ? ` | ${chord}` : '';
+        jpBarsText.push(`[${String(barNum).padStart(3, '0')}${chordLabel}] ${txtTokens.join(' ')}`);
+        barEl.appendChild(notesWrap);
+        grid.appendChild(barEl);
+      }
+    }
+
+    document.querySelectorAll('.key-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.key-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        jpRootMidi = parseInt(btn.dataset.root, 10);
+        jpKeyName = btn.dataset.name;
+        renderJianpu();
+        syncJianpuToTime(player.currentTime);
+      });
+    });
+
+    document.getElementById('btnDlJianpuTxt').addEventListener('click', () => {
+      const lines = [
+        `曲名：${SONG_TITLE}`,
+        `調號：1 = ${jpKeyName}  |  速度：${SONG_BPM} BPM  |  高音：'  低音：.`,
+        '='.repeat(60),
+        ''
+      ];
+      for (let i = 0; i < jpBarsText.length; i += 4) lines.push(jpBarsText.slice(i, i + 4).join('  |  '));
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${SONG_SLUG}_簡譜_1=${jpKeyName}.txt`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    document.getElementById('btnPrintJianpu').addEventListener('click', () => {
+      setTab('jianpu');
+      setTimeout(() => window.print(), 150);
+    });
+
+    function syncJianpuToTime(sec) {
+      if (jianpuView.style.display === 'none' || !MELODY.length) return;
+      let lo = 0, hi = MELODY.length - 1, target = -1;
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        if (MELODY[mid][0] <= sec + 0.04) { target = mid; lo = mid + 1; }
+        else { hi = mid - 1; }
+      }
+      if (target === activeJpIdx) return;
+      if (activeJpIdx >= 0 && jpNoteEls[activeJpIdx]) jpNoteEls[activeJpIdx].classList.remove('active');
+      activeJpIdx = target;
+      if (target >= 0 && jpNoteEls[target]) {
+        const el = jpNoteEls[target];
+        el.classList.add('active');
+        const autoScroll = document.getElementById('autoScrollChk').checked;
+        const now = performance.now();
+        if (autoScroll && now - lastJpScrollMs >= 650) {
+          const rect = el.getBoundingClientRect();
+          if (jianpuView.classList.contains('split-scroll')) {
+            const vRect = jianpuView.getBoundingClientRect();
+            if (rect.top < vRect.top + 8 || rect.bottom > vRect.bottom - 12) {
+              lastJpScrollMs = now;
+              jianpuView.scrollTo({ top: Math.max(0, jianpuView.scrollTop + (rect.top - vRect.top) - 24), behavior: 'auto' });
+            }
+          } else {
+            const headerEl = document.querySelector('header');
+            const headerH = headerEl ? headerEl.getBoundingClientRect().height : 80;
+            if (rect.top < headerH + 24 || rect.bottom > window.innerHeight - 36) {
+              lastJpScrollMs = now;
+              window.scrollTo({ top: Math.max(0, window.scrollY + rect.top - headerH - 40), behavior: 'smooth' });
+            }
+          }
+        }
+      }
+    }
+
+    // --- PDF 載入 ---
+    function loadPdf() {
+      pdfLoaded = true;
+      const pdfUrl = 'Super_Mario_Bros_Underwater_Theme.pdf?v=20261225_10';
+      const statusEl = document.getElementById('pdf-status');
+      if (!window.pdfjsLib) return;
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      pdfjsLib.getDocument(pdfUrl).promise.then(async (pdf) => {
+        statusEl.textContent = `共 ${pdf.numPages} 頁五線譜`;
+        const scale = Math.min(1.6, Math.max(1.1, window.innerWidth / 700));
+        for (let p = 1; p <= pdf.numPages; p++) {
+          const page = await pdf.getPage(p);
+          const vp = page.getViewport({ scale });
+          const canvas = document.createElement('canvas');
+          canvas.className = 'pdf-page';
+          canvas.width = vp.width; canvas.height = vp.height;
+          pdfView.appendChild(canvas);
+          await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+        }
+      }).catch(() => { statusEl.textContent = '⚠️ PDF 載入失敗，請點上方「下載 PDF」開啟。'; });
+    }
+
+    // --- OSMD 五線譜游標同步 ---
+    let osmd = null, cursorTimes = [], currentCursorIdx = 0, lastScrollMs = 0;
+
+    async function initOSMD() {
+      const statusEl = document.getElementById('osmd-status');
+      if (!window.opensheetmusicdisplay) {
+        statusEl.textContent = '⚠️ 樂譜元件載入失敗，請切換至「瀑布流鋼琴」或「數字簡譜」。';
+        return;
+      }
+      try {
+        osmd = new opensheetmusicdisplay.OpenSheetMusicDisplay('osmd-container', {
+          autoResize: true, followCursor: false, drawTitle: true, drawingParameters: 'compacttight'
+        });
+        await osmd.load('Super_Mario_Bros_Underwater_Theme.musicxml?v=20261225_10');
+        osmd.render();
+        osmd.cursor.show();
+
+        const bpm = (osmd.Sheet && osmd.Sheet.DefaultStartTempoInBpm) ? osmd.Sheet.DefaultStartTempoInBpm : SONG_BPM;
+        const secPerWhole = (60 / bpm) * 4;
+        osmd.cursor.reset();
+        cursorTimes = [];
+        let safety = 0;
+        while (!osmd.cursor.iterator.EndReached && safety < 20000) {
+          cursorTimes.push(osmd.cursor.iterator.currentTimeStamp.RealValue * secPerWhole);
+          osmd.cursor.next();
+          safety++;
+        }
+        osmd.cursor.reset();
+        osmd.cursor.show();
+        currentCursorIdx = 0;
+        statusEl.style.display = 'none';
+      } catch (e) {
+        console.error(e);
+        statusEl.textContent = '⚠️ 動態樂譜解析異常，請切換至「🌊 瀑布流鋼琴」或「🔢 數字簡譜」。';
+      }
+    }
+
+    function scrollToCursorIfNeeded() {
+      const autoScroll = document.getElementById('autoScrollChk').checked;
+      if (!autoScroll || !osmd || !osmd.cursor || !osmd.cursor.cursorElement) return;
+      const now = performance.now();
+      if (now - lastScrollMs < 650) return;
+      const rect = osmd.cursor.cursorElement.getBoundingClientRect();
+      if (rect.width === 0 && rect.height === 0) return;
+      if (scoreView.classList.contains('split-scroll')) {
+        const vRect = scoreView.getBoundingClientRect();
+        if (rect.top < vRect.top + 8 || rect.bottom > vRect.bottom - 12) {
+          lastScrollMs = now;
+          scoreView.scrollTo({ top: Math.max(0, scoreView.scrollTop + (rect.top - vRect.top) - 20), behavior: 'auto' });
+        }
+      } else {
+        const headerEl = document.querySelector('header');
+        const headerH = headerEl ? headerEl.getBoundingClientRect().height : 80;
+        if (rect.top < headerH + 24 || rect.bottom > window.innerHeight - 36) {
+          lastScrollMs = now;
+          window.scrollTo({ top: Math.max(0, window.scrollY + rect.top - headerH - 32), behavior: 'smooth' });
+        }
+      }
+    }
+
+    function syncCursorToTime(sec) {
+      if (!osmd || !cursorTimes.length || scoreView.style.display === 'none') return;
+      let lo = 0, hi = cursorTimes.length - 1, target = 0;
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        if (cursorTimes[mid] <= sec + 0.04) { target = mid; lo = mid + 1; }
+        else { hi = mid - 1; }
+      }
+      if (target !== currentCursorIdx) {
+        if (target > currentCursorIdx && target - currentCursorIdx <= 12) {
+          while (currentCursorIdx < target) { osmd.cursor.next(); currentCursorIdx++; }
+        } else {
+          osmd.cursor.reset();
+          for (let i = 0; i < target; i++) osmd.cursor.next();
+          currentCursorIdx = target;
+        }
+        osmd.cursor.show();
+      }
+      scrollToCursorIfNeeded();
+    }
+
+    function tick() {
+      const t = player.currentTime;
+      checkLoopAndMetro(t);
+      checkWaitMode(t);
+      syncCursorToTime(t);
+      syncJianpuToTime(t);
+      syncPianoToTime(t);
+      drawWaterfall(t);
+      updateFloatPill();
+      if (!player.paused && !player.ended) requestAnimationFrame(tick);
+    }
+    player.addEventListener('play', () => {
+      lastBeatIdx = -1;
+      if (advDrawer.classList.contains('open')) {
+        advDrawer.classList.remove('open');
+        btnToggleDrawer.classList.remove('active');
+        btnToggleDrawer.textContent = '⚙️ 選項';
+      }
+      requestAnimationFrame(tick);
+    });
+    player.addEventListener('seeked', () => {
+      const t = player.currentTime;
+      lastSynthNoteIdx = -1;
+      resetWaitPointer(t);
+      syncCursorToTime(t); syncJianpuToTime(t); syncPianoToTime(t); drawWaterfall(t);
+    });
+    player.addEventListener('timeupdate', () => {
+      if (player.paused) {
+        const t = player.currentTime;
+        syncCursorToTime(t); syncJianpuToTime(t); syncPianoToTime(t); drawWaterfall(t);
+      }
+    });
+
+    setTab('wf_score');
+    renderJianpu();
+    initOSMD();
+  </script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

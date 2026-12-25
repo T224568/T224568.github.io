@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧸 AI 專屬 3D 收藏公仔旗艦產生器</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-dark: #3a0ca3;
+      --secondary: #7209b7;
+      --accent: #f72585;
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      --card-bg: rgba(255, 255, 255, 0.98);
+      --card-border: rgba(255, 255, 255, 0.2);
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --code-bg: #f8fafc;
+      --code-border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 80px;
+    }
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #3a0ca3 50%, #4361ee 100%);
+      color: white;
+      padding: 50px 24px 40px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    }
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .hero p {
+      font-size: 1.05rem;
+      opacity: 0.92;
+      max-width: 700px;
+      margin: 0 auto 18px;
+    }
+    .badge-bar {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    /* Navigation */
+    .nav-tabs {
+      max-width: 960px;
+      margin: -20px auto 24px;
+      padding: 0 20px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      position: relative;
+      z-index: 10;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      background: white;
+      padding: 9px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      transition: all 0.2s ease;
+      border: 1px solid #e2e8f0;
+    }
+    .nav-tab:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Section & Cards */
+    .section-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--card-border);
+      position: relative;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 3px solid #e2e8f0;
+    }
+    .section-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    /* Steps */
+    .step-item {
+      margin-bottom: 30px;
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #0f172a;
+    }
+    .step-num {
+      background: #e2e8f0;
+      color: #334155;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
+
+    /* Prompt Box */
+    .prompt-box {
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 14px 0 20px;
+      position: relative;
+    }
+    .prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .prompt-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .copy-btn {
+      background: white;
+      border: 1px solid #cbd5e1;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #334155;
+      transition: all 0.2s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .copy-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .prompt-content {
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: #1e293b;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.8;
+    }
+
+    /* Style Tag Grid */
+    .tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .style-pill {
+      background: #f1f5f9;
+      color: #334155;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .style-pill:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .style-pill.active {
+      background: #4361ee !important;
+      color: #ffffff !important;
+      border-color: #3a0ca3 !important;
+      box-shadow: 0 2px 8px rgba(67,97,238,0.35);
+    }
+    #toy-director-tag-grid .style-pill.active {
+      background: #ea580c !important;
+      color: #ffffff !important;
+      border-color: #9a3412 !important;
+      box-shadow: 0 2px 8px rgba(234,88,12,0.35);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 9999;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+      .hero { padding: 36px 16px 28px; }
+      .hero h1 { font-size: 1.7rem; }
+      .section-card { padding: 20px 16px; }
+      .section-title { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Header -->
+  <header class="hero">
+    <h1>🧸 AI 專屬 3D 收藏公仔旗艦產生器</h1>
+    <p>測算命定稱號超能力 · 10 大熱門公仔風格 · 5 大作品角色企劃 · Gemini & CapCut 影音直出</p>
+    <div class="badge-bar">
+      <span class="badge">🔮 命運鑑定</span>
+      <span class="badge">💎 10 款風格抽籤</span>
+      <span class="badge">🎬 5 大作品企劃</span>
+      <span class="badge">🎥 Gemini Veo & CapCut 短片</span>
+      <span class="badge">⚡ 一鍵複製提示詞</span>
+    </div>
+  </header>
+
+  <!-- Sticky Navigator -->
+  <nav class="nav-tabs">
+    <a href="#step1" class="nav-tab">🔮 1. 命運鑑定所</a>
+    <a href="#step2" class="nav-tab">💎 2. 10大公仔風格</a>
+    <a href="#step3" class="nav-tab">🎬 3. 5大作品選角</a>
+    <a href="#step4" class="nav-tab">🎥 4. Gemini/CapCut 影音短片</a>
+  </nav>
+
+  <main class="container">
+
+    <!-- Single Unified Module: 3D Collectible Figurine & Video Generator -->
+    <section class="section-card">
+      <div class="section-title">
+        <div class="section-icon">🧸</div>
+        <div>如果我變成公仔！打造專屬 3D 收藏公仔與 AI 影音廣告短片</div>
+      </div>
+      <p style="color: #64748b; margin-bottom: 24px; font-size: 1rem;">把自己的照片化身為百貨公司展示架上的限定版 3D 收藏公仔，並自動生成 5 秒電影級動態玩具廣告短片！</p>
+
+      <!-- Step 1 -->
+      <div class="step-item" id="step1">
+        <div class="step-header">
+          <span class="step-num">1</span>
+          <span>第一步：AI 公仔命運鑑定所（測算稱號與超能力）</span>
+        </div>
+        <p style="font-size: 0.92rem; color: #475569;">先上傳個人照片給 ChatGPT 或 Gemini，透過趣味互動算命測出三樣配件與隱藏超能力：</p>
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span class="prompt-label">🤖 AI 命運鑑定所指令</span>
+            <div style="display:flex; gap:6px;">
+              <button class="copy-btn" onclick="copyPrompt(this)">複製指令</button>
+              <a href="https://gemini.google.com/" target="_blank" rel="noopener" style="padding:6px 12px; font-size:0.85rem; font-weight:700; border-radius:8px; background:#1e1f20; color:#fff; text-decoration:none; display:inline-flex; align-items:center;">✨ 開啟 Gemini</a>
+            </div>
+          </div>
+          <div class="prompt-content">你現在是一位神準又幽默的算命師！
+請先看看我的照片，幫我看相，並且一次問我三個生活問題。
+等我回答完，就幫我算出我的專屬公仔稱號、隱藏超能力、三個命定配件，最後加上一句有趣的算命評語。
+先問我三題就好，等我回答後再揭曉結果！</div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-item" id="step2">
+        <div class="step-header">
+          <span class="step-num">2</span>
+          <span>第二步：生成百貨公司 3D 收藏公仔商品圖（10 款熱門風格）</span>
+        </div>
+
+        <!-- 🎲 10 款公仔風格控制列 (抽籤 / 點選 / 自訂輸入) -->
+        <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; margin: 12px 0 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+            <div style="font-size: 0.95rem; font-weight: 800; color: #1e293b;">
+              🎲 10 款熱門公仔風格（點選或抽籤即刻帶入指令）：
+            </div>
+            <button type="button" onclick="randomizeToyStyleGuide()" style="background: linear-gradient(135deg, #4361ee, #7209b7); color: #fff; border: none; border-radius: 20px; padding: 6px 16px; font-size: 0.88rem; font-weight: 800; cursor: pointer; box-shadow: 0 3px 8px rgba(67,97,238,0.3); transition: transform 0.1s;">
+              🎲 隨機抽籤
+            </button>
+          </div>
+
+          <!-- 10 款風格標籤 -->
+          <div class="tag-grid" id="toy-style-tag-grid" style="margin: 0 0 12px 0;">
+            <span class="style-pill active" onclick="selectToyStyleGuide('💎 寫實精緻收藏公仔', this)">💎 寫實精緻收藏公仔</span>
+            <span class="style-pill" onclick="selectToyStyleGuide('🍭 Q版日系黏土可愛公仔', this)">🍭 Q版日系黏土可愛公仔</span>
+            <span class="style-pill" onclick="selectToyStyleGuide('🧱 積木人偶風 (LEGO)', this)">🧱 積木人偶風 (LEGO)</span>
+            <span class="style-pill" onclick="selectToyStyleGuide('🧸 毛線編織娃娃', this)">🧸 毛線編織娃娃</span>
+            <span class="style-pill" onclick="selectToyStyleGuide('🔮 盲盒潮流搪膠公仔', this)">🔮 盲盒潮流搪膠公仔</span>
+            <span class="style-pill" onclick="selectToyStyleGuide('🤖 復古發條錫鐵玩具', this)">🤖 復古發條錫鐵玩具</span>
+            <span class="style-pill" onclick="selectToyStyleGuide('🪵 北歐原木手工雕刻', this)">🪵 北歐原木手工雕刻</span>
+            <span class="style-pill" onclick="selectToyStyleGuide('🦸 美漫經典可動模型', this)">🦸 美漫經典可動模型</span>
+            <span class="style-pill" onclick="selectToyStyleGuide('🪟 像素復古點陣公仔', this)">🪟 像素復古點陣公仔</span>
+            <span class="style-pill" onclick="selectToyStyleGuide('🏺 陶瓷古典釉彩玩偶', this)">🏺 陶瓷古典釉彩玩偶</span>
+          </div>
+
+          <!-- 下拉選單與自訂輸入框 -->
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <select id="toy-style-select-guide" onchange="selectToyStyleGuide(this.value)" style="flex: 1; min-width: 180px; padding: 8px 12px; font-size: 0.9rem; font-weight: 700; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #fff; color: #1e293b;">
+              <option value="💎 寫實精緻收藏公仔">💎 寫實精緻收藏公仔（高級雕像塗裝）</option>
+              <option value="🍭 Q版日系黏土可愛公仔">🍭 Q版日系黏土可愛公仔（圓潤大頭手工陶）</option>
+              <option value="🧱 積木人偶風 (LEGO)">🧱 積木人偶風 (LEGO 樂高微型積木)</option>
+              <option value="🧸 毛線編織娃娃">🧸 毛線編織娃娃（Amigurumi 針織手感）</option>
+              <option value="🔮 盲盒潮流搪膠公仔">🔮 盲盒潮流搪膠公仔（Pop Mart 潮流軟膠）</option>
+              <option value="🤖 復古發條錫鐵玩具">🤖 復古發條錫鐵玩具（復古鐵皮機械發條）</option>
+              <option value="🪵 北歐原木手工雕刻">🪵 北歐原木手工雕刻（溫潤木紋匠人雕琢）</option>
+              <option value="🦸 美漫經典可動模型">🦸 美漫經典可動模型（Action Figure 關節可動）</option>
+              <option value="🪟 像素復古點陣公仔">🪟 像素復古點陣公仔（Retro 8-bit 像素風）</option>
+              <option value="🏺 陶瓷古典釉彩玩偶">🏺 陶瓷古典釉彩玩偶（青花瓷亮面釉彩瓷器）</option>
+            </select>
+            <input type="text" id="toy-style-input-guide" oninput="customToyStyleGuide(this.value)" placeholder="✏️ 或自由輸入自訂公仔風格（例：蒸氣龐克、賽博朋克...）" style="flex: 2; min-width: 220px; padding: 8px 12px; font-size: 0.9rem; font-weight: 700; border-radius: 8px; border: 1.5px solid #4361ee; background: #fff; color: #1e293b;">
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span class="prompt-label">🖼️ 3D 收藏公仔商品圖指令</span>
+            <div style="display:flex; gap:6px;">
+              <button class="copy-btn" onclick="copyPrompt(this)">複製指令</button>
+              <a href="https://gemini.google.com/" target="_blank" rel="noopener" style="padding:6px 12px; font-size:0.85rem; font-weight:700; border-radius:8px; background:#1e1f20; color:#fff; text-decoration:none; display:inline-flex; align-items:center;">✨ 開啟 Gemini</a>
+            </div>
+          </div>
+          <div class="prompt-content">現在請用我剛剛上傳的照片，還有你幫我算出來的「稱號」、「超能力」和「三個配件」，幫我做成一張像百貨公司販售的 3D 收藏公仔商品圖。
+風格選擇：【<span id="toy-style-display-guide" style="color: #f72585; font-weight: 900; background: #fdf2f8; padding: 2px 8px; border-radius: 6px; border: 1px dashed #f472b6;">寫實精緻收藏公仔</span>】。
+要求：保留我的髮型、面部神韻與年齡特徵，整體看起來像真正精緻的玩具包裝盒，包含透明展示盒與配件陳列。</div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-item" id="step3">
+        <div class="step-header">
+          <span class="step-num">3</span>
+          <span>第三步：AI 選角導演（經典動漫/電影公仔企劃）</span>
+        </div>
+
+        <!-- 🎲 5 款作品世界控制列 (抽籤 / 點選 / 自訂輸入) -->
+        <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; margin: 12px 0 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+            <div style="font-size: 0.95rem; font-weight: 800; color: #1e293b;">
+              🎬 5 款經典角色世界（點選或抽籤即刻帶入指令）：
+            </div>
+            <button type="button" onclick="randomizeToyDirectorGuide()" style="background: linear-gradient(135deg, #ea580c, #c2410c); color: #fff; border: none; border-radius: 20px; padding: 6px 16px; font-size: 0.88rem; font-weight: 800; cursor: pointer; box-shadow: 0 3px 8px rgba(234,88,12,0.3); transition: transform 0.1s;">
+              🎲 隨機抽籤
+            </button>
+          </div>
+
+          <!-- 5 款世界標籤 -->
+          <div class="tag-grid" id="toy-director-tag-grid" style="margin: 0 0 12px 0;">
+            <span class="style-pill active" onclick="selectToyDirectorGuide('🎬 真人好萊塢與華語經典電影', this)">🎬 真人經典電影</span>
+            <span class="style-pill" onclick="selectToyDirectorGuide('🎌 日本熱血冒險動漫', this)">🎌 日本熱血動漫</span>
+            <span class="style-pill" onclick="selectToyDirectorGuide('🏰 迪士尼與皮克斯奇幻動畫', this)">🏰 迪士尼與皮克斯動畫</span>
+            <span class="style-pill" onclick="selectToyDirectorGuide('🎮 全球熱門經典電玩遊戲', this)">🎮 全球經典電玩世界</span>
+            <span class="style-pill" onclick="selectToyDirectorGuide('📚 東方武俠神話與科幻傳奇', this)">📚 東方武俠神話與傳奇</span>
+          </div>
+
+          <!-- 下拉選單與自訂輸入框 -->
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <select id="toy-director-select-guide" onchange="selectToyDirectorGuide(this.value)" style="flex: 1; min-width: 180px; padding: 8px 12px; font-size: 0.9rem; font-weight: 700; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #fff; color: #1e293b;">
+              <option value="🎬 真人好萊塢與華語經典電影">🎬 真人好萊塢與華語經典電影（漫威、哈利波特、星戰、星爺）</option>
+              <option value="🎌 日本熱血冒險動漫">🎌 日本熱血冒險動漫（海賊王、鬼滅之刃、灌籃高手、吉卜力）</option>
+              <option value="🏰 迪士尼與皮克斯奇幻動畫">🏰 迪士尼與皮克斯奇幻動畫（玩具總動員、怪獸電力公司、冰雪奇緣）</option>
+              <option value="🎮 全球熱門經典電玩遊戲">🎮 全球熱門經典電玩遊戲（瑪利歐、薩爾達傳說、寶可夢、艾爾登法環）</option>
+              <option value="📚 東方武俠神話與科幻傳奇">📚 東方武俠神話與科幻傳奇（三國演義、西遊記、金庸江湖、賽博龐克）</option>
+            </select>
+            <input type="text" id="toy-director-input-guide" oninput="customToyDirectorGuide(this.value)" placeholder="✏️ 或自由輸入作品世界（例：周星馳喜劇電影、星際大戰絕地武士...）" style="flex: 2; min-width: 220px; padding: 8px 12px; font-size: 0.9rem; font-weight: 700; border-radius: 8px; border: 1.5px solid #ea580c; background: #fff; color: #1e293b;">
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span class="prompt-label">🎬 經典角色造型導演指令</span>
+            <div style="display:flex; gap:6px;">
+              <button class="copy-btn" onclick="copyPrompt(this)">複製指令</button>
+              <a href="https://gemini.google.com/" target="_blank" rel="noopener" style="padding:6px 12px; font-size:0.85rem; font-weight:700; border-radius:8px; background:#1e1f20; color:#fff; text-decoration:none; display:inline-flex; align-items:center;">✨ 開啟 Gemini</a>
+            </div>
+          </div>
+          <div class="prompt-content">請當我的公仔選角導演。我選的是【<span id="toy-director-display-guide" style="color: #ea580c; font-weight: 900; background: #fff7ed; padding: 2px 8px; border-radius: 6px; border: 1px dashed #fdba74;">真人好萊塢與華語經典電影</span>】世界。
+請看我的照片，選一位適合我的感覺、大家也容易認出的經典角色。
+請告訴我這位角色是誰、哪部作品，幫我規劃公仔造型：
+最重要的角色特徵、服裝、髮型、三樣代表性配件、玩具包裝的設計，以及一句有趣為什麼適合我的標語。
+請規劃清楚，讓我下一步可以直接照著做圖。先不要生圖。</div>
+        </div>
+      </div>
+
+      <!-- Step 4: Video Generation (Dual Engine: Gemini Veo & CapCut) -->
+      <div class="step-item" id="step4">
+        <div class="step-header">
+          <span class="step-num">4</span>
+          <span>第四步：AI 影音動態短片生成（Google Gemini Veo 與 手機 CapCut 雙軌直出）</span>
+        </div>
+        <p style="font-size: 0.92rem; color: #475569; margin-bottom: 12px;">公仔完成後，可直接透過 <b>Google Gemini (Veo 視訊模型)</b> 產生 5 秒電影廣告短片，或在手機上使用 <b>CapCut AI Lab</b> 一鍵生成！</p>
+
+        <!-- 雙軌引擎切換 Tab -->
+        <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+          <button type="button" id="tab-engine-gemini" onclick="switchVideoEngine('gemini')" style="flex: 1; padding: 10px 14px; font-size: 0.95rem; font-weight: 800; border-radius: 10px; border: 2px solid #4361ee; background: #4361ee; color: #fff; cursor: pointer; transition: all 0.2s;">
+            ✨ 引擎 A：Google Gemini (Veo) 影音生成
+          </button>
+          <button type="button" id="tab-engine-capcut" onclick="switchVideoEngine('capcut')" style="flex: 1; padding: 10px 14px; font-size: 0.95rem; font-weight: 800; border-radius: 10px; border: 2px solid #cbd5e1; background: #f8fafc; color: #475569; cursor: pointer; transition: all 0.2s;">
+            📱 引擎 B：手機 CapCut AI Lab 玩具廣告
+          </button>
+        </div>
+
+        <!-- 引擎 A: Gemini Veo -->
+        <div id="video-engine-gemini" class="prompt-box" style="border-left: 4px solid #4361ee;">
+          <div class="prompt-header">
+            <span class="prompt-label">✨ Google Gemini Veo 影音動態指令（上傳公仔圖後送出）</span>
+            <div style="display:flex; gap:6px;">
+              <button class="copy-btn" onclick="copyPrompt(this)">複製指令</button>
+              <a href="https://gemini.google.com/" target="_blank" rel="noopener" style="padding:6px 14px; font-size:0.85rem; font-weight:700; border-radius:8px; background:#1e1f20; color:#fff; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">✨ 開啟 Gemini 貼上</a>
+            </div>
+          </div>
+          <div class="prompt-content">請將我上傳的這張 3D 收藏公仔商品圖，轉化為一段 5 秒鐘高質感的電影級玩具廣告動態短片！
+鏡頭運動：低角度緩慢平滑推進（Slow Dolly-in），聚光燈在壓克力透明包裝盒上呈現細膩光影流轉。
+動態表現：公仔以自然流暢的停格動畫（Stop-motion）姿態活過來，自信地拿起專屬配件展示，對著鏡頭微笑點頭致意。
+畫面質感：4K 電影感、24fps 逼真微動態模糊、真實玩具材質物理反光，整體充滿驚喜與歡樂！</div>
+        </div>
+
+        <!-- 引擎 B: CapCut -->
+        <div id="video-engine-capcut" class="prompt-box" style="display: none; border-left: 4px solid #0f172a;">
+          <div class="prompt-header">
+            <span class="prompt-label">📱 手機 CapCut 短片指令（手機打開 CapCut → AI Lab 上傳）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製指令</button>
+          </div>
+          <div class="prompt-content">請把我上傳的公仔圖片，做成一支 5 秒鐘活潑、開心又有趣的玩具廣告！
+請依照公仔的造型、角色和配件，自動設計一個符合主題的可愛小故事。
+讓公仔突然活過來，拿起自己的配件，做一件有趣的事，最後開心地向鏡頭亮相！
+請保留公仔原本的長相和特色，動作自然流暢，畫面充滿歡樂和驚喜！</div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast">已複製到剪貼簿！</div>
+
+  <script>
+    // --- 第二步：10 款公仔風格互動邏輯 ---
+    const TOY_STYLES_10 = [
+      "寫實精緻收藏公仔",
+      "Q版日系黏土可愛公仔",
+      "積木人偶風 (LEGO)",
+      "毛線編織娃娃",
+      "盲盒潮流搪膠公仔",
+      "復古發條錫鐵玩具",
+      "北歐原木手工雕刻",
+      "美漫經典可動模型",
+      "像素復古點陣公仔",
+      "陶瓷古典釉彩玩偶"
+    ];
+
+    function selectToyStyleGuide(styleName, el) {
+      const cleanName = styleName.replace(/^[\\p{Emoji}\\s]+/u, '').trim();
+      const display = document.getElementById('toy-style-display-guide');
+      const input = document.getElementById('toy-style-input-guide');
+      const select = document.getElementById('toy-style-select-guide');
+
+      if (display) display.textContent = cleanName;
+      if (input) input.value = cleanName;
+
+      if (select) {
+        for (let i = 0; i < select.options.length; i++) {
+          if (select.options[i].value.includes(cleanName)) {
+            select.selectedIndex = i;
+            break;
+          }
+        }
+      }
+
+      document.querySelectorAll('#toy-style-tag-grid .style-pill').forEach(pill => {
+        if (pill.textContent.includes(cleanName)) {
+          pill.classList.add('active');
+        } else {
+          pill.classList.remove('active');
+        }
+      });
+    }
+
+    function customToyStyleGuide(val) {
+      const display = document.getElementById('toy-style-display-guide');
+      const trimmed = val.trim();
+      if (display) display.textContent = trimmed || '寫實精緻收藏公仔';
+
+      document.querySelectorAll('#toy-style-tag-grid .style-pill').forEach(pill => {
+        if (trimmed && pill.textContent.includes(trimmed)) {
+          pill.classList.add('active');
+        } else {
+          pill.classList.remove('active');
+        }
+      });
+    }
+
+    function randomizeToyStyleGuide() {
+      const idx = Math.floor(Math.random() * TOY_STYLES_10.length);
+      const chosen = TOY_STYLES_10[idx];
+      selectToyStyleGuide(chosen);
+      showToast("🎲 已抽中公仔風格：" + chosen);
+    }
+
+    // --- 第三步：5 款作品世界選角導演互動邏輯 ---
+    const TOY_DIRECTORS_5 = [
+      "真人好萊塢與華語經典電影",
+      "日本熱血冒險動漫",
+      "迪士尼與皮克斯奇幻動畫",
+      "全球熱門經典電玩遊戲",
+      "東方武俠神話與科幻傳奇"
+    ];
+
+    function selectToyDirectorGuide(directorName, el) {
+      const cleanName = directorName.replace(/^[\\p{Emoji}\\s]+/u, '').trim();
+      const display = document.getElementById('toy-director-display-guide');
+      const input = document.getElementById('toy-director-input-guide');
+      const select = document.getElementById('toy-director-select-guide');
+
+      if (display) display.textContent = cleanName;
+      if (input) input.value = cleanName;
+
+      if (select) {
+        for (let i = 0; i < select.options.length; i++) {
+          if (select.options[i].value.includes(cleanName)) {
+            select.selectedIndex = i;
+            break;
+          }
+        }
+      }
+
+      document.querySelectorAll('#toy-director-tag-grid .style-pill').forEach(pill => {
+        if (pill.textContent.includes(cleanName.substring(0, 4))) {
+          pill.classList.add('active');
+        } else {
+          pill.classList.remove('active');
+        }
+      });
+    }
+
+    function customToyDirectorGuide(val) {
+      const display = document.getElementById('toy-director-display-guide');
+      const trimmed = val.trim();
+      if (display) display.textContent = trimmed || '真人好萊塢與華語經典電影';
+
+      document.querySelectorAll('#toy-director-tag-grid .style-pill').forEach(pill => {
+        if (trimmed && pill.textContent.includes(trimmed)) {
+          pill.classList.add('active');
+        } else {
+          pill.classList.remove('active');
+        }
+      });
+    }
+
+    function randomizeToyDirectorGuide() {
+      const idx = Math.floor(Math.random() * TOY_DIRECTORS_5.length);
+      const chosen = TOY_DIRECTORS_5[idx];
+      selectToyDirectorGuide(chosen);
+      showToast("🎲 已抽中作品世界：" + chosen);
+    }
+
+    // --- 第四步：雙軌影音引擎切換 ---
+    function switchVideoEngine(engine) {
+      const btnGemini = document.getElementById('tab-engine-gemini');
+      const btnCapcut = document.getElementById('tab-engine-capcut');
+      const secGemini = document.getElementById('video-engine-gemini');
+      const secCapcut = document.getElementById('video-engine-capcut');
+
+      if (engine === 'gemini') {
+        btnGemini.style.borderColor = '#4361ee';
+        btnGemini.style.background = '#4361ee';
+        btnGemini.style.color = '#fff';
+
+        btnCapcut.style.borderColor = '#cbd5e1';
+        btnCapcut.style.background = '#f8fafc';
+        btnCapcut.style.color = '#475569';
+
+        secGemini.style.display = 'block';
+        secCapcut.style.display = 'none';
+      } else {
+        btnCapcut.style.borderColor = '#0f172a';
+        btnCapcut.style.background = '#0f172a';
+        btnCapcut.style.color = '#fff';
+
+        btnGemini.style.borderColor = '#cbd5e1';
+        btnGemini.style.background = '#f8fafc';
+        btnGemini.style.color = '#475569';
+
+        secCapcut.style.display = 'block';
+        secGemini.style.display = 'none';
+      }
+    }
+
+    // --- 複製與 Toast ---
+    function copyPrompt(btn) {
+      const box = btn.closest('.prompt-box');
+      const text = box.querySelector('.prompt-content').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("已成功複製指令！");
+        btn.innerText = "已複製 ✓";
+        setTimeout(() => { btn.innerText = "複製指令"; }, 2000);
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => { toast.classList.remove('show'); }, 2200);
+    }
+  </script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

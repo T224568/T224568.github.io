@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MS PowerPoint 與 Haggis2T 外接碟卡死｜待澄清與處理項目</title>
+  <style>
+    :root {
+      --bg: #f6f6f3;
+      --surface: #ffffff;
+      --surface-muted: #f0efe9;
+      --border: #e3e1da;
+      --border-strong: #cbc6bc;
+      --text: #1c1b18;
+      --text-muted: #5b574f;
+      --text-subtle: #827c72;
+      --accent: #1d4ed8;
+      --accent-soft: #eff4ff;
+      --danger-bg: #fef2f2;
+      --danger-text: #b91c1c;
+      --danger-border: #fecaca;
+      --warn-bg: #fffbeb;
+      --warn-text: #b45309;
+      --warn-border: #fde68a;
+      --pass-bg: #ecfdf5;
+      --pass-text: #047857;
+      --pass-border: #a7f3d0;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 16px 64px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 24px 20px;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--danger-text);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 23px;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .diag-box {
+      margin-top: 16px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+    }
+
+    .diag-box ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .diag-box li + li {
+      margin-top: 5px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+      display: block;
+      color: var(--text);
+    }
+
+    .progress-wrap {
+      margin-top: 14px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 10px;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .filter-group, .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 7px;
+      padding: 6px 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    button:hover {
+      background: var(--surface-muted);
+    }
+
+    button.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    button.primary:hover {
+      opacity: 0.92;
+      background: var(--accent);
+    }
+
+    button.cmd-copy {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+
+    .toast {
+      font-size: 12px;
+      color: var(--pass-text);
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    section.group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .group-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .group-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .group-count {
+      font-size: 12px;
+      color: var(--text-subtle);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 8px;
+      border-radius: 8px;
+    }
+
+    .item + .item {
+      border-top: 1px solid var(--border);
+    }
+
+    .item.hidden {
+      display: none;
+    }
+
+    .item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .item-label {
+      font-weight: 600;
+      cursor: pointer;
+      word-break: break-word;
+    }
+
+    .item.checked .item-label {
+      color: var(--text-muted);
+      text-decoration: line-through;
+      text-decoration-color: var(--border-strong);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-clarify {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .badge-urgent {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+    }
+
+    .badge-fix {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #bfdbfe;
+    }
+
+    .desc {
+      margin-top: 4px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .cmd-bar {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 10px;
+    }
+
+    .cmd-bar code {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-size: 12.5px;
+    }
+
+    .note-wrap {
+      margin-top: 8px;
+    }
+
+    .note-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      resize: vertical;
+      min-height: 36px;
+    }
+
+    .note-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      word-break: break-all;
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-subtle);
+    }
+
+    @media (max-width: 640px) {
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero, section.group {
+        padding: 16px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+
+      .toolbar {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="eyebrow">2026-12-17 07:23 實測診斷紀錄</div>
+      <h1>MS PowerPoint 與 Haggis2T 外接碟卡死｜待澄清與處理項目</h1>
+      <p class="subtitle">記錄本次外接硬碟 I/O 阻塞導致 PowerPoint 無回應的實證、待確認事項與治本處理步驟（自動儲存於 <code>localStorage</code>）。</p>
+
+      <div class="diag-box">
+        <strong>實測診斷摘要：</strong>
+        <ul>
+          <li><strong>軟連結路徑</strong>：<code>/Applications/Microsoft PowerPoint.app</code> → <code>/Volumes/Haggis2T/Applications/Microsoft PowerPoint.app</code>（版本 <code>16.108.1</code>）</li>
+          <li><strong>當下卡死實證</strong>：<code>Microsoft PowerPoint</code>（PID <code>11977</code>）卡在 <code>U</code>（不可中斷磁碟等待）4 分 46 秒、CPU <code>0.0%</code> 後退出；同時間 <code>storagekitd</code>、<code>mds_stores</code>、<code>mdbulkimport</code>、<code>spindump</code>、<code>CoreServicesUIAgent</code> 與 <code>diskutil</code> 全數鎖在 <code>U</code> 狀態，顯示 <code>/Volumes/Haggis2T</code>（<code>/dev/disk5s1</code>）I/O 通道卡死。</li>
+          <li><strong>歷史紀錄</strong>：<code>/Library/Logs/DiagnosticReports/</code> 於 12/13、12/14、12/15、12/16 連續 4 天產生 <code>Microsoft PowerPoint_*.cpu_resource.diag</code>。</li>
+        </ul>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-label">需澄清／盤點</span>
+          <span class="stat-value" id="statClarify">0 / 4</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">分階段處理</span>
+          <span class="stat-value" id="statAction">0 / 4</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">總完成進度</span>
+          <span class="stat-value" id="statTotal">0%</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <span>整體追蹤進度</span>
+          <span id="progressText">0 / 8 完成</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="filter-group">
+        <button type="button" class="filter-btn active" data-filter="all">全部項目</button>
+        <button type="button" class="filter-btn" data-filter="todo">僅看待辦</button>
+        <button type="button" class="filter-btn" data-filter="done">僅看已完成</button>
+      </div>
+      <div class="btn-group">
+        <span id="toast" class="toast">✓ 已複製到剪貼簿</span>
+        <button type="button" id="copyMdBtn" class="primary">複製 Markdown 進度</button>
+        <button type="button" id="resetBtn">重設勾選</button>
+      </div>
+    </div>
+
+    <main id="root"></main>
+
+    <footer>
+      診斷時間：2026-12-17 07:23（GMT+8）｜資料儲存於瀏覽器本機 <code>localStorage</code>
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "ppt_haggis2t_action_items_20261217";
+
+    const GROUPS = [
+      {
+        id: "clarify",
+        title: "一、需先澄清與盤點項目",
+        items: [
+          {
+            id: "c-1",
+            text: "確認 /Volumes/Haggis2T 實體連線方式與供電",
+            badge: "待澄清",
+            badgeClass: "badge-clarify",
+            desc: "確認外接碟目前是否經過 USB Hub／擴充塢，還是直插 Mac 主機埠？線材接頭是否鬆動或供電不足導致休眠斷線？",
+            cmd: null
+          },
+          {
+            id: "c-2",
+            text: "盤點 /Applications 還有哪些 App 軟連結至 /Volumes/Haggis2T",
+            badge: "待盤點",
+            badgeClass: "badge-clarify",
+            desc: "重開機恢復後，先清查是否還有 Word、Excel 或其他常用 App 透過軟連結放在外接硬碟，避免日後連環卡死。",
+            cmd: "ls -la /Applications | grep \"->\""
+          },
+          {
+            id: "c-3",
+            text: "確認內接主 SSD 可用空間是否足夠搬回 PowerPoint",
+            badge: "待盤點",
+            badgeClass: "badge-clarify",
+            desc: "把 Microsoft PowerPoint.app（約數 GB）搬回內接 /Applications/ 前，先確認主磁碟剩餘容量足夠。",
+            cmd: "df -h /"
+          },
+          {
+            id: "c-4",
+            text: "釐清 12/13～12/16 連續 4 天 cpu_resource.diag 觸發情境",
+            badge: "待澄清",
+            badgeClass: "badge-clarify",
+            desc: "回想這 4 天出現異常耗資源時，是否正在開啟大型簡報、外接螢幕投影，或 Mac 剛從休眠喚醒外接碟尚未掛載穩？",
+            cmd: null
+          }
+        ]
+      },
+      {
+        id: "actions",
+        title: "二、分階段處理項目（建議順序 1 → 4）",
+        items: [
+          {
+            id: "a-1",
+            text: "步驟 1｜解除目前核心 U 狀態卡死（正常重開機 + 換穩固連線）",
+            badge: "優先處理",
+            badgeClass: "badge-urgent",
+            desc: "因 storagekitd 已鎖在核心 U 狀態，先正常重開機（避免直接強拔硬碟）；重開後將 Haggis2T 改為直插 Mac 連接埠或更換線材。",
+            cmd: null
+          },
+          {
+            id: "a-2",
+            text: "步驟 2｜檢測 /Volumes/Haggis2T 磁碟健康度（First Aid）",
+            badge: "優先處理",
+            badgeClass: "badge-urgent",
+            desc: "打開 macOS「磁碟工具程式」對 /Volumes/Haggis2T（/dev/disk5s1）執行「修理工具 (First Aid)」，確認無檔案系統錯誤或壞軌。",
+            cmd: null
+          },
+          {
+            id: "a-3",
+            text: "步驟 3｜治本：將 Microsoft PowerPoint.app 搬回內接 SSD /Applications/",
+            badge: "治本方案",
+            badgeClass: "badge-fix",
+            desc: "確認主 SSD 空間足夠且 Haggis2T 讀取恢復後，移除 /Applications/Microsoft PowerPoint.app 軟連結，將實檔複製回內接 /Applications/，實測開啟正常後再清理外接碟舊檔。",
+            cmd: null
+          },
+          {
+            id: "a-4",
+            text: "步驟 4｜關閉 /Volumes/Haggis2T 的 Spotlight 索引防搶 I/O",
+            badge: "預防再發",
+            badgeClass: "badge-fix",
+            desc: "將 /Volumes/Haggis2T 加入「系統設定 → Siri 與 Spotlight → 搜尋隱私權」，或執行以下指令關閉索引（避免 mds_stores 與 mdbulkimport 再次咬住外接碟）。",
+            cmd: "sudo mdutil -i off /Volumes/Haggis2T"
+          }
+        ]
+      }
+    ];
+
+    let filterMode = "all";
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return { checked: {}, notes: {} };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    async function copyText(text, msg) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          showToast(msg);
+          return;
+        }
+      } catch (_) {}
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+
+    function render() {
+      const root = document.getElementById("root");
+      root.innerHTML = "";
+
+      let total = 0;
+      let done = 0;
+      const groupDone = { clarify: 0, actions: 0 };
+      const groupTotal = { clarify: 0, actions: 0 };
+
+      for (const g of GROUPS) {
+        const section = document.createElement("section");
+        section.className = "group";
+        let visibleCount = 0;
+        const frag = document.createDocumentFragment();
+
+        for (const item of g.items) {
+          total += 1;
+          groupTotal[g.id] += 1;
+          const isChecked = !!state.checked[item.id];
+          if (isChecked) {
+            done += 1;
+            groupDone[g.id] += 1;
+          }
+
+          let visible = true;
+          if (filterMode === "todo" && isChecked) visible = false;
+          if (filterMode === "done" && !isChecked) visible = false;
+          if (visible) visibleCount += 1;
+
+          const row = document.createElement("div");
+          row.className = "item" + (isChecked ? " checked" : "") + (visible ? "" : " hidden");
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.id = "cb-" + item.id;
+          cb.checked = isChecked;
+          cb.addEventListener("change", () => {
+            state.checked[item.id] = cb.checked;
+            saveState();
+            render();
+          });
+
+          const body = document.createElement("div");
+          body.className = "item-body";
+
+          const top = document.createElement("div");
+          top.className = "item-top";
+
+          const label = document.createElement("label");
+          label.className = "item-label";
+          label.setAttribute("for", cb.id);
+          label.textContent = item.text;
+
+          const badge = document.createElement("span");
+          badge.className = "badge " + item.badgeClass;
+          badge.textContent = item.badge;
+
+          top.appendChild(label);
+          top.appendChild(badge);
+          body.appendChild(top);
+
+          const desc = document.createElement("div");
+          desc.className = "desc";
+          desc.textContent = item.desc;
+          body.appendChild(desc);
+
+          if (item.cmd) {
+            const cmdBar = document.createElement("div");
+            cmdBar.className = "cmd-bar";
+            const codeEl = document.createElement("code");
+            codeEl.textContent = item.cmd;
+            const copyBtn = document.createElement("button");
+            copyBtn.type = "button";
+            copyBtn.className = "cmd-copy";
+            copyBtn.textContent = "複製指令";
+            copyBtn.addEventListener("click", () => copyText(item.cmd, "✓ 已複製指令"));
+            cmdBar.appendChild(codeEl);
+            cmdBar.appendChild(copyBtn);
+            body.appendChild(cmdBar);
+          }
+
+          const noteWrap = document.createElement("div");
+          noteWrap.className = "note-wrap";
+          const noteInput = document.createElement("textarea");
+          noteInput.className = "note-input";
+          noteInput.rows = 1;
+          noteInput.placeholder = "備註／澄清結果紀錄（自動儲存）...";
+          noteInput.value = state.notes[item.id] || "";
+          noteInput.addEventListener("input", () => {
+            state.notes[item.id] = noteInput.value;
+            saveState();
+          });
+          noteWrap.appendChild(noteInput);
+          body.appendChild(noteWrap);
+
+          row.appendChild(cb);
+          row.appendChild(body);
+          frag.appendChild(row);
+        }
+
+        if (visibleCount === 0) section.style.display = "none";
+
+        const head = document.createElement("div");
+        head.className = "group-head";
+        head.innerHTML = `<h2 class="group-title">${g.title}</h2><span class="group-count">${groupDone[g.id]} / ${groupTotal[g.id]} 完成</span>`;
+
+        section.appendChild(head);
+        section.appendChild(frag);
+        root.appendChild(section);
+      }
+
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("statClarify").textContent = `${groupDone.clarify} / ${groupTotal.clarify}`;
+      document.getElementById("statAction").textContent = `${groupDone.actions} / ${groupTotal.actions}`;
+      document.getElementById("statTotal").textContent = `${pct}%`;
+      document.getElementById("progressText").textContent = `${done} / ${total} 完成`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function buildMarkdown() {
+      const lines = [
+        "# MS PowerPoint 與 Haggis2T 外接碟卡死｜待澄清與處理項目",
+        ""
+      ];
+      for (const g of GROUPS) {
+        lines.push(`## ${g.title}`);
+        for (const item of g.items) {
+          const mark = state.checked[item.id] ? "x" : " ";
+          lines.push(`- [${mark}] ${item.text}`);
+          const note = (state.notes[item.id] || "").trim();
+          if (note) lines.push(`  - 備註：${note}`);
+        }
+        lines.push("");
+      }
+      return lines.join("\n");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        filterMode = btn.dataset.filter;
+        render();
+      });
+    });
+
+    document.getElementById("copyMdBtn").addEventListener("click", () => {
+      copyText(buildMarkdown(), "✓ 已複製 Markdown 進度");
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state.checked = {};
+      saveState();
+      render();
+      showToast("✓ 已重設勾選狀態");
+    });
+
+    render();
+  </script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

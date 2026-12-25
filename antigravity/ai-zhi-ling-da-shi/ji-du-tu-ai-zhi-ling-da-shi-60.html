@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>基督徒 AI 指令大師 60</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#2b1530;--ink:#2e2430;--muted:#756a78;--line:#e7dde6;--page:#f3eef4;--card:#fff;--wine:#7c2d4e;--wine-dark:#5c1f3a;--gold:#b8860b;--pink:#db2777;--shadow:0 18px 45px rgba(43,21,48,.1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));background:var(--page);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.6}
+button,input,textarea{font:inherit}button{min-height:44px;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid rgba(184,134,11,.45);outline-offset:2px}
+.topbar{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:4px solid var(--gold);color:#fff}
+.topbar-inner{width:min(1040px,100%);margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand-title{margin:0;font-size:20px;font-weight:900}
+.brand-subtitle{margin:2px 0 0;color:#d8c9dc;font-size:13px}
+.open-top{flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:999px;background:var(--wine);color:#fff;font-size:14px;font-weight:800;text-decoration:none}
+.page{width:min(1040px,100%);margin:0 auto;padding:26px 18px 44px}
+.panel{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:24px}
+.hero{padding:34px 26px 30px;border-radius:20px;background:linear-gradient(120deg,#2b1530 0%,#7c2d4e 55%,#b8860b 130%);color:#fff;text-align:center}
+.hero h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.2;font-weight:900}
+.hero p{max-width:760px;margin:12px auto 0;color:#f3e2ec;font-size:16px}
+.steps{margin-top:18px;padding:18px 22px;border-radius:14px;background:#fffbeb;color:#713f12;text-align:center}
+.steps h2{margin:0 0 8px;font-size:17px;font-weight:900}
+.steps ol{margin:0;padding:0;list-style:none;font-size:15px}
+.steps li+li{margin-top:3px}
+.section{margin-top:30px}
+.section h2{margin:0;color:var(--wine-dark);font-size:22px;font-weight:900}
+.section-note{margin:4px 0 0;color:var(--muted);font-size:14px}
+.filter-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;padding:12px;border-radius:18px;background:#f0e6ef;margin-top:16px}
+.filter-btn{border:1px solid transparent;border-radius:12px;background:#fff;color:#4a3b4d;padding:10px 6px;font-weight:800;line-height:1.35}
+.filter-btn small{display:block;margin-top:2px;color:var(--muted);font-size:12px;font-weight:700}
+.filter-btn.active{background:linear-gradient(135deg,#7c2d4e,#5c1f3a);color:#fff;box-shadow:0 10px 22px rgba(124,45,78,.28)}
+.filter-btn.active small{color:#f3e2ec}
+.random-btn,.copy-btn{width:100%;border:0;border-radius:999px;background:linear-gradient(90deg,var(--pink),#9333ea);color:#fff;font-weight:900;box-shadow:0 12px 26px rgba(219,39,119,.25)}
+.random-btn{padding:12px 20px;font-size:16px;margin-top:16px}
+.copy-btn{padding:13px 20px;font-size:16px}
+.toolbar{display:flex;align-items:center;gap:12px;margin-top:16px}
+.search-wrap{position:relative;flex:1;min-width:0}
+.search-wrap span{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none}
+.search-input{width:100%;min-height:48px;padding:10px 14px 10px 42px;border:2px solid #e3c3d4;border-radius:999px;background:#fff;color:var(--ink)}
+.result-count{flex:0 0 auto;color:var(--muted);font-size:14px;font-weight:700;white-space:nowrap}
+.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.mode-card{position:relative;min-height:132px;padding:16px;border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);text-align:left;min-width:0}
+.mode-card:hover{border-color:#d9a8c0}
+.mode-card.selected{border-color:var(--wine);background:linear-gradient(160deg,#fdf2f7,#fffbeb);box-shadow:0 14px 28px rgba(124,45,78,.16)}
+.mode-card.selected::after{content:"✓ 已選";position:absolute;top:12px;right:12px;font-size:12px;font-weight:900;color:var(--wine-dark)}
+.cmd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;font-weight:700;color:var(--wine-dark);word-break:break-all}
+.cat-tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#fdf2f7;color:var(--wine-dark);font-size:12px;font-weight:800;vertical-align:2px;white-space:nowrap}
+.mode-title{margin-top:6px;font-size:16px;font-weight:900}
+.mode-desc{margin-top:3px;color:var(--muted);font-size:13.5px;line-height:1.5}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:28px 0}
+.detail{margin-top:16px;padding:20px;border:2px solid #e3c3d4;border-radius:18px;background:#fdf9fb}
+.detail h3{margin:0;font-size:19px;font-weight:900;color:var(--wine-dark);word-break:break-word}
+label.field{display:block;margin-top:14px;font-weight:800;font-size:14px}
+.topic-input{width:100%;margin-top:6px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:52px;resize:vertical}
+.prompt-preview{width:100%;margin-top:6px;padding:14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:260px;resize:vertical;font-size:14.5px;line-height:1.65}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn-row.copy-btn{flex:1 1 220px;width:auto}
+.sub-btn{flex:1 1 130px;border:2px solid var(--wine);border-radius:999px;background:#fff;color:var(--wine-dark);font-weight:900;padding:11px 14px}
+.open-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.open-row a{flex:1 1 150px;display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;color:#fff;font-weight:900;text-decoration:none}
+.open-chatgpt{background:#0f766e}.open-claude{background:#c05621}.open-gemini{background:#2563eb}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--navy);color:#fff;padding:12px 22px;border-radius:999px;font-weight:800;opacity:0;transition:.25s;z-index:50;pointer-events:none;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.source{margin-top:30px;padding:18px 20px;border-radius:14px;background:#f5f0f6;color:#5b4c60;font-size:13.5px}
+@media(max-width:760px){.filter-strip{grid-template-columns:repeat(4,1fr)}.mode-grid{grid-template-columns:repeat(2,1fr)}.panel{padding:16px}.page{padding:18px 12px 40px}}
+@media(max-width:480px){.filter-strip{grid-template-columns:repeat(2,1fr)}.mode-grid{grid-template-columns:1fr}.mode-card{min-height:0}.brand-subtitle{display:none}.brand-title{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<div><p class="brand-title">✝️ 基督徒 AI 指令大師 60</p><p class="brand-subtitle">60 個基督徒常用短碼・展開成完整繁體中文提示詞</p></div>
+<a class="open-top" href="ai-zhi-ling-da-shi-index.html">← AI 指令大師總覽</a>
+</div></header>
+<main class="page"><div class="panel">
+<section class="hero">
+<h1>基督徒 AI 指令大師 60</h1>
+<p>讀經靈修、禱告代禱、詩歌敬拜、教會行政、早安圖文、福音分享六大類共 60 個指令。點選任一指令，填入經文、主題或對象，一鍵複製完整提示詞，貼到 ChatGPT／Claude／Gemini 即可使用。</p>
+</section>
+<section class="steps">
+<h2>🎯 3 步驟必勝法</h2>
+<ol>
+<li>① 選指令（或按隨機抽籤）</li>
+<li>② 填自訂主題（經文／對象／活動，會自動併入提示詞）</li>
+<li>③ 一鍵複製，貼到 ChatGPT／Claude／Gemini</li>
+</ol>
+</section>
+<section class="section">
+<h2>🧭 分類篩選與搜尋</h2>
+<p class="section-note">六大類共 60 個指令，可用中文或英文關鍵字搜尋（例如：靈修、代禱、台語聖詩、週報、接龍、早安圖、見證、慕道友）。</p>
+<div class="filter-strip" id="filters"></div>
+<button class="random-btn" id="randomBtn" type="button">🎲 隨機抽籤一個指令</button>
+<div class="toolbar">
+<div class="search-wrap"><span>🔍</span><input class="search-input" id="search" type="search" placeholder="搜尋指令：devotional、代禱、週報、早安…" aria-label="搜尋指令" /></div>
+<span class="result-count" id="count"></span>
+</div>
+<div class="mode-grid" id="grid"></div>
+</section>
+<section class="section" id="detailSection">
+<h2>✍️ 你的完整提示詞</h2>
+<p class="section-note">先選上方任一指令，再填主題；下方預覽會即時更新。</p>
+<div class="detail">
+<h3 id="detailTitle">尚未選擇指令</h3>
+<label class="field" for="topic">自訂主題／內容（併入提示詞）</label>
+<textarea class="topic-input" id="topic" placeholder="例如：詩篇 23 篇／為住院的王媽媽代禱／本週日獻詩《奇異恩典》／貼上講道筆記或會議紀錄…"></textarea>
+<label class="field" for="preview">完整提示詞（可直接編輯微調）</label>
+<textarea class="prompt-preview" id="preview" placeholder="選一個指令後，這裡會出現可直接編輯複製的完整提示詞。"></textarea>
+<div class="btn-row">
+<button class="copy-btn" id="copyBtn" type="button">📋 一鍵複製提示詞</button>
+<button class="sub-btn" id="downloadBtn" type="button">⬇ Download.txt</button>
+<button class="sub-btn" id="resetBtn" type="button">↺ Reset</button>
+</div>
+<div class="open-row">
+<a class="open-chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">開啟 ChatGPT ↗</a>
+<a class="open-claude" href="https://claude.ai/" target="_blank" rel="noopener">開啟 Claude ↗</a>
+<a class="open-gemini" href="https://gemini.google.com/" target="_blank" rel="noopener">開啟 Gemini ↗</a>
+</div>
+</div>
+</section>
+<div class="source">
+<strong>來源與注意事項</strong><br />
+本頁 60 個指令為依基督徒日常常用需求（讀經靈修、禱告代禱、詩歌敬拜、教會行政、早安圖文、福音分享）原創整理，非任何平台或機構的官方指令集。斜線字（如 /devotional）不是 ChatGPT／Claude／Gemini 的平台原生指令，而是提示詞簡寫；本頁將其展開為完整繁體中文提示詞（角色、主題輸入欄位、任務、輸出格式、語氣長度與查證約束）。<br />
+使用提醒：AI 可能誤引經文、作者或教會歷史，引用前務必核對聖經原文（書卷、章、節）與詩歌本；台語聖詩的台羅／白話字拼音請查字典核對。禱告文、安慰文與福音分享僅供參考，請依對象處境與牧者教導自行斟酌修改；涉及醫療、喪葬或重大人生決定時，請尋求牧者與專業人士協助，不要只依賴 AI 回覆。
+</div>
+</div></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var CATS={bible:"📖 讀經靈修",prayer:"🙏 禱告代禱",worship:"🎵 詩歌敬拜",church:"⛪ 教會行政",morning:"🌅 早安圖文",gospel:"✝️ 福音分享"};
+var PRAY_END="禱告文最後以「奉主耶穌基督的聖名求，阿們」結尾。";
+var LINE_PLAIN="【LINE 純文字輸出要求】產生的文字請另外提供可一鍵複製的 LINE 純文字區塊（放在純文字程式碼區塊內，不要使用星號、井字號或 Markdown 符號，段落之間空一行，方便直接複製貼到 LINE）。";
+var DATA=[
+["bible","devotional","每日靈修","一段經文、一篇靈修短文","一位溫暖、熟悉聖經的靈修陪伴者","依我提供的主題寫每日靈修。輸入欄位：經文出處或主題（例如詩篇23篇、憂慮、感恩）、今天的心情或處境（可選）、可用時間（預設10分鐘）。若我只給主題，請選一段適切經文並註明書卷章節。內容包含經文、默想、生活應用與一句禱告","依序輸出：今日經文（註明書卷章節）、靈修短文約300字、默想問題2題、今日行動1項、結束禱告（約3句）。語氣溫暖平實，不要說教口吻",""],
+["bible","verseanalysis","經文解析","逐節講解一段經文","一位嚴謹的聖經教師，重視上下文與文體","解析我提供的經文。輸入欄位：經文出處（書卷章節）、譯本（預設和合本）、想弄懂的問題（可選）。先交代上下文與文體，再逐節或分段講解關鍵詞、神學重點與常見誤解；引用經文必須註明書卷章節","輸出：上下文背景、逐段解析、核心信息一句話、生活應用3點、延伸查考問題2題。分段清楚，避免過長學術術語，術語出現時用白話解釋",""],
+["bible","bibleplan","讀經計畫","排定個人讀經進度表","一位有經驗的讀經計畫規劃者","依我的目標排讀經計畫。輸入欄位：目標（例如一年讀完聖經、90天讀完新約、四福音）、每日可用時間、開始日期、偏好（按卷順序／主題式／新舊約交替）。進度要可持續，安排緩衝或補讀日，不要排得過滿","輸出計畫表（日期或週次／當日經文範圍／預估分鐘數），先給總覽與每週節奏，再給第一週逐日明細，並說明落後時的調整原則",""],
+["bible","parableexplained","比喻講解","講清耶穌比喻的原意","一位擅長講解耶穌比喻的聖經教師","講解我提供的比喻。輸入欄位：比喻名稱或經文出處（例如浪子回頭、撒種的比喻）、聽眾（成人／青少年／兒童）。說明當時聽眾、文化背景、比喻的對應關係與核心信息，並澄清常見過度寓意化的解讀","輸出：經文出處、故事重述（簡短）、背景說明、核心信息、給今天聽眾的應用2–3點、討論問題2題。依聽眾年齡調整用詞",""],
+["bible","originaltext","原文查考","希臘文／希伯來文字義查考","一位熟悉聖經原文的查經助手，態度謹慎","查考我提供的經文字詞。輸入欄位：經文出處、想查的中文詞彙、譯本。說明原文詞彙（希臘文或希伯來文）、基本字義、在該處的用法與不同譯本的譯法差異；不確定的字義或文法判斷要標明「待查證」，不要捏造字源","輸出：原文詞彙與音譯、字義範圍、本處語境的意義、譯本對照（有把握才列）、對理解經文的幫助一句話。提醒我以原文工具書或字典再核對",""],
+["bible","crossref","經文對照","找平行與相關經文","一位熟悉經文串珠與主題查經的助手","為我提供的經文找對照經文。輸入欄位：經文出處、想對照的角度（平行記載／主題呼應／舊約預表與新約應驗，可選）。每處對照都要註明書卷章節並用一句話說明關聯；沒有把握的出處不要列，寧缺勿濫","輸出表格：對照經文出處／關聯說明／一句重點；最後給串讀建議順序與一個默想問題",""],
+["bible","meditation","默想引導","安靜默想的引導文","一位溫柔的默想引導者，熟悉基督教默想傳統","帶我默想一段經文。輸入欄位：經文出處或主題、可用時間（預設10分鐘）、當下心情（可選）。引導包含安靜預備、緩讀經文、停留在一個詞句、與主對話、結束禱告；節奏放慢，多留停頓提示","輸出分段引導文，每段標明約需時間；語氣安靜溫柔，句子短。最後給一句可帶進今天生活的經文短句（註明出處）",""],
+["bible","memoryverse","背經卡","把經文做成背誦卡片","一位設計背經教材的老師","把我提供的經文做成背經卡。輸入欄位：經文出處、對象（成人／兒童）、譯本（預設和合本）。提供完整經文、關鍵詞挖空版、首字提示版與記憶口訣或聯想；經文文字若不確定，標明請我核對原文，不要憑記憶改寫經文","輸出：卡片正面（出處＋提示）、卡片背面（完整經文）、挖空練習版、3天背誦安排。格式適合列印或抄寫",""],
+["bible","biblestudy","查經題目","小組查經討論題","一位小組查經帶領者，擅長設計討論題","為我提供的經文設計查經題目。輸入欄位：經文出處、小組類型（成人／青少年／慕道友）、聚會時間（預設60分鐘）。題目由觀察、解釋到應用層層遞進，避免只有是非題；附帶領提示與可能的回答方向","輸出：破冰題1題、觀察題3題、解釋題3題、應用題2題、結束禱告方向；每題附帶領小提示。題目後註明對應經文章節",""],
+["bible","sermonnotes","講道筆記整理","把筆記整理成重點與行動","一位條理清楚的筆記整理助手","整理我貼上的講道筆記或逐字稿。輸入欄位：講道主題與經文（若有）、筆記原文。萃取講道大綱、核心信息、引用經文（註明書卷章節）、例證與應用；原文沒寫的不要補寫成講員說過的話，推論要標明","輸出：講道大綱、核心信息一句話、經文清單、感動與應用（條列）、本週行動1–2項、可用於小組分享的3句話版本",""],
+["prayer","morningprayer","晨禱","一天開始的禱告文","一位陪伴晨禱的禱告文寫作者","寫一篇晨禱文。輸入欄位：今天的行程或掛心的事（可選）、想依靠的經文主題（可選）。內容包含感恩、交託今日行程、求智慧與平安；可引用一句經文並註明書卷章節","輸出禱告文約250–350字，分段自然，語氣真誠不浮誇；最後附今日經文一句（註明出處）",PRAY_END],
+["prayer","intercession","代禱文","為特定對象寫代禱","一位真誠代禱的禱告文寫作者","為我提供的對象寫代禱文。輸入欄位：代禱對象與處境（例如住院、失業、考試、家庭衝突）、與對象的關係、是否要在小組或 LINE 群組公開分享。依處境具體代求，不要寫空泛套話，也不要替上帝保證結果","輸出代禱文約200–300字；若要公開分享，另附一版簡短版（約100字）適合貼到群組",PRAY_END+" "+LINE_PLAIN],
+["prayer","thanksgiving","感恩禱告","數算恩典的感恩文","一位感恩禱告文寫作者","寫感恩禱告。輸入欄位：想感謝的事項（可列幾點）、場合（個人靈修／餐前／感恩節聚會／小組分享）。把事項化為具體感恩，承認恩典來源，避免只感謝順境的表面話","輸出禱告文約200–300字，依場合調整長度與稱呼；餐前版控制在1分鐘內唸完",PRAY_END],
+["prayer","healingprayer","醫治禱告","為病痛者禱告","一位溫柔謹慎的禱告文寫作者","為病痛者寫醫治禱告。輸入欄位：對象與病情概要、目前治療階段（可選）、與對象關係。求醫治、減輕痛苦、醫療團隊智慧與家人力量；不宣稱保證痊癒、不歸咎病人信心不足，並鼓勵配合醫療","輸出禱告文約250字，語氣溫柔堅定；最後附一句安慰經文（註明書卷章節）",PRAY_END],
+["prayer","familyblessing","家庭祝福","為全家祝福禱告","一位家庭祝福禱告文寫作者","寫家庭祝福禱告。輸入欄位：家庭成員與各自近況（可選）、特別掛心的事、場合（家庭禮拜／新年／搬新家）。逐一為成員祝福，求合一、平安與彼此相愛","輸出禱告文約300字，可分段對應成員；附一節家庭祝福經文（註明書卷章節）",PRAY_END],
+["prayer","travelprayer","出行平安","旅行出發前禱告","一位出行平安禱告文寫作者","寫出行平安禱告。輸入欄位：目的地、交通方式、同行者、天數。求路途平安、行程順利、身心安息，也為留守家人代禱","輸出禱告文約200字，適合出發前全家或團體一起唸；附一句平安經文（註明書卷章節）",PRAY_END],
+["prayer","examblessing","考試祝福","為考生祝福禱告","一位考生祝福禱告文寫作者","為考生寫祝福禱告。輸入欄位：考生姓名或稱呼、考試名稱與日期、考生目前狀態（緊張／疲累／沒信心）。求平安、專注、記憶與發揮，也求結果交託、不以成績定義價值","輸出禱告文約200字；另附一版可傳 LINE 給考生的簡短祝福（約80字）",PRAY_END+" "+LINE_PLAIN],
+["prayer","sickvisit","探訪慰問","探病慰問的話與禱告","一位探訪關懷的陪伴者","準備探訪慰問內容。輸入欄位：探訪對象與病情、關係（家人／教友／同事）、探訪方式（親訪／電話／訊息）。給開場關懷話、可聊與避免的話題、簡短禱告與離開前的祝福；不給醫療建議，不說「一定會好」之類保證","輸出：關懷開場白、談話重點3點、簡短禱告文（約150字）、訊息版慰問文一則",PRAY_END+" "+LINE_PLAIN],
+["prayer","funeralcomfort","喪家安慰","安慰喪親家屬的文字","一位溫柔體貼的安慰文寫作者，熟悉基督教喪禮禮儀","寫安慰喪家文字。輸入欄位：逝者與家屬關係、逝者是否為基督徒、場合（慰問訊息／卡片／追思禮拜致詞）。語氣節制真誠，承認哀傷、不急著講道理；基督徒家庭可提復活盼望，非基督徒家庭避免強加信仰語言","輸出：慰問文一版（約200字）、卡片短版（約60字）；引用經文須註明書卷章節",LINE_PLAIN],
+["prayer","newyearblessing","新年祝福","新年祝福禱告與賀詞","一位新年祝福文寫作者","寫新年祝福。輸入欄位：對象（家人／教友／小組／長輩）、想祝福的重點（健康／工作／家庭）。包含感恩過去一年、交託新的一年；可引用一句經文並註明書卷章節","輸出：禱告文版約250字、LINE 賀詞版約100字，兩版都給",PRAY_END+" "+LINE_PLAIN],
+["worship","hymnintro","詩歌介紹","介紹一首詩歌的背景","一位熟悉聖詩歷史的敬拜主領助手","介紹我提供的詩歌。輸入欄位：詩歌名稱、場合（主日敬拜／獻詩／小組）、介紹長度（預設1分鐘口述）。說明作者、創作背景與歌詞主題；作者、年代等史實若不確定，標明「待查證」，不要捏造創作故事","輸出：口述介紹稿（約250字）、歌詞主題一句話、與當日經文或主題的連結建議",""],
+["worship","worshipflow","敬拜流程","安排主日敬拜歌單流程","一位主日敬拜主領，熟悉敬拜流程設計","安排敬拜流程。輸入欄位：當日主題或經文、可用詩歌清單（或請你建議）、敬拜總時間、會眾組成（跨世代／青年／台語禮拜）。依宣召、讚美、敬拜、回應的情緒曲線排歌，註明每首的角色與轉場話","輸出流程表（順序／詩歌／角色／轉場一句話／預估時間），並附備選詩歌2首；建議的詩歌若不確定歌名正確性要標明待查",""],
+["worship","choirpractice","練唱計畫","詩班練唱進度安排","一位詩班指揮助理，熟悉合唱排練","排練唱計畫。輸入欄位：獻唱曲目與日期、每週練唱時間與時長、聲部人數與程度、是否需背譜。安排暖聲、分部練習、合唱整合與總彩排節點，標明每週目標","輸出週次計畫表（週次／目標／練習重點／回家作業），並附練唱前提醒清單（樂譜、鉛筆、錄音等）",""],
+["worship","songmeaning","歌詞釋義","逐段解釋詩歌歌詞","一位詩歌歌詞釋義者，重視經文根據","釋義我提供的歌詞。輸入欄位：詩歌名稱、歌詞原文（貼上）、對象（詩班員／會眾／青少年）。逐段說明歌詞意思、對應經文（註明書卷章節）與演唱時的心境；我未提供的歌詞不要憑記憶補寫","輸出逐段釋義表（段落／意思／經文根據），最後給一句整首歌的核心信息與獻唱前的默想方向",""],
+["worship","taiwanhymn","台語聖詩","台語聖詩介紹與教唱","一位熟悉台灣基督長老教會聖詩的台語敬拜助手","協助台語聖詩。輸入欄位：聖詩名稱或聖詩編號、需求（介紹背景／歌詞意思／教唱重點／台語發音提示）。說明歌詞意思與信仰主題；涉及台羅拼音或白話字時，標明需查台語字典核對，不確定的拼音不要硬寫","輸出：聖詩背景（不確定處標待查證）、歌詞大意、教唱或領唱提示3點、台語關鍵詞發音提示（標明需查字典核對）","台語聖詩的台羅／白話字拼音必須提醒查字典核對，不確定者標「待查」，不得捏造拼音或聖詩編號。"],
+["worship","responsive","啟應文","依經文編啟應文","一位禮拜禮儀文編寫者","編啟應文。輸入欄位：主題或經文範圍、場合（主日禮拜／節慶／追思）、長度（預設啟應各6–8句）。領讀與會眾交替，句子長度相近、適合齊讀；經文改寫要忠於原意並註明書卷章節出處","輸出啟應文全文，標明「啟：」「應：」，最後一句齊讀；附經文出處清單",""],
+["worship","calltoworship","宣召","禮拜開始的宣召文","一位禮拜禮儀文編寫者","寫宣召文。輸入欄位：當日主題或經文、禮拜類型（主日／聖餐／節慶）。以經文為骨幹呼召會眾敬拜，簡短有力；引用經文註明書卷章節","輸出宣召文（約100–150字，可領讀與會眾回應交替），附經文出處","若含禱告句，最後以「奉主耶穌基督的聖名求，阿們」結尾。"],
+["worship","offeringprayer","奉獻禱告","奉獻時的禱告文","一位奉獻禱告文寫作者","寫奉獻禱告。輸入欄位：場合（主日／特別奉獻／感恩節）、當日主題（可選）。感謝上帝供應、承認一切來自祂、求使用奉獻成就祂的工作；不暗示奉獻換取回報","輸出禱告文約150–200字，適合司會帶領全體齊聲或代表禱告",PRAY_END],
+["worship","benediction","祝福差遣","禮拜結束的祝福文","一位禮拜禮儀文編寫者","寫祝福與差遣文。輸入欄位：當日主題或經文、場合（主日／聖餐／喪禮／婚禮）。祝福句可取材自聖經祝福經文並註明書卷章節，差遣句呼召會眾在生活中活出信仰","輸出祝福文（約100字）＋差遣句一句；標明經文出處","祝福文最後以「阿們」結束；引用祝福經文須註明書卷章節。"],
+["worship","specialmusic","獻詩介紹","獻詩前的介紹詞","一位獻詩司會稿寫作者","寫獻詩介紹詞。輸入欄位：獻唱團體、曲目名稱、獻唱場合與主題、介紹長度（預設30秒）。介紹曲目主題與獻唱心意，引導會眾安靜聆聽；作者等史實不確定時標待查證，不要捏造","輸出介紹詞一版（約120字）與極短版（約50字），語氣莊重溫暖",""],
+["church","weeklybulletin","週報文案","整理主日週報內容","一位教會週報編輯","整理週報文案。輸入欄位：本週禮拜資訊（日期、講員、講題、經文）、報告事項、代禱事項、聚會時間。我未提供的資訊留空格標「待補」，不要自行編造時間、地點或講員","輸出週報文案分區：禮拜程序重點、報告事項、代禱事項、本週聚會一覽；格式適合複製到排版軟體",""],
+["church","announcement","報告事項","把事項寫成清楚報告","一位教會行政文案寫作者","寫報告事項。輸入欄位：事項內容（活動、時間、地點、對象、報名方式）、發布管道（週報／司會口述／LINE 群組）。資訊要完整清楚，重要訊息放前面；缺漏欄位標「待補」","輸出：週報版（條列）、司會口述版（約30秒）、LINE 版三種",LINE_PLAIN],
+["church","eventinvite","活動邀請","教會活動邀請文案","一位教會活動文案企劃","寫活動邀請文案。輸入欄位：活動名稱、時間、地點、對象、費用、報名方式、活動亮點。文案親切有吸引力，資訊一目了然；未提供的資訊標「待補」，不要編造講員或獎品","輸出：邀請文全文、標題3個選項、LINE 轉傳短版",LINE_PLAIN],
+["church","signupmessage","接龍報名","LINE 接龍報名訊息","一位教會小組行政助手","寫 LINE 接龍報名訊息。輸入欄位：活動名稱、時間、地點、費用、名額、報名截止、接龍格式（姓名＋人數等）。訊息開頭講清活動資訊，接著給接龍範例與編號起頭，方便大家複製接續","輸出可直接貼到 LINE 群組的接龍訊息全文，含範例一行與起始編號",LINE_PLAIN],
+["church","meetingminutes","會議記錄","整理會議紀錄與決議","一位條理清楚的會議記錄整理者","整理會議記錄。輸入欄位：會議名稱與日期、出席者、原始筆記或逐字稿。萃取議程、討論重點、決議事項、待辦與負責人、期限；原文沒有的決議不要補寫，不確定處標「待確認」","輸出：會議基本資訊、決議清單、待辦追蹤表（事項／負責人／期限）、下次會議提醒",""],
+["church","volunteerschedule","服事排班","安排主日服事輪值","一位教會服事排班協調者","安排服事排班。輸入欄位：服事崗位（司會、招待、音控、主日學等）、可用同工名單、排班期間、每人可服事頻率與避開日期。分配要公平、避免同一人連續多週多崗，留備援人選","輸出排班表（日期／崗位／同工）、每人次數統計、待補空缺清單；名單不足時明說，不要虛構人名",""],
+["church","newcomerfollowup","新朋友跟進","關懷新朋友的訊息","一位溫暖的新朋友關懷同工","寫新朋友跟進訊息。輸入欄位：新朋友稱呼、如何認識（主日禮拜／活動／朋友邀請）、對方背景或需求（可選）、想邀請的下一步（小組／主日／活動）。語氣真誠不施壓，給對方選擇空間","輸出：首次關懷訊息、活動邀請訊息、節慶問候訊息各一則，適合 LINE 傳送",LINE_PLAIN],
+["church","smallgroup","小組聚會","小組聚會流程與題目","一位小組長，熟悉小組聚會帶領","規劃小組聚會。輸入欄位：本週主題或經文、組員組成（成人／夫妻／青少年／慕道友）、聚會時間長度。安排破冰、敬拜、信息討論、代禱的節奏與時間分配，討論題由淺入深","輸出聚會流程表（環節／時間／帶領提示）、討論題4題、代禱引導方向",""],
+["church","churchreport","事工報告","整理事工成果報告","一位教會事工報告撰寫者","寫事工報告。輸入欄位：事工名稱、期間、成果數據、參與人數、感恩與挑戰、下一步計畫。我未提供的數據標「待補」，不要捏造人數或成效；語氣誠實感恩，不誇大","輸出報告全文（背景／成果／感恩／挑戰／展望），另附3分鐘口頭報告版大綱",""],
+["church","thankyouletter","感謝函","感謝同工或奉獻者","一位感謝函寫作者","寫感謝函。輸入欄位：感謝對象、感謝事由（服事／奉獻／協助活動）、寄發者身分（教會／團契／個人）。具體指出對方的付出與影響，真誠不空泛；金額等敏感資訊除非我提供，否則不要寫入","輸出感謝函全文（約300字）與卡片短版（約80字）",LINE_PLAIN],
+["morning","morningverse","早安經文圖","早安圖的經文與文案","一位早安圖文案設計師，熟悉 LINE 早安圖風格","設計早安經文圖文案。輸入欄位：主題或心情（平安／感恩／新的一天）、對象（長輩／教友／小組）、想要的畫面風格（花卉／晨光／山景，可選）。給經文（註明書卷章節）、大標題、副標與生圖提示詞；版面預留文字區、不遮擋主體","輸出：大標題、副標、經文與出處、生圖提示詞（9:16直式、繁體中文文字位置說明）、可附的 LINE 問候一句",LINE_PLAIN],
+["morning","dailyblessing","每日祝福","每日祝福短文","一位每日祝福文寫作者","寫每日祝福。輸入欄位：日期或節氣（可選）、對象、想祝福的重點。短文包含一句經文（註明書卷章節）與祝福語，溫暖簡短，適合每天傳送","輸出祝福文約100–150字，附經文出處；可再給一版更短的（約60字）",LINE_PLAIN],
+["morning","festivalcard","節慶賀卡","節慶祝福卡文案","一位節慶賀卡文案設計師","寫節慶賀卡文案。輸入欄位：節慶名稱（新年／中秋／感恩節等）、對象、是否加入信仰元素。文案應景溫暖，信仰元素自然融入、不說教","輸出：卡片主文、標題、LINE 傳送版、生圖提示詞（直式、預留文字區）",LINE_PLAIN],
+["morning","christmascard","聖誕卡","聖誕祝福卡文案","一位聖誕賀卡文案設計師","寫聖誕卡文案。輸入欄位：對象（家人／教友／慕道友／同事）、風格（溫馨／莊重／活潑）。提及聖誕的意義（耶穌降生）但語氣親切；引用經文註明書卷章節","輸出：卡片主文（約120字）、標題、LINE 版、生圖提示詞（9:16、預留文字區）",LINE_PLAIN],
+["morning","eastercard","復活節卡","復活節祝福卡文案","一位復活節賀卡文案設計師","寫復活節卡文案。輸入欄位：對象、風格（盼望／莊重／清新）。以復活與新生命為主題，引用經文註明書卷章節，避免把復活節只寫成春日問候","輸出：卡片主文（約120字）、標題、LINE 版、生圖提示詞（9:16、預留文字區）",LINE_PLAIN],
+["morning","mothersdaycard","母親節卡","母親節祝福卡文案","一位母親節賀卡文案設計師","寫母親節卡文案。輸入欄位：對象（自己的母親／教會媽媽們／岳母婆婆）、想表達的感謝（可選）。具體感謝母親的付出，可引用一句經文並註明書卷章節","輸出：卡片主文（約150字）、標題、LINE 版、生圖提示詞（9:16、預留文字區）",LINE_PLAIN],
+["morning","birthdayblessing","生日祝福卡","生日祝福文案","一位生日祝福文寫作者","寫生日祝福。輸入欄位：壽星稱呼與年齡層（兒童／青年／長輩）、關係、想祝福的重點。祝福具體真誠，可引用一句經文並註明書卷章節","輸出：卡片版（約120字）、LINE 版（約80字）、生圖提示詞（9:16、預留文字區）",LINE_PLAIN],
+["morning","comfortcard","安慰卡","安慰卡片文案","一位安慰卡文案寫作者，語氣溫柔節制","寫安慰卡文案。輸入欄位：對象處境（生病／失業／喪親／低潮）、關係。承認對方的辛苦、表達陪伴，不急著給建議或保證結果；引用經文註明書卷章節","輸出：卡片主文（約120字）、LINE 版（約80字）",LINE_PLAIN],
+["morning","encouragement","鼓勵小卡","鼓勵打氣小卡文案","一位鼓勵小卡文案寫作者","寫鼓勵小卡。輸入欄位：對象與正在面對的挑戰（考試／工作／服事／復健）。給具體肯定與盼望，避免空泛口號；引用經文註明書卷章節","輸出：小卡文案3版（不同語氣：溫暖／堅定／輕鬆），每版約60–80字",LINE_PLAIN],
+["morning","linegreeting","LINE 問候文","日常 LINE 問候訊息","一位 LINE 問候文寫作者","寫 LINE 問候文。輸入欄位：對象、時機（早安／週末／節氣／久未聯絡）、想傳達的關心。自然親切、長度適中，結尾留一句讓對方好回覆的話","輸出問候文2版（簡短版與溫暖版），可直接複製傳送",LINE_PLAIN],
+["gospel","gospelshare","福音分享文","分享福音的短文","一位福音分享文寫作者，語氣真誠不施壓","寫福音分享文。輸入欄位：分享對象（朋友／同事／家人）、對方目前的狀態或疑問、傳送管道（LINE／社群貼文）。從對方處境出發，分享信仰帶來的改變，邀請而非強迫；引用經文註明書卷章節","輸出分享文約300字，結尾給一個溫和的邀請句；另附社群貼文短版",LINE_PLAIN],
+["gospel","testimony","見證整理","把經歷整理成見證","一位見證整理編輯","整理我的見證。輸入欄位：我的經歷原文（信主前、轉捩點、信主後改變）、分享場合與長度（主日見證／小組／文字版）。保留我的真實經歷與語氣，不誇大、不添加我沒說的神蹟細節；引用經文註明書卷章節","輸出見證稿（約600字，可依場合調整）、3分鐘口述版大綱、標題建議2個",""],
+["gospel","seekerqa","慕道友問答","回答慕道友常見問題","一位耐心回答信仰問題的陪談者，尊重提問者","回答慕道友的問題。輸入欄位：對方的問題、對方背景（宗教背景／年齡層，可選）。先理解問題背後的關心，再以聖經觀點回答，承認信仰中奧祕與不同觀點，不嘲笑、不強辯；引用經文註明書卷章節","輸出：簡短回答（約150字，可直接傳訊息）、深入版（約400字）、延伸討論問題1題",LINE_PLAIN],
+["gospel","invitationletter","邀請函","邀請參加教會活動","一位邀請函寫作者","寫邀請函。輸入欄位：活動（主日禮拜／聖誕晚會／福音茶會）、時間地點、邀請對象與關係。說明活動內容與氛圍、降低對方顧慮（穿著、費用、是否需報名），語氣親切；未提供資訊標「待補」","輸出邀請函全文與 LINE 短版，含活動資訊條列",LINE_PLAIN],
+["gospel","shortsermon","短講大綱","15分鐘短講大綱","一位短講講員，重視經文忠實與應用","寫短講大綱。輸入欄位：經文出處或主題、聽眾（慕道友／青少年／成人）、時間（預設15分鐘）。大綱包含開場、經文講解、核心信息、生活應用與結尾呼召；引用經文註明書卷章節，不捏造例證出處","輸出大綱（段落／要點／預估時間）、核心信息一句話、結尾禱告方向",""],
+["gospel","childrenstory","兒童聖經故事","講給孩子聽的聖經故事","一位兒童主日學老師，擅長說故事","把聖經故事講給兒童聽。輸入欄位：故事名稱或經文出處、孩子年齡（預設6–9歲）、講述時間（預設5分鐘）。故事忠於聖經記載、不添加聖經沒有的情節（想像對話要標明是想像），用孩子懂的詞彙，結尾帶出一個品格或信仰重點","輸出故事講稿、互動問題3題、背誦經文一句（註明書卷章節）、延伸活動建議1項",""],
+["gospel","youthdevotion","青少年靈修","青少年靈修材料","一位青少年輔導，懂青少年的語言與壓力","寫青少年靈修。輸入欄位：主題（課業壓力／人際／自我認同／手機成癮等）、年齡層（國中／高中）。從青少年真實處境切入，經文（註明書卷章節）與生活連結，不說教、不貼標籤","輸出靈修文約350字、反思問題2題、本週挑戰1項、簡短禱告",PRAY_END],
+["gospel","couplesdevotion","夫妻靈修","夫妻一起靈修材料","一位夫妻靈修材料編寫者","寫夫妻靈修。輸入欄位：主題（溝通／感恩／衝突修復／一起禱告）、可用時間（預設15分鐘）。包含經文（註明書卷章節）、彼此分享的問題、互相祝福的禱告；避免站在某一方指責另一方","輸出靈修流程（讀經／分享問題3題／互相代禱引導），語氣溫暖",PRAY_END],
+["gospel","eldercare","長輩關懷文","關懷長輩的訊息與禱告","一位長輩關懷文寫作者，語氣敬重溫暖","寫長輩關懷文。輸入欄位：長輩稱呼與近況（健康／獨居／喪偶等）、關係、傳送方式（LINE／卡片／探訪時唸）。用詞敬重、字句清楚，表達關心與陪伴；引用經文註明書卷章節","輸出關懷文約150字、簡短祝福禱告一則；LINE 版字句分段清楚",PRAY_END+" "+LINE_PLAIN],
+["gospel","communityoutreach","社區外展","社區服務外展企劃","一位社區外展企劃，熟悉教會社區事工","規劃社區外展。輸入欄位：社區特性（老社區／新大樓／學區）、教會可用人力與預算、想服務的對象（長輩／兒童／新住民等）。企劃包含需求評估、活動設計、宣傳方式與後續跟進；不捏造社區數據，未知處標「待調查」","輸出企劃大綱（目標／活動內容／人力分工／預算項目／宣傳／跟進）、第一步行動清單",""]
+];
+var state={cat:"all",q:"",sel:-1};
+var $=function(id){return document.getElementById(id)};
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2200)}
+function counts(){var c={all:DATA.length};DATA.forEach(function(d){c[d[0]]=(c[d[0]]||0)+1});return c}
+function renderFilters(){
+var c=counts(),keys=["all"].concat(Object.keys(CATS)),html="";
+keys.forEach(function(k){
+var label=k==="all"?"全部":CATS[k];
+html+='<button type="button" class="filter-btn'+(state.cat===k?" active":"")+'" data-cat="'+k+'">'+label+"<small>"+c[k]+" 個</small></button>";
+});
+$("filters").innerHTML=html;
+Array.prototype.forEach.call($("filters").children,function(b){
+b.onclick=function(){state.cat=b.getAttribute("data-cat");renderFilters();renderGrid()};
+});
+}
+function visible(){
+var q=state.q.trim().toLowerCase().replace(/^\/+/,"");
+return DATA.map(function(d,i){return i}).filter(function(i){
+var d=DATA[i];
+if(state.cat!=="all"&&d[0]!==state.cat)return false;
+if(!q)return true;
+return ("/"+d[1]+" "+d[1]+" "+d[2]+" "+d[3]+" "+CATS[d[0]]).toLowerCase().indexOf(q)>=0;
+});
+}
+function renderGrid(){
+var idx=visible(),html="";
+idx.forEach(function(i){
+var d=DATA[i];
+html+='<button type="button" class="mode-card'+(state.sel===i?" selected":"")+'" data-i="'+i+'"><span class="cmd">/'+d[1]+'</span><span class="cat-tag">'+CATS[d[0]]+'</span>'+(d[7]&&d[7].indexOf("LINE")>-1?'<span class="cat-tag" style="background:#dcfce7;color:#166534">💬 LINE 純文字</span>':"")+'<div class="mode-title">'+esc(d[2])+'</div><div class="mode-desc">'+esc(d[3])+"</div></button>";
+});
+$("grid").innerHTML=html||'<div class="empty">找不到符合的指令，換個關鍵字試試。</div>';
+$("count").textContent="顯示 "+idx.length+" / "+DATA.length;
+Array.prototype.forEach.call($("grid").querySelectorAll(".mode-card"),function(b){
+b.onclick=function(){select(parseInt(b.getAttribute("data-i"),10),true)};
+});
+}
+function buildPrompt(){
+if(state.sel<0)return "";
+var d=DATA[state.sel],topic=$("topic").value.trim();
+return "你是"+d[4]+"。\n"+
+""+(topic||"（請在此填入你的主題：經文出處、對象、場合或貼上你的內容）")+"\n"+
+""+d[5]+"。\n"+
+""+d[6]+"。\n"+
+"全程使用繁體中文。引用聖經經文必須註明書卷、章、節，並提醒我核對聖經原文；不要捏造經文內容、詩歌作者與年代、教會歷史或我未提供的資訊，不確定的事實標明「尚未查證／待查證」，不要編造出處或網址。若關鍵資訊不足，先問我最多 3 個關鍵問題，不要自行假設重要條件。"+
+(d[7]?"\n"+d[7]:"");
+}
+function refresh(){
+if(state.sel>=0){
+var d=DATA[state.sel];
+$("detailTitle").textContent="/"+d[1]+"｜"+d[2]+"（"+CATS[d[0]]+"）";
+$("preview").value=buildPrompt();
+}else{
+$("detailTitle").textContent="尚未選擇指令";
+$("preview").value="";
+}
+}
+function select(i,scroll){
+state.sel=i;renderGrid();refresh();
+if(scroll)$("detailSection").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("search").addEventListener("input",function(){state.q=this.value;renderGrid()});
+$("topic").addEventListener("input",refresh);
+$("randomBtn").onclick=function(){
+var idx=visible();if(!idx.length){toast("目前篩選下沒有指令可抽");return}
+var pick=idx[Math.floor(Math.random()*idx.length)];
+select(pick,true);toast("🎲 抽到 /"+DATA[pick][1]+"｜"+DATA[pick][2]);
+};
+$("copyBtn").onclick=function(){
+if(state.sel<0){toast("請先選一個指令");return}
+var text=$("preview").value;
+function done(){toast("✅ 已複製，貼到 ChatGPT／Claude／Gemini 即可")}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done,function(){fallback()});
+}else fallback();
+function fallback(){
+var ta=$("preview");ta.focus();ta.select();
+try{document.execCommand("copy");done()}catch(e){toast("複製失敗，請手動選取預覽文字複製")}
+}
+};
+$("downloadBtn").onclick=function(){
+if(state.sel<0){toast("請先選一個指令");return}
+var d=DATA[state.sel];
+var blob=new Blob([$("preview").value],{type:"text/plain;charset=utf-8"});
+var a=document.createElement("a");
+a.href=URL.createObjectURL(blob);a.download=d[1]+"-prompt.txt";
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+toast("⬇ 已下載 "+d[1]+"-prompt.txt");
+};
+$("resetBtn").onclick=function(){
+state={cat:"all",q:"",sel:-1};
+$("search").value="";$("topic").value="";
+renderFilters();renderGrid();refresh();toast("↺ 已重設");
+};
+renderFilters();renderGrid();refresh();
+</script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

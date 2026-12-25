@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大樓管理委員會｜財務收支與管理費系統（Google Sheet 連線版）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #1e3a5f;
+      --primary-light: #2b5284;
+      --accent: #0ea5e9;
+      --income: #059669;
+      --income-bg: #ecfdf5;
+      --expense: #e11d48;
+      --expense-bg: #fff1f2;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --purple: #7c3aed;
+      --purple-bg: #f5f3ff;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Top Header */
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: #fff;
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 42px; height: 42px; border-radius: 11px;
+      background: rgba(255, 255, 255, 0.14);
+      display: grid; place-items: center; font-size: 22px; flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.02em; }
+    .brand p { margin: 2px 0 0; font-size: 0.78rem; color: #cbd5e1; }
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .select-month {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .select-month option { color: var(--text); background: #fff; }
+
+    .sync-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+      background: rgba(255,255,255,0.12); color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.2); cursor: pointer;
+    }
+    .sync-pill.connected { background: rgba(16, 185, 129, 0.22); border-color: rgba(16, 185, 129, 0.5); color: #a7f3d0; }
+    .sync-pill.syncing { background: rgba(14, 165, 233, 0.25); border-color: rgba(14, 165, 233, 0.6); color: #bae6fd; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      border: none; border-radius: 9px; padding: 8px 13px;
+      font-size: 0.84rem; font-weight: 600; font-family: inherit; cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.22); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-income { background: var(--income); color: #fff; }
+    .btn-income:hover { opacity: 0.92; }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--surface-alt); }
+    .btn-danger-soft { background: var(--expense-bg); color: var(--expense); padding: 5px 10px; font-size: 0.78rem; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    /* Container & Tabs */
+    .container { max-width: 1320px; margin: 22px auto 48px; padding: 0 20px; }
+    .tabs {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px;
+      margin-bottom: 20px; border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      background: transparent; border: none; padding: 10px 16px; border-radius: 10px;
+      font-size: 0.92rem; font-weight: 600; color: var(--text-muted);
+      cursor: pointer; white-space: nowrap; font-family: inherit; transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); background: rgba(15, 23, 42, 0.04); }
+    .tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(30, 58, 95, 0.22); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* KPI Cards */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 20px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+    }
+    .kpi-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--primary); }
+    .kpi-card.income::before { background: var(--income); }
+    .kpi-card.expense::before { background: var(--expense); }
+    .kpi-card.fund::before { background: var(--accent); }
+    .kpi-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 500; display: flex; justify-content: space-between; align-items: center; }
+    .kpi-value { margin: 8px 0 4px; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; }
+    .kpi-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* Cards & Charts */
+    .grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; margin-bottom: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+    .card-title { margin: 0; font-size: 1.04rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .chart-box { position: relative; height: 270px; width: 100%; }
+
+    /* Forms & Filters */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; align-items: end; }
+    .field label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px;
+      font-size: 0.88rem; font-family: inherit; background: var(--surface); color: var(--text);
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: 2px solid rgba(14, 165, 233, 0.25); border-color: var(--accent);
+    }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+    .filter-bar input, .filter-bar select {
+      padding: 8px 12px; border: 1px solid var(--border); border-radius: 9px;
+      font-size: 0.86rem; font-family: inherit; background: var(--surface);
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th {
+      text-align: left; padding: 10px 11px; background: var(--surface-alt);
+      color: var(--text-muted); font-weight: 600; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    td { padding: 10px 11px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:hover td { background: #f8fafc; }
+    .text-right { text-align: right; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; white-space: nowrap;
+    }
+    .badge-income { background: var(--income-bg); color: var(--income); }
+    .badge-expense { background: var(--expense-bg); color: var(--expense); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-neutral { background: #e2e8f0; color: #334155; }
+    .badge-purple { background: var(--purple-bg); color: var(--purple); }
+    .badge-blue { background: #e0f2fe; color: #0369a1; }
+
+    /* Building 6F x 4 Units Matrix */
+    .progress-wrap { background: #e2e8f0; border-radius: 999px; height: 10px; overflow: hidden; margin-top: 8px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #059669, #10b981); transition: width 0.3s ease; }
+
+    .summary-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .chip {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 14px; font-size: 0.82rem; display: flex; align-items: center; gap: 6px;
+    }
+    .chip strong { font-size: 0.92rem; }
+
+    .floor-block { margin-top: 18px; }
+    .floor-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 12px; border-radius: 8px; background: var(--surface-alt);
+      border: 1px solid var(--border); margin-bottom: 10px; font-size: 0.85rem; font-weight: 700;
+    }
+    .floor-header.floor-1 {
+      background: linear-gradient(90deg, #fef3c7, #fffbeb);
+      border-color: #fcd34d; color: #92400e;
+    }
+    .floor-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+    }
+    .unit-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 13px;
+      background: var(--surface); display: flex; flex-direction: column; gap: 7px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .unit-card:hover { box-shadow: 0 4px 12px rgba(15,23,42,0.08); }
+    .unit-card.paid { border-left: 4px solid var(--income); }
+    .unit-card.pending { border-left: 4px solid var(--warn); background: #fffdf5; }
+    .unit-card.overdue { border-left: 4px solid var(--expense); background: #fff8f9; }
+    .unit-card.exempt { border-left: 4px solid var(--purple); background: #faf5ff; }
+    .unit-card.is-1f { border-top: 2px solid #f59e0b; }
+    .unit-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .unit-id { font-weight: 700; font-size: 0.98rem; }
+    .unit-meta { font-size: 0.78rem; color: var(--text-muted); }
+    .unit-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border-radius: 16px; width: 100%; max-width: 640px;
+      max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      padding: 22px 24px; animation: fadeIn 0.16s ease;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .modal-header h3 { margin: 0; font-size: 1.08rem; }
+    .close-btn { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--text-muted); padding: 4px 8px; }
+    .code-box {
+      background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem;
+      max-height: 220px; overflow: auto; white-space: pre; line-height: 1.45;
+    }
+
+    /* Toast & Resident Readonly Mode */
+    .resident-banner {
+      display: none;
+      background: linear-gradient(90deg, #0ea5e9, #2563eb);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    body.resident-readonly .resident-banner { display: flex; }
+    body.resident-readonly .admin-only { display: none !important; }
+
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; z-index: 120;
+      background: #0f172a; color: #fff; padding: 11px 18px; border-radius: 10px;
+      font-size: 0.86rem; font-weight: 500; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Print Styles */
+    .print-only { display: none; }
+    @media print {
+      body { background: #fff; }
+      .topbar, .tabs, .no-print { display: none !important; }
+      .container { margin: 0; padding: 0; max-width: 100%; }
+      .tab-panel { display: block !important; margin-bottom: 20px; }
+      .card, .kpi-card { box-shadow: none; break-inside: avoid; }
+      .print-only { display: block; }
+      .floor-grid { grid-template-columns: repeat(4, 1fr); }
+      .sign-grid {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+        margin-top: 36px; padding-top: 16px; border-top: 1px dashed #94a3b8;
+        text-align: center; font-size: 0.9rem;
+      }
+      .sign-box { padding-top: 36px; border-bottom: 1px solid #334155; margin: 0 20px; }
+    }
+
+    @media (max-width: 1024px) {
+      .floor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .floor-grid { grid-template-columns: 1fr; }
+      .topbar { padding: 14px 16px; }
+      .container { padding: 0 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🏢</div>
+        <div>
+          <h1 id="communityNameTitle">復旦大樓東區管理委員會</h1>
+          <p>Google Sheet 雙向同步・6樓×4戶(24戶)・月繳/半年繳・轉帳/現金</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="syncStatusPill" class="sync-pill admin-only" onclick="openSheetModal()" title="點擊設定 Google Sheet 連線">⚪ 尚未連線 Sheet</button>
+        <button class="btn btn-ghost btn-sm" onclick="syncFromSheet()" title="從 Google Sheet 載入最新資料">🔄 重新整理</button>
+        <button class="btn btn-ghost btn-sm admin-only" onclick="syncToSheet(true)" title="將目前資料寫回 Google Sheet">⬆️ 同步</button>
+        <button class="btn btn-ghost btn-sm admin-only" onclick="shareResidentLink()" title="複製住戶唯讀查詢連結與 LINE 公告">🔗 分享住戶查詢</button>
+        <button id="previewResidentBtn" class="btn btn-ghost btn-sm admin-only" onclick="toggleResidentPreview()">👁️ 住戶視角</button>
+        <select id="monthFilter" class="select-month" title="選擇帳務月份"></select>
+        <button class="btn btn-ghost btn-sm" onclick="exportCSV()">📥 匯出 CSV</button>
+        <button class="btn btn-ghost btn-sm" onclick="window.print()">🖨️ 列印 PDF</button>
+        <button class="btn btn-ghost btn-sm admin-only" onclick="openSettingsModal()">⚙️ 棟別費率</button>
+        <a class="btn btn-ghost btn-sm" href="https://fun.jktai123.com/antigravity/%E5%A4%A7%E6%A8%93%E7%AE%A1%E5%A7%94%E6%9C%83%E6%94%B6%E6%94%AF%E7%AE%A1%E7%90%86%E7%B3%BB%E7%B5%B1_%E6%A8%99%E6%BA%96%E4%BD%BF%E7%94%A8SOP%E6%89%8B%E5%86%8A.html" target="_blank" rel="noopener" style="text-decoration:none;" title="開啟標準使用 SOP 手冊">📘 使用SOP</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="print-only" style="margin-bottom: 18px; border-bottom: 2px solid #0f172a; padding-bottom: 10px;">
+      <h2 style="margin:0;" id="printTitle">復旦大樓東區管理委員會 — 財務收支月報表</h2>
+      <p style="margin:4px 0 0; color:#475569;" id="printSubtitle"></p>
+    </div>
+
+    <div class="resident-banner no-print">
+      <span>📖 <strong>住戶即時查詢模式（唯讀）</strong>｜即時呈現大樓財務摘要、公費餘額與各戶繳費進度</span>
+      <button id="exitPreviewBtn" class="btn btn-ghost btn-sm" onclick="toggleResidentPreview()" style="display:none;">🔙 返回管理員模式</button>
+    </div>
+
+    <nav class="tabs no-print">
+      <button class="tab-btn active" data-tab="overview">📊 財務總覽與月報</button>
+      <button class="tab-btn" data-tab="residents">🏘️ 住戶收繳 (6樓×4戶)</button>
+      <button class="tab-btn" data-tab="ledger">📒 收支明細帳本</button>
+      <button class="tab-btn" data-tab="contracts">📑 固定合約與預算</button>
+    </nav>
+
+    <!-- Tab 1: Overview -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="kpi-grid">
+        <div class="kpi-card income">
+          <div class="kpi-label"><span>本期總收入</span><span>📈</span></div>
+          <div class="kpi-value num" id="kpiIncome" style="color: var(--income);">NT$ 0</div>
+          <div class="kpi-sub" id="kpiIncomeCount">0 筆入帳</div>
+        </div>
+        <div class="kpi-card expense">
+          <div class="kpi-label"><span>本期總支出</span><span>📉</span></div>
+          <div class="kpi-value num" id="kpiExpense" style="color: var(--expense);">NT$ 0</div>
+          <div class="kpi-sub" id="kpiExpenseCount">0 筆支出</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>本期收支結餘</span><span>⚖️</span></div>
+          <div class="kpi-value num" id="kpiBalance">NT$ 0</div>
+          <div class="kpi-sub" id="kpiBalanceNote">收入減支出淨額</div>
+        </div>
+        <div class="kpi-card fund">
+          <div class="kpi-label"><span>公費累計餘額</span><span>🏦</span></div>
+          <div class="kpi-value num" id="kpiFund" style="color: var(--primary);">NT$ 0</div>
+          <div class="kpi-sub" id="kpiInitialFundNote">含期初交接餘額</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">📊 近月收支趨勢對比</h2></div>
+          <div class="chart-box"><canvas id="trendChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">🥧 本期支出分類佔比</h2></div>
+          <div class="chart-box"><canvas id="categoryChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📌 本期重要財務摘要（管委會公告用）</h2>
+          <button class="btn btn-outline btn-sm no-print" onclick="copyMonthlyNotice()">📋 複製 LINE 公告文案</button>
+        </div>
+        <div id="monthlySummaryText" style="font-size:0.92rem; color:#334155; white-space:pre-line;"></div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Residents (6F x 4 Units) -->
+    <section id="tab-residents" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🏘️ 住戶管理費收繳追蹤（6 樓 × 每層 4 戶＝24 戶）</h2>
+            <p style="margin:4px 0 0; font-size:0.84rem; color:var(--text-muted);" id="residentStatsText"></p>
+          </div>
+          <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="unitSearchInput" placeholder="🔍 查戶別 (如 55/1F)" oninput="renderResidents()" style="padding:7px 10px; border-radius:8px; border:1px solid var(--border); font-family:inherit; width:150px;" />
+            <select id="residentFilter" onchange="renderResidents()" style="padding:7px 10px; border-radius:8px; border:1px solid var(--border); font-family:inherit;">
+              <option value="all">全部狀態</option>
+              <option value="paid">✅ 已繳費</option>
+              <option value="exempt">👑 輪值免收 (主委/財委)</option>
+              <option value="pending">⏳ 待繳費</option>
+              <option value="overdue">⚠️ 逾期催繳</option>
+            </select>
+            <select id="cycleFilter" onchange="renderResidents()" style="padding:7px 10px; border-radius:8px; border:1px solid var(--border); font-family:inherit;">
+              <option value="all">全部週期</option>
+              <option value="monthly">月繳</option>
+              <option value="semiannual">半年繳</option>
+              <option value="annual">年繳</option>
+            </select>
+            <select id="methodFilter" onchange="renderResidents()" style="padding:7px 10px; border-radius:8px; border:1px solid var(--border); font-family:inherit;">
+              <option value="all">全部方式</option>
+              <option value="transfer">🏦 轉帳/匯款</option>
+              <option value="cash">💵 現金</option>
+            </select>
+            <select id="floorFilter" onchange="renderResidents()" style="padding:7px 10px; border-radius:8px; border:1px solid var(--border); font-family:inherit;">
+              <option value="all">全部樓層 (1F-6F)</option>
+              <option value="1">僅看 1F（特殊費率）</option>
+              <option value="2-6">僅看 2F-6F（一般戶）</option>
+            </select>
+          </div>
+        </div>
+        <div class="progress-wrap"><div class="progress-fill" id="collectionProgress" style="width:0%;"></div></div>
+        <div class="summary-chips" id="residentSummaryChips"></div>
+        <div id="unitFloorContainer"></div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Ledger -->
+    <section id="tab-ledger" class="tab-panel">
+      <div class="card no-print admin-only">
+        <div class="card-header">
+          <h2 class="card-title">➕ 新增收支紀錄</h2>
+        </div>
+        <form id="txForm" class="form-grid" onsubmit="addTransaction(event)">
+          <div class="field">
+            <label>日期</label>
+            <input type="date" id="txDate" required />
+          </div>
+          <div class="field">
+            <label>類型</label>
+            <select id="txType" onchange="syncCategoryOptions()">
+              <option value="income">收入</option>
+              <option value="expense" selected>支出</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>會計科目</label>
+            <select id="txCategory"></select>
+          </div>
+          <div class="field">
+            <label>項目說明</label>
+            <input type="text" id="txDesc" placeholder="例：12月份管理費匯款 / 垃圾清潔費" required />
+          </div>
+          <div class="field">
+            <label>請/入款人</label>
+            <input type="text" id="txPayer" placeholder="例：永大 / 57-2 / 住戶" />
+          </div>
+          <div class="field">
+            <label>付款方式</label>
+            <select id="txMethod">
+              <option value="transfer">🏦 轉帳/匯款</option>
+              <option value="cash">💵 現金</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>金額 (NT$)</label>
+            <input type="number" id="txAmount" min="1" step="1" placeholder="13000" required />
+          </div>
+          <div class="field">
+            <label>憑證 / 備註</label>
+            <input type="text" id="txNote" placeholder="例：現金支付給 57/2F" />
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">新增入帳</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📒 收支明細帳本</h2>
+          <span class="num" id="ledgerTotalBadge" style="font-size:0.86rem; color:var(--text-muted);"></span>
+        </div>
+        <div class="filter-bar no-print">
+          <input type="text" id="searchInput" placeholder="🔍 搜尋項目、請/入款人或備註..." oninput="renderLedger()" style="flex:1; min-width:190px;" />
+          <select id="typeFilter" onchange="renderLedger()">
+            <option value="all">全部類型</option>
+            <option value="income">僅看收入</option>
+            <option value="expense">僅看支出</option>
+          </select>
+          <select id="txMethodFilter" onchange="renderLedger()">
+            <option value="all">全部方式</option>
+            <option value="transfer">🏦 轉帳/匯款</option>
+            <option value="cash">💵 現金</option>
+          </select>
+          <select id="catFilter" onchange="renderLedger()">
+            <option value="all">全部分類</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>類型</th>
+                <th>項目</th>
+                <th>請/入款人</th>
+                <th>方式</th>
+                <th class="text-right">收入</th>
+                <th class="text-right">支出</th>
+                <th class="text-right">餘額</th>
+                <th>備註</th>
+                <th class="text-right no-print admin-only">操作</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Contracts -->
+    <section id="tab-contracts" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📑 固定合約與月度預算追蹤</h2>
+          <span style="font-size:0.84rem; color:var(--text-muted);" id="contractBudgetTotal"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>合約項目 / 廠商</th>
+                <th>會計科目</th>
+                <th>預設付款方式</th>
+                <th class="text-right">每月預算</th>
+                <th>合約到期日</th>
+                <th>本期核銷狀態</th>
+                <th class="text-right no-print admin-only">快速入帳</th>
+              </tr>
+            </thead>
+            <tbody id="contractsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="print-only sign-grid">
+      <div>主任委員：<div class="sign-box"></div></div>
+      <div>財務委員：<div class="sign-box"></div></div>
+      <div>監察委員：<div class="sign-box"></div></div>
+    </div>
+  </main>
+
+  <!-- Modal 1: Resident Payment & Fee Edit -->
+  <div id="residentModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="resModalTitle">住戶繳費登錄</h3>
+        <button class="close-btn" onclick="closeModal('residentModal')">&times;</button>
+      </div>
+      <form id="resForm" onsubmit="saveResidentModal(event)">
+        <input type="hidden" id="resUnit" />
+        <div class="form-grid" style="grid-template-columns: repeat(2, 1fr);">
+          <div class="field">
+            <label>住戶稱謂 / 姓名</label>
+            <input type="text" id="resOwner" placeholder="例：陳先生" />
+          </div>
+          <div class="field">
+            <label>管委會輪值身分</label>
+            <select id="resRole" onchange="onResRoleChange()">
+              <option value="resident">🏠 一般住戶（正常收費）</option>
+              <option value="chair">👑 輪值主委（免收當期管理費）</option>
+              <option value="treasurer">💼 輪值財委（免收當期管理費）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>單月管理費 (NT$) <span id="resFloorTag" style="color:var(--warn);"></span></label>
+            <input type="number" id="resMonthlyFee" min="0" step="50" required oninput="recalcResAmount()" />
+          </div>
+          <div class="field">
+            <label>繳費週期</label>
+            <select id="resCycle" onchange="recalcResAmount()">
+              <option value="monthly">月繳（×1 個月）</option>
+              <option value="semiannual">半年繳（×6 個月）</option>
+              <option value="annual">年繳（×12 個月）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>繳費方式</label>
+            <select id="resMethod">
+              <option value="transfer">🏦 轉帳 / 匯款</option>
+              <option value="cash">💵 現金</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>繳費狀態</label>
+            <select id="resStatus">
+              <option value="paid">✅ 已繳費</option>
+              <option value="pending">⏳ 待繳費</option>
+              <option value="overdue">⚠️ 逾期催繳</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>實收總金額 (NT$)</label>
+            <input type="number" id="resPaidAmount" min="0" step="1" required />
+          </div>
+          <div class="field">
+            <label>繳費日期</label>
+            <input type="date" id="resPaidDate" />
+          </div>
+          <div class="field">
+            <label>涵蓋期間（起訖月）</label>
+            <input type="text" id="resPaidPeriod" placeholder="例：2026-07 ~ 2026-12" />
+          </div>
+          <div class="field">
+            <label>收據 / 匯款帳號後五碼</label>
+            <input type="text" id="resReceipt" placeholder="例：R-1201 或 末五碼 48291" />
+          </div>
+          <div class="field">
+            <label>備註</label>
+            <input type="text" id="resNote" placeholder="例：1F 特殊費率" />
+          </div>
+        </div>
+        <div style="margin-top:14px; padding:10px 12px; background:var(--surface-alt); border-radius:9px; display:flex; align-items:center; gap:8px;">
+          <input type="checkbox" id="resBookToLedger" checked style="width:auto;" />
+          <label for="resBookToLedger" style="font-size:0.85rem; cursor:pointer;">同時將此筆實收金額寫入「📒 收支明細帳本」（僅在狀態為已繳費時入帳）</label>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:18px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('residentModal')">取消</button>
+          <button type="submit" class="btn btn-primary">儲存住戶資料</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Google Sheet Connection & Apps Script -->
+  <div id="sheetModal" class="modal-backdrop">
+    <div class="modal" style="max-width:740px;">
+      <div class="modal-header">
+        <h3>🔗 連結 Google Sheet（雙向即時讀寫）</h3>
+        <button class="close-btn" onclick="closeModal('sheetModal')">&times;</button>
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label>Google Apps Script 網頁應用程式網址 (Web App URL)</label>
+        <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/xxxxx/exec" />
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+        <label style="display:flex; align-items:center; gap:6px; font-size:0.85rem; cursor:pointer;">
+          <input type="checkbox" id="autoSyncInput" style="width:auto;" /> 資料異動時自動同步至 Google Sheet
+        </label>
+        <span style="flex:1;"></span>
+        <button class="btn btn-outline btn-sm" onclick="saveSheetConfig()">💾 儲存連線設定</button>
+        <button class="btn btn-outline btn-sm" onclick="testGasUrlInNewTab()">🔍 新分頁測試權限</button>
+        <button class="btn btn-primary btn-sm" onclick="saveSheetConfig(); syncFromSheet();">⬇️ 立即從 Sheet 載入</button>
+        <button class="btn btn-income btn-sm" onclick="saveSheetConfig(); syncToSheet(true);">⬆️ 立即寫入 Sheet</button>
+      </div>
+      <div id="multiDeviceShareBox" style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:12px; padding:12px 14px; margin-bottom:14px; display:none;">
+        <div style="font-size:0.86rem; font-weight:700; color:#1e40af; margin-bottom:6px;">📱 手機／平板／電腦 跨裝置同步連結（免再貼網址）</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="copyAdminShareLink()">📱 複製幹部共同記帳連結（可輸入）</button>
+          <button class="btn btn-outline btn-sm" onclick="shareResidentLink()">👁️ 複製住戶唯讀查詢連結</button>
+        </div>
+      </div>
+
+      <div style="background:var(--surface-alt); border:1px solid var(--border); border-radius:12px; padding:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong style="font-size:0.9rem;">📋 首次建置步驟（3 分鐘完成 Google Sheet 綁定）</strong>
+          <button class="btn btn-primary btn-sm" onclick="copyGasCode()">複製 Apps Script 程式碼</button>
+        </div>
+        <ol style="margin:0 0 10px 18px; padding:0; font-size:0.82rem; color:#334155;">
+          <li>開啟你的 Google 試算表 → 點選上方選單「<strong>擴充功能</strong>」→「<strong>Apps Script</strong>」。</li>
+          <li>清空預設內容，貼上下方程式碼並儲存（Ctrl+S / Cmd+S）。</li>
+          <li>點右上角「<strong>部署</strong>」→「<strong>新增部署作業</strong>」→ 類型選「<strong>網頁應用程式</strong>」，執行身分選「<strong>我</strong>」，誰可以存取選「<strong>任何人</strong>」。</li>
+          <li>複製產生的 Web App URL（結尾為 <code>/exec</code>），貼回上方欄位並按「⬆️ 立即將資料寫入 Sheet」即可自動建立 <code>系統設定</code>、<code>住戶名冊</code>、<code>收支明細</code>、<code>固定合約</code> 四個工作表！</li>
+        </ol>
+        <pre class="code-box" id="gasCodePreview"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Building & Fee Settings -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>⚙️ 社區棟別與樓層費率設定</h3>
+        <button class="close-btn" onclick="closeModal('settingsModal')">&times;</button>
+      </div>
+      <form onsubmit="saveBuildingSettings(event)">
+        <div class="form-grid" style="grid-template-columns: repeat(2, 1fr);">
+          <div class="field" style="grid-column: span 2;">
+            <label>管委會 / 大樓名稱</label>
+            <input type="text" id="setCommunityName" required />
+          </div>
+          <div class="field">
+            <label>4 戶門牌/棟別前綴（逗號分隔，共 4 戶/樓）</label>
+            <input type="text" id="setBuildings" placeholder="55,57,65,67" required />
+          </div>
+          <div class="field">
+            <label>總樓層數（預設 6 樓）</label>
+            <input type="number" id="setFloors" min="1" max="30" required />
+          </div>
+          <div class="field">
+            <label>1F 住戶預設月費 (NT$)</label>
+            <input type="number" id="setFloor1Fee" min="0" step="50" required />
+          </div>
+          <div class="field">
+            <label>2F~6F 住戶預設月費 (NT$)</label>
+            <input type="number" id="setRegularFee" min="0" step="50" required />
+          </div>
+          <div class="field" style="grid-column: span 2;">
+            <label>期初交接公費餘額 (NT$)</label>
+            <input type="number" id="setInitialFund" step="1" required />
+          </div>
+          <div class="field">
+            <label>👑 本期輪值主委戶別（免收管理費）</label>
+            <select id="setChairUnit"></select>
+          </div>
+          <div class="field">
+            <label>💼 本期輪值財委戶別（免收管理費）</label>
+            <select id="setTreasurerUnit"></select>
+          </div>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <label style="display:flex; align-items:center; gap:6px; font-size:0.82rem; cursor:pointer;">
+            <input type="checkbox" id="applyFeesToAll" style="width:auto;" /> 同時套用新費率到所有現有住戶（會覆蓋單戶自訂月費）
+          </label>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:18px; flex-wrap:wrap; gap:8px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-danger-soft" onclick="clearForNewStart()">🧹 清空繳費與帳本（開新帳）</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetDemoData()">🔄 恢復範例資料</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-outline" onclick="closeModal('settingsModal')">取消</button>
+            <button type="submit" class="btn btn-primary">儲存設定</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'hoa_finance_gsheet_v2';
+
+    const CATEGORIES = {
+      income: ['管理費收入', '車位清潔費', '公設租借收入', '存款利息', '其他收入'],
+      expense: ['垃圾清潔費', '電梯保養', '公共水電', '消防安檢', '修繕維護', '行政雜支']
+    };
+
+    const CYCLE_LABEL = { monthly: '月繳', semiannual: '半年繳', annual: '年繳' };
+    const CYCLE_MONTHS = { monthly: 1, semiannual: 6, annual: 12 };
+    const METHOD_LABEL = { transfer: '🏦 轉帳', cash: '💵 現金' };
+
+    function buildDefaultResidents(buildings = ['55', '57', '65', '67'], floors = 6, floor1Fee = 700, regularFee = 1500) {
+      const list = [];
+      // 1F vs 2F-6F 預設示範資料（依 6樓×4戶，67/1F 半年轉帳 4,200、其餘 1F 特殊費率）
+      const semiTransferUnits = new Set(['55/3F', '55/6F', '57/3F', '57/5F', '57/6F', '65/2F', '65/3F', '65/6F', '67/1F', '67/3F', '67/6F']);
+      const annualTransferUnits = new Set(['65/5F', '67/2F', '67/5F']);
+      const cashMonthlyUnits = new Set(['55/1F', '55/2F', '55/4F', '55/5F', '57/1F', '57/2F', '57/4F', '65/1F']);
+
+      for (let f = 1; f <= floors; f++) {
+        for (const b of buildings) {
+          const unit = `${b}/${f}F`;
+          const is1F = f === 1;
+          const monthlyFee = is1F ? (b === '67' ? floor1Fee : 1500) : regularFee;
+          let cycle = 'monthly';
+          let method = 'cash';
+          let status = 'paid';
+          let period = '2026-12';
+          let paidDate = '2026-12-10';
+
+          if (annualTransferUnits.has(unit)) {
+            cycle = 'annual';
+            method = 'transfer';
+            period = '2026-01 ~ 2026-12';
+            paidDate = '2026-01-23';
+          } else if (semiTransferUnits.has(unit)) {
+            cycle = 'semiannual';
+            method = 'transfer';
+            period = '2026-07 ~ 2026-12';
+            paidDate = '2026-07-10';
+          } else if (cashMonthlyUnits.has(unit)) {
+            cycle = 'monthly';
+            method = 'cash';
+            period = '2026-12';
+            paidDate = '2026-12-10';
+          } else {
+            status = 'pending';
+            method = 'transfer';
+            period = '';
+            paidDate = '';
+          }
+
+          list.push({
+            unit,
+            building: b,
+            floor: f,
+            owner: `${b}-${f}F 住戶`,
+            monthlyFee,
+            billingCycle: cycle,
+            paymentMethod: method,
+            status,
+            paidDate,
+            paidPeriod: period,
+            paidAmount: status === 'paid' ? monthlyFee * CYCLE_MONTHS[cycle] : 0,
+            receipt: status === 'paid' ? (method === 'transfer' ? '匯款入帳' : '現金收訖') : '',
+            note: is1F ? '1F 特殊費率' : ''
+          });
+        }
+      }
+      return list;
+    }
+
+    const DEFAULT_DATA = {
+      settings: {
+        communityName: '復旦大樓東區管理委員會',
+        buildings: ['55', '57', '65', '67'],
+        floors: 6,
+        floor1MonthlyFee: 700,
+        regularMonthlyFee: 1500,
+        initialFund: 299156,
+        gasUrl: '',
+        autoSync: true,
+        lastSyncedAt: ''
+      },
+      transactions: [
+        { id: 't1', date: '2026-07-10', type: 'income', category: '管理費收入', desc: '7月份管理費匯款（半年繳 10戶＋月繳 1戶）', payer: '匯款住戶', paymentMethod: 'transfer', voucher: 'BK-0710', amount: 59200, note: '半年：55/3、6F、57/3、5、6F、65/2、3F、67/1、3、6F；1個月：65/6F' },
+        { id: 't2', date: '2026-07-10', type: 'income', category: '管理費收入', desc: '7月份管理費（現金）', payer: '現金住戶', paymentMethod: 'cash', voucher: 'CS-0710', amount: 9700, note: '55/1、2、4、5F、57/1、2、4F、65/1F' },
+        { id: 't3', date: '2026-08-01', type: 'expense', category: '垃圾清潔費', desc: '7月份垃圾清潔費', payer: '57-2', paymentMethod: 'cash', voucher: 'CL-0801', amount: 13000, note: '現金支付給 57/2F' },
+        { id: 't4', date: '2026-08-01', type: 'expense', category: '公共水電', desc: '公共電費分攤', payer: '西區主委', paymentMethod: 'transfer', voucher: 'EL-0801', amount: 11136, note: '分攤 20,136 扣除地下室(1-6月)管理費 9,000' },
+        { id: 't5', date: '2026-10-28', type: 'expense', category: '修繕維護', desc: '沉水馬達更換', payer: '久裕水電', paymentMethod: 'transfer', voucher: 'FX-1028', amount: 22500, note: '65-67地下室沉水馬達故障更換5HP及過載保護器' },
+        { id: 't6', date: '2026-11-05', type: 'expense', category: '電梯保養', desc: '年度電梯保養費', payer: '永大', paymentMethod: 'transfer', voucher: 'YD-1105', amount: 30888, note: '年度電梯保養費' },
+        { id: 't7', date: '2026-12-01', type: 'expense', category: '垃圾清潔費', desc: '11月份垃圾清潔費', payer: '57-2', paymentMethod: 'cash', voucher: 'CL-1201', amount: 13000, note: '現金支付給 57/2F' },
+        { id: 't8', date: '2026-12-10', type: 'income', category: '管理費收入', desc: '12月份管理費（現金）', payer: '現金住戶', paymentMethod: 'cash', voucher: 'CS-1210', amount: 9700, note: '55/1、2、4、5F、57/1、2、4F、65/1F' },
+        { id: 't9', date: '2026-12-20', type: 'expense', category: '修繕維護', desc: '陽台排水工程費用', payer: '復祥水電', paymentMethod: 'transfer', voucher: 'FX-1220', amount: 16750, note: '陽台排水公共管路阻塞明管工程東西區各半' },
+        { id: 't10', date: '2026-12-22', type: 'income', category: '存款利息', desc: '存款利息入帳', payer: '銀行', paymentMethod: 'transfer', voucher: 'INT-1222', amount: 1405, note: '半年結息' }
+      ],
+      residents: buildDefaultResidents(),
+      contracts: [
+        { id: 'c1', vendor: '垃圾清潔費（57-2 代收付）', category: '垃圾清潔費', defaultMethod: 'cash', budget: 13000, expire: '長期月結' },
+        { id: 'c2', vendor: '永大電梯 — 年度保養合約', category: '電梯保養', defaultMethod: 'transfer', budget: 30888, expire: '年度續約' },
+        { id: 'c3', vendor: '電梯使用許可證（上/下年度）', category: '行政雜支', defaultMethod: 'transfer', budget: 1974, expire: '半年一次' },
+        { id: 'c4', vendor: '公共電費分攤（西區主委）', category: '公共水電', defaultMethod: 'transfer', budget: 11136, expire: '雙月分攤' }
+      ]
+    };
+
+    const GAS_CODE_TEMPLATE = `/**
+ * 大樓管委會收支管理系統 - Google Apps Script 後端 (雙向讀寫)
+ * 部署方式：擴充功能 > Apps Script > 部署 > 新增部署作業 > 網頁應用程式 (存取權：任何人)
+ */
+const SHEETS = {
+  settings: '系統設定',
+  residents: '住戶名冊',
+  transactions: '收支明細',
+  contracts: '固定合約'
+};
+
+function doGet(e) {
+  try {
+    const action = (e && e.parameter && e.parameter.action) || 'load';
+    const payload = action === 'load'
+      ? { ok: true, data: loadAllData(), serverTime: new Date().toISOString() }
+      : { ok: true, message: 'HOA Finance API Ready' };
+    return outputWithCallback(e, payload);
+  } catch (err) {
+    return outputWithCallback(e, { ok: false, error: err.message || err.toString() });
+  }
+}
+
+function outputWithCallback(e, obj) {
+  const json = JSON.stringify(obj);
+  const cb = e && e.parameter && e.parameter.callback;
+  if (cb) {
+    return ContentService.createTextOutput(cb + '(' + json + ');')
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(json)
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const body = JSON.parse(e.postData.contents);
+    if (body.action === 'save' && body.data) {
+      saveAllData(body.data);
+      return jsonResponse({ ok: true, savedAt: new Date().toISOString() });
+    }
+    return jsonResponse({ ok: false, error: 'Unknown action' });
+  } catch (err) {
+    return jsonResponse({ ok: false, error: err.toString() });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function jsonResponse(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function getOrCreateSheet(ss, name, headers) {
+  let sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    if (headers && headers.length) sh.appendRow(headers);
+  }
+  return sh;
+}
+
+function loadAllData() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const data = { settings: {}, residents: [], transactions: [], contracts: [] };
+
+  const shSet = ss.getSheetByName(SHEETS.settings);
+  if (shSet && shSet.getLastRow() > 1) {
+    shSet.getRange(2, 1, shSet.getLastRow() - 1, 2).getValues().forEach(([k, v]) => {
+      if (!k) return;
+      try { data.settings[k] = JSON.parse(v); } catch (_) { data.settings[k] = v; }
+    });
+  }
+
+  const shRes = ss.getSheetByName(SHEETS.residents);
+  if (shRes && shRes.getLastRow() > 1) {
+    const cols = Math.max(12, shRes.getLastColumn());
+    const rows = shRes.getRange(2, 1, shRes.getLastRow() - 1, cols).getValues();
+    data.residents = rows.filter(r => r[0]).map(r => ({
+      unit: String(r[0]), building: String(r[1]), floor: Number(r[2]),
+      owner: String(r[3]), monthlyFee: Number(r[4]), billingCycle: String(r[5]),
+      paymentMethod: String(r[6]), status: String(r[7]), paidDate: formatDateCell(r[8]),
+      paidPeriod: formatPeriodCell(r[9]), paidAmount: Number(r[10]), receipt: String(r[11] || ''),
+      role: String(r[12] || 'resident'),
+      note: ''
+    }));
+  }
+
+  const shTx = ss.getSheetByName(SHEETS.transactions);
+  if (shTx && shTx.getLastRow() > 1) {
+    const rows = shTx.getRange(2, 1, shTx.getLastRow() - 1, 9).getValues();
+    data.transactions = rows.filter(r => r[0]).map(r => ({
+      id: String(r[0]), date: formatDateCell(r[1]), type: String(r[2]),
+      category: String(r[3]), desc: String(r[4]), payer: String(r[5]),
+      paymentMethod: String(r[6]), amount: Number(r[7]), note: String(r[8] || ''), voucher: ''
+    }));
+  }
+
+  const shCon = ss.getSheetByName(SHEETS.contracts);
+  if (shCon && shCon.getLastRow() > 1) {
+    const rows = shCon.getRange(2, 1, shCon.getLastRow() - 1, 6).getValues();
+    data.contracts = rows.filter(r => r[0]).map(r => ({
+      id: String(r[0]), vendor: String(r[1]), category: String(r[2]),
+      defaultMethod: String(r[3]), budget: Number(r[4]), expire: String(r[5])
+    }));
+  }
+  return data;
+}
+
+function saveAllData(data) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  const shSet = getOrCreateSheet(ss, SHEETS.settings, ['設定鍵', '設定值']);
+  shSet.clearContents();
+  shSet.appendRow(['設定鍵', '設定值']);
+  const setEntries = Object.entries(data.settings || {}).filter(([k]) => k !== 'gasUrl');
+  if (setEntries.length) {
+    shSet.getRange(2, 1, setEntries.length, 2).setValues(setEntries.map(([k, v]) => [k, JSON.stringify(v)]));
+  }
+
+  const shRes = getOrCreateSheet(ss, SHEETS.residents, ['戶別','棟別','樓層','住戶','月費','繳費週期','繳費方式','狀態','繳費日期','涵蓋期間','實收金額','收據/末五碼','輪值身分']);
+  shRes.clearContents();
+  shRes.appendRow(['戶別','棟別','樓層','住戶','月費','繳費週期','繳費方式','狀態','繳費日期','涵蓋期間','實收金額','收據/末五碼','輪值身分']);
+  if (data.residents && data.residents.length) {
+    const rows = data.residents.map(r => [r.unit, r.building, r.floor, r.owner, r.monthlyFee, r.billingCycle, r.paymentMethod, r.status, r.paidDate, r.paidPeriod, r.paidAmount, r.receipt || '', r.role || 'resident']);
+    shRes.getRange(2, 1, rows.length, 13).setValues(rows);
+  }
+
+  const shTx = getOrCreateSheet(ss, SHEETS.transactions, ['ID','日期','類型','會計科目','項目','請/入款人','方式','金額','備註']);
+  shTx.clearContents();
+  shTx.appendRow(['ID','日期','類型','會計科目','項目','請/入款人','方式','金額','備註']);
+  if (data.transactions && data.transactions.length) {
+    const rows = data.transactions.map(t => [t.id, t.date, t.type, t.category, t.desc, t.payer || '', t.paymentMethod || 'transfer', t.amount, t.note || '']);
+    shTx.getRange(2, 1, rows.length, 9).setValues(rows);
+  }
+
+  const shCon = getOrCreateSheet(ss, SHEETS.contracts, ['ID','合約廠商','會計科目','預設方式','每月預算','到期日']);
+  shCon.clearContents();
+  shCon.appendRow(['ID','合約廠商','會計科目','預設方式','每月預算','到期日']);
+  if (data.contracts && data.contracts.length) {
+    const rows = data.contracts.map(c => [c.id, c.vendor, c.category, c.defaultMethod || 'transfer', c.budget, c.expire]);
+    shCon.getRange(2, 1, rows.length, 6).setValues(rows);
+  }
+}
+
+function formatDateCell(val) {
+  if (!val) return '';
+  if (val instanceof Date) return Utilities.formatDate(val, Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  return String(val).slice(0, 10);
+}
+
+function formatPeriodCell(val) {
+  if (!val) return '';
+  if (val instanceof Date) return Utilities.formatDate(val, Session.getScriptTimeZone(), 'yyyy-MM');
+  return String(val);
+}`;
+
+    let state = loadState();
+    let trendChartInstance = null;
+    let categoryChartInstance = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            settings: { ...DEFAULT_DATA.settings, ...(parsed.settings || {}) },
+            transactions: parsed.transactions || [],
+            residents: parsed.residents || buildDefaultResidents(),
+            contracts: parsed.contracts || DEFAULT_DATA.contracts
+          };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    let lastLocalMutationAt = 0;
+
+    function saveState(skipAutoSync = false) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (!skipAutoSync) {
+        lastLocalMutationAt = Date.now();
+        if (state.settings.gasUrl && state.settings.autoSync) {
+          syncToSheet(false);
+        }
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    const fmtNT = (n) => `NT$ ${Number(n || 0).toLocaleString('zh-TW')}`;
+
+    function sanitizeDateStr(val, monthOnly = false) {
+      if (!val) return '';
+      const s = String(val).trim();
+      if (s.includes('GMT') || s.includes('T00:00')) {
+        const d = new Date(s);
+        if (!isNaN(d)) {
+          const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+          return monthOnly ? ym : `${ym}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+      }
+      return s;
+    }
+
+    function updateSyncPill(status, text) {
+      const pill = document.getElementById('syncStatusPill');
+      pill.className = 'sync-pill ' + (status || '');
+      if (text) {
+        pill.textContent = text;
+        return;
+      }
+      if (state.settings.gasUrl) {
+        pill.className = 'sync-pill connected';
+        pill.textContent = state.settings.lastSyncedAt
+          ? `🟢 已連線 Sheet (${state.settings.lastSyncedAt.slice(11, 16)})`
+          : '🟢 已連線 Google Sheet';
+      } else {
+        pill.className = 'sync-pill';
+        pill.textContent = '⚪ 未連線 Sheet（本機）';
+      }
+    }
+
+    function jsonpGet(url) {
+      return new Promise((resolve, reject) => {
+        const cbName = '__hoaCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+        const script = document.createElement('script');
+        const timer = setTimeout(() => { cleanup(); reject(new Error('JSONP timeout')); }, 12000);
+        function cleanup() {
+          clearTimeout(timer);
+          try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+        window[cbName] = (data) => { cleanup(); resolve(data); };
+        script.onerror = () => { cleanup(); reject(new Error('JSONP load error')); };
+        const sep = url.includes('?') ? '&' : '?';
+        script.src = `${url}${sep}action=load&callback=${cbName}&t=${Date.now()}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    async function syncFromSheet(silent = false) {
+      const url = state.settings.gasUrl;
+      if (!url) { if (!silent) openSheetModal(); return showToast('請先設定 Google Apps Script 網址'); }
+      updateSyncPill('syncing', '🔄 載入中...');
+      try {
+        let json;
+        try {
+          json = await jsonpGet(url);
+        } catch (_) {
+          const res = await fetch(`${url}${url.includes('?') ? '&' : '?'}action=load&t=${Date.now()}`);
+          json = await res.json();
+        }
+        if (!json.ok || !json.data) throw new Error(json.error || '回傳格式錯誤');
+        if (Date.now() - lastLocalMutationAt < 3000) { updateSyncPill(); return; }
+        const d = json.data;
+        if (d.settings && Object.keys(d.settings).length) {
+          state.settings = { ...state.settings, ...d.settings, gasUrl: url };
+        }
+        if (Array.isArray(d.residents) && d.residents.length) {
+          state.residents = d.residents.map(r => ({
+            ...r,
+            paidDate: sanitizeDateStr(r.paidDate, false),
+            paidPeriod: sanitizeDateStr(r.paidPeriod, true)
+          }));
+        }
+        if (Array.isArray(d.transactions)) {
+          state.transactions = d.transactions.map(t => ({
+            ...t,
+            date: sanitizeDateStr(t.date, false)
+          }));
+        }
+        if (Array.isArray(d.contracts) && d.contracts.length) state.contracts = d.contracts;
+        state.settings.lastSyncedAt = new Date().toISOString();
+        saveState(true);
+        initFilters();
+        renderAll();
+        updateSyncPill();
+        if (!silent) showToast('✅ 已從 Google Sheet 載入最新即時資料');
+      } catch (err) {
+        updateSyncPill();
+        if (silent) showToast('⚠️ 即時載入失敗，目前顯示快取資料');
+        else alert('從 Google Sheet 載入失敗：' + err.message + '\n\n請確認 Apps Script 部署時「誰可以存取」為【所有人】。');
+      }
+    }
+
+    async function syncToSheet(manual = false) {
+      const url = state.settings.gasUrl;
+      if (!url) {
+        if (manual) { openSheetModal(); showToast('請先設定 Google Apps Script 網址'); }
+        return;
+      }
+      updateSyncPill('syncing', '🔄 同步中...');
+      const payload = JSON.stringify({
+        action: 'save',
+        data: {
+          settings: state.settings,
+          residents: state.residents,
+          transactions: state.transactions,
+          contracts: state.contracts
+        }
+      });
+      try {
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: payload
+          });
+          const json = await res.json();
+          if (!json.ok) throw new Error(json.error || '寫入失敗');
+          state.settings.lastSyncedAt = json.savedAt || new Date().toISOString();
+        } catch (corsErr) {
+          // Mobile / Safari fallback: no-cors POST still completes write on Apps Script
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: payload
+          });
+          state.settings.lastSyncedAt = new Date().toISOString();
+        }
+        saveState(true);
+        updateSyncPill();
+        if (manual) showToast('✅ 已同步寫入 Google Sheet');
+      } catch (err) {
+        updateSyncPill();
+        if (manual) alert('同步寫入 Google Sheet 失敗：' + err.message);
+      }
+    }
+
+    function openSheetModal() {
+      const url = state.settings.gasUrl || '';
+      document.getElementById('gasUrlInput').value = url;
+      document.getElementById('autoSyncInput').checked = state.settings.autoSync !== false;
+      document.getElementById('gasCodePreview').textContent = GAS_CODE_TEMPLATE;
+      document.getElementById('multiDeviceShareBox').style.display = url ? 'block' : 'none';
+      document.getElementById('sheetModal').classList.add('open');
+    }
+
+    function saveSheetConfig() {
+      const url = document.getElementById('gasUrlInput').value.trim();
+      state.settings.gasUrl = url;
+      state.settings.autoSync = document.getElementById('autoSyncInput').checked;
+      document.getElementById('multiDeviceShareBox').style.display = url ? 'block' : 'none';
+      saveState(true);
+      updateSyncPill();
+      showToast('已儲存 Google Sheet 連線設定');
+    }
+
+    function testGasUrlInNewTab() {
+      const url = document.getElementById('gasUrlInput').value.trim() || state.settings.gasUrl;
+      if (!url) return alert('請先貼上 Google Apps Script 網址！');
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function copyAdminShareLink() {
+      const url = state.settings.gasUrl;
+      if (!url) return showToast('請先綁定 Google Sheet 網址');
+      const base = window.location.href.split('?')[0];
+      const share = `${base}?gas=${encodeURIComponent(url)}`;
+      navigator.clipboard.writeText(share).then(() => {
+        showToast('✅ 已複製幹部共同記帳連結！手機／平板打開即可直接輸入同步');
+      });
+    }
+
+    function copyGasCode() {
+      navigator.clipboard.writeText(GAS_CODE_TEMPLATE).then(() => showToast('已複製 Apps Script 程式碼！'));
+    }
+
+    function openSettingsModal() {
+      const s = state.settings;
+      document.getElementById('setCommunityName').value = s.communityName;
+      document.getElementById('setBuildings').value = (s.buildings || ['55','57','65','67']).join(',');
+      document.getElementById('setFloors').value = s.floors || 6;
+      document.getElementById('setFloor1Fee').value = s.floor1MonthlyFee ?? 700;
+      document.getElementById('setRegularFee').value = s.regularMonthlyFee ?? 1500;
+      document.getElementById('setInitialFund').value = s.initialFund ?? 0;
+      const unitOpts = `<option value="">（無指定）</option>` + state.residents.map(r => `<option value="${r.unit}">${r.unit} (${r.owner || '住戶'})</option>`).join('');
+      const chairSel = document.getElementById('setChairUnit');
+      const treasSel = document.getElementById('setTreasurerUnit');
+      chairSel.innerHTML = unitOpts;
+      treasSel.innerHTML = unitOpts;
+      chairSel.value = (state.residents.find(r => r.role === 'chair') || {}).unit || '';
+      treasSel.value = (state.residents.find(r => r.role === 'treasurer') || {}).unit || '';
+      document.getElementById('applyFeesToAll').checked = false;
+      document.getElementById('settingsModal').classList.add('open');
+    }
+
+    function saveBuildingSettings(e) {
+      e.preventDefault();
+      const buildings = document.getElementById('setBuildings').value.split(',').map(x => x.trim()).filter(Boolean);
+      if (buildings.length !== 4 && !confirm(`目前輸入了 ${buildings.length} 個門牌/棟別（標準為 4 戶/樓），確定套用嗎？`)) return;
+      const floors = Number(document.getElementById('setFloors').value);
+      const f1Fee = Number(document.getElementById('setFloor1Fee').value);
+      const regFee = Number(document.getElementById('setRegularFee').value);
+      const applyAll = document.getElementById('applyFeesToAll').checked;
+
+      state.settings.communityName = document.getElementById('setCommunityName').value.trim();
+      state.settings.buildings = buildings;
+      state.settings.floors = floors;
+      state.settings.floor1MonthlyFee = f1Fee;
+      state.settings.regularMonthlyFee = regFee;
+      state.settings.initialFund = Number(document.getElementById('setInitialFund').value);
+
+      if (applyAll) {
+        const oldMap = Object.fromEntries(state.residents.map(r => [r.unit, r]));
+        const nextList = [];
+        for (let f = 1; f <= floors; f++) {
+          for (const b of buildings) {
+            const unit = `${b}/${f}F`;
+            const prev = oldMap[unit];
+            const fee = f === 1 ? f1Fee : regFee;
+            nextList.push(prev ? { ...prev, monthlyFee: fee } : {
+              unit, building: b, floor: f, owner: `${b}-${f}F 住戶`,
+              monthlyFee: fee, billingCycle: 'monthly', paymentMethod: 'transfer',
+              status: 'pending', paidDate: '', paidPeriod: '', paidAmount: 0, receipt: '',
+              note: f === 1 ? '1F 特殊費率' : ''
+            });
+          }
+        }
+        state.residents = nextList;
+      }
+
+      const chairUnit = document.getElementById('setChairUnit').value;
+      const treasUnit = document.getElementById('setTreasurerUnit').value;
+      if (chairUnit && chairUnit === treasUnit) {
+        alert('輪值主委與財委不可指派為同一戶，請重新選擇。');
+        return;
+      }
+      state.residents.forEach(r => {
+        if (r.unit === chairUnit) r.role = 'chair';
+        else if (r.unit === treasUnit) r.role = 'treasurer';
+        else r.role = 'resident';
+      });
+
+      saveState();
+      closeModal('settingsModal');
+      renderAll();
+      showToast('已更新社區棟別與費率設定');
+    }
+
+    function clearForNewStart() {
+      if (!confirm('確定要清空所有「已繳費紀錄」與「收支明細」，全部重設為待繳（保留 24 戶基本架構、費率與輪值主委/財委）嗎？')) return;
+      state.residents.forEach(r => {
+        r.status = isExemptRole(r) ? 'paid' : 'pending';
+        r.paidDate = '';
+        r.paidPeriod = '';
+        r.paidAmount = 0;
+        r.receipt = '';
+      });
+      state.transactions = [];
+      saveState();
+      closeModal('settingsModal');
+      initFilters();
+      renderAll();
+      showToast('🧹 已清空範例資料，全部住戶重設為待繳狀態！');
+    }
+
+    function resetDemoData() {
+      if (!confirm('確定要恢復為預設範例資料嗎？（會保留您的 Google Sheet 連線網址）')) return;
+      const savedUrl = state.settings.gasUrl;
+      state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      state.settings.gasUrl = savedUrl;
+      saveState();
+      closeModal('settingsModal');
+      initFilters();
+      renderAll();
+      showToast('已恢復預設範例資料');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    function syncCategoryOptions() {
+      const type = document.getElementById('txType').value;
+      document.getElementById('txCategory').innerHTML = CATEGORIES[type].map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+
+    function initFilters() {
+      const months = Array.from(new Set(state.transactions.map(t => t.date.slice(0, 7)))).sort().reverse();
+      const mf = document.getElementById('monthFilter');
+      const prev = mf.value;
+      mf.innerHTML = `<option value="all">📅 全部月份（累計）</option>` +
+        months.map(m => `<option value="${m}">${m.replace('-', ' 年 ')} 月</option>`).join('');
+      mf.value = months.includes(prev) ? prev : (months[0] || 'all');
+
+      const cf = document.getElementById('catFilter');
+      const allCats = [...CATEGORIES.income, ...CATEGORIES.expense];
+      cf.innerHTML = `<option value="all">全部分類</option>` + allCats.map(c => `<option value="${c}">${c}</option>`).join('');
+
+      document.getElementById('txDate').value = new Date().toISOString().slice(0, 10);
+      syncCategoryOptions();
+    }
+
+    document.getElementById('monthFilter').addEventListener('change', renderAll);
+
+    function getFilteredTx() {
+      const m = document.getElementById('monthFilter').value;
+      return state.transactions.filter(t => m === 'all' || t.date.startsWith(m));
+    }
+
+    function addTransaction(e) {
+      e.preventDefault();
+      const tx = {
+        id: 't_' + Date.now(),
+        date: document.getElementById('txDate').value,
+        type: document.getElementById('txType').value,
+        category: document.getElementById('txCategory').value,
+        desc: document.getElementById('txDesc').value.trim(),
+        payer: document.getElementById('txPayer').value.trim() || '-',
+        paymentMethod: document.getElementById('txMethod').value,
+        voucher: '',
+        amount: Number(document.getElementById('txAmount').value),
+        note: document.getElementById('txNote').value.trim()
+      };
+      state.transactions.push(tx);
+      saveState();
+      document.getElementById('txDesc').value = '';
+      document.getElementById('txPayer').value = '';
+      document.getElementById('txAmount').value = '';
+      document.getElementById('txNote').value = '';
+      initFilters();
+      document.getElementById('monthFilter').value = tx.date.slice(0, 7);
+      renderAll();
+      showToast('已新增收支紀錄');
+    }
+
+    function deleteTransaction(id) {
+      if (!confirm('確定要刪除這筆帳務紀錄嗎？')) return;
+      state.transactions = state.transactions.filter(t => t.id !== id);
+      saveState();
+      renderAll();
+      showToast('已刪除該筆紀錄');
+    }
+
+    const ROLE_LABEL = { resident: '一般住戶', chair: '👑 輪值主委', treasurer: '💼 輪值財委' };
+    const isExemptRole = (r) => r.role === 'chair' || r.role === 'treasurer';
+
+    // Check if resident is covered for selected month (exempt roles count as settled)
+    function isResidentPaidForMonth(r, monthStr) {
+      if (isExemptRole(r)) return true;
+      if (r.status !== 'paid') return false;
+      if (monthStr === 'all' || !r.paidPeriod) return true;
+      const parts = r.paidPeriod.split('~').map(x => x.trim());
+      if (parts.length === 2) return monthStr >= parts[0] && monthStr <= parts[1];
+      return r.paidPeriod === monthStr;
+    }
+
+    function renderOverview() {
+      document.getElementById('communityNameTitle').textContent = state.settings.communityName;
+      document.getElementById('printTitle').textContent = `${state.settings.communityName} — 財務收支月報表`;
+
+      const periodTx = getFilteredTx();
+      const incomeTx = periodTx.filter(t => t.type === 'income');
+      const expenseTx = periodTx.filter(t => t.type === 'expense');
+
+      const totalInc = incomeTx.reduce((s, t) => s + Number(t.amount), 0);
+      const totalExp = expenseTx.reduce((s, t) => s + Number(t.amount), 0);
+      const balance = totalInc - totalExp;
+
+      const initFund = Number(state.settings.initialFund || 0);
+      const allInc = state.transactions.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount), 0);
+      const allExp = state.transactions.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0);
+      const totalFund = initFund + allInc - allExp;
+
+      document.getElementById('kpiIncome').textContent = fmtNT(totalInc);
+      document.getElementById('kpiIncomeCount').textContent = `${incomeTx.length} 筆入帳`;
+      document.getElementById('kpiExpense').textContent = fmtNT(totalExp);
+      document.getElementById('kpiExpenseCount').textContent = `${expenseTx.length} 筆支出`;
+
+      const balEl = document.getElementById('kpiBalance');
+      balEl.textContent = (balance >= 0 ? '+' : '') + fmtNT(balance);
+      balEl.style.color = balance >= 0 ? 'var(--income)' : 'var(--expense)';
+      document.getElementById('kpiFund').textContent = fmtNT(totalFund);
+      document.getElementById('kpiInitialFundNote').textContent = `含期初交接餘額 ${fmtNT(initFund)}`;
+
+      const m = document.getElementById('monthFilter').value;
+      const label = m === 'all' ? '全年度累計' : `${m.replace('-', ' 年 ')} 月`;
+      document.getElementById('printSubtitle').textContent = `統計期間：${label} ｜ 製表日期：${new Date().toLocaleDateString('zh-TW')}`;
+
+      const paidCount = state.residents.filter(r => isResidentPaidForMonth(r, m)).length;
+      const exemptCount = state.residents.filter(isExemptRole).length;
+      const totalRes = state.residents.length || 1;
+      const summary = [
+        `【${state.settings.communityName}｜${label}財務快報】`,
+        `• 本期總收入：${fmtNT(totalInc)}（${incomeTx.length} 筆）`,
+        `• 本期總支出：${fmtNT(totalExp)}（${expenseTx.length} 筆）`,
+        `• 本期淨結餘：${balance >= 0 ? '+' : ''}${fmtNT(balance)}`,
+        `• 公費累計餘額：${fmtNT(totalFund)}`,
+        `• 住戶管理費收繳率：${paidCount}/${state.residents.length} 戶（${Math.round((paidCount / totalRes) * 100)}%${exemptCount ? `，含輪值主委/財委免收 ${exemptCount} 戶` : ''}）`
+      ].join('\n');
+      document.getElementById('monthlySummaryText').textContent = summary;
+
+      renderCharts(expenseTx);
+    }
+
+    function renderCharts(expenseTx) {
+      const months = Array.from(new Set(state.transactions.map(t => t.date.slice(0, 7)))).sort().slice(-6);
+      const incData = months.map(m => state.transactions.filter(t => t.date.startsWith(m) && t.type === 'income').reduce((s, t) => s + Number(t.amount), 0));
+      const expData = months.map(m => state.transactions.filter(t => t.date.startsWith(m) && t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0));
+
+      if (trendChartInstance) trendChartInstance.destroy();
+      trendChartInstance = new Chart(document.getElementById('trendChart'), {
+        type: 'bar',
+        data: {
+          labels: months,
+          datasets: [
+            { label: '總收入', data: incData, backgroundColor: '#10b981', borderRadius: 6 },
+            { label: '總支出', data: expData, backgroundColor: '#f43f5e', borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true } } }
+      });
+
+      const catMap = {};
+      expenseTx.forEach(t => { catMap[t.category] = (catMap[t.category] || 0) + Number(t.amount); });
+      const catLabels = Object.keys(catMap);
+      const catValues = Object.values(catMap);
+
+      if (categoryChartInstance) categoryChartInstance.destroy();
+      categoryChartInstance = new Chart(document.getElementById('categoryChart'), {
+        type: 'doughnut',
+        data: {
+          labels: catLabels.length ? catLabels : ['無支出資料'],
+          datasets: [{
+            data: catValues.length ? catValues : [1],
+            backgroundColor: catValues.length ? ['#1e3a5f', '#0ea5e9', '#f59e0b', '#e11d48', '#8b5cf6', '#10b981'] : ['#e2e8f0'],
+            borderWidth: 2, borderColor: '#ffffff'
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+      });
+    }
+
+    function renderLedger() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const tf = document.getElementById('typeFilter').value;
+      const mf = document.getElementById('txMethodFilter').value;
+      const cf = document.getElementById('catFilter').value;
+
+      // Compute running balance chronologically across ALL transactions
+      const initFund = Number(state.settings.initialFund || 0);
+      const sortedAsc = [...state.transactions].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+      let running = initFund;
+      const balMap = {};
+      sortedAsc.forEach(t => {
+        running += t.type === 'income' ? Number(t.amount) : -Number(t.amount);
+        balMap[t.id] = running;
+      });
+
+      const list = getFilteredTx()
+        .filter(t => tf === 'all' || t.type === tf)
+        .filter(t => mf === 'all' || (t.paymentMethod || 'transfer') === mf)
+        .filter(t => cf === 'all' || t.category === cf)
+        .filter(t => !q || t.desc.toLowerCase().includes(q) || (t.payer || '').toLowerCase().includes(q) || (t.note || '').toLowerCase().includes(q))
+        .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+
+      document.getElementById('ledgerTotalBadge').textContent = `顯示 ${list.length} 筆明細`;
+
+      const tbody = document.getElementById('ledgerBody');
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:28px; color:var(--text-muted);">目前條件下尚無收支紀錄</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(t => {
+        const isInc = t.type === 'income';
+        const methodBadge = (t.paymentMethod || 'transfer') === 'cash'
+          ? '<span class="badge badge-warn">💵 現金</span>'
+          : '<span class="badge badge-blue">🏦 轉帳</span>';
+        return `
+          <tr>
+            <td class="num" style="white-space:nowrap;">${t.date}</td>
+            <td><span class="badge ${isInc ? 'badge-income' : 'badge-expense'}">${isInc ? '收入' : '支出'}</span></td>
+            <td style="font-weight:600;">${t.desc}</td>
+            <td>${t.payer || '-'}</td>
+            <td>${methodBadge}</td>
+            <td class="text-right num" style="color:var(--income); font-weight:600;">${isInc ? fmtNT(t.amount) : ''}</td>
+            <td class="text-right num" style="color:var(--expense); font-weight:600;">${!isInc ? fmtNT(t.amount) : ''}</td>
+            <td class="text-right num" style="font-weight:700;">${fmtNT(balMap[t.id])}</td>
+            <td style="font-size:0.8rem; color:var(--text-muted); max-width:240px;">${t.note || '-'}</td>
+            <td class="text-right no-print admin-only">
+              <button class="btn btn-danger-soft" onclick="deleteTransaction('${t.id}')">刪除</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openResidentModal(unit) {
+      const r = state.residents.find(x => x.unit === unit);
+      if (!r) return;
+      document.getElementById('resModalTitle').textContent = `🏘️ ${r.unit} 繳費登錄與費率設定`;
+      document.getElementById('resFloorTag').textContent = r.floor === 1 ? '（1F 特殊費率）' : '（2F-6F 一般戶）';
+      document.getElementById('resUnit').value = r.unit;
+      document.getElementById('resOwner').value = r.owner || '';
+      document.getElementById('resRole').value = r.role || 'resident';
+      document.getElementById('resMonthlyFee').value = r.monthlyFee;
+      document.getElementById('resCycle').value = r.billingCycle || 'monthly';
+      document.getElementById('resMethod').value = r.paymentMethod || 'transfer';
+      document.getElementById('resStatus').value = r.status || 'pending';
+      document.getElementById('resPaidDate').value = r.paidDate || new Date().toISOString().slice(0, 10);
+      document.getElementById('resPaidPeriod').value = r.paidPeriod || getDefaultPeriod(r.billingCycle || 'monthly');
+      document.getElementById('resPaidAmount').value = isExemptRole(r) ? 0 : (r.paidAmount || (r.monthlyFee * CYCLE_MONTHS[r.billingCycle || 'monthly']));
+      document.getElementById('resReceipt').value = r.receipt || '';
+      document.getElementById('resNote').value = r.note || '';
+      document.getElementById('resBookToLedger').checked = !isExemptRole(r) && r.status !== 'paid';
+      document.getElementById('residentModal').classList.add('open');
+    }
+
+    function onResRoleChange() {
+      const role = document.getElementById('resRole').value;
+      const exempt = role === 'chair' || role === 'treasurer';
+      if (exempt) {
+        document.getElementById('resPaidAmount').value = 0;
+        document.getElementById('resBookToLedger').checked = false;
+      } else {
+        recalcResAmount();
+      }
+    }
+
+    function getDefaultPeriod(cycle) {
+      const m = document.getElementById('monthFilter').value;
+      const base = m === 'all' ? new Date().toISOString().slice(0, 7) : m;
+      const [y, mon] = base.split('-').map(Number);
+      if (cycle === 'monthly') return base;
+      const months = CYCLE_MONTHS[cycle];
+      const endDate = new Date(y, mon - 1 + months - 1, 1);
+      const endStr = `${endDate.getFullYear()}-${String(endDate.getMonth() + 1).padStart(2, '0')}`;
+      return `${base} ~ ${endStr}`;
+    }
+
+    function recalcResAmount() {
+      const role = document.getElementById('resRole').value;
+      if (role === 'chair' || role === 'treasurer') {
+        document.getElementById('resPaidAmount').value = 0;
+        return;
+      }
+      const fee = Number(document.getElementById('resMonthlyFee').value || 0);
+      const cycle = document.getElementById('resCycle').value;
+      document.getElementById('resPaidAmount').value = fee * CYCLE_MONTHS[cycle];
+      document.getElementById('resPaidPeriod').value = getDefaultPeriod(cycle);
+    }
+
+    function saveResidentModal(e) {
+      e.preventDefault();
+      const unit = document.getElementById('resUnit').value;
+      const r = state.residents.find(x => x.unit === unit);
+      if (!r) return;
+
+      r.owner = document.getElementById('resOwner').value.trim();
+      r.role = document.getElementById('resRole').value;
+      r.monthlyFee = Number(document.getElementById('resMonthlyFee').value);
+      r.billingCycle = document.getElementById('resCycle').value;
+      r.paymentMethod = document.getElementById('resMethod').value;
+      r.status = isExemptRole(r) ? 'paid' : document.getElementById('resStatus').value;
+      r.paidDate = r.status === 'paid' && !isExemptRole(r) ? document.getElementById('resPaidDate').value : '';
+      r.paidPeriod = r.status === 'paid' && !isExemptRole(r) ? document.getElementById('resPaidPeriod').value.trim() : '';
+      r.paidAmount = r.status === 'paid' && !isExemptRole(r) ? Number(document.getElementById('resPaidAmount').value) : 0;
+      r.receipt = document.getElementById('resReceipt').value.trim();
+      r.note = document.getElementById('resNote').value.trim();
+
+      if (!isExemptRole(r) && r.status === 'paid' && document.getElementById('resBookToLedger').checked && r.paidAmount > 0) {
+        state.transactions.push({
+          id: 't_res_' + Date.now(),
+          date: r.paidDate || new Date().toISOString().slice(0, 10),
+          type: 'income',
+          category: '管理費收入',
+          desc: `${r.unit} 管理費（${CYCLE_LABEL[r.billingCycle]}）`,
+          payer: `${r.unit} ${r.owner}`,
+          paymentMethod: r.paymentMethod,
+          voucher: r.receipt,
+          amount: r.paidAmount,
+          note: `涵蓋期間：${r.paidPeriod}${r.note ? '｜' + r.note : ''}`
+        });
+      }
+
+      saveState();
+      closeModal('residentModal');
+      initFilters();
+      renderAll();
+      showToast(`已更新 ${r.unit} 繳費資料`);
+    }
+
+    function renderResidents() {
+      const m = document.getElementById('monthFilter').value;
+      const rf = document.getElementById('residentFilter').value;
+      const cf = document.getElementById('cycleFilter').value;
+      const mf = document.getElementById('methodFilter').value;
+      const ff = document.getElementById('floorFilter').value;
+      const uq = (document.getElementById('unitSearchInput')?.value || '').trim().toLowerCase();
+
+      const total = state.residents.length;
+      const exemptList = state.residents.filter(isExemptRole);
+      const paidList = state.residents.filter(r => isResidentPaidForMonth(r, m));
+      const paidPayingList = paidList.filter(r => !isExemptRole(r));
+      const transferSum = paidPayingList.filter(r => r.paymentMethod === 'transfer').reduce((s, r) => s + Number(r.paidAmount || r.monthlyFee), 0);
+      const cashSum = paidPayingList.filter(r => r.paymentMethod === 'cash').reduce((s, r) => s + Number(r.paidAmount || r.monthlyFee), 0);
+      const monthlyCnt = paidPayingList.filter(r => r.billingCycle === 'monthly').length;
+      const semiCnt = paidPayingList.filter(r => r.billingCycle === 'semiannual').length;
+      const annualCnt = paidPayingList.filter(r => r.billingCycle === 'annual').length;
+      const pct = total ? Math.round((paidList.length / total) * 100) : 0;
+
+      document.getElementById('residentStatsText').textContent =
+        `本期已結清 ${paidList.length}/${total} 戶 (${pct}%${exemptList.length ? `，含輪值免收 ${exemptList.length} 戶` : ''}) ｜ 1F 費率與 2F-6F 不同`;
+      document.getElementById('collectionProgress').style.width = `${pct}%`;
+
+      document.getElementById('residentSummaryChips').innerHTML = `
+        <div class="chip">🏦 轉帳實收 <strong class="num" style="color:#0369a1;">${fmtNT(transferSum)}</strong></div>
+        <div class="chip">💵 現金實收 <strong class="num" style="color:var(--income);">${fmtNT(cashSum)}</strong></div>
+        <div class="chip">👑 輪值免收 <strong class="num" style="color:var(--purple);">${exemptList.length} 戶</strong></div>
+        <div class="chip">📅 週期分佈 <strong class="num">月繳 ${monthlyCnt} ｜ 半年繳 ${semiCnt} ｜ 年繳 ${annualCnt}</strong></div>
+      `;
+
+      const floors = Array.from(new Set(state.residents.map(r => r.floor))).sort((a, b) => b - a);
+      const container = document.getElementById('unitFloorContainer');
+      container.innerHTML = '';
+
+      floors.forEach(f => {
+        if (ff === '1' && f !== 1) return;
+        if (ff === '2-6' && f === 1) return;
+
+        const floorUnits = state.residents
+          .filter(r => r.floor === f)
+          .filter(r => {
+            const effStatus = isExemptRole(r) ? 'exempt' : (isResidentPaidForMonth(r, m) ? 'paid' : (r.status === 'overdue' ? 'overdue' : 'pending'));
+            if (rf !== 'all' && effStatus !== rf) return false;
+            if (cf !== 'all' && r.billingCycle !== cf) return false;
+            if (mf !== 'all' && r.paymentMethod !== mf) return false;
+            if (uq && !r.unit.toLowerCase().includes(uq) && !(r.owner || '').toLowerCase().includes(uq)) return false;
+            return true;
+          });
+
+        if (!floorUnits.length) return;
+
+        const block = document.createElement('div');
+        block.className = 'floor-block';
+        block.innerHTML = `
+          <div class="floor-header ${f === 1 ? 'floor-1' : ''}">
+            <span>${f === 1 ? '⭐ 1F 特殊費率樓層（收費與其他樓層不同）' : `🏢 ${f}F 一般住戶`}</span>
+            <span class="num">${floorUnits.filter(r => isResidentPaidForMonth(r, m)).length} / ${floorUnits.length} 戶已繳</span>
+          </div>
+          <div class="floor-grid">
+            ${floorUnits.map(r => {
+              const exempt = isExemptRole(r);
+              const paid = isResidentPaidForMonth(r, m);
+              const effStatus = exempt ? 'exempt' : (paid ? 'paid' : (r.status === 'overdue' ? 'overdue' : 'pending'));
+              const statusBadge = exempt
+                ? `<span class="badge badge-purple">${ROLE_LABEL[r.role]}（免收）</span>`
+                : effStatus === 'paid'
+                ? '<span class="badge badge-income">✅ 已繳</span>'
+                : effStatus === 'overdue'
+                ? '<span class="badge badge-expense">⚠️ 逾期</span>'
+                : '<span class="badge badge-warn">⏳ 待繳</span>';
+              const cycleBadge = exempt ? '<span class="badge badge-purple">本期免繳</span>' : `<span class="badge ${r.billingCycle === 'semiannual' ? 'badge-purple' : 'badge-neutral'}">${CYCLE_LABEL[r.billingCycle || 'monthly']}</span>`;
+              const methodBadge = exempt ? '' : `<span class="badge ${r.paymentMethod === 'cash' ? 'badge-warn' : 'badge-blue'}">${METHOD_LABEL[r.paymentMethod || 'transfer']}</span>`;
+              return `
+                <div class="unit-card ${effStatus} ${f === 1 ? 'is-1f' : ''}">
+                  <div class="unit-top">
+                    <span class="unit-id">${r.unit}</span>
+                    ${statusBadge}
+                  </div>
+                  <div class="unit-meta">${isResidentReadonly ? (r.floor === 1 ? '1F 特殊費率' : '2F-6F 住戶') : (r.owner || '未填寫')} ｜ 月費 <strong class="num">${fmtNT(r.monthlyFee)}</strong></div>
+                  <div class="unit-tags">${cycleBadge}${methodBadge}</div>
+                  <div class="unit-meta num">
+                    ${exempt ? '輪值管委會幹部・免收當期管理費' : (paid ? `實收 ${fmtNT(r.paidAmount)} (${sanitizeDateStr(r.paidPeriod || r.paidDate, true)})` : '尚未完成本期繳費')}
+                  </div>
+                  <div class="no-print admin-only" style="margin-top:4px;">
+                    <button class="btn btn-outline btn-sm" style="width:100%; justify-content:center;" onclick="openResidentModal('${r.unit}')">💳 登錄繳費 / 設定</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+        container.appendChild(block);
+      });
+    }
+
+    function bookContractExpense(id) {
+      const c = state.contracts.find(x => x.id === id);
+      if (!c) return;
+      const m = document.getElementById('monthFilter').value;
+      const targetMonth = m === 'all' ? new Date().toISOString().slice(0, 7) : m;
+      state.transactions.push({
+        id: 't_con_' + Date.now(),
+        date: `${targetMonth}-01`,
+        type: 'expense',
+        category: c.category,
+        desc: `${c.vendor} (${targetMonth})`,
+        payer: c.vendor.split('—')[0].trim(),
+        paymentMethod: c.defaultMethod || 'transfer',
+        voucher: 'CT-' + targetMonth.replace('-', ''),
+        amount: c.budget,
+        note: '合約快速核銷'
+      });
+      saveState();
+      initFilters();
+      document.getElementById('monthFilter').value = targetMonth;
+      renderAll();
+      showToast(`已將「${c.vendor}」${fmtNT(c.budget)} 入帳至 ${targetMonth}`);
+    }
+
+    function renderContracts() {
+      const m = document.getElementById('monthFilter').value;
+      const targetMonth = m === 'all' ? new Date().toISOString().slice(0, 7) : m;
+      const totalBudget = state.contracts.reduce((s, c) => s + Number(c.budget), 0);
+      document.getElementById('contractBudgetTotal').textContent = `合約參考合計：${fmtNT(totalBudget)}`;
+
+      document.getElementById('contractsBody').innerHTML = state.contracts.map(c => {
+        const booked = state.transactions.some(t =>
+          t.date.startsWith(targetMonth) && t.type === 'expense' && t.category === c.category
+        );
+        return `
+          <tr>
+            <td style="font-weight:600;">${c.vendor}</td>
+            <td><span class="badge badge-neutral">${c.category}</span></td>
+            <td>${METHOD_LABEL[c.defaultMethod || 'transfer']}</td>
+            <td class="text-right num">${fmtNT(c.budget)}</td>
+            <td class="num">${c.expire}</td>
+            <td>${booked ? '<span class="badge badge-income">✅ 本期已入帳</span>' : '<span class="badge badge-warn">⏳ 尚未核銷</span>'}</td>
+            <td class="text-right no-print admin-only">
+              <button class="btn btn-primary btn-sm" onclick="bookContractExpense('${c.id}')">核銷入帳</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function copyMonthlyNotice() {
+      navigator.clipboard.writeText(document.getElementById('monthlySummaryText').textContent)
+        .then(() => showToast('已複製財務快報文案！'));
+    }
+
+    function exportCSV() {
+      const rows = [['日期', '類型', '會計科目', '項目', '請/入款人', '方式', '收入', '支出', '備註']];
+      getFilteredTx().sort((a, b) => a.date.localeCompare(b.date)).forEach(t => {
+        const isInc = t.type === 'income';
+        rows.push([
+          t.date, isInc ? '收入' : '支出', t.category,
+          `"${(t.desc || '').replace(/"/g, '""')}"`,
+          `"${(t.payer || '').replace(/"/g, '""')}"`,
+          t.paymentMethod === 'cash' ? '現金' : '轉帳',
+          isInc ? t.amount : 0, !isInc ? t.amount : 0,
+          `"${(t.note || '').replace(/"/g, '""')}"`
+        ]);
+      });
+      const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = `管委會收支明細_${document.getElementById('monthFilter').value}.csv`;
+      a.click();
+    }
+
+    function renderAll() {
+      renderOverview();
+      renderResidents();
+      renderLedger();
+      renderContracts();
+      updateSyncPill();
+    }
+
+    let isResidentReadonly = false;
+
+    function toggleResidentPreview() {
+      isResidentReadonly = !isResidentReadonly;
+      document.body.classList.toggle('resident-readonly', isResidentReadonly);
+      const exitBtn = document.getElementById('exitPreviewBtn');
+      if (exitBtn) exitBtn.style.display = isResidentReadonly ? 'inline-flex' : 'none';
+      renderResidents();
+    }
+
+    function shareResidentLink() {
+      const base = window.location.href.split('?')[0];
+      const gas = state.settings.gasUrl;
+      if (!gas) {
+        openSheetModal();
+        return showToast('請先綁定 Google Sheet 網址，住戶才能看到即時資料！');
+      }
+      const shareUrl = `${base}?mode=resident&gas=${encodeURIComponent(gas)}`;
+      const summary = document.getElementById('monthlySummaryText').textContent;
+      const lineMsg = `${summary}\n\n🔍 即時收支與繳費查詢（點擊開啟）：\n${shareUrl}`;
+      navigator.clipboard.writeText(lineMsg).then(() => {
+        showToast('✅ 已複製「財務摘要＋住戶即時查詢連結」，可直接貼到 LINE 群組！');
+      });
+    }
+
+    function initAppMode() {
+      const params = new URLSearchParams(window.location.search);
+      const gasParam = params.get('gas');
+      const modeParam = params.get('mode');
+      if (gasParam) {
+        state.settings.gasUrl = gasParam;
+        saveState(true);
+      }
+      if (modeParam === 'resident') {
+        isResidentReadonly = true;
+        document.body.classList.add('resident-readonly');
+      }
+      initFilters();
+      renderAll();
+      if (state.settings.gasUrl) {
+        syncFromSheet(true);
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && state.settings.gasUrl) syncFromSheet(true);
+      });
+      setInterval(() => {
+        if (!document.hidden && state.settings.gasUrl) syncFromSheet(true);
+      }, 30000);
+    }
+
+    initAppMode();
+  </script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

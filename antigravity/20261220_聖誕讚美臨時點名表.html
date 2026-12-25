@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026/12/20 聖誕讚美《往伯利恆的路》｜臨時點名表</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --primary: #1a4b84;
+      --primary-hover: #143b69;
+      --primary-light: #eef4fb;
+      --success: #15803d;
+      --success-bg: #ecfdf5;
+      --success-border: #86efac;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --warning-border: #fcd34d;
+      --danger: #b91c1c;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+    }
+    header {
+      background: linear-gradient(135deg, #0f2942, #1a4b84);
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.14);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-title-wrap { min-width: 0; }
+    h1 {
+      margin: 0;
+      font-size: clamp(0.98rem, 2.5vw, 1.16rem);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .subtitle {
+      font-size: 0.76rem;
+      color: rgba(255,255,255,0.84);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn-header {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 10px;
+      padding: 0 12px;
+      min-height: 44px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-header:active { background: rgba(255,255,255,0.28); }
+
+    /* 場次分頁列 */
+    .sessions-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 14px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .sessions-bar::-webkit-scrollbar { display: none; }
+    .session-tab {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .session-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(26, 75, 132, 0.24);
+    }
+    .session-badge {
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.08);
+    }
+    .session-tab.active .session-badge {
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+    }
+    .session-add {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1.5px dashed #94a3b8;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* 統計與進度列 */
+    .stats-wrap {
+      max-width: 900px;
+      margin: 12px auto 0;
+      padding: 0 14px;
+    }
+    .stats-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: 0 1px 4px rgba(15,23,42,0.04);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .stat-item {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 8px 4px;
+    }
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .stat-val.ok { color: var(--success); }
+    .stat-val.warn { color: var(--warning); }
+    .stat-val.miss { color: var(--danger); }
+    .stat-lbl {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .progress-track {
+      margin-top: 10px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* 搜尋與篩選列 */
+    .controls-wrap {
+      max-width: 900px;
+      margin: 10px auto 0;
+      padding: 0 14px;
+    }
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1;
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .toggle-missing {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .toggle-missing.active {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: var(--danger);
+    }
+
+    .groups-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 0 4px;
+      scrollbar-width: none;
+    }
+    .groups-bar::-webkit-scrollbar { display: none; }
+    .group-pill {
+      flex: 0 0 auto;
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .group-pill.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: #93c5fd;
+    }
+
+    /* 名單群組 */
+    .roster-wrap {
+      max-width: 900px;
+      margin: 8px auto 0;
+      padding: 0 14px;
+    }
+    .group-block {
+      margin-bottom: 14px;
+    }
+    .group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 4px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .group-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 8px;
+    }
+    .member-card {
+      display: flex;
+      align-items: stretch;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 54px;
+      transition: all 0.12s ease;
+    }
+    .member-card.st-present {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+    .member-card.st-excused {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+    }
+    .member-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+      color: inherit;
+    }
+    .st-icon {
+      font-size: 1.08rem;
+      flex-shrink: 0;
+    }
+    .member-info { min-width: 0; }
+    .member-name {
+      font-size: 1rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .member-role {
+      font-size: 0.72rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn-excused {
+      width: 44px;
+      border: none;
+      border-left: 1px solid rgba(15,23,42,0.08);
+      background: rgba(15,23,42,0.02);
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .member-card.st-excused .btn-excused {
+      background: rgba(180, 83, 9, 0.12);
+    }
+
+    /* 底部固定操作列 */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+    .btn-bottom {
+      flex: 1;
+      max-width: 240px;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-bottom.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-bottom.ok {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: var(--success);
+    }
+    .btn-bottom.danger {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: var(--danger);
+      flex: 0.7;
+    }
+
+    /* Modal 與 Toast */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15,23,42,0.5);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(15,23,42,0.25);
+    }
+    .modal-box h2 { margin: 0 0 12px; font-size: 1.05rem; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="header-title-wrap">
+        <h1>2026/12/20 聖誕讚美《往伯利恆的路》臨時點名</h1>
+        <div class="subtitle">台北南門教會聖歌隊 ＋ 青少契管弦樂團（共 <span id="hdrTotal">41</span> 位不重複人員）</div>
+      </div>
+      <button class="btn-header" onclick="openAddMemberModal()">＋ 臨時加人</button>
+    </div>
+  </header>
+
+  <div class="sessions-bar" id="sessionsBar"></div>
+
+  <div class="stats-wrap">
+    <div class="stats-card">
+      <div class="stats-grid">
+        <div class="stat-item"><div class="stat-val" id="stTotal">41</div><div class="stat-lbl">應到人數</div></div>
+        <div class="stat-item"><div class="stat-val ok" id="stPresent">0</div><div class="stat-lbl">✅ 已到</div></div>
+        <div class="stat-item"><div class="stat-val warn" id="stExcused">0</div><div class="stat-lbl">🕒 晚到/請假</div></div>
+        <div class="stat-item"><div class="stat-val miss" id="stMissing">41</div><div class="stat-lbl">⬜ 未到</div></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </div>
+
+  <div class="controls-wrap">
+    <div class="search-row">
+      <input id="searchInput" class="search-input" type="search" placeholder="🔍 搜尋姓名或樂器（例：仰義、男低音）" oninput="renderRoster()" />
+      <button id="missingBtn" class="toggle-missing" onclick="toggleMissingOnly()">只看未到</button>
+    </div>
+    <div class="groups-bar" id="groupsBar"></div>
+  </div>
+
+  <main class="roster-wrap" id="rosterWrap"></main>
+
+  <div class="bottom-bar">
+    <button class="btn-bottom primary" onclick="copyLineReport()">📋 複製 LINE 報表</button>
+    <button class="btn-bottom ok" onclick="markAllPresent()">✅ 本場全到</button>
+    <button class="btn-bottom danger" onclick="resetSession()">🔄 重置</button>
+  </div>
+
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal-box">
+      <h2>＋ 臨時新增點名人員</h2>
+      <div class="field">
+        <label for="newName">姓名</label>
+        <input id="newName" type="text" placeholder="請輸入姓名" />
+      </div>
+      <div class="field">
+        <label for="newGroup">所屬組別 / 聲部</label>
+        <select id="newGroup">
+          <option value="指揮伴奏">指揮／伴奏</option>
+          <option value="女高音部">女高音部</option>
+          <option value="女低音部">女低音部</option>
+          <option value="男高音部">男高音部</option>
+          <option value="男低音部">男低音部</option>
+          <option value="管弦樂團">青少契管弦樂團</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="newNote">備註 / 樂器（選填）</label>
+        <input id="newNote" type="text" placeholder="例：代班、小提琴、音控" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-bottom" style="flex:0 0 90px;" onclick="closeAddMemberModal()">取消</button>
+        <button class="btn-bottom primary" style="flex:0 0 110px;" onclick="saveNewMember()">確定新增</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+  const STORAGE_KEY = "christmas_20261220_rollcall_v1";
+
+  const GROUPS = [
+    { id: "all", label: "全部" },
+    { id: "指揮伴奏", label: "指揮/伴奏" },
+    { id: "女高音部", label: "女高音" },
+    { id: "女低音部", label: "女低音" },
+    { id: "男高音部", label: "男高音" },
+    { id: "男低音部", label: "男低音" },
+    { id: "管弦樂團", label: "管弦樂團" }
+  ];
+
+  // 100% 依據最新版 2026-12-20聖歌隊歌詞-3_旁白優化版-2.pptx (#002-#007)，共 41 位不重複人員
+  const BASE_MEMBERS = [
+    { id: "m01", name: "林恩慈", group: "指揮伴奏", role: "聯合指揮（樂團＋聖歌隊）" },
+    { id: "o09", name: "程筱雯", group: "指揮伴奏", role: "聖歌隊指揮（兼打擊）" },
+    { id: "m02", name: "王怡婷", group: "指揮伴奏", role: "鋼琴伴奏" },
+
+    { id: "s01", name: "吳惠玉", group: "女高音部", role: "" },
+    { id: "s02", name: "李雪琍", group: "女高音部", role: "" },
+    { id: "s03", name: "洪錦華", group: "女高音部", role: "" },
+    { id: "s04", name: "張慧瑜", group: "女高音部", role: "" },
+    { id: "s05", name: "陳秀玲", group: "女高音部", role: "" },
+    { id: "s06", name: "陳婕恩", group: "女高音部", role: "" },
+    { id: "s07", name: "陳温良", group: "女高音部", role: "" },
+    { id: "s08", name: "程翔詩", group: "女高音部", role: "" },
+    { id: "s09", name: "馮曉玲", group: "女高音部", role: "" },
+    { id: "s10", name: "蔡淑蘭", group: "女高音部", role: "" },
+    { id: "s11", name: "鄭安柔", group: "女高音部", role: "" },
+    { id: "s12", name: "謝雅媖", group: "女高音部", role: "兼朗誦（旁白 2）" },
+
+    { id: "a01", name: "李慧娟", group: "女低音部", role: "" },
+    { id: "a02", name: "林純純", group: "女低音部", role: "" },
+    { id: "a03", name: "林慈韻", group: "女低音部", role: "" },
+    { id: "a04", name: "張翠芬", group: "女低音部", role: "" },
+    { id: "a05", name: "張藝芬", group: "女低音部", role: "" },
+    { id: "a06", name: "陳美雲", group: "女低音部", role: "" },
+    { id: "a07", name: "楊嘉欣", group: "女低音部", role: "" },
+    { id: "a08", name: "董惠美", group: "女低音部", role: "" },
+
+    { id: "t01", name: "呂錫懷", group: "男高音部", role: "" },
+    { id: "t03", name: "黃冠庭", group: "男高音部", role: "" },
+    { id: "t04", name: "賴銘恩", group: "男高音部", role: "兼朗誦（旁白 1）" },
+
+    { id: "b01", name: "胡忠民", group: "男低音部", role: "" },
+    { id: "b02", name: "陳振馨", group: "男低音部", role: "" },
+    { id: "b03", name: "陳寶獅", group: "男低音部", role: "" },
+    { id: "b04", name: "鄭哲政", group: "男低音部", role: "" },
+    { id: "b05", name: "戴任寬", group: "男低音部", role: "" },
+    { id: "b06", name: "薛伯讚", group: "男低音部", role: "" },
+
+    { id: "o01", name: "黃仰義", group: "管弦樂團", role: "第一小提琴（首席）" },
+    { id: "o02", name: "李主樂", group: "管弦樂團", role: "第一小提琴" },
+    { id: "o03", name: "賴昕佑", group: "管弦樂團", role: "第一小提琴" },
+    { id: "o04", name: "鄭恩函", group: "管弦樂團", role: "第二小提琴" },
+    { id: "o05", name: "胡恩祈", group: "管弦樂團", role: "中提琴" },
+    { id: "o06", name: "梁芸瑄", group: "管弦樂團", role: "大提琴" },
+    { id: "o07", name: "黃仰慧", group: "管弦樂團", role: "單簧管" },
+    { id: "o08", name: "劉庭碩", group: "管弦樂團", role: "雙簧管" },
+    { id: "t02", name: "陳奕恩", group: "管弦樂團", role: "小號（兼男高音）" }
+  ];
+
+  const DEFAULT_SESSIONS = [
+    { id: "s_rehearsal", name: "12/19 總彩排" },
+    { id: "s_sunday", name: "12/20 聖誕主日" },
+    { id: "s_procession", name: "12/20 進場前確認" }
+  ];
+
+  let state = loadState();
+  let currentGroup = "all";
+  let missingOnly = false;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.sessions) && parsed.attendance) {
+          return {
+            sessions: parsed.sessions,
+            activeSessionId: parsed.activeSessionId || parsed.sessions[0].id,
+            customMembers: Array.isArray(parsed.customMembers) ? parsed.customMembers : [],
+            attendance: parsed.attendance
+          };
+        }
+      }
+    } catch (e) {}
+    return {
+      sessions: DEFAULT_SESSIONS.slice(),
+      activeSessionId: DEFAULT_SESSIONS[0].id,
+      customMembers: [],
+      attendance: {}
+    };
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function allMembers() {
+    return BASE_MEMBERS.concat(state.customMembers);
+  }
+
+  function getStatus(memberId, sessionId = state.activeSessionId) {
+    const map = state.attendance[sessionId] || {};
+    return map[memberId] || "missing"; // "missing" | "present" | "excused"
+  }
+
+  function setStatus(memberId, status) {
+    if (!state.attendance[state.activeSessionId]) state.attendance[state.activeSessionId] = {};
+    if (status === "missing") {
+      delete state.attendance[state.activeSessionId][memberId];
+    } else {
+      state.attendance[state.activeSessionId][memberId] = status;
+    }
+    saveState();
+    renderAll();
+  }
+
+  function togglePresent(memberId) {
+    const cur = getStatus(memberId);
+    setStatus(memberId, cur === "present" ? "missing" : "present");
+  }
+
+  function toggleExcused(memberId, ev) {
+    ev.stopPropagation();
+    const cur = getStatus(memberId);
+    setStatus(memberId, cur === "excused" ? "missing" : "excused");
+  }
+
+  function switchSession(id) {
+    state.activeSessionId = id;
+    saveState();
+    renderAll();
+  }
+
+  function addSession() {
+    const name = prompt("請輸入新場次名稱（例：12/20 下午加練）");
+    if (!name || !name.trim()) return;
+    const id = "s_" + Date.now();
+    state.sessions.push({ id, name: name.trim() });
+    state.activeSessionId = id;
+    saveState();
+    renderAll();
+  }
+
+  function toggleMissingOnly() {
+    missingOnly = !missingOnly;
+    document.getElementById("missingBtn").classList.toggle("active", missingOnly);
+    renderRoster();
+  }
+
+  function setGroupFilter(gid) {
+    currentGroup = gid;
+    renderGroupsBar();
+    renderRoster();
+  }
+
+  function renderSessions() {
+    const members = allMembers();
+    const bar = document.getElementById("sessionsBar");
+    bar.innerHTML = state.sessions.map(s => {
+      const presentCnt = members.filter(m => getStatus(m.id, s.id) === "present").length;
+      const active = s.id === state.activeSessionId ? "active" : "";
+      return `<button class="session-tab ${active}" onclick="switchSession('${s.id}')">${escapeHtml(s.name)} <span class="session-badge">${presentCnt}/${members.length}</span></button>`;
+    }).join("") + `<button class="session-add" onclick="addSession()">＋ 新增場次</button>`;
+  }
+
+  function renderStats() {
+    const members = allMembers();
+    let p = 0, e = 0, m = 0;
+    members.forEach(mem => {
+      const st = getStatus(mem.id);
+      if (st === "present") p++;
+      else if (st === "excused") e++;
+      else m++;
+    });
+    document.getElementById("hdrTotal").textContent = members.length;
+    document.getElementById("stTotal").textContent = members.length;
+    document.getElementById("stPresent").textContent = p;
+    document.getElementById("stExcused").textContent = e;
+    document.getElementById("stMissing").textContent = m;
+    const pct = members.length ? Math.round(((p + e) / members.length) * 100) : 0;
+    document.getElementById("progressFill").style.width = pct + "%";
+  }
+
+  function renderGroupsBar() {
+    const bar = document.getElementById("groupsBar");
+    bar.innerHTML = GROUPS.map(g => {
+      const active = g.id === currentGroup ? "active" : "";
+      return `<button class="group-pill ${active}" onclick="setGroupFilter('${g.id}')">${g.label}</button>`;
+    }).join("");
+  }
+
+  function renderRoster() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const members = allMembers();
+    const wrap = document.getElementById("rosterWrap");
+    const targetGroups = GROUPS.filter(g => g.id !== "all" && (currentGroup === "all" || g.id === currentGroup));
+
+    let html = "";
+    targetGroups.forEach(g => {
+      const list = members.filter(m => {
+        if (m.group !== g.id) return false;
+        if (missingOnly && getStatus(m.id) !== "missing") return false;
+        if (q) {
+          const hay = (m.name + " " + m.group + " " + (m.role || "")).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (!list.length) return;
+
+      const allInGroup = members.filter(m => m.group === g.id);
+      const arrivedInGroup = allInGroup.filter(m => getStatus(m.id) === "present").length;
+      const note = g.id === "管弦樂團" ? "指導林恩慈、打擊程筱雯已列於指揮/伴奏" : "";
+
+      html += `<section class="group-block">
+        <div class="group-header">
+          <span>${g.id}（${arrivedInGroup}/${allInGroup.length}）</span>
+          ${note ? `<span class="group-sub">${note}</span>` : ""}
+        </div>
+        <div class="cards-grid">
+          ${list.map(m => {
+            const st = getStatus(m.id);
+            const cls = st === "present" ? "st-present" : (st === "excused" ? "st-excused" : "");
+            const icon = st === "present" ? "✅" : (st === "excused" ? "🕒" : "⬜");
+            return `<div class="member-card ${cls}">
+              <button class="member-main" onclick="togglePresent('${m.id}')">
+                <span class="st-icon">${icon}</span>
+                <span class="member-info">
+                  <div class="member-name">${escapeHtml(m.name)}</div>
+                  ${m.role ? `<div class="member-role">${escapeHtml(m.role)}</div>` : ""}
+                </span>
+              </button>
+              <button class="btn-excused" title="標記晚到或請假" onclick="toggleExcused('${m.id}', event)">🕒</button>
+            </div>`;
+          }).join("")}
+        </div>
+      </section>`;
+    });
+
+    wrap.innerHTML = html || `<div style="text-align:center;color:var(--muted);padding:32px 0;">沒有符合條件的成員</div>`;
+  }
+
+  function renderAll() {
+    renderSessions();
+    renderStats();
+    renderGroupsBar();
+    renderRoster();
+  }
+
+  function markAllPresent() {
+    const sess = state.sessions.find(s => s.id === state.activeSessionId);
+    if (!confirm(`確定將「${sess ? sess.name : "本場"}」全部人員標記為「✅ 已到」嗎？`)) return;
+    const map = {};
+    allMembers().forEach(m => { map[m.id] = "present"; });
+    state.attendance[state.activeSessionId] = map;
+    saveState();
+    renderAll();
+    showToast("已標記本場全到");
+  }
+
+  function resetSession() {
+    const sess = state.sessions.find(s => s.id === state.activeSessionId);
+    if (!confirm(`確定重置「${sess ? sess.name : "本場"}」的所有點名紀錄嗎？`)) return;
+    delete state.attendance[state.activeSessionId];
+    saveState();
+    renderAll();
+    showToast("已重置本場紀錄");
+  }
+
+  function copyLineReport() {
+    const sess = state.sessions.find(s => s.id === state.activeSessionId);
+    const members = allMembers();
+    const present = members.filter(m => getStatus(m.id) === "present");
+    const excused = members.filter(m => getStatus(m.id) === "excused");
+    const missing = members.filter(m => getStatus(m.id) === "missing");
+
+    const now = new Date();
+    const hhmm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+
+    let lines = [
+      `📋【12/20 聖誕讚美點名回報】`,
+      `場次：${sess ? sess.name : ""}（${hhmm}）`,
+      `實到：${present.length} / ${members.length} 人（晚到/請假 ${excused.length}、未到 ${missing.length}）`
+    ];
+    if (excused.length) {
+      lines.push(`🕒 晚到/請假：${excused.map(m => m.name).join("、")}`);
+    }
+    if (missing.length) {
+      lines.push(`⬜ 尚未報到（${missing.length}）：${missing.map(m => m.name).join("、")}`);
+    } else {
+      lines.push(`🎉 全員到齊！`);
+    }
+
+    const txt = lines.join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast("已複製 LINE 點名報表"));
+    } else {
+      prompt("請複製以下點名報表：", txt);
+    }
+  }
+
+  function openAddMemberModal() {
+    document.getElementById("newName").value = "";
+    document.getElementById("newNote").value = "";
+    document.getElementById("addModal").classList.add("open");
+    setTimeout(() => document.getElementById("newName").focus(), 50);
+  }
+
+  function closeAddMemberModal() {
+    document.getElementById("addModal").classList.remove("open");
+  }
+
+  function saveNewMember() {
+    const name = document.getElementById("newName").value.trim();
+    const group = document.getElementById("newGroup").value;
+    const role = document.getElementById("newNote").value.trim();
+    if (!name) {
+      alert("請輸入姓名");
+      return;
+    }
+    const id = "c_" + Date.now();
+    state.customMembers.push({ id, name, group, role });
+    if (!state.attendance[state.activeSessionId]) state.attendance[state.activeSessionId] = {};
+    state.attendance[state.activeSessionId][id] = "present";
+    saveState();
+    closeAddMemberModal();
+    renderAll();
+    showToast(`已新增「${name}」並設為已到`);
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  renderAll();
+</script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

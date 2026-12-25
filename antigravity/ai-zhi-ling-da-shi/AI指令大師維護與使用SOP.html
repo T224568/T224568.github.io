@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 指令大師｜維護更新 SOP 與三端調用指南</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#f4f6fb;color:#1e293b;line-height:1.7}
+  header{background:#12294d;color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  header b{font-size:16px}
+  header a.back{color:#fff;text-decoration:none;background:rgba(255,255,255,.15);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700}
+  header a.back:hover{background:rgba(255,255,255,.25)}
+  main{max-width:960px;margin:0 auto;padding:28px 18px 56px}
+  h1{font-size:clamp(24px,5vw,36px);color:#0f172a;margin-bottom:8px}
+  .lead{color:#475569;margin-bottom:24px;font-size:15px}
+  .card{background:#fff;border-radius:16px;padding:22px 20px;box-shadow:0 4px 16px rgba(15,23,42,.06);margin-bottom:20px;border:1px solid #e2e8f0}
+  .card h2{font-size:20px;color:#12294d;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #f1f5f9}
+  .card h3{font-size:16px;color:#7b3fe4;margin:16px 0 8px}
+  ul,ol{padding-left:22px}
+  li{margin-bottom:6px}
+  code{background:#f1f5f9;color:#be185d;padding:2px 6px;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+  .cmd-wrap{position:relative;margin:10px 0 14px}
+  pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:12px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.55}
+  .copy-btn{position:absolute;top:8px;right:8px;border:0;border-radius:8px;background:#7b3fe4;color:#fff;font-size:12px;font-weight:700;padding:6px 10px;cursor:pointer}
+  .copy-btn:hover{opacity:.9}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:10px}
+  .mini{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px}
+  .mini b{display:block;color:#0f172a;margin-bottom:6px;font-size:15px}
+  .pill{display:inline-block;background:#ede9fe;color:#6d28d9;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px}
+  .warn{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;color:#78350f;font-size:14px;margin-top:10px}
+  footer{text-align:center;color:#64748b;font-size:13px;margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <div><b>📖 AI 指令大師</b>　維護更新 SOP 與三端調用指南</div>
+  <a class="back" href="ai-zhi-ling-da-shi-index.html">← AI 指令大師總覽</a>
+</header>
+
+<main>
+  <h1>AI 指令大師：維護 SOP 與詳細用法</h1>
+  <p class="lead">以 6 個 HTML 檔案為唯一真實來源（SSOT），透過 <code>/ai-prompt-master</code> Skill 串接 <b>Google Antigravity</b>、<b>Google Gemini 技能</b> 與 <b>Muse AI</b> 三大平台，達成一處更新、三端通用。</p>
+
+  <section class="card">
+    <h2>一、如何在三大平台調用與使用（詳細用法）</h2>
+
+    <div class="grid">
+      <div class="mini">
+        <b>1. Google Antigravity（最完整・免手動同步）</b>
+        <p>已安裝全域 Skill <code>/ai-prompt-master</code>，及獨立高頻 Skill <code>/web2pdf</code>、<code>/shopcompare</code>。會即時讀取最新 HTML，網頁一改當下就生效。</p>
+      </div>
+      <div class="mini">
+        <b>2. Google Gemini 技能（原 Gem）</b>
+        <p>已打包 <code>ai-prompt-master-gemini-skill.zip</code>（或 <code>00_AI指令大師全集_*.txt</code>）。在對話框直接打 <code>/短碼</code> 即可觸發文字產出或生圖。</p>
+      </div>
+      <div class="mini">
+        <b>3. Muse AI（線上直讀固定網址）</b>
+        <p>讓 Muse 記住固定純文字網址 <code>ai-prompt-master-all.txt</code>，每次網頁發佈後 Muse 自動讀到最新版，免重傳檔案。</p>
+      </div>
+    </div>
+
+    <h3>A. 在 Google Antigravity 的 4 種呼叫方式</h3>
+    <ol>
+      <li><span class="pill">速查幫助</span>輸入 <code>/ai-prompt-master /help</code> 或 <code>/subcode</code>，立即取得<a href="AI指令大師各類別速查海報.html">各類別速查海報圖</a>與<a href="AI指令大師類別總覽圖.html">64 類樹狀總覽圖</a>連結。</li>
+      <li><span class="pill">獨立快捷</span>直接輸入斜線指令：<code>/web2pdf https://example.com</code> 或 <code>/shopcompare</code>（貼上蝦皮商品文字或截圖）。</li>
+      <li><span class="pill">全集路由</span>呼叫 <code>/ai-prompt-master</code> 搭配任一短碼或主題，例如：
+        <ul>
+          <li><code>/ai-prompt-master 用 /3dart 畫心臟解剖圖解</code></li>
+          <li><code>/ai-prompt-master 用 /reviewaudit 幫我排雷下面這批商品評價...</code></li>
+          <li><code>/ai-prompt-master 用 /rackfocus 把這張街拍照片轉成 Google Flow 影片提示詞</code></li>
+        </ul>
+      </li>
+      <li><span class="pill">自然語言搜尋</span>不知道短碼時直接問：「幫我從 AI 指令大師找一個適合做海報設計的指令」或「列出聰明購物有哪些指令」。</li>
+      <li><span class="pill">直接擴充指令庫</span>把新的 IG 連結或文字貼進對話並打：<code>/ai-prompt-master 照 SOP 收錄並更新網頁與 skill</code>，Agent 會自動完成下載、去重、寫入與發佈。</li>
+    </ol>
+
+    <h3>B. 終端機／腳本手動查詢指令（<code>lookup_prompt.py</code>）</h3>
+    <div class="cmd-wrap">
+      <button type="button" class="copy-btn" onclick="copyPre(this)">📋 複製</button>
+      <pre># 1. 依 /短碼 展開完整提示詞（含自訂主題）
+python3 /Users/jktai/.gemini/config/skills/ai-prompt-master/lookup_prompt.py --expand /shopcompare --topic "耐用、高 CP 值"
+
+# 2. 關鍵字模糊搜尋（中英文皆可）
+python3 /Users/jktai/.gemini/config/skills/ai-prompt-master/lookup_prompt.py --query "海報"
+
+# 3. 列出指定分類的所有指令
+python3 /Users/jktai/.gemini/config/skills/ai-prompt-master/lookup_prompt.py --cat "聰明購物"
+
+# 4. 檢視 6 大工具與各分類筆數統計 / 隨機抽籤
+python3 /Users/jktai/.gemini/config/skills/ai-prompt-master/lookup_prompt.py --cats
+python3 /Users/jktai/.gemini/config/skills/ai-prompt-master/lookup_prompt.py --random --topic "我的主題"</pre>
+    </div>
+
+    <h3>C. 在 Google Gemini 技能與 Muse AI 的呼叫範例</h3>
+    <ul>
+      <li><b>文字分析類</b>：打開 Gemini「AI 指令大師」技能（或 Muse AI）直接輸入：<code>/couponmath 幫我算這三家蝦皮賣場含運與折價券哪家最便宜...</code> → AI 會直接依規格精算製表。</li>
+      <li><b>生圖／修圖類</b>：上傳照片或直接輸入：<code>/movieposter 片名：追夢的女孩，風格：日落城市剪影</code> → Gemini 直接依規範生圖（或輸出完整提示詞）。</li>
+      <li><b>查不到短碼時</b>：輸入「幫我找 3 個適合讀書筆記的指令」，AI 會從知識庫列出最相近的 <code>/短碼</code> 供選擇。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>二、新增指令集與更新網頁／Skill 標準 SOP（6 步驟）</h2>
+    <p>每次從 IG、文章或日常實戰蒐集到新指令時，依以下標準流程處理，確保網頁、Antigravity、Gemini 與 Muse AI 完全一致：</p>
+    <ol>
+      <li><b>Step 1｜下載與解析來源</b>：若為 Instagram 貼文／Reel，使用 <code>download_ig.py</code> 下載圖檔或影片並視覺辨識內容。</li>
+      <li><b>Step 2｜查重比對</b>：執行 <code>lookup_prompt.py --query "&lt;關鍵字&gt;"</code> 確認是否已收錄；<b>僅新增未重複項目</b>，若短碼撞名需改名並標註。</li>
+      <li><b>Step 3｜寫入對應 HTML 檔案（SSOT）</b>：
+        <ul>
+          <li>修圖／海報／視覺圖解 → <code>ai-xiu-tu-zhi-ling-da-shi-100.html</code>（<code>CATS</code>）</li>
+          <li>影片運鏡／動態特效 → <code>ai-ying-pian-zhi-ling-da-shi-100.html</code>（<code>CATS</code>，依編號接續）</li>
+          <li>生產力／購物／工具 → <code>ai-sheng-chan-li-zhi-ling-da-shi-60.html</code>（<code>DATA</code>）</li>
+          <li>基督徒 / NotebookLM / AI推廣 → 對應各自 HTML 的 <code>DATA</code> / <code>MODES</code> / <code>ITEMS</code></li>
+          <li>同步更新該頁標題、hero 數量、分類數與來源卡片／<code>footer</code>。</li>
+        </ul>
+      </li>
+      <li><b>Step 4｜同步總覽頁與來源清單</b>：更新 <code>ai-zhi-ling-da-shi-index.html</code>（總數與各卡片計數）、<code>IG來源連結清單.md</code> 與 <code>IG來源連結清單.html</code>。</li>
+      <li><b>Step 5｜驗證筆數並重新匯出純文字與 ZIP</b>（Antigravity 與 Muse AI 來源同步更新）：
+        <div class="cmd-wrap">
+          <button type="button" class="copy-btn" onclick="copyPre(this)">📋 複製</button>
+          <pre>python3 /Users/jktai/.gemini/config/skills/ai-prompt-master/lookup_prompt.py --cats &amp;&amp; python3 /Users/jktai/.gemini/config/skills/ai-prompt-master/lookup_prompt.py --export-gem /Volumes/512G/Antigravity/ai-zhi-ling-da-shi/gemini_gem_kb</pre>
+        </div>
+      </li>
+      <li><b>Step 6｜自動發佈至 GitHub Pages</b>（同步網頁與線上 <code>ai-prompt-master-all.txt</code>）：
+        <div class="cmd-wrap">
+          <button type="button" class="copy-btn" onclick="copyPre(this)">📋 複製</button>
+          <pre>python3 /Volumes/512G/Antigravity/generate_all_html.py</pre>
+        </div>
+        <div class="warn">⚠️ <b>最後提醒（僅 Gemini 網頁版需要）</b>：Antigravity 與 Muse AI 會自動讀取最新版；若要在 <b>Google Gemini 技能</b> 用到剛新增的指令，請將 <code>gemini_gem_kb/</code> 裡新產出的 <code>00_AI指令大師全集_*.txt</code>（或 <code>ai-prompt-master-gemini-skill.zip</code>）覆蓋上傳至 Gemini 技能即可。</div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>三、最省事的一句話交辦模板（直接貼給 Antigravity）</h2>
+    <p>以後不想自己手動改 HTML 與跑指令時，只要在 Antigravity 輸入：</p>
+    <div class="cmd-wrap">
+      <button type="button" class="copy-btn" onclick="copyPre(this)">📋 複製</button>
+      <pre>/ai-prompt-master 請依維護 SOP 解析以下來源（貼上 IG 網址或指令文字），查重後加入對應的指令大師 HTML、更新總覽與 IG 來源清單、重新匯出 Gem 知識庫並發佈上線：</pre>
+    </div>
+  </section>
+
+  <footer>AI 指令大師標準維護 SOP・更新：2026-12-23</footer>
+</main>
+
+<script>
+function copyPre(btn){
+  var pre = btn.parentElement.querySelector("pre");
+  navigator.clipboard.writeText(pre.textContent).then(function(){
+    var orig = btn.textContent;
+    btn.textContent = "✓ 已複製";
+    setTimeout(function(){ btn.textContent = orig; }, 1600);
+  });
+}
+</script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

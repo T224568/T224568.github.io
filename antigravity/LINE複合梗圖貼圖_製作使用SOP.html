@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LINE 複合梗圖貼圖製作與使用 SOP</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #a855f7;
+      --pink: #ec4899;
+      --green: #22c55e;
+      --code-bg: #020617;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px 16px 64px;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.7;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #3b0764, #831843);
+      border-radius: 16px; padding: 28px; margin-bottom: 24px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    header h1 { margin: 0 0 8px; font-size: 1.75rem; }
+    header p { margin: 0; color: #e2e8f0; }
+    .hero {
+      display: grid; grid-template-columns: 1fr 240px; gap: 20px; align-items: center;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; margin-bottom: 24px;
+    }
+    .hero img {
+      width: 100%; max-width: 220px; display: block; margin: 0 auto;
+      background: repeating-conic-gradient(#334155 0% 25%, #1e293b 0% 50%) 50% / 16px 16px;
+      border-radius: 12px; padding: 8px;
+    }
+    section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px 24px; margin-bottom: 20px;
+    }
+    h2 {
+      margin: 0 0 14px; font-size: 1.25rem; display: flex; align-items: center; gap: 8px;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px;
+    }
+    h3 { margin: 16px 0 8px; font-size: 1.02rem; color: #e9d5ff; }
+    ul, ol { margin: 8px 0; padding-left: 22px; }
+    li { margin: 6px 0; }
+    pre {
+      background: var(--code-bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px; overflow-x: auto;
+      font-size: 0.9rem; color: #e2e8f0;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .tag {
+      display: inline-block; padding: 2px 10px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; margin-right: 6px;
+    }
+    .tag-p { background: rgba(168,85,247,0.2); color: #d8b4fe; border: 1px solid #a855f7; }
+    .tag-k { background: rgba(236,72,153,0.2); color: #f9a8d4; border: 1px solid #ec4899; }
+    .tag-g { background: rgba(34,197,94,0.2); color: #86efac; border: 1px solid #22c55e; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.92rem; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+    th { background: rgba(15,23,42,0.6); }
+    .warn {
+      background: rgba(234,179,8,0.12); border-left: 4px solid #eab308;
+      padding: 12px 14px; border-radius: 8px; margin-top: 12px; color: #fef08a;
+    }
+    @media (max-width: 700px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>LINE 複合梗圖貼圖｜製作與使用完整 SOP</h1>
+      <p>真人半身去背 ＋ 卡通吉祥物 ＋ 雙色斜向泡泡字 ＋ 粗白邊貼紙風（<code>--style collage_meme</code>）</p>
+    </header>
+
+    <div class="hero">
+      <div>
+        <span class="tag tag-p">四層構圖</span>
+        <span class="tag tag-k">純黑底無損去背</span>
+        <span class="tag tag-g">雙方案上架／自用</span>
+        <h3>標準成品規格</h3>
+        <ul>
+          <li><strong>真人層</strong>：保留真實照片五官、神態、服裝與胎記/眼鏡特徵（禁動漫化）。</li>
+          <li><strong>配角層</strong>：Q 版卡通吉祥物＋趣味道具（白板、牌子、驚嘆符號）。</li>
+          <li><strong>文字層</strong>：上下雙色斜向膠囊字卡（紫底/桃紅底白框），繁體每行 6–8 字內。</li>
+          <li><strong>貼紙層</strong>：獨立粗白邊輪廓＋微陰影，支援 LINE 深色／淺色聊天室。</li>
+        </ul>
+      </div>
+      <img src="collage_meme_sop/demo_sticker.png" alt="複合梗圖貼圖成品範例" />
+    </div>
+
+    <section>
+      <h2>Step 1｜準備素材與文案腳本</h2>
+      <ol>
+        <li><strong>挑選真人照片</strong>：半身正面或微側身，光線均勻，動作表情越有戲越好（抱胸斜視、挑眉、扶額、比讚）。</li>
+        <li><strong>撰寫雙行短句</strong>：每張貼圖拆成「上句鋪陳 + 下句反轉」，每行 <strong>6～8 字以內</strong>（縮圖才清楚）。
+          <ul>
+            <li>範例 1：上「說得頭頭是道」／下「其實胡說八道」</li>
+            <li>範例 2：上「表面笑嘻嘻」／下「內心MMP」</li>
+            <li>範例 3：上「這件事不急」／下「下班前給我」</li>
+          </ul>
+        </li>
+        <li><strong>標註人物保護特徵</strong>：若有眼鏡、帽子、臉部胎記/痣或多人合照人數，在指令中明確寫出「不可更改或左右鏡像」。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Step 2｜生成貼圖（兩條路線任選）</h2>
+
+      <h3>路線 A：直接對 AI 助理下指令（推薦，Nano Banana 畫質最穩）</h3>
+      <p>上傳照片後直接貼上下方模板：</p>
+      <pre><code>幫我用 collage_meme 模式做【1張 / 16張】LINE 複合梗圖貼圖：
+- 參考照片：保留人物真實五官、髮型、服裝與臉部特徵（不可動漫化）
+- 真人動作：【抱胸斜視懷疑表情】
+- 卡通配角：【紫披風 AI 小機器人指著寫有「獨角獸=披薩」的白板】
+- 雙色文字：上排紫底白框「說得頭頭是道」、下排桃紅底白框「其實胡說八道」
+- 純黑底 #000000 生圖，切圖去背並輸出 LINE 370x320 PNG 與申請資料</code></pre>
+
+      <h3>路線 B：終端機 CLI 批次執行（<code>line_sticker_gen.py</code>）</h3>
+      <pre><code># 1. 全自動生圖 + 純黑底去背 + 切格 + 打包 ZIP + 申請資料
+uv run --with pillow python /Volumes/1T_HDD_2/Antigravity/20260623_ep05_5level/scripts/line_sticker_gen.py \
+  --photo /路徑/你的照片.jpg \
+  --style collage_meme \
+  --count 16 \
+  --actions "說得頭頭是道/其實胡說八道,收到/馬上處理,..."
+
+# 2. 已有 4x4 黑底拼圖，僅重跑切圖與去背
+uv run --with pillow python /Volumes/1T_HDD_2/Antigravity/20260623_ep05_5level/scripts/line_sticker_gen.py \
+  --photo /路徑/你的照片.jpg \
+  --skip-gen /路徑/拼圖.jpg \
+  --bg-mode black \
+  --count 16</code></pre>
+    </section>
+
+    <section>
+      <h2>Step 3｜去背原理與成品檢查清單</h2>
+      <p>本模式強制使用 <strong>純黑底（<code>#000000</code>）</strong> 生成，再由 <code>remove_black_bg()</code> 進行三段清理：</p>
+      <ol>
+        <li><strong>外圍 BFS 清黑</strong>：從四邊清除外部純黑背景，外圍粗白邊會天然保護內部深色頭髮與陰影。</li>
+        <li><strong>封閉縫隙黑洞清理</strong>：自動偵測白邊夾縫間（如白板與肩膀之間）被包圍的純黑三角孔洞並清成透明。</li>
+        <li><strong>1px 暗邊柔化</strong>：清除外緣抗鋸齒暗灰邊，確保在淺色聊天室不留黑框。</li>
+      </ol>
+      <table>
+        <thead>
+          <tr><th>產出檔案</th><th>規格尺寸</th><th>用途說明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>01.png ~ 16.png</code></td><td>370 × 320 px（透明 PNG）</td><td>LINE 靜態貼圖正式圖檔</td></tr>
+          <tr><td><code>main.png</code></td><td>240 × 240 px（透明 PNG）</td><td>貼圖商店主圖</td></tr>
+          <tr><td><code>tab.png</code></td><td>96 × 74 px（透明 PNG）</td><td>聊天室選單頁籤小圖</td></tr>
+          <tr><td><code>line_stickers.zip</code></td><td>ZIP 壓縮包</td><td>一鍵上傳 LINE Creators Market</td></tr>
+          <tr><td><code>LINE申請資料.txt</code></td><td>純文字檔</td><td>中英文標題、說明、標籤與雙方案 SOP</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Step 4｜上架販售 vs. 免費自用（雙方案）</h2>
+      <h3>方案 A：LINE Creators Market（公開上架／販售分潤）</h3>
+      <ol>
+        <li>登入 <a href="https://creator.line.me/zh-hant/" target="_blank" style="color:#d8b4fe;">LINE Creators Market</a> → 新增 → 貼圖。</li>
+        <li>打開 <code>LINE申請資料.txt</code>，直接複製貼上英文／繁中標題、說明與版權文字。</li>
+        <li>選擇對應張數（8 / 16 / 24 / 32 / 40），直接上傳 <code>line_stickers.zip</code> 並送審（約 1～3 個工作天）。</li>
+      </ol>
+
+      <h3>方案 B：LINE 拍貼 App（自己免費使用，0 元免付費）</h3>
+      <ol>
+        <li>手機安裝官方「<strong>LINE 拍貼（LINE Stickers Maker）</strong>」並登入 LINE。</li>
+        <li>將 <code>01.png ~ 16.png</code> 傳到手機相簿，在拍貼 App 依序匯入（至少 8 張即可送審）。</li>
+        <li>送審設定時務必選擇<strong>「不公開於商店（僅限自己購買/免費下載）」</strong>，即可免費下載自用。</li>
+      </ol>
+
+      <div class="warn">
+        <strong>肖像與版權注意：</strong>使用親友真人照片或特定卡通角色時，請僅限私人娛樂與親友群組交流，勿未經授權公開商業販售。
+      </div>
+    </section>
+  </div>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

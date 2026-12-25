@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎨 9104 藝術風格實驗｜AI 互動創作工具</title>
+  <meta name="description" content="歷屆精選・水彩/油畫/浮世繪風格實驗" />
+  <link rel="stylesheet" href="ai_tools_assets/shared_styles.css" />
+</head>
+<body>
+  <header class="standalone-topbar">
+    <div class="standalone-topbar-inner">
+      <div>
+        <h1 class="standalone-title">🎨 9104 藝術風格實驗</h1>
+        <div class="standalone-sub">歷屆精選・水彩/油畫/浮世繪風格實驗</div>
+      </div>
+      <nav class="standalone-nav">
+        <a href="2026-12-17_AI互動創作工具總目錄.html">⬅ 工具總目錄</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="standalone-wrap">
+    <div id="view-9104" class="view-section active-view container">
+    <button class="back-btn" onclick="switchView('view-upload')">回首頁</button>
+    <h2 style="margin-top:30px; color:#9c27b0;">🎨 AI 藝術創作抽籤機</h2>
+    
+    <div class="slot-machine" style="border-color: #9c27b0;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+            <div style="color: gold; font-size: 18px; font-weight: bold; min-width: 65px; text-align: left;">🎒 物品</div>
+            <div class="slot-reel" id="slot-9104-1" style="margin: 0; flex: 1;">❓ 準備抽籤</div>
+            <select class="slot-select-dropdown" id="sel-9104-1" onchange="onManualSelectSlot('9104', 1, this.value)" style="border-color:#ba68c8;"></select>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+            <div style="color: gold; font-size: 18px; font-weight: bold; min-width: 65px; text-align: left;">📍 地點</div>
+            <div class="slot-reel" id="slot-9104-2" style="margin: 0; flex: 1;">❓ 準備抽籤</div>
+            <select class="slot-select-dropdown" id="sel-9104-2" onchange="onManualSelectSlot('9104', 2, this.value)" style="border-color:#ba68c8;"></select>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+            <div style="color: gold; font-size: 18px; font-weight: bold; min-width: 65px; text-align: left;">👤 人物</div>
+            <div class="slot-reel" id="slot-9104-3" style="margin: 0; flex: 1;">❓ 準備抽籤</div>
+            <select class="slot-select-dropdown" id="sel-9104-3" onchange="onManualSelectSlot('9104', 3, this.value)" style="border-color:#ba68c8;"></select>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 15px;">
+            <div style="color: gold; font-size: 18px; font-weight: bold; min-width: 65px; text-align: left;">🎨 畫風</div>
+            <div class="slot-reel" id="slot-9104-4" style="margin: 0; flex: 1;">❓ 準備抽籤</div>
+            <select class="slot-select-dropdown" id="sel-9104-4" onchange="onManualSelectSlot('9104', 4, this.value)" style="border-color:#ba68c8;"></select>
+        </div>
+        <button onclick="spinSlot9104()" style="background:#9c27b0; width:100%; font-size:22px; padding:15px; margin-top:5px; border-radius:10px;">點我開始抽籤</button>
+    </div>
+
+    <!-- 動態紅字指令區 -->
+    <div class="story-generator-container instruction-block" style="margin-top: 15px; border-color: #9c27b0;">
+        <h3 style="color:#9c27b0; margin-top:0; font-size: 18px; border: none;">💡 複製專屬指令：</h3>
+        <div class="prompt-text" id="prompt-9104" style="line-height: 1.8; font-size: 16px;">請幫我畫一張 <span id="p9104-style" style="color:#ff5722; font-weight:bold;">{畫風}</span> 的圖片，畫面中有一位 <span id="p9104-person" style="color:#ff5722; font-weight:bold;">{人物}</span> 帶著 <span id="p9104-item" style="color:#ff5722; font-weight:bold;">{物品}</span> 在 <span id="p9104-location" style="color:#ff5722; font-weight:bold;">{地點}</span>。</div>
+        <button class="copy-btn" style="background:#9c27b0; width:100%; padding:12px; font-size:16px; margin-top:5px;" data-clipboard-target="#prompt-9104">點我複製公版指令</button>
+    </div>
+
+    <div style="background:#f3e5f5; padding:15px; border-radius:10px; text-align:left; border: 2px solid #9c27b0; margin-top:20px;">
+        <h3 style="margin-top:0; color:#6a1b9a;">📥 專屬上傳區：AI 藝術作品</h3>
+        <input type="text" id="artStudentName" placeholder="輸入姓名 (系統會自動記憶)">
+        <input type="file" id="artPhotoInput" accept="image/*">
+        <button id="artSubmitBtn" style="background:#9c27b0; color:white; border:none; cursor:pointer; font-weight:bold; transition:background 0.3s; margin:10px 0; padding:10px; font-size:16px; border-radius:5px; width:100%;" onclick="uploadPhoto(true, 'artStudentName', 'artPhotoInput', 'artSubmitBtn')">確認上傳藝術作品</button>
+    </div>
+</div>
+
+    <!-- 圖 1 統一行動列 -->
+    <section class="universal-action-card" aria-label="Prompt 快速操作列">
+      <div class="ua-row-top">
+        <button type="button" class="ua-btn ua-btn-primary" onclick="uaCopyPrompt()">📋 一鍵複製 Prompt</button>
+        <button type="button" class="ua-btn ua-btn-teal" onclick="uaDownloadTxt()">💾 下載 .txt</button>
+        <button type="button" class="ua-btn" onclick="uaResetPage()">🔄 重設</button>
+      </div>
+      <div class="ua-row-ai">
+        <a href="https://claude.ai/new" target="_blank" rel="noopener" class="ua-btn ua-ai-btn ua-claude">🟠 開啟 Claude ↗</a>
+        <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="ua-btn ua-ai-btn ua-gemini">✨ 開啟 Gemini ↗</a>
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="ua-btn ua-ai-btn ua-chatgpt">🤖 開啟 ChatGPT ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window.STANDALONE_VIEW_ID = "view-9104";
+  </script>
+  <script src="ai_tools_assets/shared_engine.js"></script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

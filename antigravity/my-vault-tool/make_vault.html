@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>私人網密加密打包工具 (AES-256-GCM)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin: 0 0 6px;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    input[type="file"],
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0b1220;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      transition: background 0.15s, transform 0.05s;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--accent);
+      color: #082f49;
+      flex: 1;
+      min-width: 200px;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: #334155;
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: #475569; }
+    .status {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--ok);
+      min-height: 1.4em;
+    }
+    .status.warn { color: var(--warn); }
+    .steps {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding-left: 18px;
+      margin: 8px 0 0;
+    }
+    .steps li { margin-bottom: 6px; }
+    code {
+      background: #0b1220;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>私人網密加密打包工具</h1>
+    <p class="sub">全程在瀏覽器本機運算（Web Crypto API / AES-256-GCM），資料不經過任何伺服器。產出的 <code>index.html</code> 可直接上傳至 Private GitHub Repo。</p>
+
+    <div class="card">
+      <label for="csvFile">1. 選擇一個或多個 CSV 檔案（支援 Google 密碼、Apple 密碼、My Web 同時選取自動合併去重）</label>
+      <input type="file" id="csvFile" accept=".csv,text/csv" multiple />
+      <div class="status" id="csvStatus">尚未選擇 CSV（可直接點「產生測試版 index.html」先跑通部署流程）</div>
+    </div>
+
+    <div class="card">
+      <label for="masterPwd">2. 設定網頁解鎖主密碼</label>
+      <input type="password" id="masterPwd" placeholder="輸入一組主密碼（打開網頁時用來解密資料）" />
+      <div class="row">
+        <button class="btn-primary" id="btnBuild">加密並下載正式 index.html</button>
+        <button class="btn-secondary" id="btnSample">下載測試版 index.html（密碼 1234）</button>
+      </div>
+      <div class="status" id="buildStatus"></div>
+    </div>
+
+    <div class="card">
+      <label>使用步驟</label>
+      <ol class="steps">
+        <li>在 Google 試算表點 <strong>檔案 → 下載 → 逗號分隔值 (.csv)</strong>。</li>
+        <li>在上方選擇該 <code>.csv</code> 檔並輸入一組主密碼，點 <strong>加密並下載正式 index.html</strong>。</li>
+        <li>把下載的 <code>index.html</code> 上傳到你的 GitHub Private Repo（<code>my-vault</code>）。</li>
+        <li>前往 Cloudflare Pages 部署並開啟 Zero Trust Access 門禁即可。</li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    let parsedData = null;
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cur = '';
+      let inQuotes = false;
+      const clean = text.replace(/^\uFEFF/, '');
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        const next = clean[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cur += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cur += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(cur.trim());
+            cur = '';
+          } else if (ch === '\r' && next === '\n') {
+            row.push(cur.trim());
+            rows.push(row);
+            row = [];
+            cur = '';
+            i++;
+          } else if (ch === '\n' || ch === '\r') {
+            row.push(cur.trim());
+            rows.push(row);
+            row = [];
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+      }
+      if (cur.length > 0 || row.length > 0) {
+        row.push(cur.trim());
+        rows.push(row);
+      }
+      return rows.filter(r => r.some(cell => cell !== ''));
+    }
+
+    function normalizeRows(filename, rows) {
+      const headers = rows[0].map(h => h.trim());
+      const lower = headers.map(h => h.toLowerCase());
+      const body = rows.slice(1);
+
+      const isGoogle = lower.includes('name') && lower.includes('url') && lower.includes('username') && lower.includes('password');
+      const isApple = lower.includes('title') && lower.includes('url') && lower.includes('username') && lower.includes('password');
+
+      if (isGoogle || isApple) {
+        const sourceTag = isGoogle ? 'Google' : 'Apple';
+        const idx = {
+          title: lower.indexOf(isGoogle ? 'name' : 'title'),
+          url: lower.indexOf('url'),
+          user: lower.indexOf('username'),
+          pwd: lower.indexOf('password'),
+          note: lower.indexOf(isGoogle ? 'note' : 'notes'),
+          otp: lower.indexOf('otpauth')
+        };
+        return {
+          isStandard: true,
+          sourceTag,
+          headers: ['名稱', '來源', '網址', '帳號', '密碼', '備註'],
+          rows: body.map(r => {
+            const title = r[idx.title] || r[idx.url] || '(未命名)';
+            const url = idx.url >= 0 ? (r[idx.url] || '') : '';
+            const user = idx.user >= 0 ? (r[idx.user] || '') : '';
+            const pwd = idx.pwd >= 0 ? (r[idx.pwd] || '') : '';
+            let note = idx.note >= 0 ? (r[idx.note] || '') : '';
+            const otp = idx.otp >= 0 ? (r[idx.otp] || '') : '';
+            if (otp) note = note ? `${note} | OTP: ${otp}` : `OTP: ${otp}`;
+            return [title, sourceTag, url, user, pwd, note];
+          })
+        };
+      }
+
+      return { isStandard: false, sourceTag: filename, headers, rows: body };
+    }
+
+    document.getElementById('csvFile').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      const status = document.getElementById('csvStatus');
+      if (files.length === 0) return;
+
+      const datasets = [];
+      for (const file of files) {
+        const text = await file.text();
+        const rows = parseCSV(text);
+        if (rows.length >= 2) datasets.push(normalizeRows(file.name, rows));
+      }
+
+      if (datasets.length === 0) {
+        status.textContent = '選取的 CSV 內容不足，請確認檔案格式。';
+        status.className = 'status warn';
+        parsedData = null;
+        return;
+      }
+
+      if (datasets.length === 1 && !datasets[0].isStandard) {
+        parsedData = { headers: datasets[0].headers, rows: datasets[0].rows };
+        status.textContent = `已載入「${files[0].name}」：共 ${parsedData.rows.length} 筆資料`;
+        status.className = 'status';
+        return;
+      }
+
+      const mergedHeaders = datasets.some(d => d.isStandard)
+        ? ['名稱', '來源', '網址', '帳號', '密碼', '備註']
+        : datasets[0].headers;
+
+      const seen = new Set();
+      const mergedRows = [];
+      let dupCount = 0;
+
+      for (const ds of datasets) {
+        for (const r of ds.rows) {
+          const row = ds.isStandard
+            ? r
+            : [r[0] || '', r[1] || ds.sourceTag, r[2] || '', r[3] || '', r[4] || '', r.slice(5).filter(Boolean).join(' | ')];
+          const dedupKey = `${(row[2] || row[0]).toLowerCase()}|${row[3] || ''}|${row[4] || ''}`;
+          if (seen.has(dedupKey)) {
+            dupCount++;
+            continue;
+          }
+          seen.add(dedupKey);
+          mergedRows.push(row);
+        }
+      }
+
+      parsedData = { headers: mergedHeaders, rows: mergedRows };
+      const summary = datasets.map(d => `${d.sourceTag}(${d.rows.length})`).join(' + ');
+      status.textContent = `已合併 ${summary} → 共 ${mergedRows.length} 筆（自動去重 ${dupCount} 筆）`;
+      status.className = 'status';
+    });
+
+    function toB64(buf) {
+      const bytes = new Uint8Array(buf);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    async function encryptPayload(dataObj, password) {
+      const enc = new TextEncoder();
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const keyMaterial = await crypto.subtle.importKey(
+        'raw',
+        enc.encode(password),
+        'PBKDF2',
+        false,
+        ['deriveKey']
+      );
+      const key = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: 200000, hash: 'SHA-256' },
+        keyMaterial,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt']
+      );
+      const cipher = await crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv },
+        key,
+        enc.encode(JSON.stringify(dataObj))
+      );
+      return {
+        s: toB64(salt),
+        iv: toB64(iv),
+        c: toB64(cipher)
+      };
+    }
+
+    function buildVaultHtml(encryptedBundle) {
+      const jsonBundle = JSON.stringify(encryptedBundle);
+      return `<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>My Vault</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #162033;
+      --border: #263449;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+    .lock-box {
+      max-width: 380px;
+      margin: 14vh auto 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+    .lock-box h2 { margin: 0 0 8px; font-size: 1.3rem; }
+    .lock-box p { margin: 0 0 18px; color: var(--muted); font-size: 0.9rem; }
+    input[type="password"], input[type="search"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #090e1a;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+    input:focus { border-color: var(--accent); }
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .btn-primary {
+      width: 100%;
+      margin-top: 12px;
+      background: var(--accent);
+      color: #082f49;
+    }
+    .err { color: var(--danger); font-size: 0.88rem; margin-top: 10px; min-height: 1.2em; }
+    .app { max-width: 960px; margin: 0 auto; display: none; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 10px 0 12px;
+      z-index: 10;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .topbar input { flex: 1; }
+    .btn-sm {
+      background: #263449;
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    .count { color: var(--muted); font-size: 0.85rem; margin-bottom: 10px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .item-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .field {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      background: #0d1526;
+      padding: 7px 10px;
+      border-radius: 8px;
+    }
+    .field-label { color: var(--muted); flex-shrink: 0; font-size: 0.8rem; }
+    .field-val {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      text-align: right;
+    }
+    .field-val a { color: var(--accent); text-decoration: none; }
+    .copy-btn {
+      background: #1e293b;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ok);
+      color: #052e16;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="lock-box" id="lockBox">
+    <h2>私人網密</h2>
+    <p>請輸入主密碼以解密檢視</p>
+    <form id="unlockForm">
+      <input type="password" id="pwd" placeholder="主密碼" autofocus />
+      <button class="btn btn-primary" type="submit">解鎖</button>
+    </form>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div class="app" id="app">
+    <div class="topbar">
+      <input type="search" id="search" placeholder="搜尋名稱、網址、備註..." />
+      <button class="btn btn-sm" id="toggleMask">顯示明細</button>
+      <button class="btn btn-sm" id="lockBtn">鎖定</button>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="toast" id="toast">已複製</div>
+
+  <script>
+    const VAULT_DATA = ${jsonBundle};
+    let decrypted = null;
+    let showSecret = false;
+
+    function fromB64(b64) {
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return arr;
+    }
+
+    async function decryptBundle(pwd) {
+      const enc = new TextEncoder();
+      const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(pwd), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: fromB64(VAULT_DATA.s), iterations: 200000, hash: 'SHA-256' },
+        keyMaterial,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+      const plain = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: fromB64(VAULT_DATA.iv) },
+        key,
+        fromB64(VAULT_DATA.c)
+      );
+      return JSON.parse(new TextDecoder().decode(plain));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1300);
+    }
+
+    async function copyText(txt) {
+      await navigator.clipboard.writeText(txt);
+      showToast('已複製到剪貼簿');
+    }
+
+    function isUrl(v) {
+      return /^https?:\\/\\//i.test(v);
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function render(filter = '') {
+      const grid = document.getElementById('grid');
+      const count = document.getElementById('count');
+      const kw = filter.trim().toLowerCase();
+      const headers = decrypted.headers || [];
+      const rows = decrypted.rows.filter(r => !kw || r.some(c => String(c).toLowerCase().includes(kw)));
+      count.textContent = \`共 \${rows.length} 筆（總計 \${decrypted.rows.length} 筆）\`;
+      grid.innerHTML = '';
+
+      rows.forEach(r => {
+        const card = document.createElement('div');
+        card.className = 'item';
+        const title = document.createElement('div');
+        title.className = 'item-title';
+        title.innerHTML = \`<span>\${esc(r[0] || '(未命名)')}</span>\`;
+        card.appendChild(title);
+
+        r.forEach((val, idx) => {
+          if (idx === 0 || !val) return;
+          const label = headers[idx] || \`欄位\${idx + 1}\`;
+          const rowEl = document.createElement('div');
+          rowEl.className = 'field';
+          const lbl = document.createElement('span');
+          lbl.className = 'field-label';
+          lbl.textContent = label;
+
+          const valEl = document.createElement('span');
+          valEl.className = 'field-val';
+
+          if (isUrl(val)) {
+            valEl.innerHTML = \`<a href="\${esc(val)}" target="_blank" rel="noopener noreferrer">\${esc(val)}</a>\`;
+          } else {
+            const sensitive = !showSecret && idx >= 3;
+            valEl.textContent = sensitive ? '••••••••' : val;
+          }
+
+          const btn = document.createElement('button');
+          btn.className = 'copy-btn';
+          btn.textContent = '複製';
+          btn.onclick = () => copyText(val);
+
+          rowEl.appendChild(lbl);
+          rowEl.appendChild(valEl);
+          rowEl.appendChild(btn);
+          card.appendChild(rowEl);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('unlockForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pwd = document.getElementById('pwd').value;
+      const err = document.getElementById('err');
+      err.textContent = '';
+      try {
+        decrypted = await decryptBundle(pwd);
+        document.getElementById('pwd').value = '';
+        document.getElementById('lockBox').style.display = 'none';
+        document.getElementById('app').style.display = 'block';
+        render();
+      } catch {
+        err.textContent = '密碼錯誤或檔案損毀';
+      }
+    });
+
+    document.getElementById('search').addEventListener('input', (e) => render(e.target.value));
+    document.getElementById('toggleMask').addEventListener('click', (e) => {
+      showSecret = !showSecret;
+      e.target.textContent = showSecret ? '隱藏明細' : '顯示明細';
+      render(document.getElementById('search').value);
+    });
+    document.getElementById('lockBtn').addEventListener('click', () => {
+      decrypted = null;
+      showSecret = false;
+      document.getElementById('grid').innerHTML = '';
+      document.getElementById('search').value = '';
+      document.getElementById('app').style.display = 'none';
+      document.getElementById('lockBox').style.display = 'block';
+      document.getElementById('pwd').focus();
+    });
+  <\/script>
+</body>
+</html>`;
+    }
+
+    function downloadFile(filename, content) {
+      const blob = new Blob([content], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('btnBuild').addEventListener('click', async () => {
+      const status = document.getElementById('buildStatus');
+      const pwd = document.getElementById('masterPwd').value;
+      if (!parsedData) {
+        status.textContent = '請先選擇 CSV 檔案，或改用右側「下載測試版」先測試部署。';
+        status.className = 'status warn';
+        return;
+      }
+      if (!pwd || pwd.length < 4) {
+        status.textContent = '請輸入至少 4 碼的主密碼。';
+        status.className = 'status warn';
+        return;
+      }
+      const bundle = await encryptPayload(parsedData, pwd);
+      downloadFile('index.html', buildVaultHtml(bundle));
+      status.textContent = '已產生加密版 index.html！請上傳至 GitHub Private Repo。';
+      status.className = 'status';
+    });
+
+    document.getElementById('btnSample').addEventListener('click', async () => {
+      const status = document.getElementById('buildStatus');
+      const sample = {
+        headers: ['名稱', '寬名', '網址', '帳號', '密碼', '備註'],
+        rows: [
+          ['測試銀行', 'DEMO', 'https://example.com', 'demo_user', 'DemoPass123!', '測試用假資料，解鎖密碼 1234'],
+          ['個人筆記', 'NOTE', 'https://cloudflare.com', 'my@gmail.com', 'Secret#999', '確認部署與 Access 正常後即可替換為正式 CSV']
+        ]
+      };
+      const bundle = await encryptPayload(sample, '1234');
+      downloadFile('index.html', buildVaultHtml(bundle));
+      status.textContent = '已下載測試版 index.html（解鎖密碼：1234）。';
+      status.className = 'status';
+    });
+  </script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
