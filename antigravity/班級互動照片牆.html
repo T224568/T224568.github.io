@@ -7029,7 +7029,7 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px;">
             <div>
                 <label style="display:block; font-size: 13px; font-weight: bold; color: #881337; margin-bottom: 4px;">1. 節慶主題：</label>
-                <select id="c9101-festival" onchange="update9101Prompt()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fda4af; font-weight: bold; background: #fff1f2; color: #1e293b;">
+                <select id="c9101-festival" onchange="onFestival9101Change()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fda4af; font-weight: bold; background: #fff1f2; color: #1e293b;">
                     <option value="溫馨聖誕節（閃亮聖誕樹、雪花與暖色燈串）">🎄 溫馨聖誕節</option>
                     <option value="歡樂跨年與元旦新年（絢麗煙火與金色日出）">🎆 跨年 / 元旦新年</option>
                     <option value="喜氣農曆春節（紅燈籠、桃花、金元寶與祥雲）">🧧 農曆春節拜年</option>
@@ -17737,6 +17737,29 @@ window.addEventListener('pageshow', (event) => {
 
     // === 9101 / 9107 / 9205 / 9206 控制邏輯 ===
 
+    const FESTIVAL_GREETINGS_9101 = [
+        ['聖誕快樂，平安喜樂！', '願聖誕星光溫暖你我的心！', '聖誕佳節愉快，幸福常伴左右！'],
+        ['新年快樂，萬事如意！', '迎向新的一年，平安健康每一天！', '元旦大吉，好運連連來！'],
+        ['恭賀新禧，新春快樂！', '迎春納福，闔家平安健康！', '福氣滿滿，歲歲平安如意！'],
+        ['冬至團圓，溫暖安康！', '吃碗熱湯圓，幸福圓滿滿！', '冬至平安，歲寒心暖！'],
+        ['早安吉祥，天天開心順心！', '晨光相伴，平安健康每一天！', '心想事成，幸福常在！'],
+        ['生日快樂，天天年輕開心！', '祝你福壽安康，笑口常開！', '生日大快樂，心願都實現！']
+    ];
+
+    function sync9101GreetingForFestival(randomPick) {
+        const fSel = document.getElementById('c9101-festival');
+        const gEl = document.getElementById('c9101-greeting');
+        if (!fSel || !gEl) return;
+        const idx = fSel.selectedIndex >= 0 ? fSel.selectedIndex : 0;
+        const list = FESTIVAL_GREETINGS_9101[idx] || ['平安喜樂，順心如意！'];
+        gEl.value = randomPick ? list[Math.floor(Math.random() * list.length)] : list[0];
+    }
+
+    function onFestival9101Change() {
+        sync9101GreetingForFestival(false);
+        update9101Prompt();
+    }
+
     function update9101Prompt() {
         const el = document.getElementById('prompt-9101');
         if (!el) return;
@@ -17757,11 +17780,9 @@ window.addEventListener('pageshow', (event) => {
         pick('c9101-festival');
         pick('c9101-style');
         pick('c9101-subject');
-        const greets = ['平安喜樂，新年快樂！', '聖誕快樂，幸福常伴！', '冬至團圓，溫暖安康！', '天天開心，福氣滿滿！', '歲歲平安，吉祥如意！'];
-        const gEl = document.getElementById('c9101-greeting');
-        if (gEl) gEl.value = greets[Math.floor(Math.random() * greets.length)];
+        sync9101GreetingForFestival(true);
         update9101Prompt();
-        showToast('🎲 已隨機換好一組節慶祝福圖靈感！');
+        showToast('🎲 已隨機換好一組搭配主題的節慶祝福圖靈感！');
     }
 
     function update9107Prompt() {
@@ -17883,6 +17904,7 @@ window.addEventListener('pageshow', (event) => {
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+        sync9101GreetingForFestival(false);
         update9101Prompt();
         update9107Prompt();
         update9205Prompt();
