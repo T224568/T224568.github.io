@@ -998,12 +998,22 @@
         const h = Math.max(6, nd * pxPerSec);
         const isLeft = midi < 60;
         const activeNow = (nt <= t && nt + nd >= t);
+        const yTop = yBottom - h;
         ctx.fillStyle = isLeft
           ? (activeNow ? '#fdba74' : (g.black ? '#ea580c' : '#f97316'))
           : (activeNow ? '#86efac' : (g.black ? '#16a34a' : '#22c55e'));
         ctx.beginPath();
-        ctx.roundRect(x, yBottom - h, w, h, 4);
+        ctx.roundRect(x, yTop, w, h, 4);
         ctx.fill();
+
+        const labelY = Math.min(yBottom - 2, ch - 2);
+        if (labelY - yTop >= 12) {
+          ctx.fillStyle = activeNow ? '#0f172a' : '#ffffff';
+          ctx.font = `bold ${w < 14 ? 8 : 10}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(NOTE_NAMES[midi % 12], x + w / 2, labelY);
+        }
       }
 
       for (const m of wfPrevActive) if (!nowActive.has(m)) { const k = wfKeyMap.get(m); if (k) k.classList.remove('active-L', 'active-R'); }
