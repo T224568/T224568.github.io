@@ -67,11 +67,18 @@
     .btn-danger { color: var(--expense); }
     .btn-danger:hover { background: var(--expense-bg); border-color: var(--expense); color: var(--expense); }
 
-    .group-tabs {
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .group-tabs, .half-tabs {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
     }
     .tab-btn {
       padding: 8px 16px;
@@ -89,6 +96,22 @@
       color: #fff;
       border-color: var(--primary);
     }
+    .half-tabs .tab-btn.active {
+      background: #1e40af;
+      border-color: #1e40af;
+    }
+    .compare-card { margin-bottom: 18px; }
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .compare-table th, .compare-table td { padding: 8px 10px; border-bottom: 1px solid #efede5; text-align: right; font-variant-numeric: tabular-nums; }
+    .compare-table th:first-child, .compare-table td:first-child { text-align: left; font-weight: 600; }
+    .compare-table th { background: #f8f7f2; color: #36403a; font-weight: 700; }
+    .compare-table tr.row-hi td { font-weight: 700; background: #faf9f4; }
+    .diff-pos { color: var(--income); font-weight: 700; }
+    .diff-neg { color: var(--expense); font-weight: 700; }
+    .bar-pair { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
+    .mini-bar-wrap { width: 90px; height: 8px; background: #eceae0; border-radius: 999px; overflow: hidden; display: inline-flex; }
+    .mini-bar-h1 { background: #1b6b4a; height: 100%; }
+    .mini-bar-h2 { background: #2563eb; height: 100%; }
 
     .kpi-grid {
       display: grid;
@@ -247,13 +270,22 @@
       </div>
     </header>
 
-    <div class="group-tabs" id="groupTabs">
-      <button class="tab-btn active" data-group="全部">全部團契</button>
-      <button class="tab-btn" data-group="手機班">📱 手機班</button>
-      <button class="tab-btn" data-group="樂活長青">🌿 樂活長青</button>
+    <div class="controls-row">
+      <div class="group-tabs" id="groupTabs">
+        <button class="tab-btn active" data-group="全部">全部團契</button>
+        <button class="tab-btn" data-group="手機班">📱 手機班</button>
+        <button class="tab-btn" data-group="樂活長青">🌿 樂活長青</button>
+      </div>
+      <div class="half-tabs" id="halfTabs">
+        <button class="tab-btn active" data-half="ALL">📅 全年度 (1–12月)</button>
+        <button class="tab-btn" data-half="H1">🌱 上半年 (1–6月)</button>
+        <button class="tab-btn" data-half="H2">🍂 下半年 (7–12月)</button>
+      </div>
     </div>
 
     <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="card compare-card" id="halfCompareSection"></section>
 
     <section class="charts-grid">
       <div class="card">
@@ -402,6 +434,7 @@
 
     let transactions = loadInitialData();
     let currentGroup = "全部";
+    let currentHalf = "ALL";
     let pieMode = "支出";
     let sortKey = "date";
     let sortAsc = false;
@@ -442,6 +475,9 @@
 
       return transactions.filter(r => {
         if (currentGroup !== "全部" && r.group !== currentGroup) return false;
+        const monNum = parseInt((r.date || "").slice(5, 7), 10);
+        if (currentHalf === "H1" && !(monNum >= 1 && monNum <= 6)) return false;
+        if (currentHalf === "H2" && !(monNum >= 7 && monNum <= 12)) return false;
         if (t && r.type !== t) return false;
         if (a && r.account !== a && r.toAccount !== a) return false;
         if (c && r.category !== c) return false;
@@ -460,7 +496,13 @@
     }
 
     function populateFilterOptions() {
-      const scopeRows = transactions.filter(r => currentGroup === "全部" || r.group === currentGroup);
+      const scopeRows = transactions.filter(r => {
+        if (currentGroup !== "全部" && r.group !== currentGroup) return false;
+        const monNum = parseInt((r.date || "").slice(5, 7), 10);
+        if (currentHalf === "H1" && !(monNum >= 1 && monNum <= 6)) return false;
+        if (currentHalf === "H2" && !(monNum >= 7 && monNum <= 12)) return false;
+        return true;
+      });
       const cats = [...new Set(scopeRows.map(r => r.category).filter(Boolean))].sort();
       const months = [...new Set(scopeRows.map(r => r.date.slice(0, 7)).filter(Boolean))].sort();
 
@@ -630,9 +672,78 @@
       });
     }
 
+    function renderHalfComparison() {
+      const scope = transactions.filter(r => currentGroup === "全部" || r.group === currentGroup);
+      const h1Rows = scope.filter(r => { const m = parseInt((r.date || "").slice(5, 7), 10); return m >= 1 && m <= 6; });
+      const h2Rows = scope.filter(r => { const m = parseInt((r.date || "").slice(5, 7), 10); return m >= 7 && m <= 12; });
+
+      const sumCat = (rows, type, cat) => rows.filter(r => r.type === type && (!cat || r.category === cat)).reduce((s, r) => s + r.amount, 0);
+      const h1Inc = sumCat(h1Rows, "收入"), h2Inc = sumCat(h2Rows, "收入");
+      const h1Exp = sumCat(h1Rows, "支出"), h2Exp = sumCat(h2Rows, "支出");
+      const h1Net = h1Inc - h1Exp, h2Net = h2Inc - h2Exp;
+
+      const metrics = [
+        { label: "總收入", v1: h1Inc, v2: h2Inc, cls: "row-hi", goodUp: true },
+        { label: "　├ 活動報名費", v1: sumCat(h1Rows, "收入", "活動報名費"), v2: sumCat(h2Rows, "收入", "活動報名費"), goodUp: true },
+        { label: "　├ 特別奉獻", v1: sumCat(h1Rows, "收入", "特別奉獻"), v2: sumCat(h2Rows, "收入", "特別奉獻"), goodUp: true },
+        { label: "　└ 補助／結存／利息", v1: h1Inc - sumCat(h1Rows, "收入", "活動報名費") - sumCat(h1Rows, "收入", "特別奉獻"), v2: h2Inc - sumCat(h2Rows, "收入", "活動報名費") - sumCat(h2Rows, "收入", "特別奉獻"), goodUp: true },
+        { label: "總支出", v1: h1Exp, v2: h2Exp, cls: "row-hi", goodUp: false },
+        { label: "　├ 餐飲費", v1: sumCat(h1Rows, "支出", "餐飲"), v2: sumCat(h2Rows, "支出", "餐飲"), goodUp: false },
+        { label: "　├ 講師費", v1: sumCat(h1Rows, "支出", "講師費"), v2: sumCat(h2Rows, "支出", "講師費"), goodUp: false },
+        { label: "　└ 文具、教材", v1: sumCat(h1Rows, "支出", "文具、教材"), v2: sumCat(h2Rows, "支出", "文具、教材"), goodUp: false },
+        { label: "本期淨收支", v1: h1Net, v2: h2Net, cls: "row-hi", goodUp: true }
+      ];
+
+      const bodyHtml = metrics.map(m => {
+        const diff = m.v2 - m.v1;
+        const pctStr = m.v1 !== 0 ? `${diff >= 0 ? "+" : ""}${((diff / Math.abs(m.v1)) * 100).toFixed(1)}%` : (m.v2 > 0 ? "新增" : "—");
+        const isGood = m.goodUp ? diff >= 0 : diff <= 0;
+        const diffCls = diff === 0 ? "" : (isGood ? "diff-pos" : "diff-neg");
+        const absSum = Math.abs(m.v1) + Math.abs(m.v2);
+        const w1 = absSum ? Math.round((Math.abs(m.v1) / absSum) * 100) : 50;
+        const w2 = absSum ? 100 - w1 : 50;
+        return `
+          <tr class="${m.cls || ""}">
+            <td>${m.label}</td>
+            <td>NT$ ${fmt(m.v1)}</td>
+            <td>NT$ ${fmt(m.v2)}</td>
+            <td class="${diffCls}">${diff >= 0 ? "+" : ""}${fmt(diff)} (${pctStr})</td>
+            <td>
+              <div class="bar-pair" title="上 ${w1}% vs 下 ${w2}%">
+                <span style="font-size:0.75rem;color:var(--muted);">${w1}% / ${w2}%</span>
+                <span class="mini-bar-wrap"><span class="mini-bar-h1" style="width:${w1}%"></span><span class="mini-bar-h2" style="width:${w2}%"></span></span>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("halfCompareSection").innerHTML = `
+        <div class="card-head">
+          <h2>上半年 vs 下半年收支比較（${currentGroup}）</h2>
+          <span style="font-size:0.78rem;color:var(--muted)">🟢 上半年 (1–6月, ${h1Rows.length}筆) vs 🔵 下半年 (7–12月, ${h2Rows.length}筆)</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>會計項目</th>
+                <th>上半年 (1–6月)</th>
+                <th>下半年 (7–12月)</th>
+                <th>下半年增減</th>
+                <th>上下半年佔比</th>
+              </tr>
+            </thead>
+            <tbody>${bodyHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
     function renderAll() {
       const rows = getFilteredRows();
       renderKPIs(rows);
+      renderHalfComparison();
       renderTable(rows);
       renderCharts(rows);
     }
@@ -648,9 +759,19 @@
     document.getElementById("groupTabs").addEventListener("click", e => {
       const btn = e.target.closest(".tab-btn");
       if (!btn) return;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll("#groupTabs .tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       currentGroup = btn.dataset.group;
+      populateFilterOptions();
+      renderAll();
+    });
+
+    document.getElementById("halfTabs").addEventListener("click", e => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll("#halfTabs .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentHalf = btn.dataset.half;
       populateFilterOptions();
       renderAll();
     });
