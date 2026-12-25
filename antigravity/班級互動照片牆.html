@@ -7257,29 +7257,45 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
     <!-- 第一堂 -->
     <div id="sl-lesson-1" class="sl-lesson-panel" style="text-align: left;">
         <div style="background: #fff; border: 1.5px solid #a7f3d0; border-radius: 16px; padding: 18px; margin-bottom: 16px;">
-            <h3 style="margin: 0 0 8px 0; color: #065f46; font-size: 18px;">💧 任務一：請 AI 設計個人化「喝水・散步・伸展」健康提醒</h3>
-            <p style="margin: 0 0 12px 0; font-size: 14px; color: #475569;">打開 ChatGPT 或 Gemini，除了用打字，也可以按「麥克風 🎙️」直接用講的！先用下方產生專屬健康作息表指令：</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                <h3 style="margin: 0; color: #065f46; font-size: 18px;">💧 任務一：請 AI 設計個人化「喝水・散步・伸展」健康提醒</h3>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" onclick="randomizeSmartLife(1)" style="padding:7px 12px; border-radius:999px; border:1.5px solid #059669; background:#ecfdf5; color:#065f46; font-weight:bold; font-size:12.5px; cursor:pointer;">🎲 隨機選擇</button>
+                    <button type="button" onclick="lazySmartLife(1)" style="padding:7px 14px; border-radius:999px; border:none; background:linear-gradient(135deg,#059669,#10b981); color:#fff; font-weight:900; font-size:12.5px; cursor:pointer; box-shadow:0 2px 8px rgba(16,185,129,0.3);">⚡ 自動懶人選擇法</button>
+                </div>
+            </div>
+            <p style="margin: 0 0 12px 0; font-size: 14px; color: #475569;">選好習慣後，系統會自動綁定最適合的語氣與作息（不合適的選項會自動鎖定不可選）。</p>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 12px;">
                 <div>
-                    <label style="display:block; font-size: 13px; font-weight: bold; color: #065f46; margin-bottom: 4px;">最想培養的健康習慣：</label>
-                    <select id="sl1-habit" onchange="updateSmartLife1()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #6ee7b7; font-weight: bold; background: #ecfdf5;">
-                        <option value="每天定時喝水 2000cc ＋ 飯後散步 20 分鐘">💧 定時喝水 ＋ 飯後散步</option>
-                        <option value="早起伸展拉筋 10 分鐘 ＋ 下午護眼休息">🧘 早起伸展 ＋ 護眼休息</option>
-                        <option value="三餐均衡飲食提醒 ＋ 睡前放鬆助眠">🌙 飲食均衡 ＋ 睡前放鬆</option>
-                        <option value="膝蓋與肌力保養運動 ＋ 每日量血壓記錄">🦵 肌力保養 ＋ 量血壓提醒</option>
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #065f46; margin-bottom: 4px;">1. 最想培養的健康習慣（6選）：</label>
+                    <select id="sl1-habit" onchange="onSmartLife1HabitChange()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #6ee7b7; font-weight: bold; background: #ecfdf5;">
+                        <option value="water_walk">💧 定時喝水 2000cc ＋ 飯後散步 20 分鐘</option>
+                        <option value="stretch_eye">🧘 早起伸展拉筋 10 分鐘 ＋ 下午護眼休息</option>
+                        <option value="diet_sleep">🌙 三餐均衡飲食提醒 ＋ 睡前放鬆助眠</option>
+                        <option value="knee_bp">🦵 膝蓋肌力保養運動 ＋ 每日量血壓記錄</option>
+                        <option value="memory_brain">🧠 每日閱讀健腦 ＋ 社交聊天防退化</option>
+                        <option value="posture_sun">☀️ 晨間曬太陽補鈣 ＋ 居家防跌平衡訓練</option>
                     </select>
                 </div>
                 <div>
-                    <label style="display:block; font-size: 13px; font-weight: bold; color: #065f46; margin-bottom: 4px;">希望 AI 用什麼語氣提醒？</label>
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #065f46; margin-bottom: 4px;">2. AI 提醒語氣（5選・自動綁定）：</label>
                     <select id="sl1-tone" onchange="updateSmartLife1()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #6ee7b7; font-weight: bold; background: #ecfdf5;">
-                        <option value="像貼心又幽默的孫子/家人，講話溫暖鼓勵">🥰 貼心溫暖家人語氣</option>
-                        <option value="像親切專業的家醫科醫師，簡單好懂不囉嗦">🩺 親切專業醫師語氣</option>
-                        <option value="像活力滿滿的晨間健身教練，簡短有力">💪 活力健身教練語氣</option>
+                        <option value="family">🥰 貼心溫暖的孫子／家人語氣</option>
+                        <option value="doctor">🩺 親切專業的家醫科醫師語氣</option>
+                        <option value="coach">💪 活力滿滿的晨間健身教練語氣</option>
+                        <option value="yoga">🕊️ 輕柔平靜的正念冥想老師語氣</option>
+                        <option value="radio">📻 溫暖幽默的懷舊廣播電台主持人語氣</option>
                     </select>
                 </div>
                 <div>
-                    <label style="display:block; font-size: 13px; font-weight: bold; color: #065f46; margin-bottom: 4px;">起床與就寢時間：</label>
-                    <input type="text" id="sl1-time" value="早上 7:00 起床，晚上 10:30 睡覺" oninput="updateSmartLife1()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #6ee7b7; font-weight: bold; box-sizing: border-box;">
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #065f46; margin-bottom: 4px;">3. 作息時間表（5選・自動綁定）：</label>
+                    <select id="sl1-time" onchange="updateSmartLife1()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #6ee7b7; font-weight: bold; background: #ecfdf5;">
+                        <option value="early">🌅 早睡早起（06:00 起床 ～ 21:30 睡覺）</option>
+                        <option value="normal">☀️ 規律生活（07:00 起床 ～ 22:30 睡覺）</option>
+                        <option value="nap">😴 含午休作息（07:00 起床 ＋ 13:00 午休 ～ 22:00 睡覺）</option>
+                        <option value="late">🦉 晚起微調（08:30 起床 ～ 23:30 睡覺）</option>
+                        <option value="night_prep">🌙 夜間好眠專注（著重晚餐後至 22:00 睡前）</option>
+                    </select>
                 </div>
             </div>
             <div class="prompt-text" id="prompt-sl1" style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 13px; font-size: 14.5px; line-height: 1.7; white-space: pre-wrap; margin-bottom: 12px;"></div>
@@ -7294,52 +7310,111 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
     <!-- 第二堂 -->
     <div id="sl-lesson-2" class="sl-lesson-panel" style="display: none; text-align: left;">
         <div style="background: #fff; border: 1.5px solid #bae6fd; border-radius: 16px; padding: 18px; margin-bottom: 16px;">
-            <h3 style="margin: 0 0 8px 0; color: #0369a1; font-size: 18px;">📸 任務 A：拍藥袋、冰箱食材或說明書，請 AI 白話說明</h3>
-            <div style="margin-bottom: 10px;">
-                <label style="display:block; font-size: 13px; font-weight: bold; color: #0369a1; margin-bottom: 4px;">選擇您要拍照提問的物品：</label>
-                <select id="sl2-item" onchange="updateSmartLife2()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #7dd3fc; font-weight: bold; background: #f0f9ff;">
-                    <option value="drug">💊 醫院藥袋 / 保健食品罐（用途、吃法、注意事項）</option>
-                    <option value="fridge">🥬 冰箱現有食材（幫我變出 2 道簡單家常菜）</option>
-                    <option value="label">🥫 食品營養標示 / 成分表（糖分鈉含量會不會太高？）</option>
-                    <option value="manual">🌏 日文 / 英文電器或伴手禮包裝（白話翻譯怎麼用）</option>
-                </select>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                <h3 style="margin: 0; color: #0369a1; font-size: 18px;">📸 任務 A：拍藥袋、冰箱食材或說明書，請 AI 白話說明</h3>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" onclick="randomizeSmartLife(2)" style="padding:7px 12px; border-radius:999px; border:1.5px solid #0284c7; background:#f0f9ff; color:#0369a1; font-weight:bold; font-size:12.5px; cursor:pointer;">🎲 隨機選擇</button>
+                    <button type="button" onclick="lazySmartLife(2)" style="padding:7px 14px; border-radius:999px; border:none; background:linear-gradient(135deg,#0284c7,#0ea5e9); color:#fff; font-weight:900; font-size:12.5px; cursor:pointer; box-shadow:0 2px 8px rgba(2,132,199,0.3);">⚡ 自動懶人選擇法</button>
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 12px;">
+                <div>
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #0369a1; margin-bottom: 4px;">1. 拍照物品類型（6選）：</label>
+                    <select id="sl2-item" onchange="onSmartLife2ItemChange()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #7dd3fc; font-weight: bold; background: #f0f9ff;">
+                        <option value="drug">💊 醫院藥袋 / 慢性病處方藥</option>
+                        <option value="supplement">🌿 保健食品罐（魚油、鈣片、維他命）</option>
+                        <option value="fridge">🥬 冰箱現有剩菜食材</option>
+                        <option value="label">🥫 食品包裝營養標示 / 成分表</option>
+                        <option value="manual">🌏 日文 / 英文電器或藥妝說明書</option>
+                        <option value="bill">🧾 醫療收據 / 帳單 / 保單條款</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #0369a1; margin-bottom: 4px;">2. 重點解讀方向（5選・自動綁定）：</label>
+                    <select id="sl2-focus" onchange="updateSmartLife2()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #7dd3fc; font-weight: bold; background: #f0f9ff;">
+                        <option value="usage">📋 用法用量、飯前飯後與操作步驟</option>
+                        <option value="interact">⚠️ 禁忌、副作用與不能一起吃的食物</option>
+                        <option value="recipe">🍳 15 分鐘少油少鹽家常菜食譜</option>
+                        <option value="health_check">🔍 糖分、鈉含量與三高風險健檢</option>
+                        <option value="summary">📝 三句話超白話重點翻譯與費用明細</option>
+                    </select>
+                </div>
             </div>
             <div class="prompt-text" id="prompt-sl2-photo" style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 13px; font-size: 14.5px; line-height: 1.7; white-space: pre-wrap; margin-bottom: 12px;"></div>
             <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-sl2-photo')" style="background: #0284c7; color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer; width: 100%;">📋 複製 拍照白話解讀指令</button>
         </div>
 
         <div style="background: #fff; border: 1.5px solid #fecaca; border-radius: 16px; padding: 18px;">
-            <h3 style="margin: 0 0 8px 0; color: #b91c1c; font-size: 18px;">🛡️ 任務 B：截圖查證可疑的健康廣告／假訊息</h3>
-            <p style="margin: 0 0 10px 0; font-size: 14px; color: #475569;">看到「三天降血糖、神效消結節、限時免費領取」的廣告先別急著買！截圖上傳給 AI 加上這段指令：</p>
-            <div class="prompt-text" id="prompt-sl2-scam" style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 13px; font-size: 14.5px; line-height: 1.7; white-space: pre-wrap; margin-bottom: 12px;">請幫我把關這張健康廣告或訊息截圖：
-1. 檢查裡面有沒有「誇大療效、假冒名醫、製造恐慌、限時搶購」等常見詐騙或違規話術。
-2. 用白話告訴我：這則資訊可信嗎？哪裡最可疑？
-3. 提醒我正確安全的查證管道。</div>
-            <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-sl2-scam')" style="background: #dc2626; color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer; width: 100%;">📋 複製 可疑廣告防詐查證指令</button>
+            <h3 style="margin: 0 0 8px 0; color: #b91c1c; font-size: 18px;">🛡️ 任務 B：截圖查證可疑的健康廣告／假訊息（5選・自動綁定）</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 10px;">
+                <div>
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #991b1b; margin-bottom: 4px;">1. 可疑截圖／訊息類型（5選）：</label>
+                    <select id="sl2-scam-type" onchange="onSmartLife2ScamChange()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fca5a5; font-weight: bold; background: #fef2f2;">
+                        <option value="ad_health">💊 網路一頁式神效健康廣告（三天根治）</option>
+                        <option value="line_rumor">📱 LINE 群組轉傳養生偏方／震驚新聞</option>
+                        <option value="invest">📈 名人／老師帶你飆股或加群組投資</option>
+                        <option value="prize">🎁 中獎通知／限時免費領取／貨到付款</option>
+                        <option value="borrow">📞 親友來電或傳訊急著借錢／買點數</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #991b1b; margin-bottom: 4px;">2. AI 重點查核項目（5選・自動綁定）：</label>
+                    <select id="sl2-scam-check" onchange="updateSmartLife2()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fca5a5; font-weight: bold; background: #fef2f2;">
+                        <option value="medical">🏥 查核誇大療效、偽造醫師推薦與核准字號</option>
+                        <option value="rumor">📰 查核消息來源、科學根據與舊謠言翻新</option>
+                        <option value="finance">💰 識別保證獲利、假冒名人與導流私群話術</option>
+                        <option value="phishing">🔗 檢查釣魚連結、個資外洩與幽靈包裹風險</option>
+                        <option value="identity">🔐 提供親友身分反問驗證問題與 165 求證步驟</option>
+                    </select>
+                </div>
+            </div>
+            <div class="prompt-text" id="prompt-sl2-scam" style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 13px; font-size: 14.5px; line-height: 1.7; white-space: pre-wrap; margin-bottom: 12px;"></div>
+            <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-sl2-scam')" style="background: #dc2626; color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer; width: 100%;">📋 複製 可疑訊息防詐查證指令</button>
         </div>
     </div>
 
     <!-- 第三堂 -->
     <div id="sl-lesson-3" class="sl-lesson-panel" style="display: none; text-align: left;">
         <div style="background: #fff; border: 1.5px solid #fed7aa; border-radius: 16px; padding: 18px; margin-bottom: 16px;">
-            <h3 style="margin: 0 0 8px 0; color: #c2410c; font-size: 18px;">🖼️ 任務 A：一句話做出專屬祝福圖卡（還能微調修改）</h3>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                <h3 style="margin: 0; color: #c2410c; font-size: 18px;">🖼️ 任務 A：一句話做出專屬祝福圖卡（6種主題・自動綁定祝福語）</h3>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" onclick="randomizeSmartLife(3)" style="padding:7px 12px; border-radius:999px; border:1.5px solid #ea580c; background:#fff7ed; color:#c2410c; font-weight:bold; font-size:12.5px; cursor:pointer;">🎲 隨機選擇</button>
+                    <button type="button" onclick="lazySmartLife(3)" style="padding:7px 14px; border-radius:999px; border:none; background:linear-gradient(135deg,#ea580c,#f97316); color:#fff; font-weight:900; font-size:12.5px; cursor:pointer; box-shadow:0 2px 8px rgba(234,88,12,0.3);">⚡ 自動懶人選擇法</button>
+                </div>
+            </div>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 12px;">
                 <div>
-                    <label style="display:block; font-size: 13px; font-weight: bold; color: #9a3412; margin-bottom: 4px;">圖卡風格：</label>
-                    <select id="sl3-style" onchange="updateSmartLife3()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fdba74; font-weight: bold; background: #fff7ed;">
-                        <option value="溫暖手繪水彩插畫風">🎨 溫暖手繪水彩風</option>
-                        <option value="可愛立體粘土卡通插畫風">🧸 可愛卡通插畫風</option>
-                        <option value="清新日系攝影搭配柔和晨光">☀️ 清新日系晨光風</option>
-                        <option value="典雅國畫花鳥搭配金邊字卡">🌸 典雅國畫花鳥風</option>
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #9a3412; margin-bottom: 4px;">1. 圖卡情境主題（6選）：</label>
+                    <select id="sl3-topic" onchange="onSmartLife3TopicChange()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fdba74; font-weight: bold; background: #fff7ed;">
+                        <option value="morning">☀️ 每日早安平安（向日葵晨光）</option>
+                        <option value="holiday">🧧 節慶喜氣賀卡（紅燈籠與煙火）</option>
+                        <option value="birthday">🎂 親友生日快樂（蛋糕與氣球）</option>
+                        <option value="health">🌿 健走運動打卡（公園綠樹陽光）</option>
+                        <option value="rain">☔ 天涼下雨保暖（熱茶與窗景）</option>
+                        <option value="thanks">🙏 感謝師友聚會（溫馨花束咖啡）</option>
                     </select>
                 </div>
                 <div>
-                    <label style="display:block; font-size: 13px; font-weight: bold; color: #9a3412; margin-bottom: 4px;">圖卡主題畫面：</label>
-                    <input type="text" id="sl3-topic" value="公園晨光下盛開的向日葵與飛舞蝴蝶" oninput="updateSmartLife3()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fdba74; font-weight: bold; box-sizing: border-box;">
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #9a3412; margin-bottom: 4px;">2. 圖卡畫風（5選・自動過濾）：</label>
+                    <select id="sl3-style" onchange="updateSmartLife3()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fdba74; font-weight: bold; background: #fff7ed;">
+                        <option value="watercolor">🎨 溫暖手繪水彩插畫風</option>
+                        <option value="cartoon">🧸 可愛立體粘土卡通插畫風</option>
+                        <option value="photo">📸 清新日系攝影搭配柔和晨光</option>
+                        <option value="ink">🌸 典雅國畫花鳥搭配金邊字卡</option>
+                        <option value="party">🎉 繽紛慶典派對波普插畫風</option>
+                    </select>
                 </div>
                 <div>
-                    <label style="display:block; font-size: 13px; font-weight: bold; color: #9a3412; margin-bottom: 4px;">圖上想放的繁體字：</label>
-                    <input type="text" id="sl3-text" value="早安吉祥，平安健康！" oninput="updateSmartLife3()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fdba74; font-weight: bold; box-sizing: border-box;">
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #9a3412; margin-bottom: 4px;">3. 搭配祝福語（6選・隨主題綁定）：</label>
+                    <select id="sl3-text" onchange="updateSmartLife3()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #fdba74; font-weight: bold; background: #fff7ed;">
+                        <option value="morning_1">早安吉祥，平安健康每一天！</option>
+                        <option value="holiday_1">恭賀新禧，闔家平安福氣來！</option>
+                        <option value="birthday_1">生日快樂，福壽安康笑常開！</option>
+                        <option value="health_1">走出健康，天天活力滿滿！</option>
+                        <option value="rain_1">天涼添衣，記得喝杯熱茶保暖！</option>
+                        <option value="thanks_1">感恩有您相伴，幸福長長久久！</option>
+                    </select>
                 </div>
             </div>
             <div class="prompt-text" id="prompt-sl3-card" style="background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px; padding: 13px; font-size: 14.5px; line-height: 1.7; white-space: pre-wrap; margin-bottom: 10px;"></div>
@@ -7350,14 +7425,28 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
         </div>
 
         <div style="background: #fff; border: 1.5px solid #e9d5ff; border-radius: 16px; padding: 18px;">
-            <h3 style="margin: 0 0 8px 0; color: #7e22ce; font-size: 18px;">✨ 任務 B：把生活照片變成「水彩 / 卡通插畫」</h3>
-            <div style="margin-bottom: 10px;">
-                <select id="sl3-photo-style" onchange="updateSmartLife3()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #d8b4fe; font-weight: bold; background: #faf5ff;">
-                    <option value="溫暖療癒的手繪水彩畫風格，色彩透明柔和">🎨 溫暖手繪水彩畫</option>
-                    <option value="可愛親切的吉卜力動畫插畫風格，陽光溫暖">🎬 吉卜力可愛動畫風</option>
-                    <option value="活潑討喜的 3D 皮克斯卡通公仔風格">🧸 3D 卡通插畫風</option>
-                    <option value="文青感十足的色鉛筆素描插畫風">✏️ 柔和色鉛筆插畫風</option>
-                </select>
+            <h3 style="margin: 0 0 8px 0; color: #7e22ce; font-size: 18px;">✨ 任務 B：把生活照片變成「水彩 / 卡通插畫」（5選・自動過濾）</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 10px;">
+                <div>
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #6b21a8; margin-bottom: 4px;">1. 照片主角類型（5選）：</label>
+                    <select id="sl3-photo-subject" onchange="onSmartLife3PhotoChange()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #d8b4fe; font-weight: bold; background: #faf5ff;">
+                        <option value="portrait">😊 個人微笑獨照（人像寫真）</option>
+                        <option value="family">👨‍👩‍👧‍👦 全家福／親友聚會合照</option>
+                        <option value="pet">🐶 毛小孩寵物可愛照</option>
+                        <option value="scenery">🏞️ 郊遊踏青／旅遊風景照</option>
+                        <option value="food">🍜 聚餐美食／手沖咖啡照</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #6b21a8; margin-bottom: 4px;">2. 藝術變身畫風（5選・自動過濾）：</label>
+                    <select id="sl3-photo-style" onchange="updateSmartLife3()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #d8b4fe; font-weight: bold; background: #faf5ff;">
+                        <option value="watercolor">🎨 溫暖手繪水彩畫風格（透明柔和）</option>
+                        <option value="ghibli">🎬 吉卜力可愛動畫風格（陽光溫暖）</option>
+                        <option value="pixar">🧸 3D 皮克斯卡通公仔風格（立體討喜）</option>
+                        <option value="pencil">✏️ 文青色鉛筆素描插畫風（細膩筆觸）</option>
+                        <option value="oil">🖼️ 莫內印象派油畫質感（厚塗光影）</option>
+                    </select>
+                </div>
             </div>
             <div class="prompt-text" id="prompt-sl3-photo" style="background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 10px; padding: 13px; font-size: 14.5px; line-height: 1.7; white-space: pre-wrap; margin-bottom: 12px;"></div>
             <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-sl3-photo')" style="background: #9333ea; color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer; width: 100%;">📋 複製 照片變插畫指令</button>
@@ -7367,19 +7456,42 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
     <!-- 第四堂 -->
     <div id="sl-lesson-4" class="sl-lesson-panel" style="display: none; text-align: left;">
         <div style="background: #fff; border: 1.5px solid #fbcfe8; border-radius: 16px; padding: 18px; margin-bottom: 16px;">
-            <h3 style="margin: 0 0 8px 0; color: #be185d; font-size: 18px;">🎵 任務 A：用 Suno 把健康小目標寫成歌</h3>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                <h3 style="margin: 0; color: #be185d; font-size: 18px;">🎵 任務 A：用 Suno 把健康小目標寫成歌</h3>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" onclick="randomizeSmartLife(4)" style="padding:7px 12px; border-radius:999px; border:1.5px solid #db2777; background:#fdf2f8; color:#be185d; font-weight:bold; font-size:12.5px; cursor:pointer;">🎲 隨機選擇</button>
+                    <button type="button" onclick="lazySmartLife(4)" style="padding:7px 14px; border-radius:999px; border:none; background:linear-gradient(135deg,#db2777,#ec4899); color:#fff; font-weight:900; font-size:12.5px; cursor:pointer; box-shadow:0 2px 8px rgba(219,39,119,0.3);">⚡ 自動懶人選擇法</button>
+                </div>
+            </div>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 12px;">
                 <div>
-                    <label style="display:block; font-size: 13px; font-weight: bold; color: #9d174d; margin-bottom: 4px;">我的健康小目標：</label>
-                    <input type="text" id="sl4-goal" value="每天喝水兩千cc，公園散步笑嘻嘻，早睡早起身體好" oninput="updateSmartLife4()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #f9a8d4; font-weight: bold; box-sizing: border-box;">
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #9d174d; margin-bottom: 4px;">1. 歌曲主題目標（5選）：</label>
+                    <select id="sl4-goal" onchange="onSmartLife4GoalChange()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #f9a8d4; font-weight: bold; background: #fdf2f8;">
+                        <option value="water_walk">💧 每天喝水兩千cc，公園散步笑嘻嘻</option>
+                        <option value="happy_senior">😊 樂齡學 AI 開心活到老，天天動腦不變老</option>
+                        <option value="family_love">👨‍👩‍👧‍👦 感謝家人暖心陪伴，歲月靜好幸福在</option>
+                        <option value="morning_dance">💃 早起公園做早操，伸展筋骨精神好</option>
+                        <option value="travel_fun">🚂 揪團健行旅遊去，看山看海真歡喜</option>
+                    </select>
                 </div>
                 <div>
-                    <label style="display:block; font-size: 13px; font-weight: bold; color: #9d174d; margin-bottom: 4px;">音樂曲風：</label>
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #9d174d; margin-bottom: 4px;">2. 音樂曲風（5選・自動過濾）：</label>
                     <select id="sl4-genre" onchange="updateSmartLife4()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #f9a8d4; font-weight: bold; background: #fdf2f8;">
-                        <option value="輕快溫暖的民謠吉他合唱（Acoustic Folk, Warm, Cheerful）">🎸 輕快溫暖民謠風</option>
-                        <option value="活力節奏的廣場健康操舞曲（Upbeat Pop, Happy, Energetic）">💃 活力健康操舞曲</option>
-                        <option value="懷舊復古的華語／台語溫情老歌（Retro Ballad, Nostalgic, Piano）">📻 懷舊溫情老歌風</option>
-                        <option value="輕鬆爵士咖啡廳小品（Relaxing Jazz, Bossa Nova, Cozy）">☕ 輕鬆爵士咖啡風</option>
+                        <option value="folk">🎸 輕快溫暖民謠吉他風（Acoustic Folk）</option>
+                        <option value="dance">💃 活力健康操動感舞曲（Upbeat Pop）</option>
+                        <option value="retro">📻 懷舊華語／台語溫情老歌（Retro Ballad）</option>
+                        <option value="jazz">☕ 輕鬆爵士咖啡廳小品（Cozy Bossa Nova）</option>
+                        <option value="march">🥁 振奮精神健走進行曲（Cheerful March）</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display:block; font-size: 13px; font-weight: bold; color: #9d174d; margin-bottom: 4px;">3. 演唱歌聲（5選・自動過濾）：</label>
+                    <select id="sl4-vocal" onchange="updateSmartLife4()" style="width:100%; padding: 9px; border-radius: 8px; border: 2px solid #f9a8d4; font-weight: bold; background: #fdf2f8;">
+                        <option value="溫暖親切的女聲獨唱（Warm Female Vocal）">👩 溫暖親切女聲</option>
+                        <option value="厚實溫柔的男聲獨唱（Gentle Male Vocal）">👨 厚實溫柔男聲</option>
+                        <option value="男女溫馨對唱（Warm Duet）">👫 男女溫馨對唱</option>
+                        <option value="朝氣十足的快樂大合唱（Happy Choir）">🎶 快樂大合唱</option>
+                        <option value="輕柔治癒的抒情嗓音（Soft Soothing Vocal）">🕊️ 輕柔治癒嗓音</option>
                     </select>
                 </div>
             </div>
@@ -17831,12 +17943,290 @@ window.addEventListener('pageshow', (event) => {
     }
 
     // === 手機學 AI 生活更輕鬆 (4堂實戰單元) 控制邏輯 ===
+    function applySelectConstraints(selectId, allowedValues, defaultValue) {
+        const sel = document.getElementById(selectId);
+        if (!sel) return;
+        Array.from(sel.options).forEach(opt => {
+            const base = opt.dataset.baseLabel || opt.textContent.replace(/（不適用）$/g, '');
+            opt.dataset.baseLabel = base;
+            const ok = allowedValues.includes(opt.value);
+            opt.disabled = !ok;
+            opt.textContent = ok ? base : base + '（不適用）';
+        });
+        if (!allowedValues.includes(sel.value)) {
+            sel.value = defaultValue || allowedValues[0];
+        }
+    }
+
+    function pickRandomEnabledOption(selectId) {
+        const sel = document.getElementById(selectId);
+        if (!sel) return;
+        const enabled = Array.from(sel.options).filter(o => !o.disabled);
+        if (enabled.length) {
+            sel.value = enabled[Math.floor(Math.random() * enabled.length)].value;
+        }
+    }
+
+    const SL1_RULES = {
+        water_walk: {
+            habitText: '每天定時喝水 2000cc ＋ 飯後散步 20 分鐘',
+            tones: ['family', 'doctor', 'coach', 'radio'], defTone: 'family',
+            times: ['early', 'normal', 'nap', 'late'], defTime: 'normal'
+        },
+        stretch_eye: {
+            habitText: '早起伸展拉筋 10 分鐘 ＋ 下午護眼休息',
+            tones: ['family', 'yoga', 'coach', 'radio'], defTone: 'yoga',
+            times: ['early', 'normal', 'nap'], defTime: 'early'
+        },
+        diet_sleep: {
+            habitText: '三餐均衡飲食提醒 ＋ 睡前放鬆助眠',
+            tones: ['family', 'doctor', 'yoga', 'radio'], defTone: 'yoga',
+            times: ['normal', 'nap', 'night_prep'], defTime: 'night_prep'
+        },
+        knee_bp: {
+            habitText: '膝蓋肌力保養運動 ＋ 每日量血壓記錄',
+            tones: ['family', 'doctor', 'radio'], defTone: 'doctor',
+            times: ['early', 'normal', 'nap'], defTime: 'normal'
+        },
+        memory_brain: {
+            habitText: '每日閱讀健腦 ＋ 社交聊天防退化',
+            tones: ['family', 'radio', 'doctor'], defTone: 'radio',
+            times: ['normal', 'nap', 'late'], defTime: 'nap'
+        },
+        posture_sun: {
+            habitText: '晨間曬太陽補鈣 ＋ 居家防跌平衡訓練',
+            tones: ['family', 'doctor', 'coach', 'yoga'], defTone: 'coach',
+            times: ['early', 'normal'], defTime: 'early'
+        }
+    };
+
+    function onSmartLife1HabitChange() {
+        const habit = document.getElementById('sl1-habit')?.value || 'water_walk';
+        const rule = SL1_RULES[habit] || SL1_RULES.water_walk;
+        applySelectConstraints('sl1-tone', rule.tones, rule.defTone);
+        applySelectConstraints('sl1-time', rule.times, rule.defTime);
+        updateSmartLife1();
+    }
+
+    function updateSmartLife1() {
+        const el = document.getElementById('prompt-sl1');
+        if (!el) return;
+        const habit = document.getElementById('sl1-habit')?.value || 'water_walk';
+        const rule = SL1_RULES[habit] || SL1_RULES.water_walk;
+        const toneEl = document.getElementById('sl1-tone');
+        const timeEl = document.getElementById('sl1-time');
+        const toneText = toneEl?.options[toneEl.selectedIndex]?.dataset.baseLabel || toneEl?.value || '';
+        const timeText = timeEl?.options[timeEl.selectedIndex]?.dataset.baseLabel || timeEl?.value || '';
+        el.innerText = `請當我的生活健康小管家，用「${toneText}」跟我說話。\n我的作息是：${timeText}。\n我想養成的習慣是：${rule.habitText}。\n請幫我設計一張「超簡單、好執行的一日提醒時間表」，每個時段加上一句鼓勵我的溫暖短句，字體排版清楚好讀。`;
+    }
+
+    const SL2_ITEM_RULES = {
+        drug:       { focus: ['usage', 'interact', 'summary'], def: 'usage' },
+        supplement: { focus: ['usage', 'interact', 'health_check', 'summary'], def: 'interact' },
+        fridge:     { focus: ['recipe', 'health_check', 'summary'], def: 'recipe' },
+        label:      { focus: ['health_check', 'interact', 'summary'], def: 'health_check' },
+        manual:     { focus: ['usage', 'summary'], def: 'summary' },
+        bill:       { focus: ['summary'], def: 'summary' }
+    };
+
+    const SL2_SCAM_RULES = {
+        ad_health:  { checks: ['medical', 'rumor'], def: 'medical' },
+        line_rumor: { checks: ['rumor', 'medical'], def: 'rumor' },
+        invest:     { checks: ['finance', 'phishing'], def: 'finance' },
+        prize:      { checks: ['phishing', 'finance'], def: 'phishing' },
+        borrow:     { checks: ['identity', 'finance'], def: 'identity' }
+    };
+
+    function onSmartLife2ItemChange() {
+        const item = document.getElementById('sl2-item')?.value || 'drug';
+        const rule = SL2_ITEM_RULES[item] || SL2_ITEM_RULES.drug;
+        applySelectConstraints('sl2-focus', rule.focus, rule.def);
+        updateSmartLife2();
+    }
+
+    function onSmartLife2ScamChange() {
+        const sType = document.getElementById('sl2-scam-type')?.value || 'ad_health';
+        const rule = SL2_SCAM_RULES[sType] || SL2_SCAM_RULES.ad_health;
+        applySelectConstraints('sl2-scam-check', rule.checks, rule.def);
+        updateSmartLife2();
+    }
+
+    function updateSmartLife2() {
+        const photoEl = document.getElementById('prompt-sl2-photo');
+        if (photoEl) {
+            const itemEl = document.getElementById('sl2-item');
+            const focusEl = document.getElementById('sl2-focus');
+            const itemName = itemEl?.options[itemEl.selectedIndex]?.dataset.baseLabel || '';
+            const focusName = focusEl?.options[focusEl.selectedIndex]?.dataset.baseLabel || '';
+            photoEl.innerText = `請看我拍的這張「${itemName}」照片，用台灣長輩聽得懂的白話文，幫我重點解析「${focusName}」。\n請用條列式寫清楚重點，重要提醒幫我加粗標註。`;
+        }
+        const scamEl = document.getElementById('prompt-sl2-scam');
+        if (scamEl) {
+            const typeEl = document.getElementById('sl2-scam-type');
+            const checkEl = document.getElementById('sl2-scam-check');
+            const typeName = typeEl?.options[typeEl.selectedIndex]?.dataset.baseLabel || '';
+            const checkName = checkEl?.options[checkEl.selectedIndex]?.dataset.baseLabel || '';
+            scamEl.innerText = `請幫我把關這張疑似「${typeName}」的截圖或訊息：\n1. 請重點執行：「${checkName}」。\n2. 用白話告訴我：這則資訊可信嗎？哪裡最可疑？\n3. 提醒我正確安全的查證與自保步驟。`;
+        }
+    }
+
+    const SL3_TOPIC_RULES = {
+        morning:  { scene: '公園晨光下盛開的向日葵與飛舞蝴蝶', styles: ['watercolor', 'cartoon', 'photo', 'ink'], defStyle: 'watercolor', texts: ['morning_1'], defText: 'morning_1' },
+        holiday:  { scene: '紅燈籠高掛、金色煙火綻放的喜氣節慶夜景', styles: ['watercolor', 'cartoon', 'ink', 'party'], defStyle: 'ink', texts: ['holiday_1'], defText: 'holiday_1' },
+        birthday: { scene: '溫馨燭光生日蛋糕、彩色氣球與燦爛花束', styles: ['watercolor', 'cartoon', 'party'], defStyle: 'party', texts: ['birthday_1'], defText: 'birthday_1' },
+        health:   { scene: '陽光灑落的林蔭步道，充滿朝氣的健走風景', styles: ['watercolor', 'cartoon', 'photo'], defStyle: 'photo', texts: ['health_1'], defText: 'health_1' },
+        rain:     { scene: '窗外細雨綿綿，室內桌上擺著冒煙熱茶與暖燈', styles: ['watercolor', 'photo', 'ink'], defStyle: 'watercolor', texts: ['rain_1'], defText: 'rain_1' },
+        thanks:   { scene: '溫暖陽光咖啡桌上的精緻康乃馨與手寫卡片', styles: ['watercolor', 'photo', 'ink', 'cartoon'], defStyle: 'watercolor', texts: ['thanks_1'], defText: 'thanks_1' }
+    };
+
+    const SL3_PHOTO_RULES = {
+        portrait: { styles: ['watercolor', 'ghibli', 'pixar', 'pencil', 'oil'], def: 'watercolor' },
+        family:   { styles: ['watercolor', 'ghibli', 'pixar', 'oil'], def: 'ghibli' },
+        pet:      { styles: ['watercolor', 'ghibli', 'pixar', 'pencil'], def: 'pixar' },
+        scenery:  { styles: ['watercolor', 'ghibli', 'oil'], def: 'watercolor' },
+        food:     { styles: ['watercolor', 'ghibli'], def: 'watercolor' }
+    };
+
+    function onSmartLife3TopicChange() {
+        const topic = document.getElementById('sl3-topic')?.value || 'morning';
+        const rule = SL3_TOPIC_RULES[topic] || SL3_TOPIC_RULES.morning;
+        applySelectConstraints('sl3-style', rule.styles, rule.defStyle);
+        applySelectConstraints('sl3-text', rule.texts, rule.defText);
+        updateSmartLife3();
+    }
+
+    function onSmartLife3PhotoChange() {
+        const subj = document.getElementById('sl3-photo-subject')?.value || 'portrait';
+        const rule = SL3_PHOTO_RULES[subj] || SL3_PHOTO_RULES.portrait;
+        applySelectConstraints('sl3-photo-style', rule.styles, rule.def);
+        updateSmartLife3();
+    }
+
+    function updateSmartLife3() {
+        const cardEl = document.getElementById('prompt-sl3-card');
+        if (cardEl) {
+            const topic = document.getElementById('sl3-topic')?.value || 'morning';
+            const rule = SL3_TOPIC_RULES[topic] || SL3_TOPIC_RULES.morning;
+            const styleEl = document.getElementById('sl3-style');
+            const textEl = document.getElementById('sl3-text');
+            const styleName = styleEl?.options[styleEl.selectedIndex]?.dataset.baseLabel || '';
+            const textStr = textEl?.options[textEl.selectedIndex]?.dataset.baseLabel || '';
+            cardEl.innerText = `請幫我畫一張 9:16 直式問候圖卡。\n畫面內容：${rule.scene}。\n畫風：${styleName}，色彩明亮溫暖、構圖乾淨有留白。\n請在留白處用清晰好看的繁體中文寫上：「${textStr}」，文字務必正確無錯字。`;
+        }
+        const photoEl = document.getElementById('prompt-sl3-photo');
+        if (photoEl) {
+            const subjEl = document.getElementById('sl3-photo-subject');
+            const pStyleEl = document.getElementById('sl3-photo-style');
+            const subjName = subjEl?.options[subjEl.selectedIndex]?.dataset.baseLabel || '';
+            const pStyleName = pStyleEl?.options[pStyleEl.selectedIndex]?.dataset.baseLabel || '';
+            photoEl.innerText = `請參考我上傳的這張「${subjName}」照片，保留原本主角的神韻、五官與主要構圖，將整張照片轉換成「${pStyleName}」。\n畫面溫暖柔和、色彩自然有藝術感。`;
+        }
+    }
+
+    const SL4_RULES = {
+        water_walk:    { genres: ['folk', 'dance', 'retro', 'march'], defGenre: 'folk', vocals: ['溫暖親切的女聲獨唱（Warm Female Vocal）', '厚實溫柔的男聲獨唱（Gentle Male Vocal）', '男女溫馨對唱（Warm Duet）', '朝氣十足的快樂大合唱（Happy Choir）'], defVocal: '男女溫馨對唱（Warm Duet）' },
+        happy_senior:  { genres: ['folk', 'dance', 'jazz', 'march'], defGenre: 'folk', vocals: ['溫暖親切的女聲獨唱（Warm Female Vocal）', '男女溫馨對唱（Warm Duet）', '朝氣十足的快樂大合唱（Happy Choir）'], defVocal: '朝氣十足的快樂大合唱（Happy Choir）' },
+        family_love:   { genres: ['folk', 'retro', 'jazz'], defGenre: 'retro', vocals: ['溫暖親切的女聲獨唱（Warm Female Vocal）', '厚實溫柔的男聲獨唱（Gentle Male Vocal）', '男女溫馨對唱（Warm Duet）', '輕柔治癒的抒情嗓音（Soft Soothing Vocal）'], defVocal: '輕柔治癒的抒情嗓音（Soft Soothing Vocal）' },
+        morning_dance: { genres: ['dance', 'march', 'folk'], defGenre: 'dance', vocals: ['男女溫馨對唱（Warm Duet）', '朝氣十足的快樂大合唱（Happy Choir）'], defVocal: '朝氣十足的快樂大合唱（Happy Choir）' },
+        travel_fun:    { genres: ['folk', 'retro', 'march', 'jazz'], defGenre: 'march', vocals: ['厚實溫柔的男聲獨唱（Gentle Male Vocal）', '男女溫馨對唱（Warm Duet）', '朝氣十足的快樂大合唱（Happy Choir）'], defVocal: '男女溫馨對唱（Warm Duet）' }
+    };
+
+    function onSmartLife4GoalChange() {
+        const goal = document.getElementById('sl4-goal')?.value || 'water_walk';
+        const rule = SL4_RULES[goal] || SL4_RULES.water_walk;
+        applySelectConstraints('sl4-genre', rule.genres, rule.defGenre);
+        applySelectConstraints('sl4-vocal', rule.vocals, rule.defVocal);
+        updateSmartLife4();
+    }
+
+    function updateSmartLife4() {
+        const el = document.getElementById('prompt-sl4-song');
+        if (!el) return;
+        const goalEl = document.getElementById('sl4-goal');
+        const genreEl = document.getElementById('sl4-genre');
+        const vocalEl = document.getElementById('sl4-vocal');
+        const goalText = goalEl?.options[goalEl.selectedIndex]?.dataset.baseLabel || '';
+        const genreText = genreEl?.options[genreEl.selectedIndex]?.dataset.baseLabel || '';
+        const vocalText = vocalEl?.options[vocalEl.selectedIndex]?.dataset.baseLabel || '';
+        el.innerText = `我想用 Suno AI 做一首屬於自己的「健康生活主題曲」！\n歌曲主題：${goalText}。\n音樂曲風：${genreText}。\n演唱聲音：${vocalText}。\n請幫我：\n1. 寫一首輕快好記、朗朗上口的繁體中文短歌詞（約 8～12 句，含副歌）。\n2. 給一段可以直接貼進 Suno「Style of Music」欄位的英文風格標籤。`;
+    }
+
+    function randomizeSmartLife(lesson) {
+        if (lesson === 1) {
+            pickRandomEnabledOption('sl1-habit');
+            onSmartLife1HabitChange();
+            pickRandomEnabledOption('sl1-tone');
+            pickRandomEnabledOption('sl1-time');
+            updateSmartLife1();
+        } else if (lesson === 2) {
+            pickRandomEnabledOption('sl2-item');
+            onSmartLife2ItemChange();
+            pickRandomEnabledOption('sl2-focus');
+            pickRandomEnabledOption('sl2-scam-type');
+            onSmartLife2ScamChange();
+            pickRandomEnabledOption('sl2-scam-check');
+            updateSmartLife2();
+        } else if (lesson === 3) {
+            pickRandomEnabledOption('sl3-topic');
+            onSmartLife3TopicChange();
+            pickRandomEnabledOption('sl3-style');
+            pickRandomEnabledOption('sl3-photo-subject');
+            onSmartLife3PhotoChange();
+            pickRandomEnabledOption('sl3-photo-style');
+            updateSmartLife3();
+        } else if (lesson === 4) {
+            pickRandomEnabledOption('sl4-goal');
+            onSmartLife4GoalChange();
+            pickRandomEnabledOption('sl4-genre');
+            pickRandomEnabledOption('sl4-vocal');
+            updateSmartLife4();
+        }
+        showToast(`🎲 已為第 ${lesson} 堂隨機配對合理組合！`);
+    }
+
+    function lazySmartLife(lesson) {
+        const defaults = {
+            1: () => {
+                document.getElementById('sl1-habit').value = 'water_walk';
+                onSmartLife1HabitChange();
+                const el = document.getElementById('prompt-sl1');
+                if (el) navigator.clipboard?.writeText(el.innerText).catch(() => {});
+            },
+            2: () => {
+                document.getElementById('sl2-item').value = 'drug';
+                onSmartLife2ItemChange();
+                document.getElementById('sl2-scam-type').value = 'ad_health';
+                onSmartLife2ScamChange();
+                const el = document.getElementById('prompt-sl2-photo');
+                if (el) navigator.clipboard?.writeText(el.innerText).catch(() => {});
+            },
+            3: () => {
+                document.getElementById('sl3-topic').value = 'morning';
+                onSmartLife3TopicChange();
+                document.getElementById('sl3-photo-subject').value = 'portrait';
+                onSmartLife3PhotoChange();
+                const el = document.getElementById('prompt-sl3-card');
+                if (el) navigator.clipboard?.writeText(el.innerText).catch(() => {});
+            },
+            4: () => {
+                document.getElementById('sl4-goal').value = 'water_walk';
+                onSmartLife4GoalChange();
+                const el = document.getElementById('prompt-sl4-song');
+                if (el) navigator.clipboard?.writeText(el.innerText).catch(() => {});
+            }
+        };
+        if (defaults[lesson]) defaults[lesson]();
+        showToast(`⚡ 已套用第 ${lesson} 堂懶人推薦組合並自動複製指令！`);
+    }
+
     function initSmartLifeView() {
         switchSmartLifeLesson(1);
-        updateSmartLife1();
-        updateSmartLife2();
-        updateSmartLife3();
-        updateSmartLife4();
+        onSmartLife1HabitChange();
+        onSmartLife2ItemChange();
+        onSmartLife2ScamChange();
+        onSmartLife3TopicChange();
+        onSmartLife3PhotoChange();
+        onSmartLife4GoalChange();
     }
 
     function switchSmartLifeLesson(num) {
@@ -17856,51 +18246,6 @@ window.addEventListener('pageshow', (event) => {
                 btn.style.color = '#334155';
             }
         });
-    }
-
-    function updateSmartLife1() {
-        const el = document.getElementById('prompt-sl1');
-        if (!el) return;
-        const habit = document.getElementById('sl1-habit')?.value || '';
-        const tone = document.getElementById('sl1-tone')?.value || '';
-        const time = (document.getElementById('sl1-time')?.value || '').trim() || '早上 7:00 起床，晚上 10:30 睡覺';
-        el.innerText = `請當我的生活健康小管家，用「${tone}」跟我說話。\n我的作息是：${time}。\n我想養成的習慣是：${habit}。\n請幫我設計一張「超簡單、好執行的一日提醒時間表」，每個時段加上一句鼓勵我的溫暖短句，字體排版清楚好讀。`;
-    }
-
-    function updateSmartLife2() {
-        const el = document.getElementById('prompt-sl2-photo');
-        if (!el) return;
-        const item = document.getElementById('sl2-item')?.value || 'drug';
-        const map = {
-            drug: '請看我拍的這張藥袋或保健品照片，用台灣長輩聽得懂的白話文告訴我：\n1. 這包藥／保健品主要是做什麼的？\n2. 什麼時候吃、每次吃幾顆？（飯前還是飯後？）\n3. 有沒有什麼特別需要注意或不能一起吃的食物？\n（最後也提醒我：若有疑問仍要詢問醫師或藥師）',
-            fridge: '請看我拍的冰箱／食材照片，幫我認出裡面有哪些材料。\n請用這些現有材料，設計 2 道「少油少鹽、15分鐘內可以上桌」的簡單家常菜食譜，步驟寫得清楚好做！',
-            label: '請看這張食品包裝的營養標示與成分表，用白話幫我健檢：\n1. 它的糖分、鈉含量或油脂會不會太高？\n2. 適合每天吃嗎？一次建議吃多少比較健康？',
-            manual: '請幫我把這張外文說明書或包裝上的文字，翻譯成繁體中文，並用「步驟一、步驟二、步驟三」條列告訴我怎麼操作使用，重點字幫我標出來。'
-        };
-        el.innerText = map[item] || map.drug;
-    }
-
-    function updateSmartLife3() {
-        const cardEl = document.getElementById('prompt-sl3-card');
-        if (cardEl) {
-            const style = document.getElementById('sl3-style')?.value || '溫暖手繪水彩插畫風';
-            const topic = (document.getElementById('sl3-topic')?.value || '').trim() || '晨光與向日葵';
-            const text = (document.getElementById('sl3-text')?.value || '').trim() || '早安吉祥，平安健康！';
-            cardEl.innerText = `請幫我畫一張 9:16 直式問候圖卡。\n畫面內容：${topic}。\n畫風：${style}，色彩明亮溫暖、構圖乾淨有留白。\n請在留白處用清晰好看的繁體中文寫上：「${text}」，文字務必正確無錯字。`;
-        }
-        const photoEl = document.getElementById('prompt-sl3-photo');
-        if (photoEl) {
-            const pStyle = document.getElementById('sl3-photo-style')?.value || '溫暖療癒的手繪水彩畫風格';
-            photoEl.innerText = `請參考我上傳的這張照片，保留照片中人物的神韻、笑容與主要場景，把整張照片轉換成「${pStyle}」。\n畫面溫暖柔和、色彩自然有藝術感。`;
-        }
-    }
-
-    function updateSmartLife4() {
-        const el = document.getElementById('prompt-sl4-song');
-        if (!el) return;
-        const goal = (document.getElementById('sl4-goal')?.value || '').trim() || '每天喝水散步身體好';
-        const genre = document.getElementById('sl4-genre')?.value || '';
-        el.innerText = `我想用 Suno AI 做一首屬於自己的「健康主題曲」！\n我的健康小目標：${goal}。\n想要的曲風：${genre}。\n請幫我：\n1. 寫一首輕快好記、朗朗上口的繁體中文短歌詞（約 8～12 句，含副歌）。\n2. 給一段可以直接貼進 Suno「Style of Music」欄位的英文風格標籤。`;
     }
 
     document.addEventListener('DOMContentLoaded', () => {
