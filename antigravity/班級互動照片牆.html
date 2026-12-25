@@ -7507,10 +7507,15 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
                     </select>
                 </div>
             </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+                <button type="button" id="sl4-engine-flow" onclick="switchSmartLife4Engine('flow')" style="flex:1; min-width:170px; padding:10px 12px; border-radius:10px; border:2px solid #be185d; background:#be185d; color:#fff; font-weight:900; font-size:13.5px; cursor:pointer;">🎵 Google Flow Music（Lyria 3 免額外註冊）</button>
+                <button type="button" id="sl4-engine-suno" onclick="switchSmartLife4Engine('suno')" style="flex:1; min-width:170px; padding:10px 12px; border-radius:10px; border:2px solid #f9a8d4; background:#fff; color:#9d174d; font-weight:900; font-size:13.5px; cursor:pointer;">🎶 Suno AI（經典寫歌平台）</button>
+            </div>
             <div class="prompt-text" id="prompt-sl4-song" style="background: #fdf2f8; border: 1px solid #fbcfe8; border-radius: 10px; padding: 13px; font-size: 14.5px; line-height: 1.7; white-space: pre-wrap; margin-bottom: 12px;"></div>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <button type="button" class="copy-btn" onclick="copyTravelText(this, 'prompt-sl4-song')" style="background: #db2777; flex: 1; min-width: 170px; color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer;">📋 複製 寫歌指令（先請 Gemini 寫詞再貼 Suno）</button>
-                <a href="https://suno.com/" target="_blank" rel="noopener" style="background: #1e1f20; color: #fff; padding: 12px 18px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 14px;">🎶 開啟 Suno 作曲</a>
+                <button type="button" id="sl4-copy-btn" class="copy-btn" onclick="copyTravelText(this, 'prompt-sl4-song')" style="background: #db2777; flex: 1; min-width: 190px; color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer;">📋 複製 Google Flow Music 作曲指令</button>
+                <a id="sl4-open-link" href="https://labs.google/flow" target="_blank" rel="noopener" style="background: #1e1f20; color: #fff; padding: 12px 18px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 14px; display:inline-flex; align-items:center;">🎵 開啟 Google Flow</a>
+                <button type="button" onclick="openExternalView('view-google-flow-music')" style="background: linear-gradient(135deg, #881337, #be185d); color: #fff; padding: 12px 16px; border-radius: 10px; border: none; font-weight: bold; font-size: 14px; cursor: pointer;">🎛️ 進階工作站（AI微調／分軌）</button>
             </div>
         </div>
 
@@ -18354,13 +18359,47 @@ window.addEventListener('pageshow', (event) => {
         updateSmartLife4();
     }
 
+    let currentSL4Engine = 'flow';
+
+    function switchSmartLife4Engine(engine) {
+        currentSL4Engine = engine === 'suno' ? 'suno' : 'flow';
+        const btnFlow = document.getElementById('sl4-engine-flow');
+        const btnSuno = document.getElementById('sl4-engine-suno');
+        const copyBtn = document.getElementById('sl4-copy-btn');
+        const openLink = document.getElementById('sl4-open-link');
+        if (btnFlow && btnSuno) {
+            btnFlow.style.background = currentSL4Engine === 'flow' ? '#be185d' : '#fff';
+            btnFlow.style.color = currentSL4Engine === 'flow' ? '#fff' : '#9d174d';
+            btnFlow.style.borderColor = currentSL4Engine === 'flow' ? '#be185d' : '#f9a8d4';
+            btnSuno.style.background = currentSL4Engine === 'suno' ? '#be185d' : '#fff';
+            btnSuno.style.color = currentSL4Engine === 'suno' ? '#fff' : '#9d174d';
+            btnSuno.style.borderColor = currentSL4Engine === 'suno' ? '#be185d' : '#f9a8d4';
+        }
+        if (copyBtn) {
+            copyBtn.innerText = currentSL4Engine === 'flow'
+                ? '📋 複製 Google Flow Music 作曲指令'
+                : '📋 複製 Suno 寫歌指令（先請 Gemini 寫詞再貼 Suno）';
+        }
+        if (openLink) {
+            openLink.href = currentSL4Engine === 'flow' ? 'https://labs.google/flow' : 'https://suno.com/';
+            openLink.innerText = currentSL4Engine === 'flow' ? '🎵 開啟 Google Flow' : '🎶 開啟 Suno 作曲';
+        }
+        updateSmartLife4();
+    }
+
     function updateSmartLife4() {
         const el = document.getElementById('prompt-sl4-song');
         if (!el) return;
         const goalText = getOptBaseText(document.getElementById('sl4-goal'));
         const genreText = getOptBaseText(document.getElementById('sl4-genre'));
         const vocalText = getOptBaseText(document.getElementById('sl4-vocal'));
-        el.innerText = `我想用 Suno AI 做一首屬於自己的「健康生活主題曲」！\n歌曲主題：${goalText}。\n音樂曲風：${genreText}。\n演唱聲音：${vocalText}。\n請幫我：\n1. 寫一首輕快好記、朗朗上口的繁體中文短歌詞（約 8～12 句，含副歌）。\n2. 給一段可以直接貼進 Suno「Style of Music」欄位的英文風格標籤。`;
+        if (currentSL4Engine === 'flow') {
+            const genreEn = (genreText.match(/\(([^)]+)\)|（([^）]+)）/) || [])[1] || (genreText.match(/（([^）]+)）/) || [])[1] || 'Warm Acoustic Folk';
+            const vocalEn = (vocalText.match(/\(([^)]+)\)|（([^）]+)）/) || [])[1] || (vocalText.match(/（([^）]+)）/) || [])[1] || 'Warm Vocal';
+            el.innerText = `【Google Flow Music（Lyria 3）雙語作曲指令】\n歌曲主題：${goalText}。\n音樂風格：${genreEn}, ${vocalEn}, warm joyful melody, uplifting rhythm, high-fidelity stereo production powered by Lyria 3.\n繁體中文歌詞方向：請創作出 8～12 句好唱好記的溫馨中文歌詞（含副歌），傳達健康快樂正能量。\n\n💡 AI 製作人微調話術（生成後可直接追問）：\n「把副歌的人聲再拉亮一點，加入輕快拍手節奏」或「改為純伴奏版本，適合當作 15% 背景配樂」。`;
+        } else {
+            el.innerText = `我想用 Suno AI 做一首屬於自己的「健康生活主題曲」！\n歌曲主題：${goalText}。\n音樂曲風：${genreText}。\n演唱聲音：${vocalText}。\n請幫我：\n1. 寫一首輕快好記、朗朗上口的繁體中文短歌詞（約 8～12 句，含副歌）。\n2. 給一段可以直接貼進 Suno「Style of Music」欄位的英文風格標籤。`;
+        }
     }
 
     function randomizeSmartLife(lesson) {
