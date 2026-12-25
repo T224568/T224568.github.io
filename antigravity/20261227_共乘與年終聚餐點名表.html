@@ -757,8 +757,8 @@
       const estAll = Math.ceil(members.length / 4);
       const estNow = p > 0 ? Math.ceil(p / 4) : 0;
       banner.innerHTML = `
-        <div><strong>📍 12:00 教會大門口集合（先上洗手間）</strong>｜12:05 步行至「重慶南路三段巷口大馬路邊」分批上車（車程約 17～20 分）</div>
-        <div class="taxi-pill">🚕 已到 ${p} 人（需 ${estNow} 台）／總計 ${members.length} 人（約 ${estAll} 台車・集滿四人，先到先上車）</div>
+        <div><strong>📍 12:00 教會大門口集合（先上洗手間）</strong>｜12:05 分批上車（車程約 17～20 分）</div>
+        <div class="taxi-pill">🚕 已到 ${p} 人（需 ${estNow} 台）／總計 ${members.length} 人（約 ${estAll} 台車・滿四人，先到先上車）</div>
       `;
     } else {
       banner.innerHTML = `
@@ -806,7 +806,7 @@
 
       const allInGroup = members.filter(m => m.group === g.id);
       const arrivedInGroup = allInGroup.filter(m => getStatus(m.id) === "present").length;
-      const note = g.id === "教會共乘組" ? "12:00 教會集合・集滿四人，先到先上車" : (g.id === "自行前往組" ? "12:30 海霸王中山店 8 樓開席" : "");
+      const note = g.id === "教會共乘組" ? "12:00 教會集合・滿四人，先到先上車" : (g.id === "自行前往組" ? "12:30 海霸王中山店 8 樓開席" : "");
 
       html += `<section class="group-block">
         <div class="group-header">
