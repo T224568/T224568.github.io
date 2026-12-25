@@ -43,8 +43,9 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
+    .title-area { min-width: 0; max-width: 100%; }
     .title-area h1 { margin: 0; font-size: 1.55rem; letter-spacing: -0.01em; }
-    .title-area .sub { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+    .title-area .sub { color: var(--muted); font-size: 0.88rem; margin-top: 4px; overflow-wrap: anywhere; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .btn {
       appearance: none;
@@ -100,9 +101,71 @@
       background: #1e40af;
       border-color: #1e40af;
     }
-    .compare-card { margin-bottom: 18px; }
+    .compare-card { margin-bottom: 18px; padding: 0; overflow: hidden; }
+    .compare-toggle {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+    .compare-toggle:hover { background: var(--surface-soft); }
+    .compare-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      border-left: 4px solid var(--primary);
+      padding-left: 9px;
+    }
+    .compare-summary {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .compare-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f3f2ec;
+      color: var(--text);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-h1 { background: #1b6b4a; }
+    .dot-h2 { background: #2563eb; }
+    .chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      flex-shrink: 0;
+    }
+    .compare-card.open .chevron { transform: rotate(180deg); }
+    .compare-body {
+      display: none;
+      padding: 0 18px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .compare-card.open .compare-body { display: block; padding-top: 12px; }
     .compare-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    .compare-table th, .compare-table td { padding: 8px 10px; border-bottom: 1px solid #efede5; text-align: right; font-variant-numeric: tabular-nums; }
+    .compare-table th, .compare-table td { padding: 8px 10px; border-bottom: 1px solid #efede5; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .compare-table th:first-child, .compare-table td:first-child { text-align: left; font-weight: 600; }
     .compare-table th { background: #f8f7f2; color: #36403a; font-weight: 700; }
     .compare-table tr.row-hi td { font-weight: 700; background: #faf9f4; }
@@ -240,8 +303,19 @@
     .status-msg { font-size: 0.82rem; margin-top: 6px; color: var(--primary); font-weight: 600; }
 
     @media (max-width: 980px) {
-      .charts-grid, .main-grid { grid-template-columns: 1fr; }
+      .charts-grid, .main-grid { grid-template-columns: minmax(0, 1fr); }
       .filters { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 14px 12px 36px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi { padding: 12px; }
+      .kpi .val { font-size: 1.18rem; }
+      .group-tabs .tab-btn, .half-tabs .tab-btn { padding: 7px 11px; font-size: 0.82rem; }
+      .toolbar .btn { padding: 7px 10px; font-size: 0.8rem; }
+      .compare-toggle { padding: 12px 14px; }
+      .compare-body { padding: 0 12px 14px; }
+      .filters { grid-template-columns: minmax(0, 1fr); }
     }
     @media print {
       body { background: #fff; }
@@ -273,13 +347,13 @@
     <div class="controls-row">
       <div class="group-tabs" id="groupTabs">
         <button class="tab-btn active" data-group="全部">全部團契</button>
-        <button class="tab-btn" data-group="手機班">📱 手機班</button>
-        <button class="tab-btn" data-group="樂活長青">🌿 樂活長青</button>
+        <button class="tab-btn" data-group="手機班">手機班</button>
+        <button class="tab-btn" data-group="樂活長青">樂活長青</button>
       </div>
       <div class="half-tabs" id="halfTabs">
-        <button class="tab-btn active" data-half="ALL">📅 全年度 (1–12月)</button>
-        <button class="tab-btn" data-half="H1">🌱 上半年 (1–6月)</button>
-        <button class="tab-btn" data-half="H2">🍂 下半年 (7–12月)</button>
+        <button class="tab-btn active" data-half="ALL">全年度 (1–12月)</button>
+        <button class="tab-btn" data-half="H1">上半年 (1–6月)</button>
+        <button class="tab-btn" data-half="H2">下半年 (7–12月)</button>
       </div>
     </div>
 
@@ -435,6 +509,7 @@
     let transactions = loadInitialData();
     let currentGroup = "全部";
     let currentHalf = "ALL";
+    let isCompareOpen = false;
     let pieMode = "支出";
     let sortKey = "date";
     let sortAsc = false;
@@ -718,27 +793,45 @@
         `;
       }).join("");
 
-      document.getElementById("halfCompareSection").innerHTML = `
-        <div class="card-head">
-          <h2>上半年 vs 下半年收支比較（${currentGroup}）</h2>
-          <span style="font-size:0.78rem;color:var(--muted)">🟢 上半年 (1–6月, ${h1Rows.length}筆) vs 🔵 下半年 (7–12月, ${h2Rows.length}筆)</span>
-        </div>
-        <div style="overflow-x:auto;">
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th>會計項目</th>
-                <th>上半年 (1–6月)</th>
-                <th>下半年 (7–12月)</th>
-                <th>下半年增減</th>
-                <th>上下半年佔比</th>
-              </tr>
-            </thead>
-            <tbody>${bodyHtml}</tbody>
-          </table>
+      const sectionEl = document.getElementById("halfCompareSection");
+      sectionEl.classList.toggle("open", isCompareOpen);
+      sectionEl.innerHTML = `
+        <button type="button" class="compare-toggle" aria-expanded="${isCompareOpen}" onclick="toggleHalfCompare()">
+          <span class="compare-title">上半年 vs 下半年收支比較（${currentGroup}）</span>
+          <span class="compare-summary">
+            <span class="compare-pill"><span class="dot dot-h1"></span>上半年淨收支 ${h1Net >= 0 ? "+" : ""}${fmt(h1Net)} (${h1Rows.length}筆)</span>
+            <span class="compare-pill"><span class="dot dot-h2"></span>下半年淨收支 ${h2Net >= 0 ? "+" : ""}${fmt(h2Net)} (${h2Rows.length}筆)</span>
+            <span style="font-weight:600;color:var(--primary);">${isCompareOpen ? "收起明細" : "展開明細"}</span>
+            <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+          </span>
+        </button>
+        <div class="compare-body">
+          <div style="overflow-x:auto;">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>會計項目</th>
+                  <th>上半年 (1–6月)</th>
+                  <th>下半年 (7–12月)</th>
+                  <th>下半年增減</th>
+                  <th>上下半年佔比</th>
+                </tr>
+              </thead>
+              <tbody>${bodyHtml}</tbody>
+            </table>
+          </div>
         </div>
       `;
     }
+
+    window.toggleHalfCompare = function() {
+      isCompareOpen = !isCompareOpen;
+      const sectionEl = document.getElementById("halfCompareSection");
+      sectionEl.classList.toggle("open", isCompareOpen);
+      const btn = sectionEl.querySelector(".compare-toggle");
+      if (btn) btn.setAttribute("aria-expanded", String(isCompareOpen));
+      renderHalfComparison();
+    };
 
     function renderAll() {
       const rows = getFilteredRows();
