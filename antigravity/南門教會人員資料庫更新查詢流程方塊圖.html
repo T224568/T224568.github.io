@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>南門教會｜人員資料庫更新與查詢流程方塊圖</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px 16px 40px;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.25rem, 2.8vw, 1.65rem);
+      color: #0f2942;
+    }
+    .header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .chart-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+      overflow-x: auto;
+    }
+    svg {
+      display: block;
+      margin: 0 auto;
+      width: 100%;
+      min-width: 920px;
+      height: auto;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: #334155;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1.5px solid rgba(15, 23, 42, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>南門教會｜人員資料庫更新與查詢流程方塊圖</h1>
+      <p>單一真實來源 (SSOT)：南門教會會籍_index.xlsm (Gmember) ➔ 雙向查詢、自動同步與去個資發佈標準 SOP</p>
+    </div>
+
+    <div class="chart-card">
+      <svg viewBox="0 0 1060 660" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', sans-serif">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+          </marker>
+          <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+          </marker>
+          <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a" />
+          </marker>
+          <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+          </filter>
+        </defs>
+
+        <!-- Step 1: 紙本通訊錄照片 -->
+        <g filter="url(#shadow)">
+          <rect x="40" y="45" width="230" height="82" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+          <text x="155" y="75" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">1. 紙本通訊錄照片輸入</text>
+          <text x="155" y="97" text-anchor="middle" font-size="12.5" fill="#334155">sips 轉正直向＋逐頁格線校對</text>
+          <text x="155" y="115" text-anchor="middle" font-size="11.5" fill="#64748b">（1T_HDD_2/2026通訊錄照片_轉正）</text>
+        </g>
+
+        <line x1="270" y1="86" x2="328" y2="86" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+        <!-- Step 2: 異動對照表 .xlsx -->
+        <g filter="url(#shadow)">
+          <rect x="332" y="45" width="250" height="82" rx="12" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+          <text x="457" y="75" text-anchor="middle" font-size="15" font-weight="700" fill="#854d0e">2. 產出純淨 .xlsx 異動對照</text>
+          <text x="457" y="97" text-anchor="middle" font-size="12.5" fill="#334155">2026通訊錄與會籍異動對照.xlsx</text>
+          <text x="457" y="115" text-anchor="middle" font-size="11.5" fill="#64748b">補齊綠標(#DCFCE7) / 更新黃標(#FEF3C7)</text>
+        </g>
+
+        <line x1="582" y1="86" x2="640" y2="86" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+        <!-- Decision 1: 寫入 .xlsm 主檔？ -->
+        <g filter="url(#shadow)">
+          <polygon points="755,34 865,86 755,138 645,86" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+          <text x="755" y="81" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9a3412">寫入 .xlsm</text>
+          <text x="755" y="100" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9a3412">主檔？</text>
+        </g>
+
+        <!-- No branch warning -->
+        <line x1="865" y1="86" x2="915" y2="86" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+        <text x="888" y="77" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">禁止</text>
+        <g filter="url(#shadow)">
+          <rect x="920" y="49" width="120" height="74" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <text x="980" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">openpyxl 直存</text>
+          <text x="980" y="96" text-anchor="middle" font-size="11" fill="#b91c1c">會毀損 VML 與</text>
+          <text x="980" y="112" text-anchor="middle" font-size="11" fill="#b91c1c">Excel 巨集設定</text>
+        </g>
+
+        <!-- Yes branch down to Excel AppleScript -->
+        <line x1="755" y1="138" x2="755" y2="188" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+        <text x="780" y="168" font-size="12" font-weight="700" fill="#16a34a">是 (安全路線)</text>
+
+        <g filter="url(#shadow)">
+          <rect x="615" y="192" width="280" height="66" rx="12" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+          <text x="755" y="219" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">先備份 _bak ＋ 本機 Excel AppleScript</text>
+          <text x="755" y="240" text-anchor="middle" font-size="12" fill="#334155">原生存檔保留巨集・同步更新 mtime</text>
+        </g>
+
+        <!-- Arrow to SSOT -->
+        <path d="M 615 225 L 540 225 L 540 296" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+        <!-- SSOT Core Database -->
+        <g filter="url(#shadow)">
+          <rect x="330" y="300" width="400" height="86" rx="14" fill="#1e3a8a" stroke="#0f2942" stroke-width="2.5"/>
+          <text x="530" y="331" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">核心主檔 (SSOT)：南門教會會籍_index.xlsm</text>
+          <text x="530" y="354" text-anchor="middle" font-size="13" fill="#dbeafe">Gmember 工作表（125 欄・1,458 筆會籍資料）</text>
+          <text x="530" y="373" text-anchor="middle" font-size="11.5" fill="#93c5fd">mtime 自動觸發快取更新＋備份機制</text>
+        </g>
+
+        <!-- 3 Output Branches from SSOT -->
+        <line x1="530" y1="386" x2="530" y2="420" stroke="#475569" stroke-width="2"/>
+        <line x1="175" y1="420" x2="885" y2="420" stroke="#475569" stroke-width="2"/>
+        <line x1="175" y1="420" x2="175" y2="452" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="530" y1="420" x2="530" y2="452" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="885" y1="420" x2="885" y2="452" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+        <!-- Branch A: LINE n8n_SVN -->
+        <g filter="url(#shadow)">
+          <rect x="35" y="456" width="280" height="122" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+          <text x="175" y="484" text-anchor="middle" font-size="14.5" font-weight="700" fill="#065f46">查詢 A：LINE n8n_SVN 機器人</text>
+          <text x="175" y="506" text-anchor="middle" font-size="12.5" fill="#334155">gmember_reader.py（即時查詢）</text>
+          <text x="175" y="527" text-anchor="middle" font-size="12" fill="#047857">/member、/bday、/addr、/phone</text>
+          <text x="175" y="547" text-anchor="middle" font-size="12" fill="#334155">✏️ 更新會籍 / ➕ 新增會籍（雙向寫回）</text>
+          <text x="175" y="566" text-anchor="middle" font-size="11" fill="#64748b">（僅限管理者本人私密查詢）</text>
+        </g>
+
+        <!-- Branch B: 聖歌隊 Google Sheet -->
+        <g filter="url(#shadow)">
+          <rect x="390" y="456" width="280" height="122" rx="12" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+          <text x="530" y="484" text-anchor="middle" font-size="14.5" font-weight="700" fill="#075985">查詢 B：Google Sheet 試算表</text>
+          <text x="530" y="506" text-anchor="middle" font-size="12.5" fill="#334155">聖歌隊名單_Q / church-member-lookup</text>
+          <text x="530" y="527" text-anchor="middle" font-size="12" fill="#0369a1">Service Account 寫入（避開 429 限流）</text>
+          <text x="530" y="547" text-anchor="middle" font-size="12" fill="#334155">異動自動標色：淡藍姓名＋淡黃手機</text>
+          <text x="530" y="566" text-anchor="middle" font-size="11" fill="#64748b">（支援團隊名單、保險名單批次對照）</text>
+        </g>
+
+        <!-- Branch C: Decision 2 公開點名網頁？ -->
+        <g filter="url(#shadow)">
+          <polygon points="885,456 995,508 885,560 775,508" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+          <text x="885" y="503" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6b21a8">發佈公開</text>
+          <text x="885" y="522" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6b21a8">點名網頁？</text>
+        </g>
+
+        <line x1="885" y1="560" x2="885" y2="594" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+        <text x="930" y="582" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16a34a">是 (去個資)</text>
+
+        <g filter="url(#shadow)">
+          <rect x="745" y="598" width="280" height="54" rx="10" fill="#fdf4ff" stroke="#c026d3" stroke-width="2"/>
+          <text x="885" y="621" text-anchor="middle" font-size="13" font-weight="700" fill="#86198f">移除手機個資 ➔ 發佈 fun.jktai123.com</text>
+          <text x="885" y="639" text-anchor="middle" font-size="11.5" fill="#64748b">（12/27 共乘聚餐、1/3 夫婦團契點名表）</text>
+        </g>
+      </svg>
+
+      <div class="legend">
+        <span class="legend-item"><span class="dot" style="background:#eff6ff;border-color:#3b82f6;"></span>資料輸入／整理</span>
+        <span class="legend-item"><span class="dot" style="background:#fff7ed;border-color:#f97316;"></span>關鍵決策節點</span>
+        <span class="legend-item"><span class="dot" style="background:#1e3a8a;"></span>單一真實來源 (SSOT)</span>
+        <span class="legend-item"><span class="dot" style="background:#ecfdf5;border-color:#10b981;"></span>內部查詢／雙向同步</span>
+        <span class="legend-item"><span class="dot" style="background:#fdf4ff;border-color:#c026d3;"></span>去個資公開發佈</span>
+      </div>
+    </div>
+  </div>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
