@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StickyNotes 每日便利貼圖卡彙整清單</title>
+  <meta name="description" content="自動彙整每日生成的 StickyNotes 便利貼圖卡網頁與文章索引">
+  <style>
+    :root {
+      --bg: #f8f5ef;
+      --card: #ffffff;
+      --ink: #2c2825;
+      --muted: #6b645c;
+      --border: #e6dfd3;
+      --accent: #b45309;
+      --accent-bg: #fef3c7;
+      --link: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 60px;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .container { max-width: 1040px; margin: 0 auto; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(44, 40, 37, 0.05);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.65rem; letter-spacing: 0.3px; }
+    .sub { color: var(--muted); font-size: 0.94rem; margin-bottom: 16px; }
+    .sub a { color: var(--link); text-decoration: none; }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fcfaf6;
+      color: var(--ink);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); background: #fff; }
+    .day-list { display: flex; flex-direction: column; gap: 18px; }
+    .day-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 4px 14px rgba(44, 40, 37, 0.04);
+    }
+    .day-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .day-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .date-badge {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .count-badge {
+      background: var(--accent-bg);
+      color: #92400e;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .size-badge {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .day-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: #d97706; color: #fff; }
+    .btn-primary:hover { background: #b45309; }
+    .btn-ghost { background: var(--bg); color: var(--ink); border-color: var(--border); }
+    .btn-ghost:hover { background: #efe9de; }
+    .article-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 8px 16px;
+    }
+    .article-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      font-size: 0.92rem;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+    .article-list li.hit { background: #fef9c3; }
+    .num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #92400e;
+      background: var(--accent-bg);
+      padding: 1px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .article-list a { color: var(--ink); text-decoration: none; }
+    .article-list a:hover { color: var(--link); text-decoration: underline; }
+    .empty-msg {
+      display: none;
+      text-align: center;
+      padding: 36px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 9999;
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 1200px;
+      height: 88vh;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .modal-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 0.92rem;
+    }
+    .modal-bar button {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .modal iframe { flex: 1; width: 100%; border: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📌 StickyNotes 每日便利貼圖卡整合頁</h1>
+      <div class="sub">
+        自動彙整每日產出之圖卡預覽頁 ｜ 來源試算表：
+        <a href="https://docs.google.com/spreadsheets/d/1EaktyZ_uLeKJsrcb5v9V05w4WQBJgXzLBKzMO0ZvX-c/edit?gid=0#gid=0" target="_blank" rel="noopener">文章與網頁列表</a>
+        ｜ 最後更新：2026-12-26 09:08
+      </div>
+      <div class="stats">
+        <span class="stat-pill">🗓️ 累計天數：2 天</span>
+        <span class="stat-pill">🗂️ 累計圖卡：20 篇</span>
+        <span class="stat-pill">🆕 最新日期：2026-12-26</span>
+      </div>
+      <div class="search-row">
+        <input id="searchBox" class="search-input" type="search" placeholder="搜尋日期（如 2026-12-26）或文章標題關鍵字..." oninput="filterDays(this.value)">
+      </div>
+    </header>
+
+    <main id="dayList" class="day-list">
+      
+        <section class="day-card" data-search="2026-12-26 十二月．護心大補帖 菸害防制館 青少年好漾館 慢性病防治館 兒童健康館 營養主題館 媽咪好孕館 身體活動館 癌症防治館 環境健康調適館">
+          <div class="day-head">
+            <div class="day-meta">
+              <span class="date-badge">📅 2026-12-26</span>
+              <span class="count-badge">10 篇圖卡</span>
+              <span class="size-badge">4.3 MB</span>
+            </div>
+            <div class="day-actions">
+              <button type="button" class="btn btn-ghost" onclick="openPreview('2026-12-26/stickynotes_2026-12-26.html', '2026-12-26')">👁️ 快速預覽</button>
+              <a class="btn btn-primary" href="2026-12-26/stickynotes_2026-12-26.html" target="_blank" rel="noopener">🖼️ 開啟圖卡頁 ↗</a>
+            </div>
+          </div>
+          <ol class="article-list">
+            <li data-title="十二月．護心大補帖"><span class="num">#01</span><a href="https://health99.hpa.gov.tw/health99/CS/2026" target="_blank" rel="noopener">十二月．護心大補帖</a></li><li data-title="菸害防制館"><span class="num">#02</span><a href="https://health99.hpa.gov.tw/health99/CS/612" target="_blank" rel="noopener">菸害防制館</a></li><li data-title="青少年好漾館"><span class="num">#03</span><a href="https://health99.hpa.gov.tw/health99/CS/613" target="_blank" rel="noopener">青少年好漾館</a></li><li data-title="慢性病防治館"><span class="num">#04</span><a href="https://health99.hpa.gov.tw/health99/CS/614" target="_blank" rel="noopener">慢性病防治館</a></li><li data-title="兒童健康館"><span class="num">#05</span><a href="https://health99.hpa.gov.tw/health99/CS/615" target="_blank" rel="noopener">兒童健康館</a></li><li data-title="營養主題館"><span class="num">#06</span><a href="https://health99.hpa.gov.tw/health99/CS/616" target="_blank" rel="noopener">營養主題館</a></li><li data-title="媽咪好孕館"><span class="num">#07</span><a href="https://health99.hpa.gov.tw/health99/CS/617" target="_blank" rel="noopener">媽咪好孕館</a></li><li data-title="身體活動館"><span class="num">#08</span><a href="https://health99.hpa.gov.tw/health99/CS/618" target="_blank" rel="noopener">身體活動館</a></li><li data-title="癌症防治館"><span class="num">#09</span><a href="https://health99.hpa.gov.tw/health99/CS/619" target="_blank" rel="noopener">癌症防治館</a></li><li data-title="環境健康調適館"><span class="num">#10</span><a href="https://health99.hpa.gov.tw/health99/CS/620" target="_blank" rel="noopener">環境健康調適館</a></li>
+          </ol>
+        </section>
+        
+        <section class="day-card" data-search="2026-12-25 二月．營養補給站 三月．女子．健康 四月．守護童萌成長路 五月．數據看健康 六月．健康體位生活誌 七月．守護成長 7+2 八月．盛夏避暑方 九月．逆轉代謝力 十月．防癌五重奏 十一月．銀髮心生活">
+          <div class="day-head">
+            <div class="day-meta">
+              <span class="date-badge">📅 2026-12-25</span>
+              <span class="count-badge">10 篇圖卡</span>
+              <span class="size-badge">3.7 MB</span>
+            </div>
+            <div class="day-actions">
+              <button type="button" class="btn btn-ghost" onclick="openPreview('2026-12-25/stickynotes_2026-12-25.html', '2026-12-25')">👁️ 快速預覽</button>
+              <a class="btn btn-primary" href="2026-12-25/stickynotes_2026-12-25.html" target="_blank" rel="noopener">🖼️ 開啟圖卡頁 ↗</a>
+            </div>
+          </div>
+          <ol class="article-list">
+            <li data-title="二月．營養補給站"><span class="num">#01</span><a href="https://health99.hpa.gov.tw/health99/CS/868" target="_blank" rel="noopener">二月．營養補給站</a></li><li data-title="三月．女子．健康"><span class="num">#02</span><a href="https://health99.hpa.gov.tw/health99/CS/881" target="_blank" rel="noopener">三月．女子．健康</a></li><li data-title="四月．守護童萌成長路"><span class="num">#03</span><a href="https://health99.hpa.gov.tw/health99/CS/923" target="_blank" rel="noopener">四月．守護童萌成長路</a></li><li data-title="五月．數據看健康"><span class="num">#04</span><a href="https://health99.hpa.gov.tw/health99/CS/932" target="_blank" rel="noopener">五月．數據看健康</a></li><li data-title="六月．健康體位生活誌"><span class="num">#05</span><a href="https://health99.hpa.gov.tw/health99/CS/944" target="_blank" rel="noopener">六月．健康體位生活誌</a></li><li data-title="七月．守護成長 7+2"><span class="num">#06</span><a href="https://health99.hpa.gov.tw/health99/CS/1958" target="_blank" rel="noopener">七月．守護成長 7+2</a></li><li data-title="八月．盛夏避暑方"><span class="num">#07</span><a href="https://health99.hpa.gov.tw/health99/CS/1960" target="_blank" rel="noopener">八月．盛夏避暑方</a></li><li data-title="九月．逆轉代謝力"><span class="num">#08</span><a href="https://health99.hpa.gov.tw/health99/CS/1974" target="_blank" rel="noopener">九月．逆轉代謝力</a></li><li data-title="十月．防癌五重奏"><span class="num">#09</span><a href="https://health99.hpa.gov.tw/health99/CS/2006" target="_blank" rel="noopener">十月．防癌五重奏</a></li><li data-title="十一月．銀髮心生活"><span class="num">#10</span><a href="https://health99.hpa.gov.tw/health99/CS/2014" target="_blank" rel="noopener">十一月．銀髮心生活</a></li>
+          </ol>
+        </section>
+        
+    </main>
+    <div id="emptyMsg" class="empty-msg">找不到符合條件的日期或文章。</div>
+  </div>
+
+  <div id="previewModal" class="modal" onclick="if(event.target===this) closePreview()">
+    <div class="modal-box">
+      <div class="modal-bar">
+        <span id="modalTitle">預覽</span>
+        <button type="button" onclick="closePreview()" aria-label="關閉">✕</button>
+      </div>
+      <iframe id="previewFrame" src=""></iframe>
+    </div>
+  </div>
+
+  <script>
+    function filterDays(q) {
+      const kw = q.trim().toLowerCase();
+      const cards = document.querySelectorAll('.day-card');
+      let visible = 0;
+      cards.forEach(card => {
+        const match = !kw || card.dataset.search.includes(kw);
+        card.style.display = match ? '' : 'none';
+        if (match) visible++;
+        card.querySelectorAll('.article-list li').forEach(li => {
+          if (kw && li.dataset.title && li.dataset.title.includes(kw)) {
+            li.classList.add('hit');
+          } else {
+            li.classList.remove('hit');
+          }
+        });
+      });
+      document.getElementById('emptyMsg').style.display = visible === 0 ? 'block' : 'none';
+    }
+    function openPreview(href, dateStr) {
+      document.getElementById('modalTitle').textContent = '📌 ' + dateStr + ' 便利貼圖卡預覽';
+      document.getElementById('previewFrame').src = href;
+      document.getElementById('previewModal').classList.add('open');
+    }
+    function closePreview() {
+      document.getElementById('previewModal').classList.remove('open');
+      document.getElementById('previewFrame').src = '';
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closePreview();
+    });
+  </script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
