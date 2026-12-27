@@ -904,8 +904,11 @@
       lines.push(`🧾 搭車請索取收據・教會統編：99620761`);
     }
 
+    if (present.length) {
+      lines.push(`✅ 已到（${present.length}）：${present.map(m => m.name).join("、")}`);
+    }
     if (excused.length) {
-      lines.push(`🕒 晚到/暫訂：${excused.map(m => m.name).join("、")}`);
+      lines.push(`🕒 晚到/暫訂（${excused.length}）：${excused.map(m => m.name).join("、")}`);
     }
     if (missing.length) {
       lines.push(`⬜ 尚未報到（${missing.length}）：${missing.map(m => m.name).join("、")}`);

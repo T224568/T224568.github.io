@@ -1091,8 +1091,11 @@
       `實到：${present.length} / ${members.length} 人（晚到/暫訂 ${excused.length}、未到 ${missing.length}）`
     ];
 
+    if (present.length) {
+      lines.push(`✅ 已到（${present.length}）：${present.map(m => m.name).join("、")}`);
+    }
     if (excused.length) {
-      lines.push(`🕒 晚到/暫訂：${excused.map(m => m.name).join("、")}`);
+      lines.push(`🕒 晚到/暫訂（${excused.length}）：${excused.map(m => m.name).join("、")}`);
     }
     if (missing.length) {
       lines.push(`⬜ 尚未報到（${missing.length}）：${missing.map(m => m.name).join("、")}`);
