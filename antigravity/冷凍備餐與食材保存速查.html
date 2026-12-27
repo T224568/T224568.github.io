@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>❄️ 日式冷凍備餐與食材保存速查</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --primary: #1e4d3b;
+      --primary-light: #e7f3ee;
+      --accent: #d95d39;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --border: #e5e7eb;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: linear-gradient(135deg, #1e4d3b 0%, #2a6a52 100%);
+      color: #fff;
+      padding: 20px 16px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .subtitle {
+      font-size: 0.82rem;
+      opacity: 0.88;
+      margin: 0 0 12px;
+    }
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .search-box {
+      flex: 1;
+      position: relative;
+    }
+    #q {
+      width: 100%;
+      padding: 10px 36px 10px 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--ink);
+      outline: none;
+    }
+    #clearBtn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #e5e7eb;
+      border: none;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+      color: #374151;
+    }
+    .cat-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 0 2px;
+      scrollbar-width: none;
+    }
+    .cat-bar::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      flex: 0 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .cat-btn.active {
+      background: #fff;
+      color: var(--primary);
+      font-weight: 700;
+      border-color: #fff;
+    }
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 14px 48px;
+    }
+    details.rules-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    details.rules-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.rules-box summary::after {
+      content: "展開 ▼";
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    details.rules-box[open] summary::after { content: "收合 ▲"; }
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .rule-item {
+      background: var(--primary-light);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+    .rule-item.thaw {
+      background: #fef3c7;
+    }
+    .rule-item strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--primary);
+    }
+    .rule-item.thaw strong { color: #92400e; }
+    .stats-bar {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card.danger {
+      border-color: #fca5a5;
+      background: var(--danger-bg);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+    .badge {
+      flex: 0 0 auto;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .card.danger .badge {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+    .row {
+      font-size: 0.86rem;
+      margin: 0;
+    }
+    .row .lbl {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .card.danger .row .lbl { color: var(--danger); }
+    .warn {
+      font-size: 0.82rem;
+      background: #fff7ed;
+      color: #9a3412;
+      border-left: 3px solid var(--accent);
+      padding: 6px 8px;
+      border-radius: 4px;
+      margin-top: 2px;
+    }
+    .empty {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>❄️ 日式冷凍備餐與食材保存速查</h1>
+      <p class="subtitle">美玲日式家计 3 部實戰去重彙整｜支援多關鍵字空格查詢（如：<code>豬肉 豆腐 菠菜</code>）</p>
+      <div class="search-row">
+        <div class="search-box">
+          <input id="q" type="search" placeholder="搜尋食材、料理或禁忌（如：豆芽、雞腿、解凍）..." autocomplete="off" />
+          <button id="clearBtn" title="清除">✕</button>
+        </div>
+      </div>
+      <div class="cat-bar" id="catBar">
+        <button class="cat-btn active" data-cat="全部">全部</button>
+<button class="cat-btn" data-cat="肉類">肉類</button>
+<button class="cat-btn" data-cat="海鮮">海鮮</button>
+<button class="cat-btn" data-cat="蔬菜菌菇">蔬菜菌菇</button>
+<button class="cat-btn" data-cat="主食豆製品">主食豆製品</button>
+<button class="cat-btn" data-cat="辛香料高湯">辛香料高湯</button>
+<button class="cat-btn" data-cat="水果堅果">水果堅果</button>
+<button class="cat-btn" data-cat="熟食常備">熟食常備</button>
+<button class="cat-btn" data-cat="禁忌地雷">禁忌地雷</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <details class="rules-box">
+      <summary>📌 冷凍 5 鐵律 ＆ 安全解凍 4 原則（點此查看）</summary>
+      <div class="rules-grid" id="rulesGrid"></div>
+    </details>
+
+    <div class="stats-bar">
+      <span id="countText">載入中...</span>
+      <span>💡 LINE <code>n8n_SVN</code> 可輸入 <code>/freezer 關鍵字</code> 查詢</span>
+    </div>
+
+    <div class="grid" id="cardsGrid"></div>
+
+    <footer>
+      資料來源：美玲日式家计
+      <a href="https://www.youtube.com/watch?v=1iwPHPb8flM" target="_blank" rel="noopener">30個冷凍妙招</a> ·
+      <a href="https://www.youtube.com/watch?v=lMcXx8WVbaE" target="_blank" rel="noopener">常備48樣</a> ·
+      <a href="https://www.youtube.com/watch?v=SEvu-59fqg0" target="_blank" rel="noopener">入冬前35樣</a>
+    </footer>
+  </main>
+
+  <script>
+    const DB = {"rules": {"iron_rules": [{"title": "1. 買回當天分裝（拆托盤）", "detail": "半價肉／魚務必拆掉白色泡沫托盤（托盤與保鮮膜間有空氣易結霜發柴），廚房紙擦乾血水，按一頓量（約 150–200g）分裝。"}, {"title": "2. 壓平排氣＋金屬盤急凍", "detail": "壓成 0.5–2cm 薄片；袋口留縫壓入一盆水擠出空氣後封口；墊在鋁盤／不鏽鋼烤盤上急凍，鎖住汁水減少血水。"}, {"title": "3. 書架式豎插收納", "detail": "貼紙膠帶寫名稱與冷凍日期，用文件架「豎著插」，舊前新後，開門前先想好拿哪一袋。"}, {"title": "4. 冷凍室塞滿、冷藏室留空", "detail": "冷凍室裝滿互相保冷更省電（停電可撐約 2 天，半空僅約 1 天）；冷藏室需留空讓冷風循環，塞滿反而費電。"}, {"title": "5. 黃金賞味期 2–4 週", "detail": "家用冷凍室約 -18°C，雖不會壞但開門勤易走味，建議 2–4 週內吃完，最長不超過 2–3 個月。"}], "thaw_rules": [{"title": "冷藏室慢解凍（最穩當）", "detail": "前一晚移至冷藏室最下層盤子上，血水不滴到他菜；冷藏慢化開的肉若沒用完可再凍回（口感略差）。"}, {"title": "冰水快速解凍（急用）", "detail": "密封袋泡入加冰塊的冷水（雞胸約 1.5 小時），血水最少；冷水化開的肉當天須煮熟，不可再凍回。"}, {"title": "不化凍直接下鍋", "detail": "薄肉片、壓格肉餡、生凍蔬菜、菌菇、蛤蜊、冷凍烏冬、冷凍麵包，直接下鍋或進烤箱即可。"}, {"title": "嚴禁室溫檯面解凍", "detail": "外層化開內部仍凍時細菌已滋生；在室溫擱置超過 2 小時不建議食用。"}]}, "items": [{"id": "ground_meat", "name": "絞肉 / 肉餡", "aliases": ["肉餡", "豬絞肉", "牛絞肉", "絞肉", "肉末"], "category": "肉類", "prep": "裝進冷凍厚袋壓平至約 0.5cm，用筷子橫豎壓出 4–6 格印子；或生肉餡散鋪鐵盤凍半小時成粒再裝袋。", "freeze_method": "壓格薄凍或鐵盤散凍", "shelf_life": "生凍 2 週（先炒熟再凍 3–4 週）", "cook_or_thaw": "要多少掰幾格，不化凍直接下鍋炒。", "warning": "勿整大坨凍成磚塊，反覆解凍易滋生細菌。"}, {"id": "half_price_meat", "name": "半價肉類（豬肉片 / 雞胸 / 整塊肉）", "aliases": ["半價肉", "豬肉", "雞胸肉", "牛肉", "五花肉", "肉片", "整塊肉"], "category": "肉類", "prep": "當天拆掉白色泡沫托盤，廚房紙擦乾血水，按一頓約 200g 分裝；整塊肉想切絲/片可先凍 30 分鐘半硬再切。", "freeze_method": "保鮮膜貼肉包緊＋冷凍專用厚袋擠氣壓平（五花肉外可再包錫紙防油走味）", "shelf_life": "1 個月（消費期限不會因冷凍延長，須當天凍）", "cook_or_thaw": "薄肉片直接下鍋；厚肉前一晚移冷藏下層盤解凍。", "warning": "超市已標註「解凍」之肉品買回當天須煮熟，勿再凍回。"}, {"id": "marinated_meat", "name": "下味冷凍肉（預先醃製雞腿/肉排）", "aliases": ["下味冷凍", "醃肉", "雞腿肉", "雞肉", "調味肉"], "category": "肉類", "prep": "雞腿切塊裝袋，加醬油、薑泥、少許糖（或味噌／鹽麴），隔袋揉勻壓平。", "freeze_method": "平鋪擠氣冷凍", "shelf_life": "3–4 週", "cook_or_thaw": "前一晚移冷藏室解凍（解凍過程同時入味），下班直接下鍋炒 10 分鐘上桌。", "warning": "無須加太多水，醬料包覆可防肉柴。"}, {"id": "processed_meat", "name": "培根 / 火腿 / 香腸", "aliases": ["培根", "火腿", "香腸", "熱狗"], "category": "肉類", "prep": "開封後按一次用量分份，用保鮮膜包好再裝袋。", "freeze_method": "分裝密封冷凍", "shelf_life": "約 1 個月", "cook_or_thaw": "培根不化凍直接下鍋；香腸放冷藏室慢化。", "warning": "香腸切勿直接放微波爐解凍，容易爆開。"}, {"id": "fish_fillet", "name": "鮭魚 / 鱈魚 / 鯖魚片", "aliases": ["鮭魚", "三文魚", "鱈魚", "鯖魚", "魚片", "鹹鮭魚", "魚"], "category": "海鮮", "prep": "可抹少許鹽或薄味噌靜置 10 分鐘，廚房紙吸乾表面水分，每片單獨包好再裝袋。", "freeze_method": "單片保鮮膜緊包＋鋁箔或厚袋擠氣冷凍", "shelf_life": "2–4 週", "cook_or_thaw": "不需解凍，直接小火蓋鍋蓋慢煎，翻一次面即熟，魚皮一樣酥脆。", "warning": "勿泡水凍成冰塊；標註「解凍」的魚當天煮熟勿再凍。"}, {"id": "clam", "name": "蛤蜊 / 貝類", "aliases": ["蛤蜊", "文蛤", "貝類", "海瓜子"], "category": "海鮮", "prep": "吐完沙後擦乾表面水分，活的連殼裝袋擠出空氣。", "freeze_method": "生鮮帶殼平鋪冷凍", "shelf_life": "約 3 週", "cook_or_thaw": "絕對不可先解凍！直接丟進滾開的湯鍋中，殼就會一個個張開。", "warning": "先化開再煮，蛤蜊殼會不張嘴。"}, {"id": "shrimp_shirasu", "name": "大蝦 / 小魚乾 / 小銀魚 / 明太子", "aliases": ["蝦", "大蝦", "小魚乾", "吻仔魚", "小銀魚", "明太子", "鱈魚子"], "category": "海鮮", "prep": "小魚乾攤平裝袋；明太子按一頓切段單獨包好；年菜大蝦整盒或分裝。", "freeze_method": "攤平分裝冷凍", "shelf_life": "約 1 個月", "cook_or_thaw": "小魚乾不化凍直接撒熱飯或炒蛋；明太子前一晚放冷藏解凍。", "warning": "明太子化開後不可再凍回。"}, {"id": "chikuwa", "name": "竹輪 / 魚板類", "aliases": ["竹輪", "魚板", "關東煮料"], "category": "海鮮", "prep": "整根包好或切片裝袋冷凍。", "freeze_method": "密封冷凍", "shelf_life": "約 1 個月", "cook_or_thaw": "凍著切後直接下鍋煮湯或快炒。", "warning": "凍過口感會變粗，適合煮與炒，不建議直接生吃。"}, {"id": "bean_sprouts", "name": "豆芽菜", "aliases": ["豆芽", "豆芽菜", "綠豆芽", "黃豆芽"], "category": "蔬菜菌菇", "prep": "整袋不開封（或洗淨瀝乾裝保鮮袋），買回當天立刻進冷凍。", "freeze_method": "生鮮直接冷凍（保存期比冷藏長 10 倍）", "shelf_life": "2–3 週", "cook_or_thaw": "不化凍直接丟進味噌湯或熱鍋快炒。", "warning": "脆度會略降，適合熟食。"}, {"id": "leafy_greens_raw", "name": "小松菜 / 小油菜 / 高麗菜 / 大白菜", "aliases": ["小松菜", "油菜", "小油菜", "高麗菜", "捲心菜", "大白菜", "白菜"], "category": "蔬菜菌菇", "prep": "洗淨徹底擦乾，切段或切大塊，生的直接裝袋壓平（免汆燙）。", "freeze_method": "生凍壓平", "shelf_life": "2–4 週", "cook_or_thaw": "不化凍直接下鍋煮湯、煮麵、火鍋或快炒；大白菜化開擠水拌鹽可做涼拌小菜。", "warning": "下鍋前不用再洗，務必煮熟食用。"}, {"id": "spinach", "name": "菠菜", "aliases": ["菠菜"], "category": "蔬菜菌菇", "prep": "滾水燙 1–2 分鐘去草酸澀味，過冷水徹底攥乾，切段捏成一頓一小團（或生凍後下滾水燙 30 秒再擠乾）。", "freeze_method": "汆燙攥乾分團冷凍", "shelf_life": "約 1 個月", "cook_or_thaw": "涼拌、煮湯拿一團即可。", "warning": "與小松菜不同，菠菜有澀味建議先燙或煮時燙過。"}, {"id": "mushrooms", "name": "菌菇類（香菇 / 鴻喜菇 / 金針菇）", "aliases": ["香菇", "金針菇", "蟹味菇", "鴻喜菇", "雪白菇", "杏鮑菇", "蘑菇", "菇類"], "category": "蔬菜菌菇", "prep": "不要水洗！用廚房紙或濕紙巾擦淨，剪去根部掰成小朵，可多種混裝一袋。", "freeze_method": "生鮮混裝冷凍（冷凍破壞細胞壁，鮮味比新鮮更濃）", "shelf_life": "2–4 週", "cook_or_thaw": "絕對不要解凍，直接下鍋煮湯或炒菜，避免鮮味隨水流失。", "warning": "金針菇凍過會偏軟，最適合煮湯或火鍋。"}, {"id": "tomato", "name": "番茄 / 小番茄", "aliases": ["番茄", "西紅柿", "小番茄", "聖女果"], "category": "蔬菜菌菇", "prep": "挖掉蒂頭，洗淨擦乾，整顆直接裝袋冷凍。", "freeze_method": "整顆生凍", "shelf_life": "約 1 個月", "cook_or_thaw": "水龍頭溫水沖 10 秒，外皮自動滑落（免燙免劃十字）；半凍著切塊炒蛋、燉牛腩、煮湯。", "warning": "只能熟食，不可做生菜沙拉。"}, {"id": "onion", "name": "洋蔥", "aliases": ["洋蔥"], "category": "蔬菜菌菇", "prep": "一次切 3–4 顆切成細絲或丁，生的平鋪裝袋壓平（或先炒軟再凍）。", "freeze_method": "切絲生凍", "shelf_life": "約 1 個月", "cook_or_thaw": "不化凍直接下鍋，幾分鐘就軟化焦糖化，煮咖哩、炒飯省一半時間。", "warning": "不脆，僅適合炒、煮、燉。"}, {"id": "daikon", "name": "白蘿蔔 / 蘿蔔泥", "aliases": ["蘿蔔", "白蘿蔔", "菜頭", "蘿蔔泥"], "category": "蔬菜菌菇", "prep": "削皮一半切厚片、一半切細絲（或磨泥篩網微瀝水別硬擠），分開裝袋或倒製冰格。", "freeze_method": "切片／絲／泥平鋪冷凍", "shelf_life": "3–4 週", "cook_or_thaw": "不化凍直接下鍋燉肉或煮味噌湯，比新鮮蘿蔔熟得更快更入味。", "warning": "厚片適合燉煮，細絲適合煮湯。"}, {"id": "bell_pepper", "name": "青椒 / 甜椒", "aliases": ["青椒", "甜椒", "彩椒"], "category": "蔬菜菌菇", "prep": "洗淨去籽切條或切丁，擦乾攤平放盤子凍 1–2 小時硬了再裝袋（苦味會變淡）。", "freeze_method": "免燙散凍", "shelf_life": "約 1 個月", "cook_or_thaw": "不化凍直接炒肉絲或炒飯。", "warning": "外皮略韌、不脆，不適合生吃。"}, {"id": "pumpkin", "name": "南瓜", "aliases": ["南瓜"], "category": "蔬菜菌菇", "prep": "挖掉籽與瓤，擦乾切一口大小塊狀，生的裝袋冷凍。", "freeze_method": "切塊生凍", "shelf_life": "1 個月以上", "cook_or_thaw": "不化凍直接小火下鍋燉煮，一戳就軟爛。", "warning": "整顆切開冷藏兩天切口就長白毛，切好當天凍最穩。"}, {"id": "corn_greenbean_edamame", "name": "玉米 / 四季豆 / 毛豆 / 綠花椰菜", "aliases": ["玉米", "四季豆", "毛豆", "花椰菜", "西蘭花", "秋葵"], "category": "蔬菜菌菇", "prep": "玉米整根水開燙 4 分鐘泡涼再削粒；四季豆燙 3 分鐘過涼瀝乾；毛豆鹽水煮 7–8 分熟；秋葵生凍即可；冷凍花椰菜直接買業務包最划算。", "freeze_method": "多數需先汆燙鎖甜度與翠綠", "shelf_life": "約 1 個月", "cook_or_thaw": "不化凍直接下鍋炒或煮湯；毛豆開水燙一下即成下酒菜。", "warning": "未標示可即食的冷凍蔬菜，務必煮熟不可涼拌。"}, {"id": "leek_chives", "name": "韭菜", "aliases": ["韭菜"], "category": "蔬菜菌菇", "prep": "洗淨擦乾切長段或切碎，保鮮膜包好裝袋冷凍。", "freeze_method": "生鮮分裝冷凍", "shelf_life": "長段約 1 個月，切碎約 3 週", "cook_or_thaw": "凍著剁進餃子餡或直接下鍋炒蛋。", "warning": "務必擦乾水分再凍。"}, {"id": "rice", "name": "白飯 / 糙米飯 / 飯糰", "aliases": ["米飯", "白飯", "剩飯", "糙米飯", "飯糰"], "category": "主食豆製品", "prep": "煮好趁熱分 150g 一份，用可微波保鮮膜包成 2–3cm 扁餅，中間用手指按一個小窩；放涼不燙手（1 小時內）進冷凍。", "freeze_method": "趁熱分包、1 小時內急凍（切勿進冷藏室，冷藏澱粉老化最快且電鍋保溫逾 4 小時更費電）", "shelf_life": "約 1 個月", "cook_or_thaw": "掀開保鮮膜一角微波加熱到冒熱氣（海苔吃時再包）。", "warning": "須確認保鮮膜標示可微波；無標示請倒進瓷碗蓋盤加熱。"}, {"id": "bread", "name": "吐司 / 麵包 / 法棍", "aliases": ["麵包", "吐司", "切片麵包", "法棍", "餐包"], "category": "主食豆製品", "prep": "買回當天吃不完的一片片用保鮮膜包好（或片間夾烘焙紙），再裝大袋冷凍；法棍先切片。", "freeze_method": "單片隔開密封冷凍（嚴禁放冷藏，冷藏乾硬最快）", "shelf_life": "2–3 個月", "cook_or_thaw": "不化凍直接進烤麵包機，或無蓋微波 10 幾秒即軟。", "warning": "務必當天分片冷凍。"}, {"id": "noodles_dumplings", "name": "烏龍麵 / 生麵條 / 水餃 / 包子 / 餃子皮", "aliases": ["烏龍麵", "烏冬", "麵條", "生麵條", "水餃", "餃子", "包子", "饅頭", "餃子皮"], "category": "主食豆製品", "prep": "烏龍麵整袋凍；生麵撒乾粉按份裝；水餃先放撒麵粉鐵盤隔開凍硬再裝袋；餃子皮 20–30 張疊起保鮮膜包緊。", "freeze_method": "散凍或分份密封", "shelf_life": "約 1 個月", "cook_or_thaw": "麵類與水餃不化凍直接下滾水（水多放一點）；包子凍著直接蒸；餃子皮前一晚放冷藏回軟。", "warning": "水餃沒先凍硬直接裝袋會黏成一坨。"}, {"id": "mochi", "name": "年糕 / 日式方塊年糕", "aliases": ["年糕", "麻糬", "日式年糕"], "category": "主食豆製品", "prep": "趁表面完全無黴點時，一塊一塊保鮮膜包緊裝袋。", "freeze_method": "單塊密封冷凍", "shelf_life": "1–3 個月", "cook_or_thaw": "不化凍直接進烤箱烤到膨脹，或室溫放半軟後下鍋煮湯。", "warning": "已長黴的年糕冷凍也救不回來。"}, {"id": "tofu", "name": "板豆腐 / 嫩豆腐（凍豆腐）", "aliases": ["豆腐", "凍豆腐", "板豆腐", "嫩豆腐"], "category": "主食豆製品", "prep": "整盒或切塊裝袋直接冷凍，會形成海綿小孔吸汁，可替代一半絞肉省錢。", "freeze_method": "整盒或切塊冷凍", "shelf_life": "約 1 個月", "cook_or_thaw": "冷藏室化開後用手擠乾水分，先用醬油與薑醃一下再燉煮或與肉末同炒。", "warning": "老豆腐凍出來最有嚼勁。"}, {"id": "aburaage_natto_miso", "name": "油豆腐皮 / 納豆 / 味噌", "aliases": ["油豆腐", "油豆腐皮", "豆皮", "納豆", "味噌"], "category": "主食豆製品", "prep": "油豆腐開水澆去表面油或紙巾壓乾後切條凍；納豆連盒套袋凍；味噌看標籤沒禁凍可整盒放冷凍（不會結硬）。", "freeze_method": "分切或整盒冷凍", "shelf_life": "約 3 週", "cook_or_thaw": "油豆腐凍著直下味噌湯；納豆前一晚放冷藏化開（勿微波）；味噌直接用勺挖。", "warning": "納豆切忌微波解凍。"}, {"id": "beans_flour", "name": "乾米 / 麵粉 / 紅豆黃豆 / 乾香菇 / 蝦米", "aliases": ["大米", "白米", "麵粉", "紅豆", "黃豆", "豆子", "乾香菇", "蝦米", "紅棗", "米蟲"], "category": "主食豆製品", "prep": "買回後先放冷凍室 3–4 天殺死看不見的蟲卵，再拿出密封收進櫃子；紅豆/黃豆也可泡一夜煮一大鍋連湯分袋凍。", "freeze_method": "短期冷凍除蟲卵，或煮熟連湯分凍", "shelf_life": "除蟲後常溫密封；煮熟豆類冷凍 1 個月", "cook_or_thaw": "從冷凍取出先別急著開袋，回溫後再開以免水汽受潮。", "warning": "回溫再開袋才不會發潮結塊。"}, {"id": "scallion", "name": "青蔥 / 蔥花", "aliases": ["蔥", "青蔥", "蔥花", "蔥白", "蔥綠"], "category": "辛香料高湯", "prep": "洗淨徹底晾乾＋廚房紙吸乾，蔥白蔥綠分開切好，袋內可墊張廚房紙平鋪冷凍；凍 1 小時後拿出來用力抖散。", "freeze_method": "乾爽攤平＋1 小時抖散法", "shelf_life": "2–4 週", "cook_or_thaw": "不化凍直接抓一把撒湯或炒菜。", "warning": "水分沒擦乾就會凍成一大塊冰磚。"}, {"id": "ginger", "name": "生薑 / 薑泥", "aliases": ["薑", "生薑", "老薑", "薑末", "薑泥", "薑片"], "category": "辛香料高湯", "prep": "整塊洗淨（可不去皮，香氣在皮下）直接凍；或切好片/絲凍 1 小時抖散；或磨成泥壓薄片凍。", "freeze_method": "整塊凍或薄片凍", "shelf_life": "1–2 個月", "cook_or_thaw": "整塊凍著直接用磨泥器擦，比新鮮薑更細且不纏絲；薄泥掰一塊直下。", "warning": "常溫或冷藏極易長毛。"}, {"id": "garlic", "name": "大蒜 / 蒜瓣", "aliases": ["蒜", "大蒜", "蒜頭", "蒜瓣"], "category": "辛香料高湯", "prep": "別剝皮！直接掰成瓣，2–3 瓣包一小包凍；或剝皮單瓣保鮮膜包起來凍（蒜凍了也不會硬邦邦）。", "freeze_method": "帶皮分裝冷凍", "shelf_life": "約 1 個月", "cook_or_thaw": "帶皮者切掉根部泡冷水 1 分鐘，一搓皮就掉；剝皮者直接切或拍。", "warning": "可徹底防止發芽乾癟。"}, {"id": "herbs", "name": "香菜 / 紫蘇葉", "aliases": ["香菜", "芫荽", "紫蘇", "紫蘇葉"], "category": "辛香料高湯", "prep": "洗淨擦乾切碎，鬆散裝盒凍；或剁碎塞製冰格倒油淹沒凍成香草油塊。", "freeze_method": "碎裝盒或油封製冰格", "shelf_life": "2–4 週", "cook_or_thaw": "直接丟進熱鍋炒菜、煮麵或湯裡，油與香氣一次到位。", "warning": "油封塊用一塊拿一塊，勿整盒放室溫。"}, {"id": "stock_scraps", "name": "菜頭菜尾高湯 / 雞骨架高湯 / 剩湯冰塊", "aliases": ["高湯", "菜尾", "雞骨頭", "雞架", "雞湯", "湯底", "剩湯", "製冰格"], "category": "辛香料高湯", "prep": "冷凍門邊掛一袋專門收集洋蔥皮、蘿蔔皮、紅蘿蔔皮、蔥根、香菇蒂、白菜幫子與雞骨架，攢滿加水小火熬 30–60 分鐘濾出；或將剩湯醬汁倒製冰格凍硬裝袋。", "freeze_method": "冷水鎮涼分淺盒或製冰格凍成高湯塊", "shelf_life": "1–3 個月", "cook_or_thaw": "炒菜、煮粥、煮湯直接丟 1–2 塊高湯冰塊。", "warning": "絕對不可放馬鈴薯皮及發芽/發青部位（龍葵鹼煮不掉）！爛掉發黴的也別放。"}, {"id": "egg_butter_cheese_tomato_paste", "name": "雞蛋 / 奶油 / 起司 / 番茄糊", "aliases": ["雞蛋", "蛋", "奶油", "黃油", "起司", "奶酪", "起司絲", "番茄膏", "番茄糊"], "category": "辛香料高湯", "prep": "雞蛋打散加一小撮鹽分格凍（勿帶殼）；奶油切 10g 小塊單包；起司先擦成絲壓平；番茄糊一勺勺挖在烘焙紙上凍硬裝袋。", "freeze_method": "分格／切小塊／擦絲冷凍", "shelf_life": "1 個月（硬起司可達半年）", "cook_or_thaw": "起司與番茄糊直接撒烤或下鍋；雞蛋與奶油前一晚放冷藏化開。", "warning": "帶殼生蛋會凍裂；凍蛋一定煮熟吃；起司凍過再切會碎須先擦絲。"}, {"id": "banana_persimmon_apple", "name": "香蕉 / 柿子 / 蘋果 / 藍莓", "aliases": ["香蕉", "柿子", "蘋果", "藍莓", "草莓", "水果"], "category": "水果堅果", "prep": "香蕉趁長黑點前剝皮切段凍；柿子洗淨擦乾連皮整顆凍；蘋果削皮切片泡檸檬冷水撈起擦乾凍；藍莓買業務冷凍包更省。", "freeze_method": "切片／整顆密封冷凍", "shelf_life": "1 個月以上", "cook_or_thaw": "香蕉打奶昔或拌優格；柿子半凍用勺挖像冰沙；蘋果煮水果茶/果醬。", "warning": "香蕉切勿帶皮凍，皮凍黑會極難剝。"}, {"id": "citrus", "name": "橘子 / 檸檬 / 柚子皮", "aliases": ["橘子", "檸檬", "柚子", "柚子皮"], "category": "水果堅果", "prep": "橘子洗淨擦乾先凍一晚，取出過一下冷水再凍回穿「冰衣」（或保鮮膜單包）；檸檬整顆凍；柚子削薄皮單片包好凍。", "freeze_method": "冰衣冷凍／整顆冷凍", "shelf_life": "1–2 個月", "cook_or_thaw": "檸檬凍著直接磨皮或放半小時切片；橘子室溫放一會剝皮變冰沙；柚子皮削絲入湯。", "warning": "若冷凍室開關頻繁冰衣掛不上，改用保鮮膜包緊。"}, {"id": "nuts_coffee_tea", "name": "堅果（核桃/花生/芝麻）/ 咖啡豆 / 茶葉", "aliases": ["堅果", "核桃", "花生", "芝麻", "瓜子", "杏仁", "咖啡豆", "茶葉", "栗子"], "category": "水果堅果", "prep": "堅果與磨好的粉直接裝密封袋冷凍（防油脂氧化出油耗味）；咖啡豆按次分裝；生栗子連殼煮熟放涼剝殼壓平凍。", "freeze_method": "密封防潮冷凍", "shelf_life": "半年至 1 年（栗子熟凍數月）", "cook_or_thaw": "堅果不化凍直接吃或炒；咖啡豆/茶葉取出須等半天回溫再開袋防受潮；熟栗子須再熱透。", "warning": "咖啡豆與茶葉未回溫開袋會吸濕結露。"}, {"id": "cooked_meals", "name": "咖哩 / 馬鈴薯燉肉 / 烤地瓜 / 常備小菜", "aliases": ["咖哩", "燉肉", "馬鈴薯燉肉", "烤地瓜", "紅薯", "常備菜", "牛蒡"], "category": "熟食常備", "prep": "煮雙份，2 小時內放涼裝淺盒壓平（勿在灶上過夜）；若含馬鈴薯，凍前先把馬鈴薯挑出或壓成泥拌入湯汁（整塊馬鈴薯凍過會發沙）。烤地瓜放涼單顆保鮮膜包緊。", "freeze_method": "2 小時內降溫淺盒分裝冷凍", "shelf_life": "3–4 週", "cook_or_thaw": "咖哩倒鍋加熱到冒泡；烤地瓜連膜微波 3 分鐘或半化當冰沙。", "warning": "不可直接拿凍著的常備菜塞進便當盒當冰袋（細菌風險），須熱透再裝。"}, {"id": "forbidden", "name": "冷凍絕對地雷（勿凍清單）", "aliases": ["禁忌", "地雷", "不能凍", "不要凍", "勿凍", "生菜", "小黃瓜", "黃瓜", "魔芋", "蒟蒻", "美乃滋", "蛋黃醬", "生魚片"], "category": "禁忌地雷", "prep": "以下食材不建議進家用冷凍室：", "freeze_method": "❌ 禁止冷凍或有嚴格限制", "shelf_life": "—", "cook_or_thaw": "1) 生菜、小黃瓜：化開變一攤水。\n2) 帶殼生雞蛋：蛋殼凍裂。\n3) 魔芋／蒟蒻：變海綿橡皮。\n4) 蛋黃醬／美乃滋：油水分層。\n5) 整塊未壓碎馬鈴薯：化開粉沙口感差。\n6) 剩餘生魚片：-18°C 殺不死寄生蟲，凍過只可烤熟吃。\n7) 超市標「已解凍」魚肉：買回當天煮熟勿再凍。", "warning": "把這些放進冷凍室只會浪費空間與食材！"}]};
+    let activeCat = "全部";
+    const qInput = document.getElementById("q");
+    const clearBtn = document.getElementById("clearBtn");
+    const cardsGrid = document.getElementById("cardsGrid");
+    const countText = document.getElementById("countText");
+    const rulesGrid = document.getElementById("rulesGrid");
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    }
+
+    function renderRules() {
+      const iron = DB.rules.iron_rules.map(r =>
+        `<div class="rule-item"><strong>${esc(r.title)}</strong>${esc(r.detail)}</div>`
+      ).join("");
+      const thaw = DB.rules.thaw_rules.map(r =>
+        `<div class="rule-item thaw"><strong>🌡️ ${esc(r.title)}</strong>${esc(r.detail)}</div>`
+      ).join("");
+      rulesGrid.innerHTML = iron + thaw;
+    }
+
+    function renderCards() {
+      const raw = qInput.value.trim().toLowerCase();
+      clearBtn.style.display = raw ? "block" : "none";
+      const tokens = raw ? raw.replace(/[、,]/g, " ").split(/\s+/).filter(Boolean) : [];
+
+      const filtered = DB.items.filter(it => {
+        if (activeCat !== "全部" && it.category !== activeCat) return false;
+        if (!tokens.length) return true;
+        const hay = [it.name, it.category, ...(it.aliases || []), it.prep, it.cook_or_thaw, it.freeze_method].join(" ").toLowerCase();
+        return tokens.some(t => hay.includes(t));
+      });
+
+      countText.textContent = `顯示 ${filtered.length} / ${DB.items.length} 項`;
+      if (!filtered.length) {
+        cardsGrid.innerHTML = `<div class="empty">🔍 找不到符合「${esc(qInput.value)}」的食材，試試看「豬肉」、「豆芽」或「禁忌」。</div>`;
+        return;
+      }
+
+      cardsGrid.innerHTML = filtered.map(it => {
+        const isDanger = it.category === "禁忌地雷";
+        const cookHtml = esc(it.cook_or_thaw).replace(/\n/g, "<br>");
+        const warnHtml = it.warning ? `<div class="warn">⚠️ ${esc(it.warning)}</div>` : "";
+        return `
+          <article class="card${isDanger ? " danger" : ""}">
+            <div class="card-head">
+              <h2 class="card-title">${esc(it.name)}</h2>
+              <span class="badge">${esc(it.category)}</span>
+            </div>
+            <p class="row"><span class="lbl">🔪 前處理：</span>${esc(it.prep)}</p>
+            <p class="row"><span class="lbl">❄️ 凍法／期限：</span>${esc(it.freeze_method)}（${esc(it.shelf_life)}）</p>
+            <p class="row"><span class="lbl">🍳 解凍／下鍋：</span>${cookHtml}</p>
+            ${warnHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("catBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-btn");
+      if (!btn) return;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCat = btn.dataset.cat;
+      renderCards();
+    });
+
+    qInput.addEventListener("input", renderCards);
+    clearBtn.addEventListener("click", () => {
+      qInput.value = "";
+      renderCards();
+      qInput.focus();
+    });
+
+    // 支援 URL ?q=參數 直連搜尋
+    const urlQ = new URLSearchParams(location.search).get("q");
+    if (urlQ) qInput.value = urlQ;
+
+    renderRules();
+    renderCards();
+  </script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
