@@ -229,7 +229,11 @@ padding:13px 20px;border-radius:14px;line-height:1.6;opacity:0;pointer-events:no
 <label class="field-label" for="prompt">📜 完整提示詞（可直接編輯微調，點擊下方按鈕一鍵複製）：</label>
 <textarea id="prompt" rows="9"></textarea>
 
-<button type="button" class="copy" id="btn-copy">📋 複製修圖指令</button>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+<button type="button" class="copy" id="btn-copy" style="flex:1 1 220px;margin-top:0">📋 複製修圖指令</button>
+<button type="button" class="copy" id="btn-short" style="flex:0 1 auto;margin-top:0;background:#1e3a5f">⚡ 複製短命令</button>
+<button type="button" class="copy" id="btn-reset" style="flex:0 1 auto;margin-top:0;background:#475569">↺ Reset 回到上面</button>
+</div>
 <div class="openrow" id="open-ai">
 <a class="open-gemini" href="https://gemini.google.com/" target="_blank" rel="noopener">✨ 開啟 Gemini</a>
 <a class="open-gpt" href="https://chatgpt.com" target="_blank" rel="noopener">🤖 開啟 ChatGPT</a>
@@ -1114,6 +1118,14 @@ $("btn-copy").addEventListener("click", copyPrompt);
 $("fn-copy").addEventListener("click", copyPrompt);
 $("tb-copy").addEventListener("click", copyPrompt);
 if($("tb-short")) $("tb-short").addEventListener("click", function(){ copyShortCmd(state.sel, false); });
+if($("btn-short")) $("btn-short").addEventListener("click", function(){ copyShortCmd(state.sel, false); });
+function doReset(){
+state.cat="all"; state.q=""; $("search").value=""; $("custom").value="";
+state.sel = findKw("goldenhour"); render();
+toast("🔄 已重設，回到全部 "+ALL.length+" 個關鍵字");
+$("picker").scrollIntoView({behavior:"smooth", block:"start"});
+}
+if($("btn-reset")) $("btn-reset").addEventListener("click", doReset);
 $("fn-all").addEventListener("click", function(){
 state.cat="all"; state.q=""; $("search").value=""; render();
 $("picker").scrollIntoView({behavior:"smooth"});
@@ -1128,12 +1140,7 @@ document.body.appendChild(a); a.click(); a.remove();
 setTimeout(function(){ URL.revokeObjectURL(a.href);}, 2000);
 toast("💾 已下載"+prefix+"-"+state.sel.kw+".txt");
 });
-$("tb-reset").addEventListener("click", function(){
-state.cat="all"; state.q=""; $("search").value=""; $("custom").value="";
-state.sel = findKw("goldenhour"); render();
-toast("🔄 已重設，回到全部 "+ALL.length+" 個關鍵字");
-$("picker").scrollIntoView({behavior:"smooth", block:"start"});
-});
+$("tb-reset").addEventListener("click", doReset);
 
 render();
 </script>
