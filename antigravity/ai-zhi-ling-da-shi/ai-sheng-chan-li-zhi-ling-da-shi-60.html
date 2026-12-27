@@ -351,6 +351,8 @@ $("resetBtn").onclick=function(){
 state={cat:"all",q:"",sel:-1};
 $("search").value="";$("topic").value="";
 renderFilters();renderGrid();refresh();toast("↺ 已重設");
+var topSec=$("filters")?$("filters").closest(".section"):null;
+if(topSec)topSec.scrollIntoView({behavior:"smooth",block:"start"});else window.scrollTo({top:0,behavior:"smooth"});
 };
 renderFilters();renderGrid();refresh();
 </script>
