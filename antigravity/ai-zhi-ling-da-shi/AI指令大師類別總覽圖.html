@@ -435,6 +435,11 @@
       <input type="text" id="searchInput" placeholder="🔍 搜尋類別、/短碼或中文名稱（如：海報、購物、運鏡、/3dart、靈修）…">
     </div>
     <div class="btn-group">
+      <select id="prefixSelect" class="tbtn" title="點擊複製 /短碼 時的前導命令" onchange="try{localStorage.setItem('ai_prompt_copy_prefix',this.value)}catch(e){}">
+        <option value="@ai-prompt-master " selected>前導：Gemini (@ai-prompt-master )</option>
+        <option value="/ai-prompt-master ">前導：Antigravity (/ai-prompt-master )</option>
+        <option value="">前導：無（純 /短碼）</option>
+      </select>
       <button type="button" class="tbtn" id="resetFilterBtn">顯示全部</button>
       <button type="button" class="tbtn" id="toggleMatrixBtn">展開完整分類矩陣</button>
       <button type="button" class="tbtn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
@@ -498,10 +503,16 @@ function showToast(msg) {
 }
 
 function copyText(txt, label) {
-  navigator.clipboard.writeText(txt).then(() => {
-    showToast('✓ 已複製：' + (label || txt));
+  const prefix = txt.startsWith('/') ? (document.getElementById('prefixSelect')?.value ?? '@ai-prompt-master ') : '';
+  const finalTxt = prefix + txt;
+  navigator.clipboard.writeText(finalTxt).then(() => {
+    showToast('✓ 已複製：' + finalTxt + (label && !label.startsWith('/') ? ' (' + label + ')' : ''));
   });
 }
+try {
+  const savedP = localStorage.getItem('ai_prompt_copy_prefix');
+  if (savedP !== null) document.getElementById('prefixSelect').value = savedP;
+} catch (e) {}
 
 function renderKPIs() {
   const row = document.getElementById('kpiRow');

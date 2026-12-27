@@ -89,6 +89,31 @@
     color: #10202c;
   }
   .abtn:hover { opacity: .9; }
+  .prefix-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #132736;
+    border: 1.5px solid #e8b954;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #f4cc6c;
+  }
+  .prefix-box select {
+    background: transparent;
+    color: #fff;
+    border: 0;
+    outline: none;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .prefix-box select option {
+    background: #132736;
+    color: #fff;
+  }
   
   .poster-sheet {
     width: 100%;
@@ -315,6 +340,14 @@
   <div class="tabs">
     <button type="button" class="tab-btn active" data-target="photo" onclick="selectTab('photo')">修圖大師 (472)</button><button type="button" class="tab-btn" data-target="video" onclick="selectTab('video')">影片大師 (127)</button><button type="button" class="tab-btn" data-target="productivity" onclick="selectTab('productivity')">生產力大師 (97)</button><button type="button" class="tab-btn" data-target="christian" onclick="selectTab('christian')">基督徒大師 (60)</button><button type="button" class="tab-btn" data-target="notebooklm" onclick="selectTab('notebooklm')">NotebookLM 大師 (25)</button><button type="button" class="tab-btn" data-target="promo" onclick="selectTab('promo')">AI推廣與音樂創意大師 (55)</button>
     <button type="button" class="tab-btn" id="allBtn" onclick="toggleAll()">📑 一次展開全部 6 張</button>
+    <label class="prefix-box" title="點擊海報內 /短碼 時自動加上的前導命令">
+      <span>前導：</span>
+      <select id="prefixSelect" onchange="savePrefix(this.value)">
+        <option value="@ai-prompt-master " selected>Gemini (@ai-prompt-master )</option>
+        <option value="/ai-prompt-master ">Antigravity (/ai-prompt-master )</option>
+        <option value="">純短碼 (無前導)</option>
+      </select>
+    </label>
   </div>
   <div class="poster-wrap active" id="wrap-photo"><div class="action-bar"><button type="button" class="abtn" onclick="copyKw('https://fun.jktai123.com/antigravity/ai-zhi-ling-da-shi/help.html', '速查海報網址')">📋 一鍵複製網址</button><a class="abtn primary" href="posters/01_修圖大師_類別速查海報.png" download="01_修圖大師_類別速查海報.png">📥 下載本張海報 PNG</a><a class="abtn" href="ai-xiu-tu-zhi-ling-da-shi-100.html">🚀 開啟「修圖大師」完整工具頁 →</a><button type="button" class="abtn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button></div>
     <section class="poster-sheet" id="poster-photo">
@@ -984,10 +1017,21 @@ function toggleAll() {
     selectTab('photo');
   }
 }
+function savePrefix(v) {
+  try { localStorage.setItem('ai_prompt_copy_prefix', v); } catch (e) {}
+}
+(function initPrefix() {
+  try {
+    const saved = localStorage.getItem('ai_prompt_copy_prefix');
+    if (saved !== null) document.getElementById('prefixSelect').value = saved;
+  } catch (e) {}
+})();
 function copyKw(kw, zh) {
-  navigator.clipboard.writeText(kw).then(() => {
+  const prefix = kw.startsWith('/') ? (document.getElementById('prefixSelect')?.value ?? '@ai-prompt-master ') : '';
+  const finalTxt = prefix + kw;
+  navigator.clipboard.writeText(finalTxt).then(() => {
     const t = document.getElementById('toast');
-    t.textContent = '✓ 已複製：' + kw + (zh ? '（' + zh + '）' : '');
+    t.textContent = '✓ 已複製：' + finalTxt + (zh ? '（' + zh + '）' : '');
     t.classList.add('show');
     clearTimeout(window.__tt);
     window.__tt = setTimeout(() => t.classList.remove('show'), 1800);
