@@ -775,6 +775,7 @@
       banner.innerHTML = `
         <div><strong>📍 12:00 教會大門口集合</strong>｜分批上車（車程約 17～20 分）｜<a href="https://maps.app.goo.gl/6orWsxSBsTZQuXdX9" target="_blank" rel="noopener" style="color:#1a4b84;font-weight:700;text-decoration:underline;">🗺️ 餐廳地圖</a></div>
         <div class="taxi-pill">🚕 已到 ${p} 人（需 ${estNow} 台）／總計 ${members.length} 人（約 ${estAll} 台車・滿四人，先到先上車）</div>
+        <div class="taxi-pill" style="background:#fef3c7;border-color:#fcd34d;color:#92400e;cursor:pointer;" onclick="navigator.clipboard?.writeText('99620761');showToast('已複製教會統編 99620761')">🧾 搭車請索取收據・教會統編：<strong style="font-size:1.05em;letter-spacing:0.5px;">99620761</strong>（點此複製）</div>
       `;
     } else {
       banner.innerHTML = `
@@ -900,6 +901,7 @@
     if (sess && sess.scope === "carpool") {
       const carsNeeded = Math.ceil(present.length / 4);
       lines.push(`🚕 目前已到 ${present.length} 人 → 約需 ${carsNeeded} 台計程車（4人/台）`);
+      lines.push(`🧾 搭車請索取收據・教會統編：99620761`);
     }
 
     if (excused.length) {
