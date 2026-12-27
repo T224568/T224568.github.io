@@ -887,6 +887,11 @@ placeholder="搜尋模式：摘要、/quizme、考點、便利貼、簡報…"
 autocomplete="off"
 />
 </label>
+<select id="prefixSelect" aria-label="複製短命令前導" style="padding:8px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:13px;font-weight:700;background:#fff;color:#0f172a;cursor:pointer">
+<option value="@ai-prompt-master " selected>前導：Gemini (@ai-prompt-master )</option>
+<option value="/ai-prompt-master ">前導：Antigravity (/ai-prompt-master )</option>
+<option value="">前導：無（純 /短碼）</option>
+</select>
 <div class="result-count" id="resultCount" aria-live="polite">顯示 25 / 25 個模式</div>
 </div>
 
@@ -936,7 +941,9 @@ placeholder="例如：聚焦第三章；讀者是高中生；請用表格呈現�
 
 <div class="actions">
 <button class="copy-btn" id="copyBtn" type="button">📋 複製提示詞</button>
+<button class="download-btn" id="copyShortBtn" type="button">⚡ 複製短命令</button>
 <button class="download-btn" id="downloadBtn" type="button">💾 下載.txt</button>
+<button class="download-btn" id="resetBtn" type="button">↺ Reset</button>
 <a
 class="open-btn"
 href="https://notebooklm.google.com"
@@ -1702,10 +1709,29 @@ selectedNote.classList.toggle("show", Boolean(mode.note));
 promptOutput.value = buildPrompt(mode);
 }
 
+function getShortCmd(mode) {
+var p = (document.getElementById("prefixSelect") ? document.getElementById("prefixSelect").value : "@ai-prompt-master ");
+var slug = (mode.en || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+return p + "/" + slug;
+}
+function copyShortCmd(mode, silent) {
+if (!mode) return;
+var cmd = getShortCmd(mode);
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(cmd).then(function () { if (!silent) showToast("⚡ 已複製短命令：" + cmd); }, function () {});
+}
+}
+try { var sp = localStorage.getItem("ai_prompt_copy_prefix"); if (sp !== null && document.getElementById("prefixSelect")) document.getElementById("prefixSelect").value = sp; } catch (e) {}
+if (document.getElementById("prefixSelect")) document.getElementById("prefixSelect").addEventListener("change", function () {
+try { localStorage.setItem("ai_prompt_copy_prefix", this.value); } catch (e) {}
+copyShortCmd(MODES[state.selectedIndex], false);
+});
+
 function selectMode(index, options) {
 state.selectedIndex = index;
 renderModes();
 updatePrompt();
+copyShortCmd(MODES[index], false);
 if (options && options.scrollToPrompt) {
 document.getElementById("promptSection").scrollIntoView({
 behavior: "smooth",
@@ -1713,6 +1739,20 @@ block: "start"
 });
 }
 }
+if (document.getElementById("copyShortBtn")) document.getElementById("copyShortBtn").addEventListener("click", function () {
+copyShortCmd(MODES[state.selectedIndex], false);
+});
+if (document.getElementById("resetBtn")) document.getElementById("resetBtn").addEventListener("click", function () {
+state.filter = "all"; state.query = ""; state.selectedIndex = 0;
+searchInput.value = ""; customInput.value = "";
+document.querySelectorAll(".filter-btn").forEach(function (item) {
+item.classList.toggle("active", item.getAttribute("data-filter") === "all");
+});
+renderModes(); updatePrompt();
+showToast("↺ 已重設");
+var topSec = document.getElementById("mode-title") ? document.getElementById("mode-title").closest(".section") : null;
+if (topSec) topSec.scrollIntoView({ behavior: "smooth", block: "start" });
+});
 
 function showToast(message) {
 toast.textContent = message;

@@ -308,6 +308,11 @@ footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px;line-
             aria-label="搜尋指令（中英文皆可）" />
         </div>
         <span class="result-count" id="resultCount" aria-live="polite"></span>
+        <select id="prefixSelect" aria-label="複製短命令前導" style="padding:8px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:13px;font-weight:700;background:#fff;color:#0f172a;cursor:pointer">
+          <option value="@ai-prompt-master " selected>前導：Gemini (@ai-prompt-master )</option>
+          <option value="/ai-prompt-master ">前導：Antigravity (/ai-prompt-master )</option>
+          <option value="">前導：無（純 /短碼）</option>
+        </select>
         <button class="random-btn" id="randomBtn" type="button">🎲 隨機抽籤</button>
       </div>
 
@@ -351,6 +356,7 @@ footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px;line-
 
       <div class="action-row">
         <button type="button" class="copy-btn" id="copyBtn">📋 一鍵複製提示詞</button>
+        <button type="button" class="ghost-btn" id="copyShortBtn">⚡ 複製短命令</button>
         <button type="button" class="ghost-btn" id="downloadBtn">⬇️ Download .txt</button>
         <button type="button" class="ghost-btn" id="resetBtn">↺ Reset</button>
       </div>
@@ -853,13 +859,34 @@ promptBox.value = buildPrompt(it);
 charCount.textContent = "共 " + promptBox.value.length + " 字";
 }
 
+function getShortCmd(it){
+var p = (document.getElementById("prefixSelect") ? document.getElementById("prefixSelect").value : "@ai-prompt-master ");
+return p + "/" + it.cmd;
+}
+function copyShortCmd(it, silent){
+if (!it) return;
+var cmd = getShortCmd(it);
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(cmd).then(function(){ if (!silent) showToast("⚡ 已複製短命令：" + cmd); }, function(){});
+}
+}
+try { var sp = localStorage.getItem("ai_prompt_copy_prefix"); if (sp !== null && document.getElementById("prefixSelect")) document.getElementById("prefixSelect").value = sp; } catch (e) {}
+if (document.getElementById("prefixSelect")) document.getElementById("prefixSelect").addEventListener("change", function(){
+try { localStorage.setItem("ai_prompt_copy_prefix", this.value); } catch (e) {}
+copyShortCmd(selectedItem(), false);
+});
+
 function selectItem(no, scroll){
 state.selectedNo = no;
 renderGrid(); renderOutput();
+copyShortCmd(selectedItem(), false);
 if (scroll) {
 document.getElementById("outputSection").scrollIntoView({ behavior: "smooth", block: "start"});
 }
 }
+if (document.getElementById("copyShortBtn")) document.getElementById("copyShortBtn").addEventListener("click", function(){
+copyShortCmd(selectedItem(), false);
+});
 
 searchInput.addEventListener("input", function(){
 state.query = searchInput.value;
@@ -929,6 +956,8 @@ b.classList.toggle("active", b.getAttribute("data-ratio") === "auto");
 });
 renderFilters(); renderGrid(); renderOutput();
 showToast("↺ 已重設：全部 127 個指令");
+var topSec = document.getElementById("filterGrid") ? document.getElementById("filterGrid").closest(".section") : null;
+if (topSec) topSec.scrollIntoView({ behavior: "smooth", block: "start"});
 });
 
 renderFilters();

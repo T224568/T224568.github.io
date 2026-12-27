@@ -206,11 +206,16 @@ padding:13px 20px;border-radius:14px;line-height:1.6;opacity:0;pointer-events:no
 </section>
 
 <section class="panel" id="picker">
-<h3>🎯 選擇指令模式（25 大分類・391 筆）</h3>
+<h3>🎯 選擇指令模式（29 大分類・472 筆）</h3>
 <button type="button" class="random" id="btn-random">🎲 懶人隨機抽籤</button>
 
 <div class="searchrow">
 <input type="search" id="search" placeholder="🔍 搜尋中英文關鍵字（含 / 前綴與別名），如 /goldenhour、黃金、/blueprint、/sketch、教會、修圖…" aria-label="搜尋關鍵字">
+<select id="prefixSelect" aria-label="複製短命令前導" style="padding:8px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:13px;font-weight:700;background:#fff;color:#0f172a;cursor:pointer">
+<option value="@ai-prompt-master " selected>前導：Gemini (@ai-prompt-master )</option>
+<option value="/ai-prompt-master ">前導：Antigravity (/ai-prompt-master )</option>
+<option value="">前導：無（純 /短碼）</option>
+</select>
 <span class="count" id="count"></span>
 </div>
 
@@ -305,6 +310,7 @@ IG Reel「15 VISUAL CODES — Codes to study anything」與視覺學習代碼擴
 <div class="toolbar">
 <div class="row1">
 <button type="button" class="tb-copy" id="tb-copy">📋 一鍵複製 Prompt</button>
+<button type="button" class="tb-dl" id="tb-short">⚡ 複製短命令</button>
 <button type="button" class="tb-dl" id="tb-dl">💾 下載.txt</button>
 <button type="button" class="tb-reset" id="tb-reset">🔄 重設</button>
 </div>
@@ -1040,9 +1046,26 @@ $("prompt").value = buildPrompt();
 
 function render(){ renderCats(); renderGrid(); renderPrompt();}
 
+function getShortCmd(x){
+var p = ($("prefixSelect") ? $("prefixSelect").value : "@ai-prompt-master ");
+return p + "/" + x.kw;
+}
+function copyShortCmd(x, silent){
+if(!x) return;
+var cmd = getShortCmd(x);
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(cmd).then(function(){ if(!silent) toast("⚡ 已複製短命令：" + cmd); }, function(){});
+}
+}
+try{ var sp = localStorage.getItem("ai_prompt_copy_prefix"); if(sp !== null && $("prefixSelect")) $("prefixSelect").value = sp; }catch(e){}
+if($("prefixSelect")) $("prefixSelect").addEventListener("change", function(){
+try{ localStorage.setItem("ai_prompt_copy_prefix", this.value); }catch(e){}
+if(state.sel) copyShortCmd(state.sel, false);
+});
+
 function select(x, scroll){
 state.sel = x;
-renderGrid(); renderPrompt();
+renderGrid(); renderPrompt(); copyShortCmd(x, false);
 if(scroll){
 var y = $("selbar").getBoundingClientRect().top + window.pageYOffset - 14;
 window.scrollTo({top:y, behavior:"smooth"});
@@ -1090,6 +1113,7 @@ $("fn-random").addEventListener("click", randomPick);
 $("btn-copy").addEventListener("click", copyPrompt);
 $("fn-copy").addEventListener("click", copyPrompt);
 $("tb-copy").addEventListener("click", copyPrompt);
+if($("tb-short")) $("tb-short").addEventListener("click", function(){ copyShortCmd(state.sel, false); });
 $("fn-all").addEventListener("click", function(){
 state.cat="all"; state.q=""; $("search").value=""; render();
 $("picker").scrollIntoView({behavior:"smooth"});
@@ -1108,6 +1132,7 @@ $("tb-reset").addEventListener("click", function(){
 state.cat="all"; state.q=""; $("search").value=""; $("custom").value="";
 state.sel = findKw("goldenhour"); render();
 toast("🔄 已重設，回到全部 "+ALL.length+" 個關鍵字");
+$("picker").scrollIntoView({behavior:"smooth", block:"start"});
 });
 
 render();

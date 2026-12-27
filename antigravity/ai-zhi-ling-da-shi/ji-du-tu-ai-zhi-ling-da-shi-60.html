@@ -98,6 +98,11 @@ label.field{display:block;margin-top:14px;font-weight:800;font-size:14px}
 <button class="random-btn" id="randomBtn" type="button">🎲 隨機抽籤一個指令</button>
 <div class="toolbar">
 <div class="search-wrap"><span>🔍</span><input class="search-input" id="search" type="search" placeholder="搜尋指令：devotional、代禱、週報、早安…" aria-label="搜尋指令" /></div>
+<select id="prefixSelect" aria-label="複製短命令前導" style="padding:8px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:13px;font-weight:700;background:#fff;color:#0f172a;cursor:pointer">
+<option value="@ai-prompt-master " selected>前導：Gemini (@ai-prompt-master )</option>
+<option value="/ai-prompt-master ">前導：Antigravity (/ai-prompt-master )</option>
+<option value="">前導：無（純 /短碼）</option>
+</select>
 <span class="result-count" id="count"></span>
 </div>
 <div class="mode-grid" id="grid"></div>
@@ -113,6 +118,7 @@ label.field{display:block;margin-top:14px;font-weight:800;font-size:14px}
 <textarea class="prompt-preview" id="preview" placeholder="選一個指令後，這裡會出現可直接編輯複製的完整提示詞。"></textarea>
 <div class="btn-row">
 <button class="copy-btn" id="copyBtn" type="button">📋 一鍵複製提示詞</button>
+<button class="sub-btn" id="copyShortBtn" type="button">⚡ 複製短命令</button>
 <button class="sub-btn" id="downloadBtn" type="button">⬇ Download.txt</button>
 <button class="sub-btn" id="resetBtn" type="button">↺ Reset</button>
 </div>
@@ -257,6 +263,30 @@ function select(i,scroll){
 state.sel=i;renderGrid();refresh();
 if(scroll)$("detailSection").scrollIntoView({behavior:"smooth",block:"start"});
 }
+function getShortCmd(i){
+var p=($("prefixSelect")?$("prefixSelect").value:"@ai-prompt-master ");
+return p+"/"+DATA[i][1];
+}
+function copyShortCmd(i,silent){
+if(i<0)return;
+var cmd=getShortCmd(i);
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(cmd).then(function(){if(!silent)toast("✅ 已複製短命令："+cmd);},function(){});
+}
+}
+try{var sp=localStorage.getItem("ai_prompt_copy_prefix");if(sp!==null&&$("prefixSelect"))$("prefixSelect").value=sp;}catch(e){}
+if($("prefixSelect"))$("prefixSelect").addEventListener("change",function(){
+try{localStorage.setItem("ai_prompt_copy_prefix",this.value);}catch(e){}
+if(state.sel>=0)copyShortCmd(state.sel,false);
+});
+function select(i,scroll){
+state.sel=i;renderGrid();refresh();copyShortCmd(i,false);
+if(scroll)$("detailSection").scrollIntoView({behavior:"smooth",block:"start"});
+}
+if($("copyShortBtn"))$("copyShortBtn").onclick=function(){
+if(state.sel<0){toast("請先選一個指令");return}
+copyShortCmd(state.sel,false);
+};
 $("search").addEventListener("input",function(){state.q=this.value;renderGrid()});
 $("topic").addEventListener("input",refresh);
 $("randomBtn").onclick=function(){

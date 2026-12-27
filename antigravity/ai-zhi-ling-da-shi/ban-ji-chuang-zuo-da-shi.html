@@ -126,11 +126,16 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8;pad
 </div>
 </div>
 </details>
-<section class="panel">
+<section class="panel" id="picker">
 <h3>🎯 選擇指令模式</h3>
 <button type="button" class="random" id="btn-random">🎲 懶人隨機抽籤</button>
 <div class="searchrow">
 <input type="search" id="search" placeholder="🔍 搜尋中英文關鍵字（支援 / 前綴）…" aria-label="搜尋指令">
+<select id="prefixSelect" aria-label="複製短命令前導" style="padding:8px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:13px;font-weight:700;background:#fff;color:#0f172a;cursor:pointer">
+<option value="@ai-prompt-master " selected>前導：Gemini (@ai-prompt-master )</option>
+<option value="/ai-prompt-master ">前導：Antigravity (/ai-prompt-master )</option>
+<option value="">前導：無（純 /短碼）</option>
+</select>
 <span class="count" id="count"></span>
 </div>
 <div class="cats" id="cats" role="group"></div>
@@ -140,7 +145,11 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8;pad
 <div class="selbar" id="selbar" aria-live="polite"></div>
 <label class="field-label" for="prompt">📜 完整提示詞（可直接編輯微調）：</label>
 <textarea id="prompt" rows="10"></textarea>
-<button type="button" class="copy" id="btn-copy">📋 複製完整提示詞</button>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+<button type="button" class="copy" id="btn-copy" style="flex:1 1 200px;margin-top:0">📋 複製完整提示詞</button>
+<button type="button" class="copy" id="btn-short" style="flex:0 1 auto;margin-top:0;background:#0f172a">⚡ 複製短命令</button>
+<button type="button" class="copy" id="btn-reset" style="flex:0 1 auto;margin-top:0;background:#475569">↺ Reset</button>
+</div>
 <div class="openrow">
 <a class="open-gemini" href="https://gemini.google.com/" target="_blank" rel="noopener">✨ 開啟 Gemini ↗</a>
 <a class="open-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">🤖 開啟 ChatGPT ↗</a>
@@ -192,7 +201,7 @@ function renderGrid(){
     b.addEventListener("click", function(){
       var kw = b.getAttribute("data-kw");
       var found = ITEMS.find(function(x){ return x.kw === kw; }) || ITEMS[0];
-      state.sel = found; renderGrid(); renderPrompt();
+      state.sel = found; renderGrid(); renderPrompt(); copyShortCmd(found, false);
       $("selbar").scrollIntoView({behavior:"smooth", block:"nearest"});
     });
   });
@@ -223,13 +232,35 @@ function toast(msg){
   var t = $("toast"); t.textContent = msg; t.classList.add("show");
   clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
 }
+function getShortCmd(it){
+  var p = ($("prefixSelect") ? $("prefixSelect").value : "@ai-prompt-master ");
+  return p + "/" + it.kw;
+}
+function copyShortCmd(it, silent){
+  if(!it) return;
+  var cmd = getShortCmd(it);
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(cmd).then(function(){ if(!silent) toast("⚡ 已複製短命令：" + cmd); }, function(){});
+  }
+}
+try{ var sp = localStorage.getItem("ai_prompt_copy_prefix"); if(sp !== null && $("prefixSelect")) $("prefixSelect").value = sp; }catch(e){}
+if($("prefixSelect")) $("prefixSelect").addEventListener("change", function(){
+  try{ localStorage.setItem("ai_prompt_copy_prefix", this.value); }catch(e){}
+  if(state.sel) copyShortCmd(state.sel, false);
+});
 $("search").addEventListener("input", function(){ state.q = this.value; renderGrid(); });
 $("custom").addEventListener("input", renderPrompt);
 $("btn-random").addEventListener("click", function(){
   var list = visible(); if(!list.length) list = ITEMS;
   var pick = list[Math.floor(Math.random()*list.length)];
-  state.sel = pick; renderGrid(); renderPrompt();
-  toast("🎲 抽到「/" + pick.kw + " " + pick.zh + "」");
+  state.sel = pick; renderGrid(); renderPrompt(); copyShortCmd(pick, false);
+});
+if($("btn-short")) $("btn-short").addEventListener("click", function(){ copyShortCmd(state.sel, false); });
+if($("btn-reset")) $("btn-reset").addEventListener("click", function(){
+  state = { cat: "all", q: "", sel: ITEMS[0] };
+  $("search").value = ""; $("custom").value = "";
+  render(); toast("↺ 已重設");
+  $("picker").scrollIntoView({behavior:"smooth", block:"start"});
 });
 $("btn-copy").addEventListener("click", function(){
   var txt = $("prompt").value;
