@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>龍井茄投段 265 / 266 地號：近 4 年鄰近實價登錄與位置分布圖</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --accent: #0284c7;
+    --danger: #b91c1c;
+    --success: #15803d;
+    --warning: #b45309;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 20px 16px;
+    line-height: 1.55;
+    font-size: 14px;
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    background: var(--card);
+    padding: 28px 32px;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+  }
+  h1 {
+    color: var(--primary);
+    font-size: 22px;
+    margin: 0 0 8px 0;
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 10px;
+  }
+  h2 {
+    color: var(--primary);
+    font-size: 17px;
+    margin: 24px 0 10px 0;
+    border-left: 4px solid var(--accent);
+    padding-left: 10px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 6px;
+    margin-bottom: 6px;
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+  .badge-green { background: #dcfce7; color: var(--success); }
+  .badge-blue { background: #dbeafe; color: #1d4ed8; }
+  .badge-orange { background: #fef3c7; color: var(--warning); }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin: 14px 0 18px 0;
+  }
+  .kpi {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-size: 18px; font-weight: 700; color: var(--primary); margin: 3px 0; }
+  .kpi-sub { font-size: 12px; color: var(--muted); }
+
+  #map {
+    width: 100%;
+    height: 520px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    margin: 12px 0;
+    z-index: 1;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12.5px;
+    background: #f1f5f9;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 2px solid #fff; box-shadow: 0 0 2px rgba(0,0,0,0.4); }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .filter-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+  }
+  .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 9px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; color: #334155; font-weight: 700; position: sticky; top: 0; }
+  tbody tr { cursor: pointer; transition: background 0.15s; }
+  tbody tr:hover { background: #eff6ff; }
+  .price-strong { font-weight: 700; color: var(--primary); }
+  .callout {
+    background: #ecfdf5;
+    border-left: 4px solid #10b981;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 14px 0;
+    font-size: 13.5px;
+  }
+  .footer {
+    margin-top: 24px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>龍井區茄投段 265 / 266 地號：近 4 年（112～115 年）鄰近農地實價登錄與位置圖</h1>
+  <div>
+    <span class="badge">資料來源：臺中市 158 空間資訊網實價登錄</span>
+    <span class="badge badge-green">近 2 年農業區：3 筆（1.95～2.50 萬/坪）</span>
+    <span class="badge badge-blue">近 4 年方圓 900m 農業區：13 筆明細</span>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">茄投段純農地實價（無特殊備註）</div>
+      <div class="kpi-val">1.95 ～ 2.00 萬/坪</div>
+      <div class="kpi-sub">約 572 ～ 587 萬/分（地224, 地703/704, 地725）</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">方圓 900m 一般農地實價區間</div>
+      <div class="kpi-val">1.95 ～ 2.75 萬/坪</div>
+      <div class="kpi-sub">約 572 ～ 805 萬/分（含竹泉段、文昌段）</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">距離最近實價成交（154m）</div>
+      <div class="kpi-val">2.00 萬/坪</div>
+      <div class="kpi-sub">茄投段 224 地號（112/09｜586.8 萬/分）</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">徐先生出價對照（500 萬/分）</div>
+      <div class="kpi-val">1.70 萬/坪</div>
+      <div class="kpi-sub">約為附近正常純農地的 85 折</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>💡 實價數據對議價的核心意義：</strong>
+    距離本案僅 <strong>154 公尺的茄投段 224 地號</strong>（2.00 萬/坪，586.8 萬/分），以及 <strong>114 年茄投段唯一農業區成交 703/704 地號</strong>（1.95 萬/坪，572.2 萬/分），行情高度一致落在 <strong>572～587 萬/分</strong>。由於 158 空間網已證實電塔底座不在本案 265/266 內，以 <strong>550～580 萬/分</strong> 為議價目標有充分官方實價支撐。
+  </div>
+
+  <h2>一、互動實價位置分布圖（點擊圖標或下方表格列可連動定位）</h2>
+  <div class="legend">
+    <div class="legend-item"><span class="dot" style="background:#dc2626;"></span> <strong>本案標的：茄投段 265 / 266 地號</strong></div>
+    <div class="legend-item"><span class="dot" style="background:#16a34a;"></span> 近 2 年（114～115 年）純農業區一般成交</div>
+    <div class="legend-item"><span class="dot" style="background:#2563eb;"></span> 3～4 年內（112～113 年）純農業區正常成交</div>
+    <div class="legend-item"><span class="dot" style="background:#d97706;"></span> 3～4 年內特殊關係／持分／公設保留地成交</div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterData('all', this)">全部顯示 (13 筆含座標)</button>
+    <button class="filter-btn" onclick="filterData('2yr', this)">僅看近 2 年（114～115 年 / 3 筆）</button>
+    <button class="filter-btn" onclick="filterData('normal', this)">僅看一般正常農地（排除親友/公設 / 7 筆）</button>
+    <button class="filter-btn" onclick="map.setView([24.17501, 120.53655], 16)">回到 265/266 中心</button>
+  </div>
+
+  <div id="map"></div>
+
+  <h2>二、方圓 900 公尺內農業區實價登錄明細（112～115 年，依距離由近至遠）</h2>
+  <div style="overflow-x:auto;">
+    <table id="txTable">
+      <thead>
+        <tr>
+          <th>序</th>
+          <th>交易日期</th>
+          <th>地段／地號</th>
+          <th>方位與距離</th>
+          <th>面積（坪 / 分）</th>
+          <th>總價（萬）</th>
+          <th>每坪單價</th>
+          <th>每分換算</th>
+          <th>類型 / 備註</th>
+        </tr>
+      </thead>
+      <tbody id="txBody"></tbody>
+    </table>
+  </div>
+  <div style="font-size:12px; color:var(--muted);">
+    註：另有一筆 113/08/07 龍井區 <strong>龍田段 311、311-1、311-2 地號</strong>（距北北東約 347m，面積 635.25 坪 / 2.165 分，總價 1,035 萬，單價 1.63 萬/坪，約 478 萬/分，分區：[綠地用地, 農業區]，備註：親友/共有人特殊關係交易）。此外東側臨沙田路四段之 18～21 萬/坪交易（如茄投段 95 等）屬「乙種工業區」，非農業區。
+  </div>
+
+  <h2>三、臺中市 158 空間資訊網官方實價分布原圖（1:8000）</h2>
+  <div style="text-align:center; margin-top:10px;">
+    <img src="./龍井茄投段265_266地號_158實價登錄位置圖.png" alt="臺中市158空間資訊網實價登錄位置圖" style="width:100%; max-width:920px; border-radius:8px; border:1px solid #cbd5e1;" />
+    <div style="font-size:12px; color:var(--muted); margin-top:6px;">圖：臺中市 158 空間資訊網實價登錄不聚合點位圖（中央紅框為 265 地號，右側彈窗為 114/07 茄投段 703/704 地號農業區成交明細）</div>
+  </div>
+
+  <div class="footer">
+    <span>製作日期：2026-12-28 | 換算基準：1 坪 = 3.305785 ㎡，1 分地 = 293.4 坪</span>
+    <span>資料來源：臺中市 158 空間資訊網（TWD97 精確轉換 WGS84）</span>
+  </div>
+</div>
+
+<script>
+// 四大圖資設定（預設 NLSC）
+const nlsc = L.tileLayer('https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}', {
+  attribution: '&copy; 內政部國土測繪中心 NLSC', maxZoom: 19
+});
+const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenStreetMap contributors', maxZoom: 19
+});
+const esri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+  attribution: '&copy; Esri World Imagery', maxZoom: 19
+});
+const opentopo = L.tileLayer('https://tile.opentopomap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenTopoMap', maxZoom: 17
+});
+
+const map = L.map('map', {
+  center: [24.17501, 120.53655],
+  zoom: 16,
+  layers: [nlsc]
+});
+
+L.control.layers({
+  '🇹🇼 台灣通用電子地圖 NLSC': nlsc,
+  '🗺️ OpenStreetMap': osm,
+  '🛰️ 高解析衛星空拍圖 Esri': esri,
+  '⛰️ 健行等高線地形圖 OpenTopoMap': opentopo
+}).addTo(map);
+
+// 標的中心點與半徑圈
+const targetIcon = L.divIcon({
+  className: '',
+  html: '<div style="background:#dc2626;color:#fff;font-weight:700;font-size:12px;padding:4px 8px;border-radius:6px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.4);white-space:nowrap;">★ 本案 265 / 266</div>',
+  iconSize: [120, 26],
+  iconAnchor: [60, 13]
+});
+L.marker([24.17501, 120.53655], { icon: targetIcon, zIndexOffset: 1000 })
+  .addTo(map)
+  .bindPopup('<b>★ 本案標的：龍井區茄投段 265、266 地號</b><br>合計面積：675.18 坪（2.301 分）<br>分區：都市計畫農業區<br>註：265 有三七五租約');
+
+L.circle([24.17501, 120.53655], { radius: 500, color: '#ef4444', weight: 1.5, dashArray: '6,6', fillOpacity: 0.03 }).addTo(map);
+L.circle([24.17501, 120.53655], { radius: 900, color: '#3b82f6', weight: 1.2, dashArray: '6,6', fillOpacity: 0.02 }).addTo(map);
+
+const transactions = [
+  { id: 1, date: '112/09/12', parcel: '龍井 茄投段 224', dir: '東南 154m', ping: '181.50 坪', fen: '0.619 分', total: '363 萬', unit: '20,000 元/坪', unitFen: '586.8 萬/分', cat: 'normal', is2yr: false, note: '一般正常純農業區（最鄰近）', lat: 24.174218, lng: 120.537847 },
+  { id: 2, date: '113/01/26', parcel: '大肚 文昌段 418', dir: '南側 493m', ping: '159.72 坪', fen: '0.544 分', total: '250 萬', unit: '15,652 元/坪', unitFen: '459.2 萬/分', cat: 'special', is2yr: false, note: '農業區（備註：仲介費 元）', lat: 24.170542, lng: 120.537486 },
+  { id: 3, date: '113/12/14', parcel: '大肚 文昌段 396等3筆', dir: '南南東 522m', ping: '84.60 坪', fen: '0.288 分', total: '112 萬', unit: '13,238 元/坪', unitFen: '388.4 萬/分', cat: 'special', is2yr: false, note: '姊妹共有人持分買賣（特殊關係）', lat: 24.170536, lng: 120.538461 },
+  { id: 4, date: '113/07/18', parcel: '大肚 文昌段 18-5等4筆', dir: '西南西 545m', ping: '163.96 坪', fen: '0.559 分', total: '400 萬', unit: '24,396 元/坪', unitFen: '715.8 萬/分', cat: 'special', is2yr: false, note: '含未保存建物/親友共有人交易', lat: 24.17316, lng: 120.531523 },
+  { id: 5, date: '113/09/19', parcel: '龍井 茄投段 394、395', dir: '西北西 575m', ping: '125.94 坪', fen: '0.429 分', total: '230 萬', unit: '18,262 元/坪', unitFen: '535.8 萬/分', cat: 'special', is2yr: false, note: '親友/共有人特殊關係交易', lat: 24.1764, lng: 120.531117 },
+  { id: 6, date: '113/05/07', parcel: '大肚 文昌段 323', dir: '南南西 597m', ping: '448.61 坪', fen: '1.529 分', total: '1,100 萬', unit: '24,520 元/坪', unitFen: '719.4 萬/分', cat: 'normal', is2yr: false, note: '一般正常農業區成交', lat: 24.170178, lng: 120.533708 },
+  { id: 7, date: '113/08/07', parcel: '大肚 文昌段 293', dir: '西南 685m', ping: '369.05 坪', fen: '1.258 分', total: '885 萬', unit: '23,980 元/坪', unitFen: '703.6 萬/分', cat: 'special', is2yr: false, note: '親友/共有人特殊關係交易', lat: 24.169949, lng: 120.532509 },
+  { id: 8, date: '114/07/17', parcel: '龍井 茄投段 703、704', dir: '西北西 721m', ping: '672.16 坪', fen: '2.291 分', total: '1,311 萬', unit: '19,504 元/坪', unitFen: '572.2 萬/分', cat: '2yr', is2yr: true, note: '近2年茄投段唯一農業區（無特殊備註）', lat: 24.17682, lng: 120.529748 },
+  { id: 9, date: '112/02/17', parcel: '龍井 茄投段 725等3筆', dir: '西北西 766m', ping: '1,165.84 坪', fen: '3.974 分', total: '2,274 萬', unit: '19,504 元/坪', unitFen: '572.2 萬/分', cat: 'normal', is2yr: false, note: '大面積純農地正常交易', lat: 24.177063, lng: 120.529373 },
+  { id: 10, date: '115/07/30', parcel: '龍井 竹泉段 115', dir: '東北 781m', ping: '735.08 坪', fen: '2.505 分', total: '1,500 萬', unit: '20,406 元/坪', unitFen: '598.7 萬/分', cat: '2yr', is2yr: true, note: '115年最新一般農地成交', lat: 24.179594, lng: 120.542286 },
+  { id: 11, date: '113/10/24', parcel: '龍井 龍田段 604等4筆', dir: '北側 800m', ping: '847.00 坪', fen: '2.887 分', total: '1,736 萬', unit: '20,500 元/坪', unitFen: '601.5 萬/分', cat: 'special', is2yr: false, note: '含綠地公共設施保留地', lat: 24.182124, lng: 120.536884 },
+  { id: 12, date: '113/12/20', parcel: '大肚 文昌段 698-1', dir: '西南 873m', ping: '145.70 坪', fen: '0.497 分', total: '400 萬', unit: '27,452 元/坪', unitFen: '805.4 萬/分', cat: 'normal', is2yr: false, note: '一般正常農業區成交', lat: 24.168564, lng: 120.531441 },
+  { id: 13, date: '114/08/25', parcel: '龍井 竹泉段 70-6等4筆', dir: '東北 878m', ping: '130.08 坪', fen: '0.443 分', total: '325 萬', unit: '25,000 元/坪', unitFen: '733.5 萬/分', cat: '2yr', is2yr: true, note: '近2年一般農地（臨中華路側小面積）', lat: 24.17994, lng: 120.54321 }
+];
+
+const markersLayer = L.layerGroup().addTo(map);
+const markerMap = {};
+
+function getColor(tx) {
+  if (tx.is2yr) return '#16a34a';
+  if (tx.cat === 'normal') return '#2563eb';
+  return '#d97706';
+}
+
+function render(mode) {
+  markersLayer.clearLayers();
+  const tbody = document.getElementById('txBody');
+  tbody.innerHTML = '';
+
+  transactions.forEach(tx => {
+    if (mode === '2yr' && !tx.is2yr) return;
+    if (mode === 'normal' && !(tx.is2yr || tx.cat === 'normal')) return;
+
+    const color = getColor(tx);
+    const m = L.circleMarker([tx.lat, tx.lng], {
+      radius: 9,
+      fillColor: color,
+      color: '#ffffff',
+      weight: 2,
+      opacity: 1,
+      fillOpacity: 0.92
+    }).addTo(markersLayer);
+
+    m.bindPopup(`
+      <div style="font-size:13px;line-height:1.5;">
+        <strong>#${tx.id} ${tx.parcel}</strong><br>
+        交易日期：${tx.date}（${tx.dir}）<br>
+        面積：${tx.ping}（${tx.fen}）<br>
+        總價：${tx.total} ｜ <strong style="color:#b91c1c;">${tx.unit}</strong><br>
+        換算：<strong>${tx.unitFen}</strong><br>
+        備註：${tx.note}
+      </div>
+    `);
+    markerMap[tx.id] = m;
+
+    const badge = tx.is2yr
+      ? '<span class="badge badge-green">近2年</span>'
+      : (tx.cat === 'normal' ? '<span class="badge badge-blue">正常</span>' : '<span class="badge badge-orange">特殊/持分</span>');
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong>${tx.id}</strong></td>
+      <td>${tx.date}</td>
+      <td><strong>${tx.parcel}</strong></td>
+      <td>${tx.dir}</td>
+      <td>${tx.ping}<br><span style="color:#64748b;font-size:11.5px;">(${tx.fen})</span></td>
+      <td>${tx.total}</td>
+      <td class="price-strong">${tx.unit}</td>
+      <td style="font-weight:700;color:#15803d;">${tx.unitFen}</td>
+      <td>${badge} ${tx.note}</td>
+    `;
+    tr.onclick = () => {
+      map.setView([tx.lat, tx.lng], 17);
+      markerMap[tx.id].openPopup();
+      window.scrollTo({ top: document.getElementById('map').offsetTop - 20, behavior: 'smooth' });
+    };
+    tbody.appendChild(tr);
+  });
+}
+
+function filterData(mode, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  render(mode);
+}
+
+render('all');
+</script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
