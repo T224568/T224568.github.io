@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Gemini Skill 完整使用手冊</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #0f172a;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #06b6d4;
+      --accent-soft: rgba(6, 182, 212, 0.14);
+      --code: #030712;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --purple: #a78bfa;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 48%);
+      color: var(--text);
+      padding: 28px 16px 84px;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1260px; margin: 0 auto; }
+    .header-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: flex-end; gap: 14px; margin-bottom: 18px;
+    }
+    h1 { margin: 0 0 6px; font-size: clamp(1.45rem, 3vw, 2.05rem); color: #f9fafb; }
+    .sub { color: var(--muted); margin: 0; font-size: 0.93rem; }
+    .sub code { color: #67e8f9; background: rgba(15,23,42,0.8); padding: 1px 6px; border-radius: 5px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 13px; border-radius: 10px; font-size: 0.84rem; font-weight: 600;
+      background: var(--accent-soft); border: 1px solid rgba(6, 182, 212, 0.55); color: #67e8f9;
+      text-decoration: none; white-space: nowrap; transition: background 0.15s;
+    }
+    .nav-link:hover { background: rgba(6, 182, 212, 0.25); }
+    .nav-link.secondary {
+      background: rgba(167, 139, 250, 0.12); border-color: rgba(167, 139, 250, 0.45); color: #ddd6fe;
+    }
+    .nav-link.secondary:hover { background: rgba(167, 139, 250, 0.24); }
+    .nav-link.home {
+      background: rgba(148, 163, 184, 0.12); border-color: #334155; color: #e2e8f0;
+    }
+    .nav-link.home:hover { border-color: var(--accent); color: #67e8f9; }
+
+    /* 指南折疊盒 */
+    .guide-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .guide-box summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 0.96rem; color: #f8fafc;
+      user-select: none;
+    }
+    .guide-box summary::-webkit-details-marker { display: none; }
+    .guide-box summary:hover { background: rgba(6, 182, 212, 0.07); }
+    .guide-hint { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      padding: 14px 18px 18px;
+      border-top: 1px solid #1e293b;
+    }
+    .guide-card {
+      background: rgba(3, 7, 18, 0.72);
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+    }
+    .guide-card h3 {
+      margin: 0 0 8px; font-size: 0.9rem; color: #67e8f9;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .guide-card ul { margin: 0; padding-left: 18px; color: #cbd5e1; }
+    .guide-card li { margin-bottom: 4px; }
+    .combo-pill {
+      display: inline-block; background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7;
+      padding: 1px 7px; border-radius: 5px; font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem;
+    }
+    .warn-pill {
+      display: inline-block; background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4); color: #fcd34d;
+      padding: 1px 7px; border-radius: 5px; font-size: 0.78rem;
+    }
+
+    /* 工具列 */
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; align-items: center;
+      position: sticky; top: 8px; z-index: 40;
+      background: rgba(11, 17, 32, 0.92); backdrop-filter: blur(12px);
+      padding: 12px 14px; border-radius: 12px; border: 1px solid #1e293b;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .search {
+      flex: 1; min-width: 240px; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid #334155; background: var(--code); color: #f9fafb; font-size: 0.93rem;
+    }
+    .search:focus { outline: none; border-color: var(--accent); }
+    .tool-btn {
+      padding: 9px 12px; border-radius: 9px; border: 1px solid #334155;
+      background: #111827; color: #e2e8f0; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .tool-btn:hover { border-color: var(--accent); color: #67e8f9; }
+    .tool-btn.active { border-color: var(--green); color: #6ee7b7; background: rgba(16, 185, 129, 0.14); }
+
+    .cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .cat-btn {
+      border: 1px solid #334155; background: #111827; color: var(--muted);
+      padding: 6px 13px; border-radius: 999px; font-size: 0.84rem; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .cat-btn.active { border-color: var(--accent); color: #67e8f9; background: rgba(6,182,212,0.16); font-weight: 600; }
+    .cat-select-wrap { display: none; width: 100%; margin-bottom: 16px; position: relative; }
+    .cat-select {
+      width: 100%; appearance: none; -webkit-appearance: none;
+      padding: 10px 36px 10px 14px; border-radius: 10px; border: 1px solid var(--accent);
+      background: #111827; color: #f9fafb; font-size: 0.9rem; font-weight: 600;
+    }
+    .cat-select-arrow {
+      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      color: #67e8f9; pointer-events: none; font-size: 0.82rem;
+    }
+    @media (max-width: 768px) {
+      .cats { display: none; }
+      .cat-select-wrap { display: block; }
+    }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px;
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: rgba(17,24,39,0.94); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 11px;
+      transition: border-color 0.18s, transform 0.18s;
+    }
+    .card:hover { border-color: rgba(6, 182, 212, 0.5); transform: translateY(-2px); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .title {
+      font-weight: 700; font-size: 1.04rem; color: #f9fafb;
+      font-family: ui-monospace, Menlo, monospace; word-break: break-word;
+    }
+    .title-zh { font-size: 0.9rem; font-weight: 600; color: #7dd3fc; margin-top: 2px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+    .badge {
+      font-size: 0.72rem; padding: 2px 8px; border-radius: 999px;
+      background: rgba(6,182,212,0.12); color: #67e8f9; white-space: nowrap;
+    }
+    .scope-badge {
+      font-size: 0.71rem; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+      border: 1px solid rgba(148, 163, 184, 0.25); color: #cbd5e1;
+    }
+    .scope-badge.tpl { border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; background: rgba(16, 185, 129, 0.12); }
+    .scope-badge.spec { border-color: rgba(167, 139, 250, 0.45); color: #ddd6fe; background: rgba(167, 139, 250, 0.12); }
+    .scope-badge.warn { border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; background: rgba(245, 158, 11, 0.1); }
+
+    .desc { font-size: 0.87rem; color: #cbd5e1; margin-top: 6px; }
+    .meta {
+      font-size: 0.81rem; color: #cbd5e1; background: var(--code);
+      padding: 9px 11px; border-radius: 8px; border: 1px solid #1e293b;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .meta code { color: #67e8f9; font-family: ui-monospace, Menlo, monospace; word-break: break-all; }
+    .trig-chip {
+      display: inline-block; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      padding: 1px 7px; border-radius: 5px; margin: 2px 3px 2px 0; font-size: 0.76rem; cursor: pointer;
+    }
+    .trig-chip:hover { border-color: var(--green); color: #6ee7b7; }
+
+    /* 內嵌折疊詳細說明 */
+    .inline-detail {
+      display: none;
+      background: rgba(3, 7, 18, 0.86);
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px 13px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+    .inline-detail.open { display: block; }
+    .detail-sec { margin-bottom: 10px; }
+    .detail-sec:last-child { margin-bottom: 0; }
+    .detail-sec h4 {
+      margin: 0 0 4px; font-size: 0.82rem; color: #67e8f9;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .detail-sec ol, .detail-sec ul { margin: 0; padding-left: 18px; }
+    .detail-sec li { margin-bottom: 3px; }
+    pre.code-block {
+      margin: 6px 0 0;
+      padding: 10px 12px;
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      color: #e2e8f0;
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 0.77rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+    }
+
+    /* 精簡表格檢視 */
+    .table-wrap {
+      background: rgba(17, 24, 39, 0.94); border: 1px solid var(--border);
+      border-radius: 14px; overflow-x: auto;
+    }
+    table.skill-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    table.skill-table th {
+      text-align: left; font-size: 0.76rem; color: var(--muted); background: #0f172a;
+      padding: 11px 12px; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    table.skill-table td {
+      padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top;
+    }
+    table.skill-table tr:last-child td { border-bottom: none; }
+    table.skill-table tr:hover td { background: rgba(6, 182, 212, 0.05); }
+    @media (max-width: 768px) { .col-cat { display: none; } }
+
+    .btn-row { display: flex; gap: 7px; flex-wrap: wrap; }
+    .copy, .action-btn {
+      border: 1px solid #334155; background: #1e293b; color: #e2e8f0;
+      padding: 5px 10px; border-radius: 7px; font-size: 0.78rem; cursor: pointer; font-weight: 600;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .copy:hover, .action-btn:hover { border-color: var(--accent); color: #67e8f9; }
+    .copy.ok { border-color: var(--green); color: #6ee7b7; }
+    .action-btn.primary {
+      background: rgba(6, 182, 212, 0.16); border-color: rgba(6, 182, 212, 0.6); color: #67e8f9;
+    }
+    .action-btn.primary:hover { background: rgba(6, 182, 212, 0.28); }
+    .action-btn.tpl-btn {
+      background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7;
+    }
+    .action-btn.tpl-btn:hover { background: rgba(16, 185, 129, 0.25); }
+
+    /* 規格速查表區塊 */
+    .spec-table-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      padding: 14px 18px;
+      overflow-x: auto;
+    }
+    .spec-table-box h2 {
+      margin: 0 0 10px; font-size: 1rem; color: #f8fafc;
+      display: flex; align-items: center; gap: 8px;
+    }
+    table.mini-spec {
+      width: 100%; border-collapse: collapse; font-size: 0.83rem;
+    }
+    table.mini-spec th {
+      text-align: left; color: #67e8f9; padding: 8px 10px;
+      border-bottom: 1px solid #1e293b; background: rgba(3, 7, 18, 0.55); white-space: nowrap;
+    }
+    table.mini-spec td {
+      padding: 8px 10px; border-bottom: 1px solid #1e293b; color: #cbd5e1;
+    }
+    table.mini-spec tr:last-child td { border-bottom: none; }
+
+    /* Modal 彈窗 */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(6px);
+      padding: 20px 14px; overflow-y: auto; align-items: flex-start; justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 780px; margin: 24px auto;
+      background: #0f172a; border: 1px solid rgba(6, 182, 212, 0.45);
+      border-radius: 16px; padding: 22px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      position: relative;
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      padding-bottom: 14px; border-bottom: 1px solid #1e293b; margin-bottom: 14px;
+    }
+    .modal-title { font-size: 1.25rem; font-weight: 800; color: #f8fafc; font-family: ui-monospace, Menlo, monospace; }
+    .modal-subtitle { font-size: 0.96rem; color: #7dd3fc; font-weight: 600; margin-top: 2px; }
+    .modal-close {
+      border: 1px solid #334155; background: #1e293b; color: #cbd5e1;
+      width: 34px; height: 34px; border-radius: 9px; font-size: 1.1rem; cursor: pointer; flex-shrink: 0;
+    }
+    .modal-close:hover { border-color: var(--accent); color: #fff; }
+    .modal-block {
+      background: rgba(3, 7, 18, 0.75); border: 1px solid #1e293b;
+      border-radius: 10px; padding: 12px 14px; margin-bottom: 12px;
+    }
+    .modal-block h4 { margin: 0 0 8px; font-size: 0.9rem; color: #67e8f9; }
+    .modal-block ul, .modal-block ol { margin: 0; padding-left: 20px; color: #e2e8f0; font-size: 0.89rem; }
+    .modal-block li { margin-bottom: 5px; }
+    .modal-block p { margin: 0; font-size: 0.89rem; color: #e2e8f0; }
+
+    .back-top {
+      position: fixed; right: 18px; bottom: 18px; z-index: 60;
+      padding: 9px 13px; border-radius: 999px; border: 1px solid #334155;
+      background: rgba(17, 24, 39, 0.92); color: #67e8f9; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; display: none; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+    .back-top.show { display: inline-flex; align-items: center; gap: 4px; }
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(16px);
+      background: #064e3b; border: 1px solid var(--green); color: #ecfdf5;
+      padding: 8px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: all 0.2s; z-index: 150;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header-row">
+      <div>
+        <h1>✨ Google Gemini Skill 完整使用手冊</h1>
+        <p class="sub">告別繁瑣提示詞｜涵蓋 Gems 退場轉換、<code>SKILL.md</code> 開放標準、<code>@</code> 與自動識別觸發、Google Drive 風格模仿及實戰範本庫（更新：2026-12-28）</p>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link" href="https://gemini.google.com/customize/skills" target="_blank" rel="noopener">🚀 開啟 Gemini Skills</a>
+        <a class="nav-link secondary" href="skills_使用手冊.html">🛠️ Antigravity Skills 手冊</a>
+        <a class="nav-link home" href="../all_html.html">🏠 HTML 總目錄</a>
+      </div>
+    </div>
+
+    <details class="guide-box" open>
+      <summary>
+        <span>📖 Gemini Skill 核心概念＆快速入門總覽（點擊收合／展開）</span>
+        <span class="guide-hint">快捷鍵：按 <code>/</code> 搜尋 ｜ <code>Esc</code> 關閉詳情彈窗</span>
+      </summary>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>🎯 三大核心要素</h3>
+          <ul>
+            <li><strong>核心任務 (Core Mission)</strong>：明確定義角色、工作步驟與輸出格式。</li>
+            <li><strong>觸發時機 (Smart Triggers)</strong>：寫清楚 <code>description</code>，讓 Gemini 知道何時該自動出手。</li>
+            <li><strong>規則限制 (Rules &amp; Boundaries)</strong>：禁止事項、語氣限制與未知資訊的防幻覺邊界。</li>
+          </ul>
+        </div>
+        <div class="guide-card">
+          <h3>🌟 三大重點特色</h3>
+          <ul>
+            <li><strong>自動識別出手</strong>：依對話脈絡自動套用，不再受限於單一 Gem 視窗。</li>
+            <li><strong>模仿個人風格</strong>：可直接連結 Google Drive 舊作學習寫作慣性。</li>
+            <li><strong>多技能堆疊 (Stackable)</strong>：同一對話可同時呼叫多個 Skill 串聯 SOP。</li>
+          </ul>
+        </div>
+        <div class="guide-card">
+          <h3>⏳ Gems ➔ Skills 轉換時程</h3>
+          <ul>
+            <li><span class="warn-pill">2026-11-17</span> 個人版 Gems 轉唯讀（自動轉為草稿技能）。</li>
+            <li><span class="warn-pill">2026-12-17</span> 個人版 Gems 從 Gemini 應用程式完全移除。</li>
+            <li><strong>Workspace 帳戶</strong>：商業/企業預計 2027-03、教育版 2027-06 跟進。</li>
+          </ul>
+        </div>
+        <div class="guide-card">
+          <h3>🔑 帳號與環境需求</h3>
+          <ul>
+            <li>年滿 18 歲、登入個人 Google 帳戶（支援 Web / Mac / 行動 App）。</li>
+            <li>建議開啟 <strong>保留活動記錄 (Keep Activity)</strong>，才能存取 Google Drive 等連線服務。</li>
+            <li>對話中輸入 <span class="combo-pill">@技能名稱</span> 或 <span class="combo-pill">/技能名稱</span> 即可手動指定。</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <div class="spec-table-box">
+      <h2>📏 Gemini Skills 官方規格與限制速查表</h2>
+      <table class="mini-spec">
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>上限 / 規範</th>
+            <th>注意事項與最佳實踐</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>技能名稱 (<code>name</code>)</strong></td>
+            <td>最多 <strong>64 字元</strong>（小寫英文、數字、連字號 <code>-</code>）</td>
+            <td>不可用大寫或空格，開頭與結尾不可為 <code>-</code>（如 <code>meeting-minutes-pro</code>）</td>
+          </tr>
+          <tr>
+            <td><strong>觸發說明 (<code>description</code>)</strong></td>
+            <td>最多 <strong>1,024 字元</strong></td>
+            <td>建議以第三人稱寫清「做什麼＋何時用」，這是自動觸發的核心依據</td>
+          </tr>
+          <tr>
+            <td><strong>主指令檔 (<code>SKILL.md</code>)</strong></td>
+            <td>檔名必須全大寫 <code>SKILL.md</code>；內文上限 <strong>500,000 字元</strong>（檔案 &lt; 10 MB）</td>
+            <td>建議內文精簡，將長規範或範例拆分至 <code>references/</code> 子資料夾</td>
+          </tr>
+          <tr>
+            <td><strong>套件壓縮檔 (<code>.zip</code>)</strong></td>
+            <td>總容量 <strong>≤ 100 MB</strong>｜檔案數 <strong>≤ 100 個</strong>｜目錄深度 <strong>≤ 10 層</strong></td>
+            <td>帳戶同時啟用中的技能上限為 <strong>100 個</strong></td>
+          </tr>
+          <tr>
+            <td><strong>支援參考檔格式</strong></td>
+            <td>支援：<code>.txt</code>, <code>.md</code>, <code>.csv</code>, <code>.json</code>, <code>PDF</code>, <code>JPG</code>, <code>PNG</code>（及 Google Drive 連結）</td>
+            <td>不支援 <code>.doc</code> / <code>.docx</code> / <code>.xls</code> / <code>.xlsx</code>，請先轉成 Markdown、PDF 或 CSV</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="toolbar">
+      <input id="q" class="search" type="search" placeholder="搜尋教學模組、規範、限制、關鍵字或 SKILL.md 範本..." oninput="render()" />
+      <button id="viewCardBtn" class="tool-btn active" onclick="setView('card')">🃏 卡片</button>
+      <button id="viewTableBtn" class="tool-btn" onclick="setView('table')">📋 表格</button>
+      <button id="toggleAllBtn" class="tool-btn" onclick="toggleAllInline()">📂 展開全部詳情</button>
+      <span id="count" style="color:var(--muted);font-size:0.86rem;white-space:nowrap;"></span>
+    </div>
+
+    <div id="cats" class="cats"></div>
+    <div class="cat-select-wrap">
+      <select id="cat-select" class="cat-select" aria-label="選擇分類" onchange="activeCat=this.value;renderCats();render()"></select>
+      <span class="cat-select-arrow">▼</span>
+    </div>
+
+    <div id="grid" class="grid"></div>
+  </div>
+
+  <!-- 完整詳情彈窗 Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this) closeModal()">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <button id="backTop" class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ 回到頂部</button>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const ITEMS = [
+      {
+        id: "access-and-create",
+        title_zh: "進入位置與 3 種建立 Skill 的方式",
+        cat: "🚀 快速上手與 Gems 遷移",
+        badge: "入門必看",
+        badgeType: "",
+        desc: "在 Gemini 網頁版、Mac 或手機 App 進入「自訂 ＞ 技能」，可透過 AI 對話生成、表單範本修改，或直接上傳 SKILL.md / ZIP 套件包。",
+        triggers: ["gemini.google.com/customize/skills", "自訂 ＞ 技能", "上傳 SKILL.md"],
+        when: [
+          "第一次建立 Gemini Skill，想知道從哪個選單進入。",
+          "已經在其他平台寫好 SKILL.md，想直接匯入 Gemini 使用。"
+        ],
+        steps: [
+          "開啟 gemini.google.com（或 Mac / 手機 Gemini App），展開左側邊欄點選「自訂 (Customize)」＞ 上方「技能 (Skills)」。",
+          "方式 A【用 Gemini 建立】：直接用白話描述需求與期望格式，讓 AI 互動幫你草擬指令與結構。",
+          "方式 B【手動表單／範本】：填寫技能名稱（小寫＋連字號）、觸發說明與 Markdown 步驟。",
+          "方式 C【上傳檔案／ZIP】：直接上傳含根目錄 SKILL.md 的資料夾或 .zip 壓縮檔（≤ 100 MB）。"
+        ],
+        tips: "想快速驗證想法可先用「方式 A」對話生成初稿，再切到編輯模式微調規則與邊界。",
+        codeTitle: "快速入口網址",
+        code: "https://gemini.google.com/customize/skills"
+      },
+      {
+        id: "gems-to-skills",
+        title_zh: "11/17 Gems 退場轉換與舊資料遷移指南",
+        cat: "🚀 快速上手與 Gems 遷移",
+        badge: "重要異動",
+        badgeType: "warn",
+        desc: "Google 已於 2026-11-17 將個人帳戶 Gems 轉為唯讀，並於 2026-12-17 正式移除；原本獨立的 Gem 全面升級為可隨處呼叫、可堆疊的 Skills。",
+        triggers: ["Gems 轉唯讀", "Gems 移除", "草稿技能", "遷移備份"],
+        when: [
+          "發現原本側邊欄的 Gems 無法編輯或消失，需要找回舊指令與參考檔案。",
+          "想把舊 Gem 改寫成支援多技能堆疊的現代化 Skill。"
+        ],
+        steps: [
+          "確認自動轉換：系統已將原有 Gems 轉為「草稿技能」，可在「自訂 ＞ 技能」中檢視與啟用。",
+          "下載舊附件：若還有尚未遷移的 Workspace 帳戶 Gems，建議先下載知識庫附件備份。",
+          "檢查不相容工具：原 Gem 中的影片創作、音樂、Canvas、Deep Research 等進階工具在 Skill 體系尚未全面支援，需拆開在一般對話調用。",
+          "補齊 description：舊 Gem 沒有自動觸發說明，轉換後務必補上清楚的觸發情境，AI 才會自動出手。"
+        ],
+        tips: "Workspace 商業/企業帳戶預計 2027-03、教育帳戶預計 2027-06 陸續跟進轉換。",
+        codeTitle: "舊 Gem 指令遷移檢查清單",
+        code: "1. 檢查 name 是否符合小寫英文 + 連字號 (<= 64 字元)\n2. 補齊 description 寫明「用途 + 觸發時機」\n3. 將長篇知識庫拆成 references/*.md 或連結 Google Drive\n4. 測試於一般對話用 @技能名稱 呼叫並確認輸出"
+      },
+      {
+        id: "three-pillars",
+        title_zh: "寫出高準度 Skill 的三大核心要素",
+        cat: "🚀 快速上手與 Gems 遷移",
+        badge: "Prompt 結構",
+        badgeType: "",
+        desc: "好用的 Skill 不是把提示詞寫得很長，而是精準切分「核心任務、觸發時機、規則限制」三大區塊，讓 Gemini 穩如 SOP。",
+        triggers: ["核心任務", "觸發時機", "規則限制", "防幻覺"],
+        when: [
+          "發現自己寫的 Skill 偶爾失控、格式亂跳或亂編內容時。",
+          "想從零設計一個給團隊共用的標準化工作流。"
+        ],
+        steps: [
+          "【核心任務 Core Mission】：用條列式寫出 1→2→3 執行順序與最終輸出格式（例如固定 5 列表格）。",
+          "【觸發時機 Smart Triggers】：在 description 明確寫出關鍵情境與觸發詞，決定 AI 何時自動介入。",
+          "【規則限制 Rules & Boundaries】：明確禁止事項（如「嚴禁自行腦補未提供數據」、「沒把握就標註待確認」）。"
+        ],
+        tips: "多階段任務建議加上「先一次性問完不清楚的條件，再開始產出」，大幅降低重工率。",
+        codeTitle: "三大要素骨架",
+        code: "# 核心任務\n1. 解析輸入內容...\n2. 依指定欄位輸出...\n\n# 規則限制\n- 僅根據提供的文本作答，查無資料標註「未提及」\n- 語氣保持精簡繁體中文"
+      },
+      {
+        id: "skill-md-spec",
+        title_zh: "SKILL.md 標準目錄結構與檔名規範",
+        cat: "📐 SKILL.md 規範與限制",
+        badge: "開放標準",
+        badgeType: "spec",
+        desc: "Gemini Skills 採用開放式 Agent Skills 標準，每個技能資料夾根目錄必須有 YAML Frontmatter 的 SKILL.md，並可搭配子資料夾。",
+        triggers: ["SKILL.md", "YAML Frontmatter", "references/", "scripts/"],
+        when: [
+          "要手動打包 .zip 上傳複雜的多檔案技能。",
+          "想把 Antigravity / Claude Code 的本機技能無痛搬進 Gemini。"
+        ],
+        steps: [
+          "根目錄建立資料夾（如 my-skill/），裡面放主檔案 SKILL.md（檔名嚴格區分大小寫）。",
+          "開頭用兩個 --- 包住 YAML Frontmatter，至少包含 name 與 description 兩個欄位。",
+          "選用 references/ 存放參考文件與風格範例，讓 Gemini 需要時才讀取（省 Token）。",
+          "選用 scripts/ 放輔助腳本、assets/ 放模板檔案，最後壓縮為 .zip 上傳。"
+        ],
+        tips: "壓縮 .zip 時注意不要多包一層無關的 __MACOSX 或系統隱藏檔，保持乾淨結構。",
+        codeTitle: "標準 SKILL.md 結構範本",
+        code: "---\nname: my-custom-skill\ndescription: 當使用者要求整理特定格式報告時使用。自動萃取重點並套用標準版型。\n---\n\n# 執行步驟\n1. 讀取使用者提供的原始資料。\n2. 依 references/style-guide.md 的語氣改寫。\n3. 輸出最終結果。\n\n# 限制條件\n- 不得捏造數據或來源。"
+      },
+      {
+        id: "limits-and-formats",
+        title_zh: "官方容量、字數與支援檔案格式限制",
+        cat: "📐 SKILL.md 規範與限制",
+        badge: "規格紅線",
+        badgeType: "spec",
+        desc: "彙整上傳與啟用 Gemini Skills 的所有硬性上限：單檔大小、ZIP 容量、檔案數、字元數與不支援的舊版 Office 格式。",
+        triggers: ["100 MB", "1,024 字元", "64 字元", "不支援 docx"],
+        when: [
+          "上傳 ZIP 失敗或被系統退件，想排查是否踩到容量或格式紅線。",
+          "規劃大型企業知識庫技能，需要評估拆分策略。"
+        ],
+        steps: [
+          "檢查 name ≤ 64 字元（限小寫英文、數字、連字號）且 description ≤ 1,024 字元。",
+          "確認單一 SKILL.md < 10 MB（內文 ≤ 500,000 字元），ZIP 總大小 ≤ 100 MB、檔案 ≤ 100 個、巢狀 ≤ 10 層。",
+          "將 .doc / .docx / .xls / .xlsx 等二進位檔案轉成 .md、PDF 或 .csv 再放入。",
+          "確認帳戶內「啟用中」的技能總數未超過 100 個（不常用的可先停用保留）。"
+        ],
+        tips: "Word/Excel 轉成 Markdown 或 CSV 不只相容度 100%，AI 解析表格與標題層級也比 PDF 更精準。",
+        codeTitle: "常見格式轉換建議",
+        code: ".docx / .doc  ➔  轉存為 .md 或 .pdf\n.xlsx / .xls  ➔  匯出為 .csv (UTF-8)\n簡報圖片/掃描 ➔  轉為 .pdf 或 .png / .jpg"
+      },
+      {
+        id: "cross-platform-portability",
+        title_zh: "與 Antigravity / Claude 技能跨平台互通",
+        cat: "📐 SKILL.md 規範與限制",
+        badge: "跨平台",
+        badgeType: "spec",
+        desc: "因為 Google Gemini 與 Antigravity、Claude 皆採相同的 SKILL.md 開放標準，同一份指令檔可直接雙邊同步使用。",
+        triggers: ["跨平台互通", "Antigravity 轉 Gemini", "ZIP 匯出"],
+        when: [
+          "在本機 Antigravity 調校出超好用的 Skill，想帶到手機 Gemini App 出門也能用。",
+          "想把純文字型/分析型技能備份到 Google 帳號中隨時呼叫。"
+        ],
+        steps: [
+          "挑出不依賴本機 shell / Python 檔案系統的純文字與分析類技能（例如翻譯、審稿、陪練、格式整理）。",
+          "確認該技能的 SKILL.md 內沒有本機路徑（如 /Volumes/...）或專屬 CLI 指令。",
+          "將該資料夾壓縮為 .zip，直接上傳至 gemini.google.com/customize/skills 即可生效。"
+        ],
+        tips: "若技能原本有呼叫本機腳本，匯入 Gemini 時可將該步驟改為「請協助產出對應程式碼或純文字結果」。",
+        codeTitle: "一鍵打包本機技能為 ZIP（macOS 終端機）",
+        code: "cd ~/.gemini/config/skills && zip -r ~/Desktop/my-skill.zip my-skill -x \"*/.DS_Store\" \"*/__pycache__/*\""
+      },
+      {
+        id: "trigger-and-stack",
+        title_zh: "三種觸發呼叫法與「多技能堆疊」實戰",
+        cat: "⚡ 觸發呼叫與 Drive 整合",
+        badge: "核心用法",
+        badgeType: "",
+        desc: "在任何一般對話中，可透過 @ / / 手動點名、AI 自動識別出手，或在同一個提示詞內一次堆疊多個技能完成複合任務。",
+        triggers: ["@技能名稱", "/技能名稱", "自動識別", "多技能堆疊"],
+        when: [
+          "想在同一個視窗內先抓重點、再套用個人語氣改寫、最後轉成 LINE 純文字版。",
+          "不想每次都重新解釋背景規則與輸出格式。"
+        ],
+        steps: [
+          "【手動點名】：在對話框輸入 @（或部分介面支援 /），從清單點選目標技能。",
+          "【自動識別】：直接說出任務（如「幫我用五列表格審這份合約」），Gemini 會比對 description 自動載入。",
+          "【多技能堆疊】：在同句話串聯多個技能，例如「用 @契約審查 讀這份附件，再用 @LINE純文字筆記 整理成群組公告」。"
+        ],
+        tips: "堆疊多個技能時，建議用「先…再…」寫清楚執行順序，避免兩個技能的格式規則互相打架。",
+        codeTitle: "多技能堆疊對話範例",
+        code: "@personal-style-writer @line-clean-notes\n請幫我把這段會議逐字稿，先整理成 3 個核心結論，再用我的口吻寫成適合貼到 LINE 群組的短訊。"
+      },
+      {
+        id: "google-drive-sync",
+        title_zh: "連結 Google Drive 模仿個人風格與知識庫",
+        cat: "⚡ 觸發呼叫與 Drive 整合",
+        badge: "個人化",
+        badgeType: "",
+        desc: "建立 Skill 時可直接掛載 Google Drive 文件、相簿或筆記作為參考範本，讓 AI 真正學會你的用詞慣性、格式與專業術語。",
+        triggers: ["Google Drive", "模仿寫作風格", "Keep Activity", "知識庫"],
+        when: [
+          "希望 AI 寫出的信件、週報或貼文完全像你本人寫的，沒有濃濃「AI 翻譯腔」。",
+          "有固定更新的規章、報價單或教會資料放在 Google Drive，希望隨時能被檢索。"
+        ],
+        steps: [
+          "確認 Google 帳號已開啟「保留活動記錄 (Keep Activity)」，確保 Workspace 連線授權正常。",
+          "在 Google Drive 準備 3～5 篇最能代表你語氣的範本文章（Google Docs 或 Markdown）。",
+          "於建立/編輯 Skill 頁面點擊附加檔案，選取 Google Drive 中的該批文件。",
+          "在指令中寫明：「撰稿前先比對附帶 Drive 文件的句長、標點習慣與稱謂語氣」。"
+        ],
+        tips: "若要將技能分享給團隊同事，記得同步檢查所連結的 Google Drive 檔案權限是否已開啟檢視。",
+        codeTitle: "風格模仿指令片段",
+        code: "## 風格校準\n請務必參考連結的 Google Drive 範本檔：\n- 保留口語且簡潔的句子節奏\n- 禁止使用「總而言之、綜上所述」等 AI 制式轉折詞"
+      },
+      {
+        id: "best-practices",
+        title_zh: "進階撰寫心法：漸進式揭露與防翻車技巧",
+        cat: "⚡ 觸發呼叫與 Drive 整合",
+        badge: "進階技巧",
+        badgeType: "",
+        desc: "如何讓 description 精準命中不誤觸？如何用 references/ 保持主指令輕量？如何設定「邊界條件」防止 AI 自作主張？",
+        triggers: ["第三人稱 description", "漸進式揭露", "邊界條件"],
+        when: [
+          "帳號裡裝了幾十個 Skill，開始出現「該觸發沒觸發」或「不該觸發卻亂套用」的狀況。"
+        ],
+        steps: [
+          "description 一律用第三人稱客觀描述（例：「當使用者貼上合約並要求風險審核時啟用」），避免寫「我會幫你…」。",
+          "主檔 SKILL.md 只留核心流程（建議 < 500 行），把龐大的對照表或範例放進 references/，並在指令寫「遇到 X 情況才讀取 references/x.md」。",
+          "針對高風險動作（寄信、下結論、數字估算）一律加上「不確定請停下來問我」或「標註待確認」。"
+        ],
+        tips: "替每個技能定義 3～5 個明確的「不適用情境 (Non-goals)」，能大幅降低與其他技能撞車的機率。",
+        codeTitle: "防誤觸 description 寫法對照",
+        code: "❌ 寫太籠統：幫我寫文章的工具。\n✅ 精準寫法：當使用者要求撰寫技術部落格、教學摘要或對外公告時啟用；若為純程式碼除錯或合約審閱則不適用。"
+      },
+      {
+        id: "tpl-meeting-minutes",
+        title_zh: "範本 1：會議逐字稿轉待辦追蹤表",
+        cat: "🧩 實戰範本庫（一鍵複製）",
+        badge: "可複製範本",
+        badgeType: "tpl",
+        desc: "自動從混亂的錄音逐字稿中萃取出「決議事項、遭遇阻礙、待辦行動（含負責人與期限）」，遺漏期限時自動標註待確認。",
+        triggers: ["meeting-minutes-pro", "整理會議記錄", "逐字稿待辦"],
+        when: [
+          "剛開完會拿到一長串語音轉文字逐字稿，需要在 30 秒內產出可追蹤的會議紀要。"
+        ],
+        steps: [
+          "點擊下方「一鍵複製 SKILL.md」。",
+          "前往 Gemini Skills 新增技能並貼上，或存成 SKILL.md 上傳。",
+          "在對話輸入 @meeting-minutes-pro 並貼上逐字稿即可。"
+        ],
+        tips: "若會議中有特定專有名詞或人名縮寫，可額外附上一份團隊通訊錄 .txt 一起餵給這個 Skill。",
+        codeTitle: "SKILL.md 完整內容（meeting-minutes-pro）",
+        code: "---\nname: meeting-minutes-pro\ndescription: 當使用者提供會議逐字稿、錄音摘要或討論紀錄，要求整理會議紀要、決議事項與待辦清單時啟用。\n---\n\n# 核心任務\n將原始會議內容整理為結構化繁體中文紀要：\n1. **會議一句話結論**：不超過 50 字。\n2. **已拍板決議**：條列明確達成共識的項目。\n3. **待辦行動表 (Action Items)**：以 Markdown 表格呈現「事項｜負責人｜期限｜備註」。\n4. **待釐清／風險點**：列出討論中未決或有分歧的議題。\n\n# 規則限制\n- 嚴禁自行腦補未提及的期限或負責人，若逐字稿未講明一律填「待確認」。\n- 剔除寒暄、重複語助詞與離題閒聊。"
+      },
+      {
+        id: "tpl-style-writer",
+        title_zh: "範本 2：個人寫作語氣複製寫手",
+        cat: "🧩 實戰範本庫（一鍵複製）",
+        badge: "可複製範本",
+        badgeType: "tpl",
+        desc: "徹底消除「AI 罐頭腔」（總而言之、值得注意、賦能…），搭配 Google Drive 個人文章範本寫出自然、有溫度的文章與信件。",
+        triggers: ["personal-style-writer", "去AI腔", "模仿我語氣"],
+        when: [
+          "想讓 Gemini 代寫電子報、社群貼文或給夥伴的回覆，但不想被看出是 AI 寫的。"
+        ],
+        steps: [
+          "點擊「一鍵複製 SKILL.md」建立技能。",
+          "在編輯畫面額外連結 2～3 篇你過去寫得最滿意的 Google Drive 文件。",
+          "對話時呼叫 @personal-style-writer 並給出主題或草稿要點。"
+        ],
+        tips: "你也可以在禁用詞清單中隨時補充自己最討厭看到的成語或流行語。",
+        codeTitle: "SKILL.md 完整內容（personal-style-writer）",
+        code: "---\nname: personal-style-writer\ndescription: 當使用者要求撰寫或潤飾社群貼文、電子郵件、對外公告或個人文章，並希望符合本人自然口吻時啟用。\n---\n\n# 核心任務\n1. 若有連結參考檔案，先分析其句長節奏、段落換行習慣與常用語彙。\n2. 依據使用者提供的要點直接寫出初稿，開門見山不鋪墊。\n3. 提供 1 個主版本 + 1 個更精簡的短版供挑選。\n\n# 規則限制（去 AI 腔鐵律）\n- 禁用詞：「總而言之」、「綜上所述」、「不僅如此」、「值得一提的是」、「賦能」、「抓手」、「痛點」。\n- 避免過度對偶與排比句，保留真人的呼吸感與明確觀點。"
+      },
+      {
+        id: "tpl-contract-reviewer",
+        title_zh: "範本 3：合約條款五列表格風險審核",
+        cat: "🧩 實戰範本庫（一鍵複製）",
+        badge: "可複製範本",
+        badgeType: "tpl",
+        desc: "嚴禁直接做摘要（摘要會漏掉陷阱！），強制以「原文條款｜白話翻譯｜重要性｜潛在風險｜建議反問」五列表格逐條拆解。",
+        triggers: ["contract-five-col-audit", "讀合約", "五列表格"],
+        when: [
+          "收到租約、合作協議、接案合約或保單條款 PDF，想快速抓出不平等條款與隱藏違約金。"
+        ],
+        steps: [
+          "複製下方 SKILL.md 建立技能。",
+          "於對話框上傳合約 PDF，輸入 @contract-five-col-audit 請逐條審核，並註明你是甲方還是乙方。"
+        ],
+        tips: "記得告知 AI 你站在「甲方（發包）」還是「乙方（接案/承租）」立場，風險評估才會精準。",
+        codeTitle: "SKILL.md 完整內容（contract-five-col-audit）",
+        code: "---\nname: contract-five-col-audit\ndescription: 當使用者上傳合約、租約、協議或條款文件並要求審核風險、解讀細節時啟用。禁止只寫簡短摘要。\n---\n\n# 核心任務\n逐條拆解使用者提供的合約，**嚴禁只給總結摘要**，必須輸出以下 5 欄 Markdown 表格：\n| 條款重點/原文 | 白話翻譯 | 重要性 (高/中/低) | 潛在風險與陷阱 | 建議反問或修改說詞 |\n\n# 規則限制\n- 特別標註：自動續約、單方終止權、高額違約金、智慧財產權歸屬與管轄法院。\n- 若使用者未說明自身角色（甲方/乙方），先提問確認再開始分析，或同時註明雙方視角。\n- 文末須加註「本分析僅供風險檢視參考，正式簽署前仍建議諮詢專業律師」。"
+      },
+      {
+        id: "tpl-line-newsletter",
+        title_zh: "範本 4：長文／影片轉 LINE 純文字無破版筆記",
+        cat: "🧩 實戰範本庫（一鍵複製）",
+        badge: "可複製範本",
+        badgeType: "tpl",
+        desc: "專為 LINE 聊天室打造的格式轉換器：完全剔除 **粗體**、### 標題與 Markdown 表格，改用視覺符號與空行排版，複製貼上零破版。",
+        triggers: ["line-clean-notes", "轉成 LINE 訊息", "不要 Markdown"],
+        when: [
+          "要把整理好的新聞、活動通告或影片重點直接轉傳給 LINE 群組長輩或同事。"
+        ],
+        steps: [
+          "複製建立 line-clean-notes 技能。",
+          "在任何對話結尾加上一句「用 @line-clean-notes 幫我整理成可貼 LINE 的版本」。"
+        ],
+        tips: "可搭配短網址一起附上，手機點擊閱讀體驗最好。",
+        codeTitle: "SKILL.md 完整內容（line-clean-notes）",
+        code: "---\nname: line-clean-notes\ndescription: 當使用者要求將內容整理成適合在 LINE 聊天室或群組直接複製貼上發送的純文字訊息時啟用。\n---\n\n# 核心任務\n將輸入的長文、清單或報告改寫為適合手機 LINE 閱讀的版面：\n- 頂部用【主題大標】加上 1 句吸睛摘要。\n- 分段改用 📌、✅、🕒、⚠️ 等 Emoji 與縮排呈現。\n- 網址獨立成行，方便點擊預覽。\n\n# 規則限制\n- **嚴格禁止**出現任何 Markdown 語法（如 **、##、```、| 表格 |）。\n- 每段不超過 3 行，適當保留空行避免手機畫面擁擠。"
+      },
+      {
+        id: "tpl-church-bulletin",
+        title_zh: "範本 5：教會週報與聚會程序整合助手",
+        cat: "🧩 實戰範本庫（一鍵複製）",
+        badge: "可複製範本",
+        badgeType: "tpl",
+        desc: "針對教會主日崇拜、團契或查經聚會：自動整理程序表、核對聖詩與經文出處、生成給會友的溫馨提醒短訊與同工檢核表。",
+        triggers: ["church-service-helper", "教會週報", "聚會程序"],
+        when: [
+          "每週需要整理主日禮拜程序、團契輪值表或發送週報摘要給會友。"
+        ],
+        steps: [
+          "複製建立 church-service-helper 技能。",
+          "可將教會常用程序格式或聖詩目錄存成參考檔連結進此技能。"
+        ],
+        tips: "若要發到教會 LINE 群組，可直接與 @line-clean-notes 堆疊使用！",
+        codeTitle: "SKILL.md 完整內容（church-service-helper）",
+        code: "---\nname: church-service-helper\ndescription: 當使用者貼上教會主日崇拜、團契聚會、查經或聖歌隊練唱程序表，要求整理報告事項、經文清單或發送會友提醒時啟用。\n---\n\n# 核心任務\n1. 依時間與聚會順序整理程序表（時間、項目、經文/詩歌、服事同工）。\n2. 獨立抽出「本週代禱與報告事項」條列清單。\n3. 額外產出一份 150 字以內的「會友週報溫馨提醒」供轉發。\n\n# 規則限制\n- 聖經章節與詩歌編號必須嚴格照原始資料核對，不可自行猜測經文內容。\n- 缺漏的服事同工欄位標註「待補」，語氣溫暖莊重。"
+      },
+      {
+        id: "troubleshooting-faq",
+        title_zh: "常見問題排錯 (FAQ)：觸發失敗、格式錯誤與權限",
+        cat: "❓ 常見問題與排錯",
+        badge: "排錯指南",
+        badgeType: "warn",
+        desc: "彙整建立與使用 Gemini Skills 最常遇到的 5 大疑難雜症與對應解法，一分鐘快速排除障礙。",
+        triggers: ["沒自動觸發", "無法讀取 Drive", "上傳失敗", "ZIP 報錯"],
+        when: [
+          "技能明明啟用了卻沒自動套用，或上傳檔案時出現不明錯誤。"
+        ],
+        steps: [
+          "Q1：為何沒有自動觸發？➔ 檢查技能開關是否啟用、description 是否寫得太模糊，或直接在對話輸入 @技能名稱 強制指定。",
+          "Q2：為何無法存取連結的 Google Drive？➔ 至 Google 帳戶確認已開啟「保留活動記錄 (Keep Activity)」。",
+          "Q3：為何 Word / Excel 上傳失敗？➔ 不支援 .docx / .xlsx 二進位格式，請先轉成 .md、PDF 或 .csv。",
+          "Q4：為何 ZIP 上傳一直失敗？➔ 確認 SKILL.md 位於壓縮包根目錄（或單層包裝目錄內）、檔名為全大寫 SKILL.md、總容量 ≤ 100 MB 且 ≤ 100 檔。",
+          "Q5：可以同時啟用幾個技能？➔ 帳戶最多同時啟用 100 個技能；超過上限請先停用較少使用的項目。"
+        ],
+        tips: "在手機版 Gemini App 若找不到建立入口，建議改用電腦網頁版 gemini.google.com/customize/skills 管理，再回手機呼叫使用。",
+        codeTitle: "上傳前自我檢核指令",
+        code: "1. 檔名：SKILL.md（大小寫完全正確）\n2. name：全小寫 + 連字號，<= 64 字元\n3. description：清楚說明觸發時機，<= 1,024 字元\n4. 附件：無 .docx/.xlsx，總計 <= 100 MB / <= 100 檔"
+      }
+    ];
+
+    const CATS = [
+      "全部",
+      "🚀 快速上手與 Gems 遷移",
+      "📐 SKILL.md 規範與限制",
+      "⚡ 觸發呼叫與 Drive 整合",
+      "🧩 實戰範本庫（一鍵複製）",
+      "❓ 常見問題與排錯"
+    ];
+
+    let activeCat = "全部";
+    let viewMode = "card";
+    let allInlineOpen = false;
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function copyText(text, btn, toastMsg) {
+      navigator.clipboard.writeText(text).then(() => {
+        if (btn) {
+          const orig = btn.innerText;
+          btn.innerText = "已複製 ✓";
+          btn.classList.add("ok");
+          setTimeout(() => { btn.innerText = orig; btn.classList.remove("ok"); }, 1400);
+        }
+        showToast(toastMsg || "已複製到剪貼簿");
+      });
+    }
+
+    function renderCats() {
+      const counts = { "全部": ITEMS.length };
+      ITEMS.forEach(s => { counts[s.cat] = (counts[s.cat] || 0) + 1; });
+
+      document.getElementById("cats").innerHTML = CATS.map(c =>
+        `<button class="cat-btn ${activeCat === c ? "active" : ""}" onclick="activeCat='${c}';renderCats();render()">${esc(c)} (${counts[c] || 0})</button>`
+      ).join("");
+
+      const sel = document.getElementById("cat-select");
+      if (sel) {
+        sel.innerHTML = CATS.map(c =>
+          `<option value="${esc(c)}" ${activeCat === c ? "selected" : ""}>${esc(c)} (${counts[c] || 0})</option>`
+        ).join("");
+      }
+    }
+
+    function setView(mode) {
+      viewMode = mode;
+      document.getElementById("viewCardBtn").classList.toggle("active", mode === "card");
+      document.getElementById("viewTableBtn").classList.toggle("active", mode === "table");
+      document.getElementById("toggleAllBtn").style.display = mode === "card" ? "" : "none";
+      render();
+    }
+
+    function toggleInline(id, btn) {
+      const el = document.getElementById("det-" + id);
+      if (!el) return;
+      const open = el.classList.toggle("open");
+      if (btn) btn.innerText = open ? "🔼 收合詳情" : "📖 展開詳情";
+    }
+
+    function toggleAllInline() {
+      allInlineOpen = !allInlineOpen;
+      document.getElementById("toggleAllBtn").innerText = allInlineOpen ? "📁 收合全部詳情" : "📂 展開全部詳情";
+      render();
+    }
+
+    function openModal(id) {
+      const s = ITEMS.find(x => x.id === id);
+      if (!s) return;
+      const stepsHtml = (s.steps || []).map(st => `<li>${esc(st)}</li>`).join("");
+      const whenHtml = (s.when || []).map(w => `<li>${esc(w)}</li>`).join("");
+      const idx = ITEMS.indexOf(s);
+
+      document.getElementById("modalContent").innerHTML = `
+        <div class="modal-head">
+          <div>
+            <div class="modal-title" id="modalTitle">${esc(s.title_zh)}</div>
+            <div class="modal-subtitle">${esc(s.cat)} ・ ${esc(s.badge)}</div>
+          </div>
+          <button class="modal-close" aria-label="關閉" onclick="closeModal()">✕</button>
+        </div>
+        <div class="modal-block">
+          <h4>📌 核心說明</h4>
+          <p>${esc(s.desc)}</p>
+        </div>
+        <div class="modal-block">
+          <h4>🎯 適用情境</h4>
+          <ul>${whenHtml}</ul>
+        </div>
+        <div class="modal-block">
+          <h4>🛠️ 操作步驟</h4>
+          <ol>${stepsHtml}</ol>
+        </div>
+        <div class="modal-block">
+          <h4>📋 ${esc(s.codeTitle)}</h4>
+          <pre class="code-block">${esc(s.code)}</pre>
+          <div class="btn-row" style="margin-top:10px;">
+            <button class="action-btn tpl-btn" onclick="copyText(ITEMS[${idx}].code, this, '已複製內容')">📋 一鍵複製上方內容</button>
+            <a class="action-btn primary" href="https://gemini.google.com/customize/skills" target="_blank" rel="noopener">🚀 前往 Gemini Skills</a>
+          </div>
+        </div>
+        ${s.tips ? `<div class="modal-block"><h4>💡 專家提醒</h4><p>${esc(s.tips)}</p></div>` : ""}
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+      history.replaceState(null, "", "#item=" + encodeURIComponent(id));
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+      if (location.hash.startsWith("#item=")) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    }
+
+    function render() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const filtered = ITEMS.filter(s => {
+        if (activeCat !== "全部" && s.cat !== activeCat) return false;
+        if (!q) return true;
+        const hay = [
+          s.id, s.title_zh, s.cat, s.desc, s.tips, s.codeTitle, s.code,
+          ...(s.triggers || []), ...(s.steps || []), ...(s.when || [])
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      document.getElementById("count").textContent = `顯示 ${filtered.length} / ${ITEMS.length} 項`;
+      const grid = document.getElementById("grid");
+
+      if (!filtered.length) {
+        grid.className = "grid";
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">沒有符合條件的項目，請嘗試其他關鍵字或切換分類。</div>`;
+        return;
+      }
+
+      if (viewMode === "table") {
+        grid.className = "table-wrap";
+        grid.innerHTML = `
+          <table class="skill-table">
+            <thead>
+              <tr>
+                <th>項目 / 主題</th>
+                <th class="col-cat">分類</th>
+                <th>重點說明</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map(s => {
+                const idx = ITEMS.indexOf(s);
+                return `
+                  <tr>
+                    <td>
+                      <div style="font-weight:700;color:#f8fafc;">${esc(s.title_zh)}</div>
+                      <span class="scope-badge ${esc(s.badgeType)}" style="margin-top:4px;display:inline-block;">${esc(s.badge)}</span>
+                    </td>
+                    <td class="col-cat" style="color:#94a3b8;">${esc(s.cat)}</td>
+                    <td style="color:#cbd5e1;">${esc(s.desc)}</td>
+                    <td style="white-space:nowrap;">
+                      <button class="action-btn primary" onclick="openModal('${esc(s.id)}')">完整教學</button>
+                      <button class="copy" onclick="copyText(ITEMS[${idx}].code, this, '已複製')">複製</button>
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        `;
+        return;
+      }
+
+      grid.className = "grid";
+      grid.innerHTML = filtered.map(s => {
+        const idx = ITEMS.indexOf(s);
+        const trigHtml = (s.triggers || []).map(t => `<span class="trig-chip" onclick="copyText('${esc(t)}', null, '已複製關鍵詞：${esc(t)}')">${esc(t)}</span>`).join("");
+        const stepsHtml = (s.steps || []).map(st => `<li>${esc(st)}</li>`).join("");
+        const openCls = allInlineOpen ? "open" : "";
+        return `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <div>
+                  <div class="title-zh">${esc(s.title_zh)}</div>
+                </div>
+                <div class="badges">
+                  <span class="scope-badge ${esc(s.badgeType)}">${esc(s.badge)}</span>
+                  <span class="badge">${esc(s.cat.split(" ")[0])}</span>
+                </div>
+              </div>
+              <p class="desc">${esc(s.desc)}</p>
+              <div class="meta">
+                <div><strong>關鍵詞：</strong>${trigHtml}</div>
+              </div>
+            </div>
+
+            <div id="det-${esc(s.id)}" class="inline-detail ${openCls}">
+              <div class="detail-sec">
+                <h4>🛠️ 操作步驟</h4>
+                <ol>${stepsHtml}</ol>
+              </div>
+              <div class="detail-sec">
+                <h4>📋 ${esc(s.codeTitle)}</h4>
+                <pre class="code-block">${esc(s.code)}</pre>
+              </div>
+              ${s.tips ? `<div class="detail-sec"><h4>💡 提醒</h4><div>${esc(s.tips)}</div></div>` : ""}
+            </div>
+
+            <div class="btn-row">
+              <button class="action-btn primary" onclick="openModal('${esc(s.id)}')">📘 完整教學</button>
+              <button class="action-btn" onclick="toggleInline('${esc(s.id)}', this)">${allInlineOpen ? "🔼 收合詳情" : "📖 展開詳情"}</button>
+              <button class="action-btn tpl-btn" onclick="copyText(ITEMS[${idx}].code, this, '已複製「${esc(s.codeTitle)}」')">📋 複製內容</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeModal();
+      if (e.key === "/" && document.activeElement !== document.getElementById("q")) {
+        e.preventDefault();
+        document.getElementById("q").focus();
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      document.getElementById("backTop").classList.toggle("show", window.scrollY > 420);
+    });
+
+    renderCats();
+    render();
+
+    if (location.hash.startsWith("#item=")) {
+      const target = decodeURIComponent(location.hash.slice(6));
+      if (ITEMS.some(s => s.id === target)) openModal(target);
+    }
+  </script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
