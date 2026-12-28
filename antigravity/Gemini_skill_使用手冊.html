@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Google Gemini Skill 完整使用手冊</title>
+  <title>Google Gemini Skill 完整使用手冊（含個人 66 項技能庫）</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -124,6 +124,15 @@
     .tool-btn:hover { border-color: var(--accent); color: #67e8f9; }
     .tool-btn.active { border-color: var(--green); color: #6ee7b7; background: rgba(16, 185, 129, 0.14); }
 
+    .filter-row {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center;
+    }
+    .scope-btn {
+      border: 1px solid #334155; background: #0f172a; color: #94a3b8;
+      padding: 5px 12px; border-radius: 8px; font-size: 0.81rem; cursor: pointer; font-weight: 600;
+    }
+    .scope-btn.active { border-color: var(--purple); color: #ddd6fe; background: rgba(167, 139, 250, 0.16); }
+
     .cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
     .cat-btn {
       border: 1px solid #334155; background: #111827; color: var(--muted);
@@ -160,10 +169,10 @@
     .card:hover { border-color: rgba(6, 182, 212, 0.5); transform: translateY(-2px); }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .title {
-      font-weight: 700; font-size: 1.04rem; color: #f9fafb;
+      font-weight: 700; font-size: 1.02rem; color: #f9fafb;
       font-family: ui-monospace, Menlo, monospace; word-break: break-word;
     }
-    .title-zh { font-size: 0.9rem; font-weight: 600; color: #7dd3fc; margin-top: 2px; }
+    .title-zh { font-size: 0.89rem; font-weight: 600; color: #7dd3fc; margin-top: 2px; }
     .badges { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
     .badge {
       font-size: 0.72rem; padding: 2px 8px; border-radius: 999px;
@@ -173,9 +182,10 @@
       font-size: 0.71rem; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
       border: 1px solid rgba(148, 163, 184, 0.25); color: #cbd5e1;
     }
-    .scope-badge.tpl { border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; background: rgba(16, 185, 129, 0.12); }
-    .scope-badge.spec { border-color: rgba(167, 139, 250, 0.45); color: #ddd6fe; background: rgba(167, 139, 250, 0.12); }
-    .scope-badge.warn { border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; background: rgba(245, 158, 11, 0.1); }
+    .scope-badge.installed { border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; background: rgba(16, 185, 129, 0.12); }
+    .scope-badge.migrated { border-color: rgba(167, 139, 250, 0.45); color: #ddd6fe; background: rgba(167, 139, 250, 0.12); }
+    .scope-badge.guide { border-color: rgba(6, 182, 212, 0.45); color: #67e8f9; background: rgba(6, 182, 212, 0.12); }
+    .scope-badge.warn { border-color: rgba(245, 158, 11, 0.55); color: #fcd34d; background: rgba(245, 158, 11, 0.14); }
 
     .desc { font-size: 0.87rem; color: #cbd5e1; margin-top: 6px; }
     .meta {
@@ -263,16 +273,19 @@
       background: rgba(15, 23, 42, 0.85);
       border: 1px solid #1e293b;
       border-radius: 14px;
-      margin-bottom: 18px;
-      padding: 14px 18px;
-      overflow-x: auto;
+      margin-bottom: 16px;
+      overflow: hidden;
     }
-    .spec-table-box h2 {
-      margin: 0 0 10px; font-size: 1rem; color: #f8fafc;
-      display: flex; align-items: center; gap: 8px;
+    .spec-table-box summary {
+      list-style: none; cursor: pointer; padding: 13px 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 0.96rem; color: #f8fafc; user-select: none;
     }
+    .spec-table-box summary::-webkit-details-marker { display: none; }
+    .spec-table-box summary:hover { background: rgba(6, 182, 212, 0.07); }
+    .spec-inner { padding: 0 18px 14px; border-top: 1px solid #1e293b; overflow-x: auto; }
     table.mini-spec {
-      width: 100%; border-collapse: collapse; font-size: 0.83rem;
+      width: 100%; border-collapse: collapse; font-size: 0.83rem; margin-top: 10px;
     }
     table.mini-spec th {
       text-align: left; color: #67e8f9; padding: 8px 10px;
@@ -337,8 +350,8 @@
   <div class="wrap">
     <div class="header-row">
       <div>
-        <h1>✨ Google Gemini Skill 完整使用手冊</h1>
-        <p class="sub">告別繁瑣提示詞｜涵蓋 Gems 退場轉換、<code>SKILL.md</code> 開放標準、<code>@</code> 與自動識別觸發、Google Drive 風格模仿及實戰範本庫（更新：2026-12-28）</p>
+        <h1>✨ Google Gemini Skill 完整使用手冊（個人 66 項技能＋教學規範）</h1>
+        <p class="sub">收錄你的 Gemini 帳號 <strong>已安裝 (22)</strong> ＋ <strong>全部／Gem 轉換 (44)</strong> ＋ <strong>官方規範與範本 (15)</strong>，共 81 項（更新：2026-12-28）。支援一鍵複製 <code>@技能名稱</code> 與關鍵字秒搜。</p>
       </div>
       <div class="nav-links">
         <a class="nav-link" href="https://gemini.google.com/customize/skills" target="_blank" rel="noopener">🚀 開啟 Gemini Skills</a>
@@ -347,93 +360,81 @@
       </div>
     </div>
 
-    <details class="guide-box" open>
+    <details class="guide-box">
       <summary>
-        <span>📖 Gemini Skill 核心概念＆快速入門總覽（點擊收合／展開）</span>
+        <span>📖 Gemini Skill 核心概念、Gems 遷移提醒＆待清理清單（點擊展開）</span>
         <span class="guide-hint">快捷鍵：按 <code>/</code> 搜尋 ｜ <code>Esc</code> 關閉詳情彈窗</span>
       </summary>
       <div class="guide-grid">
         <div class="guide-card">
-          <h3>🎯 三大核心要素</h3>
+          <h3>⚡ 對話呼叫方式</h3>
           <ul>
-            <li><strong>核心任務 (Core Mission)</strong>：明確定義角色、工作步驟與輸出格式。</li>
-            <li><strong>觸發時機 (Smart Triggers)</strong>：寫清楚 <code>description</code>，讓 Gemini 知道何時該自動出手。</li>
-            <li><strong>規則限制 (Rules &amp; Boundaries)</strong>：禁止事項、語氣限制與未知資訊的防幻覺邊界。</li>
+            <li>在任何 Gemini 新對話輸入 <span class="combo-pill">@技能名稱</span>（部分版本支援 <code>/</code>）即可點名。</li>
+            <li>支援 <strong>多技能堆疊</strong>：可同時呼叫 <code>@pct-elder</code> 與 <code>@line-copy-block</code> 串聯執行。</li>
+            <li>寫好 <code>description</code> 後，Gemini 也會在符合語境時自動套用。</li>
           </ul>
         </div>
         <div class="guide-card">
-          <h3>🌟 三大重點特色</h3>
+          <h3>⚠️ 你的帳號待處理提醒</h3>
           <ul>
-            <li><strong>自動識別出手</strong>：依對話脈絡自動套用，不再受限於單一 Gem 視窗。</li>
-            <li><strong>模仿個人風格</strong>：可直接連結 Google Drive 舊作學習寫作慣性。</li>
-            <li><strong>多技能堆疊 (Stackable)</strong>：同一對話可同時呼叫多個 Skill 串聯 SOP。</li>
+            <li><span class="warn-pill">重複項</span> <code>youtube-steal-skill</code> 出現 2 個，建議進網頁刪掉 1 個避免衝突。</li>
+            <li><span class="warn-pill">描述超長</span> <code>快速指令助手</code>、<code>圖像生成專家</code> 顯示「Description exceeds maximum length」，審查時須縮短至 1,024 字元內。</li>
+            <li><span class="warn-pill">待審查</span> 點 Gemini 上方「檢視」將 44 個遷移 Gem 審查儲存才能正式啟用。</li>
           </ul>
         </div>
         <div class="guide-card">
-          <h3>⏳ Gems ➔ Skills 轉換時程</h3>
+          <h3>⏳ Gems ➔ Skills 時程</h3>
           <ul>
-            <li><span class="warn-pill">2026-11-17</span> 個人版 Gems 轉唯讀（自動轉為草稿技能）。</li>
-            <li><span class="warn-pill">2026-12-17</span> 個人版 Gems 從 Gemini 應用程式完全移除。</li>
-            <li><strong>Workspace 帳戶</strong>：商業/企業預計 2027-03、教育版 2027-06 跟進。</li>
+            <li><strong>2026-11-17</strong>：個人版 Gems 轉唯讀（自動轉為草稿技能）。</li>
+            <li><strong>2026-12-17</strong>：個人版 Gems 從 Gemini 應用程式移除。</li>
+            <li><strong>Workspace</strong>：商業/企業預計 2027-03、教育版 2027-06 跟進。</li>
           </ul>
         </div>
         <div class="guide-card">
-          <h3>🔑 帳號與環境需求</h3>
+          <h3>🔑 權限與 Drive 整合</h3>
           <ul>
-            <li>年滿 18 歲、登入個人 Google 帳戶（支援 Web / Mac / 行動 App）。</li>
-            <li>建議開啟 <strong>保留活動記錄 (Keep Activity)</strong>，才能存取 Google Drive 等連線服務。</li>
-            <li>對話中輸入 <span class="combo-pill">@技能名稱</span> 或 <span class="combo-pill">/技能名稱</span> 即可手動指定。</li>
+            <li>需開啟 <strong>保留活動記錄 (Keep Activity)</strong> 才能正常存取 Google Drive 與 Workspace 連結。</li>
+            <li>帳號同時啟用中的技能上限為 <strong>100 個</strong>（目前你已安裝 22 個，餘額充足）。</li>
           </ul>
         </div>
       </div>
     </details>
 
-    <div class="spec-table-box">
-      <h2>📏 Gemini Skills 官方規格與限制速查表</h2>
-      <table class="mini-spec">
-        <thead>
-          <tr>
-            <th>項目</th>
-            <th>上限 / 規範</th>
-            <th>注意事項與最佳實踐</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>技能名稱 (<code>name</code>)</strong></td>
-            <td>最多 <strong>64 字元</strong>（小寫英文、數字、連字號 <code>-</code>）</td>
-            <td>不可用大寫或空格，開頭與結尾不可為 <code>-</code>（如 <code>meeting-minutes-pro</code>）</td>
-          </tr>
-          <tr>
-            <td><strong>觸發說明 (<code>description</code>)</strong></td>
-            <td>最多 <strong>1,024 字元</strong></td>
-            <td>建議以第三人稱寫清「做什麼＋何時用」，這是自動觸發的核心依據</td>
-          </tr>
-          <tr>
-            <td><strong>主指令檔 (<code>SKILL.md</code>)</strong></td>
-            <td>檔名必須全大寫 <code>SKILL.md</code>；內文上限 <strong>500,000 字元</strong>（檔案 &lt; 10 MB）</td>
-            <td>建議內文精簡，將長規範或範例拆分至 <code>references/</code> 子資料夾</td>
-          </tr>
-          <tr>
-            <td><strong>套件壓縮檔 (<code>.zip</code>)</strong></td>
-            <td>總容量 <strong>≤ 100 MB</strong>｜檔案數 <strong>≤ 100 個</strong>｜目錄深度 <strong>≤ 10 層</strong></td>
-            <td>帳戶同時啟用中的技能上限為 <strong>100 個</strong></td>
-          </tr>
-          <tr>
-            <td><strong>支援參考檔格式</strong></td>
-            <td>支援：<code>.txt</code>, <code>.md</code>, <code>.csv</code>, <code>.json</code>, <code>PDF</code>, <code>JPG</code>, <code>PNG</code>（及 Google Drive 連結）</td>
-            <td>不支援 <code>.doc</code> / <code>.docx</code> / <code>.xls</code> / <code>.xlsx</code>，請先轉成 Markdown、PDF 或 CSV</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <details class="spec-table-box">
+      <summary>
+        <span>📏 Gemini Skills 官方規格與容量限制速查表（點擊展開）</span>
+        <span class="guide-hint">name ≤ 64 字元｜description ≤ 1,024 字元｜ZIP ≤ 100 MB</span>
+      </summary>
+      <div class="spec-inner">
+        <table class="mini-spec">
+          <thead>
+            <tr><th>項目</th><th>上限 / 規範</th><th>注意事項</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>技能名稱 (<code>name</code>)</strong></td><td>≤ <strong>64 字元</strong>（小寫英文、數字、<code>-</code>）</td><td>不可大寫或空格，開頭結尾不可為 <code>-</code></td></tr>
+            <tr><td><strong>觸發說明 (<code>description</code>)</strong></td><td>≤ <strong>1,024 字元</strong></td><td>以第三人稱寫清「做什麼＋何時觸發」，決定自動出手準度</td></tr>
+            <tr><td><strong>主指令檔 (<code>SKILL.md</code>)</strong></td><td>全大寫 <code>SKILL.md</code>；≤ <strong>500,000 字元</strong>（&lt; 10 MB）</td><td>長參考資料可放 <code>references/</code></td></tr>
+            <tr><td><strong>ZIP 套件包</strong></td><td>總容量 ≤ <strong>100 MB</strong>｜檔案 ≤ <strong>100 個</strong>｜深度 ≤ <strong>10 層</strong></td><td>帳戶同時啟用上限為 <strong>100 個</strong></td></tr>
+            <tr><td><strong>支援參考格式</strong></td><td><code>.txt</code>, <code>.md</code>, <code>.csv</code>, <code>.json</code>, <code>PDF</code>, <code>JPG</code>, <code>PNG</code></td><td>不支援 <code>.doc/.docx/.xls/.xlsx</code>，請轉成 Markdown / PDF / CSV</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
 
     <div class="toolbar">
-      <input id="q" class="search" type="search" placeholder="搜尋教學模組、規範、限制、關鍵字或 SKILL.md 範本..." oninput="render()" />
+      <input id="q" class="search" type="search" placeholder="搜尋技能名稱、功能說明、觸發詞、範本或關鍵字..." oninput="render()" />
       <button id="viewCardBtn" class="tool-btn active" onclick="setView('card')">🃏 卡片</button>
       <button id="viewTableBtn" class="tool-btn" onclick="setView('table')">📋 表格</button>
       <button id="toggleAllBtn" class="tool-btn" onclick="toggleAllInline()">📂 展開全部詳情</button>
       <span id="count" style="color:var(--muted);font-size:0.86rem;white-space:nowrap;"></span>
+    </div>
+
+    <div class="filter-row">
+      <button class="scope-btn active" data-scope="all" onclick="setScope('all')">全部 (81)</button>
+      <button class="scope-btn" data-scope="installed" onclick="setScope('installed')">✅ 已安裝 (22)</button>
+      <button class="scope-btn" data-scope="migrated" onclick="setScope('migrated')">📦 全部／Gem 遷移 (44)</button>
+      <button class="scope-btn" data-scope="guide" onclick="setScope('guide')">📘 教學規範與範本 (15)</button>
+      <button class="scope-btn" data-scope="warn" onclick="setScope('warn')">⚠️ 需注意／重複 (4)</button>
     </div>
 
     <div id="cats" class="cats"></div>
@@ -454,330 +455,335 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const ITEMS = [
+    const CAT_MEDIA = "🎨 圖像・圖卡・視覺設計";
+    const CAT_NOTE  = "📝 筆記・摘要・寫作・懶人包";
+    const CAT_FIN   = "📈 財經・投資・基金・股價";
+    const CAT_FAITH = "✝️ 信仰・禱告・聖詩・靈修";
+    const CAT_FLOW  = "⚙️ 效率・研究・提示詞・自動化";
+    const CAT_GUIDE = "📖 教學・規範・SKILL.md 範本";
+
+    // 已安裝 (22) + 全部/遷移 (44)
+    const USER_SKILLS = [
+      // === 已安裝 (22) ===
+      { id: "ai-prompt-master", name: "ai-prompt-master", scope: "installed", cat: CAT_FLOW, desc: "查詢並執行 AI 指令大師六件套（共 846 則：修圖、影片、生產力、購物比價、基督徒、NotebookLM、AI推廣與音樂創意）。當輸入 /短碼 或 /help /subcode 時觸發。", triggers: ["/短碼", "/help", "/subcode"] },
+      { id: "line-copy-block", name: "line-copy-block", scope: "installed", cat: CAT_NOTE, desc: "Convert prayers, blessings, summaries, or pasted text into a copyable LINE pure-text code block without Markdown symbols. Use when the user asks to turn text into a copy block, format for LINE, or immediately convert a draft for copying.", triggers: ["turn text into a copy block", "format for LINE", "LINE純文字"] },
+      { id: "youtube-steal-skill-1", name: "youtube-steal-skill", scope: "installed", cat: CAT_FLOW, warn: "重複項目 (1/2)", desc: "Extract reusable AI agent skills or structured actionable summaries from YouTube links, transcripts, articles, or pasted content. Use when the user provides a YouTube URL, video transcript, or text content and asks to steal a skill, extract a workflow/skill, create a SKILL.md, or turn the content into an actionable summary or reusable skill.", triggers: ["steal a skill", "create a SKILL.md", "YouTube URL"] },
+      { id: "youtube-steal-skill-2", name: "youtube-steal-skill (重複項)", scope: "installed", cat: CAT_FLOW, warn: "重複項目 (2/2) 建議刪除", desc: "Extract reusable AI skills (SKILL.md) or structured summaries from YouTube links, articles, or pasted transcripts. Use when the user provides a URL or content and asks to steal/extract a skill, build a skill from a video/article, or turn content into a reusable workflow or summary.", triggers: ["steal/extract a skill", "建議清理重複"] },
+      { id: "prompt-expert", name: "prompt-expert", scope: "installed", cat: CAT_FLOW, desc: "先優化原始指令，再以專業、精準的邏輯提供深度回應。", triggers: ["優化指令", "共用技能"] },
+      { id: "pct-elder", name: "pct-elder", scope: "installed", cat: CAT_FAITH, desc: "扮演台灣基督長老教會 (PCT) 牧養長老提供心靈輔導與代禱。當使用者需要安慰、祈禱、屬靈指引，或輸入「/elder」、「/長老」、「/pct」時觸發。", triggers: ["/elder", "/長老", "/pct", "共用技能"] },
+      { id: "get-more-perspectives", name: "get-more-perspectives", scope: "installed", cat: CAT_FLOW, desc: "在做出決定前，先參考 3 至 5 種不同的觀點。", triggers: ["多角度分析", "決策參考"] },
+      { id: "news-briefing-officer", name: "news-briefing-officer", scope: "installed", cat: CAT_NOTE, desc: "根據使用者選取的領域，提供過去 24 小時內的多維度精煉新聞總結。當使用者要求「新聞簡報」、「看新聞」、「今日重點新聞」或輸入領域關鍵字（如：科技、台灣、全球）時觸發。", triggers: ["新聞簡報", "看新聞", "今日重點新聞"] },
+      { id: "d-infographic-notes", name: "d-infographic-notes", scope: "installed", cat: CAT_NOTE, desc: "專業筆記與資訊圖專家。分析文章或影片逐字稿，列出每一個主題元素、建議、步驟與觀點並附帶段落/時間軸，提供獨立事實查核報告，並提供畫圖提示。當使用者要求「詳列」、「逐字稿分析」、「詳細筆記」或使用 /d 時觸發。", triggers: ["詳列", "逐字稿分析", "詳細筆記", "/d"] },
+      { id: "sp-intelligence-infographic-designer", name: "sp-intelligence-infographic-designer", scope: "installed", cat: CAT_MEDIA, desc: "全能情報分析與 9:16 手機視覺資訊圖卡設計。深度結構化解析連結後，自動或依代碼連續產出 9:16 縱向手機視覺圖卡。當使用者要求「S總結繪圖」、「情報分析圖卡」、「9:16 圖卡」或使用 /s1 時觸發。", triggers: ["S總結繪圖", "情報分析圖卡", "9:16 圖卡", "/s1"] },
+      { id: "pr-photo-diary-illustrator", name: "pr-photo-diary-illustrator", scope: "installed", cat: CAT_MEDIA, desc: "觀察您上傳的照片並運用高級圖像分析識別元素，生成充滿手繪風註解和裝飾的「日記版」圖像。語氣偏向個人的、可愛的、日系慵懶感，如同 IG 限動或私人雜誌筆記本。", triggers: ["上傳照片", "手繪日記版", "日系慵懶"] },
+      { id: "s-content-intelligence-summarizer", name: "s-content-intelligence-summarizer", scope: "installed", cat: CAT_NOTE, desc: "🚀 總結高手 2.0：資深內容情報分析官與知識結構化專家。針對網頁、文章或 YouTube 連結進行深度解析，產出深度摘要、XMind 心智圖、教學講義條列版、20 頁深度教學講稿等四階段結構化報告。當使用者要求「總結」、「深度解析」、「知識結構化報告」或使用 /s 時觸發。", triggers: ["總結", "深度解析", "知識結構化報告", "/s"] },
+      { id: "p", name: "p", scope: "installed", cat: CAT_MEDIA, desc: "視覺腳本企劃與 9:16 直式行動版資訊圖卡生成。分為腳本確認與圖卡生成兩階段。", triggers: ["視覺腳本", "9:16 圖卡"] },
+      { id: "f", name: "f", scope: "installed", cat: CAT_FIN, desc: "名稱：f — 標的代號自動分類路由（個股 vs. ETF），支援股票與 ETF 快速分析。", triggers: ["/stock", "/etf", "分析股票", "分析ETF"] },
+      { id: "conversation-summarizer", name: "conversation-summarizer", scope: "installed", cat: CAT_FLOW, desc: "總結並梳理特定時間內（預設為當天）的所有會話記錄，並列出會話清單。", triggers: ["會話總結", "對話清單"] },
+      { id: "universal-chat-summary", name: "universal-chat-summary", scope: "installed", cat: CAT_NOTE, desc: "通用型對話總結助手。在任意聊天中呼叫此 skill，會自動分析當次對話內容，提取核心重點、操作步驟與結論，並輸出結構化的摘要筆記。", triggers: ["總結本次對話", "操作步驟與結論"] },
+      { id: "stock-portfolio-tracker", name: "stock-portfolio-tracker", scope: "installed", cat: CAT_FIN, desc: "讀取指定的 Google 試算表，查詢特定使用者的股票庫存，並提供即時股價資訊。", triggers: ["股票庫存", "即時股價"] },
+      { id: "deep-researcher", name: "deep-researcher", scope: "installed", cat: CAT_FLOW, desc: "執行橫縱結構分析法的深度研究。當使用者要求對特定對象（如產品、公司、技術、政策等）進行「深度研究」、「橫向縱向分析」或提供研究目標時觸發。", triggers: ["深度研究", "橫向縱向分析"] },
+      { id: "skill-builder-tpl", name: "skill-builder模板", scope: "installed", cat: CAT_FLOW, desc: "當使用者需要在 Gemini 中建立或整理多檔案 skill，或要將長提示詞拆分為 SKILL.md、輸出樣板與按需讀取的參考資料時使用。", triggers: ["建立多檔案 skill", "拆分 SKILL.md"] },
+      { id: "book-recs", name: "book-recs", scope: "installed", cat: CAT_NOTE, desc: "根據使用者的閱讀喜好、風格或人生課題，提供精準的客製化書單、推薦理由與直接購書連結。當使用者要求推薦書籍、建立主題書單或尋求閱讀建議時觸發。", triggers: ["推薦書籍", "主題書單", "閱讀建議"] },
+      { id: "auto-drive-saver", name: "auto-drive-saver", scope: "installed", cat: CAT_FLOW, desc: "自動將生成的檔案儲存到預設的 Google Drive 資料夾。當使用者要求建立、匯出或儲存檔案（如 Google Sheet、CSV 等）時觸發。", triggers: ["儲存到 Google Drive", "匯出 Sheet/CSV"] },
+      { id: "infographic-card-designer", name: "infographic-card-designer", scope: "installed", cat: CAT_MEDIA, desc: "將文章或資訊轉換為「手寫混搭數位」風格的知識圖卡與資訊圖表，並支援使用 Google Nano Banana AI 圖像生成模型繪圖。當使用者要求「將資訊/文章畫成資訊圖表」、「製作知識圖卡」、「設計知識圖卡」或「使用 Google Nano Banana 畫圖」時觸發。", triggers: ["畫成資訊圖表", "製作知識圖卡", "Google Nano Banana"] },
+
+      // === 全部 / Gem 遷移 (44) ===
+      { id: "m-ecommerce-notion", name: "電商產品轉-notion-助手", scope: "migrated", cat: CAT_FLOW, desc: "將電商產品資料擷取、轉換到 Notion 資料庫。", triggers: ["電商資料轉 Notion"] },
+      { id: "m-morning-card", name: "早安圖生成器", scope: "migrated", cat: CAT_MEDIA, desc: "快速生成各類風格與祝福語的早安圖片。", triggers: ["早安圖"] },
+      { id: "m-tw-fund", name: "台灣基金資料", scope: "migrated", cat: CAT_FIN, desc: "使用者詢問任何台灣基金或 ETF 相關資訊時啟用。", triggers: ["台灣基金", "ETF 資訊"] },
+      { id: "m-handdrawn-annotator", name: "手繪風標註高手", scope: "migrated", cat: CAT_MEDIA, desc: "為圖片或重點內容加上手繪風格的標註與視覺引導。", triggers: ["手繪標註"] },
+      { id: "m-quick-cmd", name: "快速指令助手", scope: "migrated", cat: CAT_FLOW, warn: "描述超長 (須修剪 ≤1024 字元)", desc: "Migrated from Gems. Description exceeds maximum length.（自訂快速指令集助手，審查啟用時請精簡 description。）", triggers: ["快速指令"] },
+      { id: "m-summary-draw", name: "總結繪圖高手", scope: "migrated", cat: CAT_MEDIA, desc: "將文章或內容總結後轉換為視覺資訊圖表。", triggers: ["總結繪圖"] },
+      { id: "m-tw-stock-advisor", name: "台股交易顧問-ai", scope: "migrated", cat: CAT_FIN, desc: "台股交易顧問 AI，輔助技術面、籌碼與風險分析。", triggers: ["台股分析", "交易顧問"] },
+      { id: "m-fin-analysis", name: "財報與營運分析", scope: "migrated", cat: CAT_FIN, desc: "針對企業財報數據與營運狀況進行結構化分析。", triggers: ["財報分析", "營運分析"] },
+      { id: "m-daily-fin-news", name: "今日財經新聞速報", scope: "migrated", cat: CAT_FIN, desc: "彙整全球與台股重點財經新聞與市場脈動。", triggers: ["財經新聞速報"] },
+      { id: "m-live-bg", name: "直播片頭背景圖-ai-專家", scope: "migrated", cat: CAT_MEDIA, desc: "輸入「經文」或「主題」或（1-9），直接讓 AI 繪製出對應意象的直播片頭背景圖。", triggers: ["經文", "主題", "1-9"] },
+      { id: "m-dead-link-sheet", name: "無效-連結自動入庫助手", scope: "migrated", cat: CAT_FLOW, desc: "Google sheet readonly — 協助檢查與紀錄無效連結入庫。", triggers: ["無效連結入庫"] },
+      { id: "m-pct-prayer", name: "建立長老會風格禱告", scope: "migrated", cat: CAT_FAITH, desc: "像一位經驗豐富的長老，一看到週報或行程表，就能自動抓取關鍵字並轉化為合適的禱告。", triggers: ["週報禱告", "長老會風格"] },
+      { id: "m-healing-art", name: "療癒系萬用卡片藝術家-healing-art-card-creator", scope: "migrated", cat: CAT_MEDIA, desc: "一個 Gem 三種風格：風格 A（異想天開古怪民間藝術）、風格 B（風格化田園風景）、風格 C（超寫實微距自然）。說「風格 A，一隻貓」或「畫一張感覺很自由的圖」即可切換視覺語言。", triggers: ["風格 A", "風格 B", "風格 C"] },
+      { id: "m-folk-artist", name: "異想天開民間藝術畫家", scope: "migrated", cat: CAT_MEDIA, desc: "只需說「畫一個在森林裡野餐的女孩」「一隻在雲端喝茶的兔子」，自動補足童趣細節（拼布洋裝、飛行茶壺、音符樹）並繪出獨特民間藝術風格。", triggers: ["異想天開", "童趣插畫"] },
+      { id: "m-hiking-nav", name: "健行規劃導航員", scope: "migrated", cat: CAT_FLOW, desc: "協助規劃登山健行路線、評估難度、裝備與交通接駁。", triggers: ["健行規劃"] },
+      { id: "m-devotion-tech", name: "每日靈修-全域財經與科技情報員", scope: "migrated", cat: CAT_FAITH, desc: "結合每日靈修、全域財經與科技情報的綜合簡報員。", triggers: ["每日靈修", "財經科技情報"] },
+      { id: "m-img-expert", name: "圖像生成專家", scope: "migrated", cat: CAT_MEDIA, warn: "描述超長 (須修剪 ≤1024 字元)", desc: "Migrated from Gems. Description exceeds maximum length.（專業 AI 生圖提示詞與風格控制，審查啟用時請精簡 description。）", triggers: ["圖像生成"] },
+      { id: "m-gentle-prayer", name: "溫柔代禱天使", scope: "migrated", cat: CAT_FAITH, desc: "以長老教會神學為基石，結合溫柔台語代禱文與經典台語聖詩，提供最親近鄉土與心靈的屬靈支持。", triggers: ["台語代禱", "台語聖詩"] },
+      { id: "m-detail-master", name: "詳列高手", scope: "migrated", cat: CAT_NOTE, desc: "完整詳列文章或影片中的所有重點細節，不遺漏任何步驟。", triggers: ["詳列"] },
+      { id: "m-manga-alchemy", name: "漫影煉金-全自動二階段成語漫機", scope: "migrated", cat: CAT_MEDIA, desc: "將成語（如刻舟求劍、掩耳盜鈴、拔苗助長、盲人摸象等）轉化為現代諷刺彩色漫畫，分提案與自動繪圖兩階段。", triggers: ["成語漫畫", "漫影煉金"] },
+      { id: "m-multi-news", name: "多維度新聞簡報官", scope: "migrated", cat: CAT_NOTE, desc: "可指定「1-全球 2-台灣 3-AI，以及自訂：虛擬貨幣」整理多維度新聞簡報。", triggers: ["多維度新聞簡報"] },
+      { id: "m-summary-master", name: "總結高手", scope: "migrated", cat: CAT_NOTE, desc: "深度總結內容，支援輸入 \"A\" 執行「將四部分整合一個可一鍵複製全部 markdown 輸出」。", triggers: ["輸入 A 整合輸出"] },
+      { id: "m-hymn-finder", name: "聖詩尋找助手", scope: "migrated", cat: CAT_FAITH, desc: "輸入數字即可抓出相對應的聖詩資源與資訊。", triggers: ["輸入聖詩編號"] },
+      { id: "m-mindmap", name: "心智圖", scope: "migrated", cat: CAT_NOTE, desc: "產出結構化心智圖語法，可貼至線上 Graphviz 編輯器（GraphvizOnline / Edotor.net）視覺化呈現。", triggers: ["心智圖", "Graphviz"] },
+      { id: "m-chalkboard", name: "黑板資訊圖卡大師", scope: "migrated", cat: CAT_MEDIA, desc: "以黑板粉筆手繪風產出 9:16 直式資訊圖卡，突出關鍵主題與要點。", triggers: ["黑板資訊圖卡"] },
+      { id: "m-concept-explainer", name: "概念解說專家", scope: "migrated", cat: CAT_NOTE, desc: "將任何主題轉化為符合受眾（初學者／兒童／12歲兒童／專家等）與篇幅（極短到全面）的結構化解釋，可指定應用、歷史或爭議等切入點。", triggers: ["概念解說", "白話講解"] },
+      { id: "m-ai-infographic-v1", name: "ai-萬用資訊圖卡大師", scope: "migrated", cat: CAT_MEDIA, desc: "兩階段生圖：第一步丟入文字後先產出「視覺腳本」，確認沒問題回覆「OK，請生成圖片」再繪製精美圖卡。", triggers: ["OK，請生成圖片", "視覺腳本"] },
+      { id: "m-jp-travel", name: "夢幻日式旅圖設計師", scope: "migrated", cat: CAT_MEDIA, desc: "只需丟入簡單的旅遊行程，即可設計出日式水彩手繪風旅遊行程地圖插畫。", triggers: ["日式旅圖", "丟入行程"] },
+      { id: "m-bible-plan", name: "讀經-靈修計畫", scope: "migrated", cat: CAT_FAITH, desc: "貼上經文或靈修計畫，協助梳理每日讀經重點與默想應用。", triggers: ["讀經計畫", "貼上經文"] },
+      { id: "m-summary-yaml", name: "總結高手-yaml", scope: "migrated", cat: CAT_NOTE, desc: "以 YAML 結構化格式輸出內容深度總結。", triggers: ["YAML 總結"] },
+      { id: "m-holiday-prompt", name: "一鍵多節日切換-prompt", scope: "migrated", cat: CAT_MEDIA, desc: "快速切換不同節日主題的視覺或文案生成提示詞。", triggers: ["節日切換"] },
+      { id: "m-tldr-card", name: "懶人包摘要", scope: "migrated", cat: CAT_NOTE, desc: "整理指定連結或文章為 Canva / PDF 專用一頁式懶人包：聚焦單一主題、每頁 150 字內、固定輸出【主題標題】＋三大重點＋Q&A 版型，不自行延伸外部資料。", triggers: ["懶人包", "一頁一主題"] },
+      { id: "m-topic-intro", name: "主題介紹專家", scope: "migrated", cat: CAT_NOTE, desc: "針對特定主題提供結構清晰、深入淺出的導覽介紹。", triggers: ["主題介紹"] },
+      { id: "m-n8n-cal", name: "n8n-行事曆", scope: "migrated", cat: CAT_FLOW, desc: "搭配 n8n 自動化流程進行行事曆事件解析與排程整理。", triggers: ["n8n 行事曆"] },
+      { id: "m-nt-witness", name: "新約聖經見證者", scope: "migrated", cat: CAT_FAITH, desc: "輸入「開始」，以第一人稱沉浸式引導選擇並體驗新約聖經歷史場景。", triggers: ["開始", "聖經場景"] },
+      { id: "m-raystock", name: "raystock-ai-股票分析-v4-1-是-ray-不是-array", scope: "migrated", cat: CAT_FIN, desc: "RayStock AI 股票分析系統 v4.1，提供結構化個股研究與估值分析。", triggers: ["股票分析"] },
+      { id: "m-raypun", name: "raypun-諧音梗大師-v3-0-是-ray-不是-array", scope: "migrated", cat: CAT_NOTE, desc: "RayPun 諧音梗大師 v3.0，專精台灣創意雙關語、標題與社群吸睛文案。", triggers: ["諧音梗"] },
+      { id: "m-agui-ip", name: "阿貴校長的個人風格圖像-ip-產生器", scope: "migrated", cat: CAT_MEDIA, desc: "根據個人特色生成一致性的專屬 IP 角色風格圖像。", triggers: ["個人 IP 圖像"] },
+      { id: "m-meeting-may", name: "會議專家may", scope: "migrated", cat: CAT_FLOW, desc: "協助整理會議紀錄、待辦事項追蹤與議程規劃。", triggers: ["會議專家"] },
+      { id: "m-cathy-reading", name: "閱讀測驗命題助手-凱西老師自訂機器人", scope: "migrated", cat: CAT_NOTE, desc: "凱西老師自訂機器人：依據文章自動設計閱讀測驗題組與詳解。", triggers: ["閱讀測驗命題"] },
+      { id: "m-official-style", name: "模仿你的寫作風格", scope: "migrated", cat: CAT_NOTE, desc: "Google 官方內建技能：依據各項 Workspace 應用程式中的實際寫作內容，學習你的表達風格。", triggers: ["Workspace 寫作風格"] },
+      { id: "m-official-focus", name: "集中精力", scope: "migrated", cat: CAT_FLOW, desc: "Google 官方內建技能：配合你的精力狀況來安排工作量，不受限於日曆排程。", triggers: ["安排工作量"] },
+      { id: "m-official-spark", name: "激發新靈感", scope: "migrated", cat: CAT_FLOW, desc: "Google 官方內建技能：將現有的內容轉化成 5 個全新的創意構想。", triggers: ["5 個創意構想"] },
+      { id: "m-official-prep", name: "會前準備", scope: "migrated", cat: CAT_FLOW, desc: "Google 官方內建技能：透過簡短提要為任何會議做好準備，內容涵蓋背景資訊、目標和敏感事項。", triggers: ["會前提要"] }
+    ];
+
+    // 教學、規範與 SKILL.md 範本 (15)
+    const GUIDE_ITEMS = [
       {
         id: "access-and-create",
+        name: "建立與入口教學",
         title_zh: "進入位置與 3 種建立 Skill 的方式",
-        cat: "🚀 快速上手與 Gems 遷移",
-        badge: "入門必看",
-        badgeType: "",
+        scope: "guide",
+        cat: CAT_GUIDE,
         desc: "在 Gemini 網頁版、Mac 或手機 App 進入「自訂 ＞ 技能」，可透過 AI 對話生成、表單範本修改，或直接上傳 SKILL.md / ZIP 套件包。",
-        triggers: ["gemini.google.com/customize/skills", "自訂 ＞ 技能", "上傳 SKILL.md"],
-        when: [
-          "第一次建立 Gemini Skill，想知道從哪個選單進入。",
-          "已經在其他平台寫好 SKILL.md，想直接匯入 Gemini 使用。"
-        ],
+        triggers: ["gemini.google.com/customize/skills", "上傳 SKILL.md"],
         steps: [
-          "開啟 gemini.google.com（或 Mac / 手機 Gemini App），展開左側邊欄點選「自訂 (Customize)」＞ 上方「技能 (Skills)」。",
-          "方式 A【用 Gemini 建立】：直接用白話描述需求與期望格式，讓 AI 互動幫你草擬指令與結構。",
-          "方式 B【手動表單／範本】：填寫技能名稱（小寫＋連字號）、觸發說明與 Markdown 步驟。",
+          "開啟 gemini.google.com，左側選單「自訂 (Customize)」＞ 上方「技能 (Skills)」。",
+          "方式 A【用 Gemini 建立】：白話描述需求，讓 AI 互動生成指令與結構。",
+          "方式 B【手動表單／範本】：填寫名稱（小寫＋連字號）、觸發說明與 Markdown 步驟。",
           "方式 C【上傳檔案／ZIP】：直接上傳含根目錄 SKILL.md 的資料夾或 .zip 壓縮檔（≤ 100 MB）。"
         ],
-        tips: "想快速驗證想法可先用「方式 A」對話生成初稿，再切到編輯模式微調規則與邊界。",
         codeTitle: "快速入口網址",
         code: "https://gemini.google.com/customize/skills"
       },
       {
         id: "gems-to-skills",
+        name: "Gems 退場遷移指南",
         title_zh: "11/17 Gems 退場轉換與舊資料遷移指南",
-        cat: "🚀 快速上手與 Gems 遷移",
-        badge: "重要異動",
-        badgeType: "warn",
-        desc: "Google 已於 2026-11-17 將個人帳戶 Gems 轉為唯讀，並於 2026-12-17 正式移除；原本獨立的 Gem 全面升級為可隨處呼叫、可堆疊的 Skills。",
-        triggers: ["Gems 轉唯讀", "Gems 移除", "草稿技能", "遷移備份"],
-        when: [
-          "發現原本側邊欄的 Gems 無法編輯或消失，需要找回舊指令與參考檔案。",
-          "想把舊 Gem 改寫成支援多技能堆疊的現代化 Skill。"
-        ],
+        scope: "guide",
+        cat: CAT_GUIDE,
+        desc: "2026-11-17 個人帳戶 Gems 轉為唯讀、12-17 正式移除；原本獨立的 Gem 已轉為待審查草稿技能，點「檢視」儲存後即可使用。",
+        triggers: ["Gems 轉唯讀", "審查並儲存"],
         steps: [
-          "確認自動轉換：系統已將原有 Gems 轉為「草稿技能」，可在「自訂 ＞ 技能」中檢視與啟用。",
-          "下載舊附件：若還有尚未遷移的 Workspace 帳戶 Gems，建議先下載知識庫附件備份。",
-          "檢查不相容工具：原 Gem 中的影片創作、音樂、Canvas、Deep Research 等進階工具在 Skill 體系尚未全面支援，需拆開在一般對話調用。",
-          "補齊 description：舊 Gem 沒有自動觸發說明，轉換後務必補上清楚的觸發情境，AI 才會自動出手。"
+          "點選頁面上方「檢視」將 44 個遷移技能逐一審查儲存，否則不會正式啟用。",
+          "檢查超長描述：如「快速指令助手」、「圖像生成專家」須將 description 縮減至 1,024 字元內。",
+          "原 Gem 中的影片創作、音樂、Canvas、Deep Research 等工具在 Skill 體系尚未全面支援，請改在一般對話調用。"
         ],
-        tips: "Workspace 商業/企業帳戶預計 2027-03、教育帳戶預計 2027-06 陸續跟進轉換。",
-        codeTitle: "舊 Gem 指令遷移檢查清單",
-        code: "1. 檢查 name 是否符合小寫英文 + 連字號 (<= 64 字元)\n2. 補齊 description 寫明「用途 + 觸發時機」\n3. 將長篇知識庫拆成 references/*.md 或連結 Google Drive\n4. 測試於一般對話用 @技能名稱 呼叫並確認輸出"
+        codeTitle: "遷移檢查清單",
+        code: "1. name 僅限小寫英文 + 數字 + 連字號 (<= 64 字元)\n2. description 寫明「用途 + 觸發時機」(<= 1,024 字元)\n3. 刪除重複技能（如重複的 youtube-steal-skill）"
       },
       {
         id: "three-pillars",
+        name: "三大核心要素",
         title_zh: "寫出高準度 Skill 的三大核心要素",
-        cat: "🚀 快速上手與 Gems 遷移",
-        badge: "Prompt 結構",
-        badgeType: "",
-        desc: "好用的 Skill 不是把提示詞寫得很長，而是精準切分「核心任務、觸發時機、規則限制」三大區塊，讓 Gemini 穩如 SOP。",
-        triggers: ["核心任務", "觸發時機", "規則限制", "防幻覺"],
-        when: [
-          "發現自己寫的 Skill 偶爾失控、格式亂跳或亂編內容時。",
-          "想從零設計一個給團隊共用的標準化工作流。"
-        ],
+        scope: "guide",
+        cat: CAT_GUIDE,
+        desc: "精準切分「核心任務、觸發時機、規則限制」三大區塊，讓 Gemini 每次執行都像標準 SOP 一樣穩定。",
+        triggers: ["核心任務", "觸發時機", "規則限制"],
         steps: [
-          "【核心任務 Core Mission】：用條列式寫出 1→2→3 執行順序與最終輸出格式（例如固定 5 列表格）。",
-          "【觸發時機 Smart Triggers】：在 description 明確寫出關鍵情境與觸發詞，決定 AI 何時自動介入。",
-          "【規則限制 Rules & Boundaries】：明確禁止事項（如「嚴禁自行腦補未提供數據」、「沒把握就標註待確認」）。"
+          "【核心任務】：條列 1→2→3 執行順序與固定輸出格式。",
+          "【觸發時機】：在 description 用第三人稱寫清何時自動介入。",
+          "【規則限制】：寫明禁止事項與防幻覺邊界（不確定標註待確認）。"
         ],
-        tips: "多階段任務建議加上「先一次性問完不清楚的條件，再開始產出」，大幅降低重工率。",
         codeTitle: "三大要素骨架",
-        code: "# 核心任務\n1. 解析輸入內容...\n2. 依指定欄位輸出...\n\n# 規則限制\n- 僅根據提供的文本作答，查無資料標註「未提及」\n- 語氣保持精簡繁體中文"
+        code: "# 核心任務\n1. 解析輸入內容...\n2. 依指定欄位輸出...\n\n# 規則限制\n- 僅根據提供的文本作答，查無資料標註「未提及」"
       },
       {
         id: "skill-md-spec",
+        name: "SKILL.md 目錄規範",
         title_zh: "SKILL.md 標準目錄結構與檔名規範",
-        cat: "📐 SKILL.md 規範與限制",
-        badge: "開放標準",
-        badgeType: "spec",
-        desc: "Gemini Skills 採用開放式 Agent Skills 標準，每個技能資料夾根目錄必須有 YAML Frontmatter 的 SKILL.md，並可搭配子資料夾。",
-        triggers: ["SKILL.md", "YAML Frontmatter", "references/", "scripts/"],
-        when: [
-          "要手動打包 .zip 上傳複雜的多檔案技能。",
-          "想把 Antigravity / Claude Code 的本機技能無痛搬進 Gemini。"
-        ],
+        scope: "guide",
+        cat: CAT_GUIDE,
+        desc: "採用開放式 Agent Skills 標準，根目錄必須有 YAML Frontmatter 的全大寫 SKILL.md，並可搭配 references/、scripts/、assets/。",
+        triggers: ["SKILL.md", "YAML Frontmatter", "references/"],
         steps: [
-          "根目錄建立資料夾（如 my-skill/），裡面放主檔案 SKILL.md（檔名嚴格區分大小寫）。",
-          "開頭用兩個 --- 包住 YAML Frontmatter，至少包含 name 與 description 兩個欄位。",
-          "選用 references/ 存放參考文件與風格範例，讓 Gemini 需要時才讀取（省 Token）。",
-          "選用 scripts/ 放輔助腳本、assets/ 放模板檔案，最後壓縮為 .zip 上傳。"
+          "根目錄建立資料夾，裡面放主檔案 SKILL.md（區分大小寫）。",
+          "開頭用 --- 包住 YAML Frontmatter（name 與 description）。",
+          "長文件放 references/ 讓 Gemini 按需讀取，最後壓縮為 .zip 上傳。"
         ],
-        tips: "壓縮 .zip 時注意不要多包一層無關的 __MACOSX 或系統隱藏檔，保持乾淨結構。",
-        codeTitle: "標準 SKILL.md 結構範本",
-        code: "---\nname: my-custom-skill\ndescription: 當使用者要求整理特定格式報告時使用。自動萃取重點並套用標準版型。\n---\n\n# 執行步驟\n1. 讀取使用者提供的原始資料。\n2. 依 references/style-guide.md 的語氣改寫。\n3. 輸出最終結果。\n\n# 限制條件\n- 不得捏造數據或來源。"
+        codeTitle: "標準 SKILL.md 骨架",
+        code: "---\nname: my-custom-skill\ndescription: 當使用者要求整理特定格式報告時使用。\n---\n\n# 執行步驟\n1. 讀取使用者提供的資料。\n2. 依規範輸出結果。"
       },
       {
         id: "limits-and-formats",
+        name: "官方容量與格式限制",
         title_zh: "官方容量、字數與支援檔案格式限制",
-        cat: "📐 SKILL.md 規範與限制",
-        badge: "規格紅線",
-        badgeType: "spec",
-        desc: "彙整上傳與啟用 Gemini Skills 的所有硬性上限：單檔大小、ZIP 容量、檔案數、字元數與不支援的舊版 Office 格式。",
-        triggers: ["100 MB", "1,024 字元", "64 字元", "不支援 docx"],
-        when: [
-          "上傳 ZIP 失敗或被系統退件，想排查是否踩到容量或格式紅線。",
-          "規劃大型企業知識庫技能，需要評估拆分策略。"
-        ],
+        scope: "guide",
+        cat: CAT_GUIDE,
+        desc: "name ≤ 64 字元、description ≤ 1,024 字元、ZIP ≤ 100 MB（≤ 100 檔、≤ 10 層）、同時啟用上限 100 個；不支援 .docx / .xlsx。",
+        triggers: ["100 MB", "1,024 字元", "不支援 docx"],
         steps: [
-          "檢查 name ≤ 64 字元（限小寫英文、數字、連字號）且 description ≤ 1,024 字元。",
-          "確認單一 SKILL.md < 10 MB（內文 ≤ 500,000 字元），ZIP 總大小 ≤ 100 MB、檔案 ≤ 100 個、巢狀 ≤ 10 層。",
-          "將 .doc / .docx / .xls / .xlsx 等二進位檔案轉成 .md、PDF 或 .csv 再放入。",
-          "確認帳戶內「啟用中」的技能總數未超過 100 個（不常用的可先停用保留）。"
+          "Word (.doc/.docx) 請轉存為 .md 或 PDF。",
+          "Excel (.xls/.xlsx) 請匯出為 .csv (UTF-8)。",
+          "確保 ZIP 內檔案 ≤ 100 個、單一 SKILL.md < 10 MB。"
         ],
-        tips: "Word/Excel 轉成 Markdown 或 CSV 不只相容度 100%，AI 解析表格與標題層級也比 PDF 更精準。",
-        codeTitle: "常見格式轉換建議",
+        codeTitle: "檔案轉換對照",
         code: ".docx / .doc  ➔  轉存為 .md 或 .pdf\n.xlsx / .xls  ➔  匯出為 .csv (UTF-8)\n簡報圖片/掃描 ➔  轉為 .pdf 或 .png / .jpg"
       },
       {
         id: "cross-platform-portability",
+        name: "跨平台打包技巧",
         title_zh: "與 Antigravity / Claude 技能跨平台互通",
-        cat: "📐 SKILL.md 規範與限制",
-        badge: "跨平台",
-        badgeType: "spec",
-        desc: "因為 Google Gemini 與 Antigravity、Claude 皆採相同的 SKILL.md 開放標準，同一份指令檔可直接雙邊同步使用。",
-        triggers: ["跨平台互通", "Antigravity 轉 Gemini", "ZIP 匯出"],
-        when: [
-          "在本機 Antigravity 調校出超好用的 Skill，想帶到手機 Gemini App 出門也能用。",
-          "想把純文字型/分析型技能備份到 Google 帳號中隨時呼叫。"
-        ],
+        scope: "guide",
+        cat: CAT_GUIDE,
+        desc: "Gemini 與 Antigravity、Claude 皆採相同的 SKILL.md 開放標準，純文字分析型技能可直接打包 .zip 雙邊通用。",
+        triggers: ["Antigravity 轉 Gemini", "ZIP 打包"],
         steps: [
-          "挑出不依賴本機 shell / Python 檔案系統的純文字與分析類技能（例如翻譯、審稿、陪練、格式整理）。",
-          "確認該技能的 SKILL.md 內沒有本機路徑（如 /Volumes/...）或專屬 CLI 指令。",
-          "將該資料夾壓縮為 .zip，直接上傳至 gemini.google.com/customize/skills 即可生效。"
+          "挑出不依賴本機 shell / Python 路徑的純文字與分析類技能。",
+          "壓縮成 .zip 時排除 .DS_Store 與 __pycache__。",
+          "上傳至 gemini.google.com/customize/skills 即可在手機 App 使用。"
         ],
-        tips: "若技能原本有呼叫本機腳本，匯入 Gemini 時可將該步驟改為「請協助產出對應程式碼或純文字結果」。",
-        codeTitle: "一鍵打包本機技能為 ZIP（macOS 終端機）",
+        codeTitle: "macOS 一鍵打包技能 ZIP",
         code: "cd ~/.gemini/config/skills && zip -r ~/Desktop/my-skill.zip my-skill -x \"*/.DS_Store\" \"*/__pycache__/*\""
       },
       {
         id: "trigger-and-stack",
+        name: "觸發與多技能堆疊",
         title_zh: "三種觸發呼叫法與「多技能堆疊」實戰",
-        cat: "⚡ 觸發呼叫與 Drive 整合",
-        badge: "核心用法",
-        badgeType: "",
-        desc: "在任何一般對話中，可透過 @ / / 手動點名、AI 自動識別出手，或在同一個提示詞內一次堆疊多個技能完成複合任務。",
-        triggers: ["@技能名稱", "/技能名稱", "自動識別", "多技能堆疊"],
-        when: [
-          "想在同一個視窗內先抓重點、再套用個人語氣改寫、最後轉成 LINE 純文字版。",
-          "不想每次都重新解釋背景規則與輸出格式。"
-        ],
+        scope: "guide",
+        cat: CAT_GUIDE,
+        desc: "在任何一般對話透過 @ / / 手動點名、AI 自動識別出手，或在同句話堆疊多個技能串聯工作流。",
+        triggers: ["@技能名稱", "多技能堆疊", "自動識別"],
         steps: [
-          "【手動點名】：在對話框輸入 @（或部分介面支援 /），從清單點選目標技能。",
-          "【自動識別】：直接說出任務（如「幫我用五列表格審這份合約」），Gemini 會比對 description 自動載入。",
-          "【多技能堆疊】：在同句話串聯多個技能，例如「用 @契約審查 讀這份附件，再用 @LINE純文字筆記 整理成群組公告」。"
+          "手動點名：輸入 @ 從選單點選目標技能。",
+          "自動識別：直接說需求，Gemini 比對 description 自動載入。",
+          "多技能堆疊：用「先…再…」串聯多個 @技能，避免格式衝突。"
         ],
-        tips: "堆疊多個技能時，建議用「先…再…」寫清楚執行順序，避免兩個技能的格式規則互相打架。",
-        codeTitle: "多技能堆疊對話範例",
-        code: "@personal-style-writer @line-clean-notes\n請幫我把這段會議逐字稿，先整理成 3 個核心結論，再用我的口吻寫成適合貼到 LINE 群組的短訊。"
+        codeTitle: "多技能堆疊範例",
+        code: "@d-infographic-notes @line-copy-block\n請先詳列這篇文章重點，再用純文字格式整理成可直接複製貼上 LINE 的版本。"
       },
       {
         id: "google-drive-sync",
+        name: "Google Drive 風格同步",
         title_zh: "連結 Google Drive 模仿個人風格與知識庫",
-        cat: "⚡ 觸發呼叫與 Drive 整合",
-        badge: "個人化",
-        badgeType: "",
-        desc: "建立 Skill 時可直接掛載 Google Drive 文件、相簿或筆記作為參考範本，讓 AI 真正學會你的用詞慣性、格式與專業術語。",
-        triggers: ["Google Drive", "模仿寫作風格", "Keep Activity", "知識庫"],
-        when: [
-          "希望 AI 寫出的信件、週報或貼文完全像你本人寫的，沒有濃濃「AI 翻譯腔」。",
-          "有固定更新的規章、報價單或教會資料放在 Google Drive，希望隨時能被檢索。"
-        ],
+        scope: "guide",
+        cat: CAT_GUIDE,
+        desc: "建立 Skill 時可直接掛載 Google Drive 文件作為範本，讓 AI 學會你的用詞慣性與專業術語。",
+        triggers: ["Google Drive", "Keep Activity", "模仿寫作風格"],
         steps: [
-          "確認 Google 帳號已開啟「保留活動記錄 (Keep Activity)」，確保 Workspace 連線授權正常。",
-          "在 Google Drive 準備 3～5 篇最能代表你語氣的範本文章（Google Docs 或 Markdown）。",
-          "於建立/編輯 Skill 頁面點擊附加檔案，選取 Google Drive 中的該批文件。",
-          "在指令中寫明：「撰稿前先比對附帶 Drive 文件的句長、標點習慣與稱謂語氣」。"
+          "確認 Google 帳號已開啟「保留活動記錄 (Keep Activity)」。",
+          "在 Drive 準備 3～5 篇代表作，於編輯 Skill 時附加連結。",
+          "指令寫明「撰稿前先比對附帶 Drive 文件的句長與稱謂語氣」。"
         ],
-        tips: "若要將技能分享給團隊同事，記得同步檢查所連結的 Google Drive 檔案權限是否已開啟檢視。",
-        codeTitle: "風格模仿指令片段",
+        codeTitle: "風格校準指令片段",
         code: "## 風格校準\n請務必參考連結的 Google Drive 範本檔：\n- 保留口語且簡潔的句子節奏\n- 禁止使用「總而言之、綜上所述」等 AI 制式轉折詞"
       },
       {
         id: "best-practices",
+        name: "進階防翻車心法",
         title_zh: "進階撰寫心法：漸進式揭露與防翻車技巧",
-        cat: "⚡ 觸發呼叫與 Drive 整合",
-        badge: "進階技巧",
-        badgeType: "",
-        desc: "如何讓 description 精準命中不誤觸？如何用 references/ 保持主指令輕量？如何設定「邊界條件」防止 AI 自作主張？",
+        scope: "guide",
+        cat: CAT_GUIDE,
+        desc: "如何用第三人稱 description 精準命中不誤觸，並透過邊界條件防止 AI 自作主張。",
         triggers: ["第三人稱 description", "漸進式揭露", "邊界條件"],
-        when: [
-          "帳號裡裝了幾十個 Skill，開始出現「該觸發沒觸發」或「不該觸發卻亂套用」的狀況。"
-        ],
         steps: [
-          "description 一律用第三人稱客觀描述（例：「當使用者貼上合約並要求風險審核時啟用」），避免寫「我會幫你…」。",
-          "主檔 SKILL.md 只留核心流程（建議 < 500 行），把龐大的對照表或範例放進 references/，並在指令寫「遇到 X 情況才讀取 references/x.md」。",
-          "針對高風險動作（寄信、下結論、數字估算）一律加上「不確定請停下來問我」或「標註待確認」。"
+          "description 用第三人稱客觀描述適用與不適用情境。",
+          "主檔 SKILL.md 保持精簡，龐大對照表放進 references/。",
+          "高風險動作一律加上「不確定請先詢問，嚴禁腦補」。"
         ],
-        tips: "替每個技能定義 3～5 個明確的「不適用情境 (Non-goals)」，能大幅降低與其他技能撞車的機率。",
-        codeTitle: "防誤觸 description 寫法對照",
-        code: "❌ 寫太籠統：幫我寫文章的工具。\n✅ 精準寫法：當使用者要求撰寫技術部落格、教學摘要或對外公告時啟用；若為純程式碼除錯或合約審閱則不適用。"
+        codeTitle: "防誤觸 description 寫法",
+        code: "✅ 當使用者要求撰寫技術部落格或對外公告時啟用；若為純程式碼除錯或合約審閱則不適用。"
       },
       {
         id: "tpl-meeting-minutes",
-        title_zh: "範本 1：會議逐字稿轉待辦追蹤表",
-        cat: "🧩 實戰範本庫（一鍵複製）",
-        badge: "可複製範本",
-        badgeType: "tpl",
-        desc: "自動從混亂的錄音逐字稿中萃取出「決議事項、遭遇阻礙、待辦行動（含負責人與期限）」，遺漏期限時自動標註待確認。",
-        triggers: ["meeting-minutes-pro", "整理會議記錄", "逐字稿待辦"],
-        when: [
-          "剛開完會拿到一長串語音轉文字逐字稿，需要在 30 秒內產出可追蹤的會議紀要。"
-        ],
-        steps: [
-          "點擊下方「一鍵複製 SKILL.md」。",
-          "前往 Gemini Skills 新增技能並貼上，或存成 SKILL.md 上傳。",
-          "在對話輸入 @meeting-minutes-pro 並貼上逐字稿即可。"
-        ],
-        tips: "若會議中有特定專有名詞或人名縮寫，可額外附上一份團隊通訊錄 .txt 一起餵給這個 Skill。",
-        codeTitle: "SKILL.md 完整內容（meeting-minutes-pro）",
-        code: "---\nname: meeting-minutes-pro\ndescription: 當使用者提供會議逐字稿、錄音摘要或討論紀錄，要求整理會議紀要、決議事項與待辦清單時啟用。\n---\n\n# 核心任務\n將原始會議內容整理為結構化繁體中文紀要：\n1. **會議一句話結論**：不超過 50 字。\n2. **已拍板決議**：條列明確達成共識的項目。\n3. **待辦行動表 (Action Items)**：以 Markdown 表格呈現「事項｜負責人｜期限｜備註」。\n4. **待釐清／風險點**：列出討論中未決或有分歧的議題。\n\n# 規則限制\n- 嚴禁自行腦補未提及的期限或負責人，若逐字稿未講明一律填「待確認」。\n- 剔除寒暄、重複語助詞與離題閒聊。"
+        name: "範本：會議逐字稿轉待辦",
+        title_zh: "範本 1：會議逐字稿轉待辦追蹤表 (meeting-minutes-pro)",
+        scope: "guide",
+        cat: CAT_GUIDE,
+        desc: "從錄音逐字稿萃取決議事項與待辦表格，缺漏期限或負責人時自動標註待確認。",
+        triggers: ["meeting-minutes-pro", "一鍵複製範本"],
+        steps: ["複製下方 SKILL.md 建立技能，對話時輸入 @meeting-minutes-pro 貼上逐字稿。"],
+        codeTitle: "SKILL.md 完整範本",
+        code: "---\nname: meeting-minutes-pro\ndescription: 當使用者提供會議逐字稿、錄音摘要或討論紀錄，要求整理會議紀要、決議事項與待辦清單時啟用。\n---\n\n# 核心任務\n1. **會議一句話結論**（≤50字）。\n2. **已拍板決議**：條列共識。\n3. **待辦行動表**：Markdown 表格「事項｜負責人｜期限｜備註」。\n\n# 規則限制\n- 嚴禁腦補未提及的期限或負責人，未講明一律填「待確認」。"
       },
       {
         id: "tpl-style-writer",
-        title_zh: "範本 2：個人寫作語氣複製寫手",
-        cat: "🧩 實戰範本庫（一鍵複製）",
-        badge: "可複製範本",
-        badgeType: "tpl",
-        desc: "徹底消除「AI 罐頭腔」（總而言之、值得注意、賦能…），搭配 Google Drive 個人文章範本寫出自然、有溫度的文章與信件。",
-        triggers: ["personal-style-writer", "去AI腔", "模仿我語氣"],
-        when: [
-          "想讓 Gemini 代寫電子報、社群貼文或給夥伴的回覆，但不想被看出是 AI 寫的。"
-        ],
-        steps: [
-          "點擊「一鍵複製 SKILL.md」建立技能。",
-          "在編輯畫面額外連結 2～3 篇你過去寫得最滿意的 Google Drive 文件。",
-          "對話時呼叫 @personal-style-writer 並給出主題或草稿要點。"
-        ],
-        tips: "你也可以在禁用詞清單中隨時補充自己最討厭看到的成語或流行語。",
-        codeTitle: "SKILL.md 完整內容（personal-style-writer）",
-        code: "---\nname: personal-style-writer\ndescription: 當使用者要求撰寫或潤飾社群貼文、電子郵件、對外公告或個人文章，並希望符合本人自然口吻時啟用。\n---\n\n# 核心任務\n1. 若有連結參考檔案，先分析其句長節奏、段落換行習慣與常用語彙。\n2. 依據使用者提供的要點直接寫出初稿，開門見山不鋪墊。\n3. 提供 1 個主版本 + 1 個更精簡的短版供挑選。\n\n# 規則限制（去 AI 腔鐵律）\n- 禁用詞：「總而言之」、「綜上所述」、「不僅如此」、「值得一提的是」、「賦能」、「抓手」、「痛點」。\n- 避免過度對偶與排比句，保留真人的呼吸感與明確觀點。"
+        name: "範本：個人寫作語氣複製",
+        title_zh: "範本 2：個人寫作語氣複製寫手 (personal-style-writer)",
+        scope: "guide",
+        cat: CAT_GUIDE,
+        desc: "消除 AI 翻譯腔與制式轉折詞，搭配 Google Drive 範本寫出自然有溫度的文章與信件。",
+        triggers: ["personal-style-writer", "去AI腔"],
+        steps: ["複製建立技能並連結 2～3 篇 Drive 代表作即可使用。"],
+        codeTitle: "SKILL.md 完整範本",
+        code: "---\nname: personal-style-writer\ndescription: 當使用者要求撰寫或潤飾社群貼文、電子郵件、對外公告或個人文章，並希望符合本人自然口吻時啟用。\n---\n\n# 核心任務\n1. 分析附帶參考檔案的句長節奏與用詞習慣。\n2. 開門見山寫出初稿，提供 1 個主版本 + 1 個精簡短版。\n\n# 規則限制\n- 禁用詞：「總而言之」、「綜上所述」、「不僅如此」、「值得一提的是」、「賦能」、「抓手」。"
       },
       {
         id: "tpl-contract-reviewer",
-        title_zh: "範本 3：合約條款五列表格風險審核",
-        cat: "🧩 實戰範本庫（一鍵複製）",
-        badge: "可複製範本",
-        badgeType: "tpl",
-        desc: "嚴禁直接做摘要（摘要會漏掉陷阱！），強制以「原文條款｜白話翻譯｜重要性｜潛在風險｜建議反問」五列表格逐條拆解。",
-        triggers: ["contract-five-col-audit", "讀合約", "五列表格"],
-        when: [
-          "收到租約、合作協議、接案合約或保單條款 PDF，想快速抓出不平等條款與隱藏違約金。"
-        ],
-        steps: [
-          "複製下方 SKILL.md 建立技能。",
-          "於對話框上傳合約 PDF，輸入 @contract-five-col-audit 請逐條審核，並註明你是甲方還是乙方。"
-        ],
-        tips: "記得告知 AI 你站在「甲方（發包）」還是「乙方（接案/承租）」立場，風險評估才會精準。",
-        codeTitle: "SKILL.md 完整內容（contract-five-col-audit）",
-        code: "---\nname: contract-five-col-audit\ndescription: 當使用者上傳合約、租約、協議或條款文件並要求審核風險、解讀細節時啟用。禁止只寫簡短摘要。\n---\n\n# 核心任務\n逐條拆解使用者提供的合約，**嚴禁只給總結摘要**，必須輸出以下 5 欄 Markdown 表格：\n| 條款重點/原文 | 白話翻譯 | 重要性 (高/中/低) | 潛在風險與陷阱 | 建議反問或修改說詞 |\n\n# 規則限制\n- 特別標註：自動續約、單方終止權、高額違約金、智慧財產權歸屬與管轄法院。\n- 若使用者未說明自身角色（甲方/乙方），先提問確認再開始分析，或同時註明雙方視角。\n- 文末須加註「本分析僅供風險檢視參考，正式簽署前仍建議諮詢專業律師」。"
+        name: "範本：合約五列表格審核",
+        title_zh: "範本 3：合約條款五列表格風險審核 (contract-five-col-audit)",
+        scope: "guide",
+        cat: CAT_GUIDE,
+        desc: "嚴禁直接做摘要，強制以「原文條款｜白話翻譯｜重要性｜潛在風險｜建議反問」五列表格逐條拆解。",
+        triggers: ["contract-five-col-audit", "五列表格"],
+        steps: ["上傳合約 PDF 後輸入 @contract-five-col-audit 並註明你是甲方或乙方。"],
+        codeTitle: "SKILL.md 完整範本",
+        code: "---\nname: contract-five-col-audit\ndescription: 當使用者上傳合約、租約、協議或條款文件並要求審核風險、解讀細節時啟用。禁止只寫簡短摘要。\n---\n\n# 核心任務\n嚴禁只給總結摘要，必須輸出 5 欄 Markdown 表格：\n| 條款重點/原文 | 白話翻譯 | 重要性 (高/中/低) | 潛在風險與陷阱 | 建議反問或修改說詞 |\n\n# 規則限制\n- 特別標註自動續約、單方終止權、違約金、智財權歸屬與管轄法院。"
       },
       {
         id: "tpl-line-newsletter",
+        name: "範本：LINE 純文字無破版",
         title_zh: "範本 4：長文／影片轉 LINE 純文字無破版筆記",
-        cat: "🧩 實戰範本庫（一鍵複製）",
-        badge: "可複製範本",
-        badgeType: "tpl",
-        desc: "專為 LINE 聊天室打造的格式轉換器：完全剔除 **粗體**、### 標題與 Markdown 表格，改用視覺符號與空行排版，複製貼上零破版。",
-        triggers: ["line-clean-notes", "轉成 LINE 訊息", "不要 Markdown"],
-        when: [
-          "要把整理好的新聞、活動通告或影片重點直接轉傳給 LINE 群組長輩或同事。"
-        ],
-        steps: [
-          "複製建立 line-clean-notes 技能。",
-          "在任何對話結尾加上一句「用 @line-clean-notes 幫我整理成可貼 LINE 的版本」。"
-        ],
-        tips: "可搭配短網址一起附上，手機點擊閱讀體驗最好。",
-        codeTitle: "SKILL.md 完整內容（line-clean-notes）",
-        code: "---\nname: line-clean-notes\ndescription: 當使用者要求將內容整理成適合在 LINE 聊天室或群組直接複製貼上發送的純文字訊息時啟用。\n---\n\n# 核心任務\n將輸入的長文、清單或報告改寫為適合手機 LINE 閱讀的版面：\n- 頂部用【主題大標】加上 1 句吸睛摘要。\n- 分段改用 📌、✅、🕒、⚠️ 等 Emoji 與縮排呈現。\n- 網址獨立成行，方便點擊預覽。\n\n# 規則限制\n- **嚴格禁止**出現任何 Markdown 語法（如 **、##、```、| 表格 |）。\n- 每段不超過 3 行，適當保留空行避免手機畫面擁擠。"
+        scope: "guide",
+        cat: CAT_GUIDE,
+        desc: "完全剔除 **粗體**、### 標題與 Markdown 表格，改用 Emoji 與空行排版，複製貼上 LINE 零破版。",
+        triggers: ["line-clean-notes", "不要 Markdown"],
+        steps: ["若已有你帳號中的 line-copy-block，可直接比較或搭配使用。"],
+        codeTitle: "SKILL.md 完整範本",
+        code: "---\nname: line-clean-notes\ndescription: 當使用者要求將內容整理成適合在 LINE 聊天室或群組直接複製貼上發送的純文字訊息時啟用。\n---\n\n# 核心任務\n- 頂部用【主題大標】加上 1 句摘要。\n- 分段改用 📌、✅、🕒、⚠️ 與縮排呈現，網址獨立成行。\n\n# 規則限制\n- 嚴格禁止出現任何 Markdown 語法（**、##、```、| 表格 |）。"
       },
       {
         id: "tpl-church-bulletin",
+        name: "範本：教會週報與程序助手",
         title_zh: "範本 5：教會週報與聚會程序整合助手",
-        cat: "🧩 實戰範本庫（一鍵複製）",
-        badge: "可複製範本",
-        badgeType: "tpl",
-        desc: "針對教會主日崇拜、團契或查經聚會：自動整理程序表、核對聖詩與經文出處、生成給會友的溫馨提醒短訊與同工檢核表。",
-        triggers: ["church-service-helper", "教會週報", "聚會程序"],
-        when: [
-          "每週需要整理主日禮拜程序、團契輪值表或發送週報摘要給會友。"
-        ],
-        steps: [
-          "複製建立 church-service-helper 技能。",
-          "可將教會常用程序格式或聖詩目錄存成參考檔連結進此技能。"
-        ],
-        tips: "若要發到教會 LINE 群組，可直接與 @line-clean-notes 堆疊使用！",
-        codeTitle: "SKILL.md 完整內容（church-service-helper）",
-        code: "---\nname: church-service-helper\ndescription: 當使用者貼上教會主日崇拜、團契聚會、查經或聖歌隊練唱程序表，要求整理報告事項、經文清單或發送會友提醒時啟用。\n---\n\n# 核心任務\n1. 依時間與聚會順序整理程序表（時間、項目、經文/詩歌、服事同工）。\n2. 獨立抽出「本週代禱與報告事項」條列清單。\n3. 額外產出一份 150 字以內的「會友週報溫馨提醒」供轉發。\n\n# 規則限制\n- 聖經章節與詩歌編號必須嚴格照原始資料核對，不可自行猜測經文內容。\n- 缺漏的服事同工欄位標註「待補」，語氣溫暖莊重。"
+        scope: "guide",
+        cat: CAT_GUIDE,
+        desc: "整理主日崇拜或團契程序表、核對聖詩與經文出處，產出會友溫馨提醒短訊。",
+        triggers: ["church-service-helper", "教會週報"],
+        steps: ["貼上聚會程序表並輸入 @church-service-helper。"],
+        codeTitle: "SKILL.md 完整範本",
+        code: "---\nname: church-service-helper\ndescription: 當使用者貼上教會主日崇拜、團契聚會、查經或聖歌隊練唱程序表，要求整理報告事項、經文清單或發送會友提醒時啟用。\n---\n\n# 核心任務\n1. 整理程序表（時間、項目、經文/詩歌、服事同工）。\n2. 抽出「本週代禱與報告事項」。\n3. 產出 150 字內「會友週報溫馨提醒」。\n\n# 規則限制\n- 聖經章節與詩歌編號嚴格照原始資料核對，不可猜測。"
       },
       {
         id: "troubleshooting-faq",
-        title_zh: "常見問題排錯 (FAQ)：觸發失敗、格式錯誤與權限",
-        cat: "❓ 常見問題與排錯",
-        badge: "排錯指南",
-        badgeType: "warn",
-        desc: "彙整建立與使用 Gemini Skills 最常遇到的 5 大疑難雜症與對應解法，一分鐘快速排除障礙。",
-        triggers: ["沒自動觸發", "無法讀取 Drive", "上傳失敗", "ZIP 報錯"],
-        when: [
-          "技能明明啟用了卻沒自動套用，或上傳檔案時出現不明錯誤。"
-        ],
+        name: "常見問題排錯 FAQ",
+        title_zh: "常見問題排錯：觸發失敗、格式錯誤與重複清理",
+        scope: "guide",
+        cat: CAT_GUIDE,
+        desc: "解決「網頁看不到／對話叫不出來／描述超長／無法讀取 Drive／ZIP 報錯」等 5 大疑難雜症。",
+        triggers: ["排錯指南", "描述超長", "Keep Activity"],
         steps: [
-          "Q1：為何沒有自動觸發？➔ 檢查技能開關是否啟用、description 是否寫得太模糊，或直接在對話輸入 @技能名稱 強制指定。",
-          "Q2：為何無法存取連結的 Google Drive？➔ 至 Google 帳戶確認已開啟「保留活動記錄 (Keep Activity)」。",
-          "Q3：為何 Word / Excel 上傳失敗？➔ 不支援 .docx / .xlsx 二進位格式，請先轉成 .md、PDF 或 .csv。",
-          "Q4：為何 ZIP 上傳一直失敗？➔ 確認 SKILL.md 位於壓縮包根目錄（或單層包裝目錄內）、檔名為全大寫 SKILL.md、總容量 ≤ 100 MB 且 ≤ 100 檔。",
-          "Q5：可以同時啟用幾個技能？➔ 帳戶最多同時啟用 100 個技能；超過上限請先停用較少使用的項目。"
+          "Q1：為何對話叫不出遷移的 Gem？➔ 先在技能頁面點「檢視」審查儲存，並在對話輸入 @技能名稱。",
+          "Q2：為何顯示 Description exceeds maximum length？➔ 將 description 縮減至 1,024 字元內。",
+          "Q3：為何無法存取 Google Drive？➔ 確認已開啟「保留活動記錄 (Keep Activity)」。",
+          "Q4：為何 Word / Excel 上傳失敗？➔ 不支援 .docx/.xlsx，請轉存 .md / PDF / .csv。"
         ],
-        tips: "在手機版 Gemini App 若找不到建立入口，建議改用電腦網頁版 gemini.google.com/customize/skills 管理，再回手機呼叫使用。",
-        codeTitle: "上傳前自我檢核指令",
-        code: "1. 檔名：SKILL.md（大小寫完全正確）\n2. name：全小寫 + 連字號，<= 64 字元\n3. description：清楚說明觸發時機，<= 1,024 字元\n4. 附件：無 .docx/.xlsx，總計 <= 100 MB / <= 100 檔"
+        codeTitle: "自我檢核 4 要點",
+        code: "1. 檔名：SKILL.md（全大寫）\n2. name：小寫 + 連字號，<= 64 字元\n3. description：<= 1,024 字元\n4. 清理重複名稱與過期草稿"
       }
+    ];
+
+    const ALL_ITEMS = [
+      ...USER_SKILLS.map(s => ({
+        ...s,
+        isUserSkill: true,
+        atCall: "@" + s.name.replace(" (重複項)", "")
+      })),
+      ...GUIDE_ITEMS.map(g => ({
+        ...g,
+        isUserSkill: false
+      }))
     ];
 
     const CATS = [
       "全部",
-      "🚀 快速上手與 Gems 遷移",
-      "📐 SKILL.md 規範與限制",
-      "⚡ 觸發呼叫與 Drive 整合",
-      "🧩 實戰範本庫（一鍵複製）",
-      "❓ 常見問題與排錯"
+      CAT_MEDIA,
+      CAT_NOTE,
+      CAT_FIN,
+      CAT_FAITH,
+      CAT_FLOW,
+      CAT_GUIDE
     ];
 
+    let activeScope = "all";
     let activeCat = "全部";
     let viewMode = "card";
     let allInlineOpen = false;
@@ -806,9 +812,25 @@
       });
     }
 
+    function setScope(scope) {
+      activeScope = scope;
+      document.querySelectorAll(".scope-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.scope === scope);
+      });
+      renderCats();
+      render();
+    }
+
+    function matchScope(s) {
+      if (activeScope === "all") return true;
+      if (activeScope === "warn") return Boolean(s.warn);
+      return s.scope === activeScope;
+    }
+
     function renderCats() {
-      const counts = { "全部": ITEMS.length };
-      ITEMS.forEach(s => { counts[s.cat] = (counts[s.cat] || 0) + 1; });
+      const scoped = ALL_ITEMS.filter(matchScope);
+      const counts = { "全部": scoped.length };
+      scoped.forEach(s => { counts[s.cat] = (counts[s.cat] || 0) + 1; });
 
       document.getElementById("cats").innerHTML = CATS.map(c =>
         `<button class="cat-btn ${activeCat === c ? "active" : ""}" onclick="activeCat='${c}';renderCats();render()">${esc(c)} (${counts[c] || 0})</button>`
@@ -843,43 +865,71 @@
       render();
     }
 
-    function openModal(id) {
-      const s = ITEMS.find(x => x.id === id);
-      if (!s) return;
-      const stepsHtml = (s.steps || []).map(st => `<li>${esc(st)}</li>`).join("");
-      const whenHtml = (s.when || []).map(w => `<li>${esc(w)}</li>`).join("");
-      const idx = ITEMS.indexOf(s);
+    function scopeLabel(s) {
+      if (s.scope === "installed") return { text: "✅ 已安裝", cls: "installed" };
+      if (s.scope === "migrated") return { text: "📦 Gem 遷移/全部", cls: "migrated" };
+      return { text: "📘 教學/範本", cls: "guide" };
+    }
 
-      document.getElementById("modalContent").innerHTML = `
-        <div class="modal-head">
-          <div>
-            <div class="modal-title" id="modalTitle">${esc(s.title_zh)}</div>
-            <div class="modal-subtitle">${esc(s.cat)} ・ ${esc(s.badge)}</div>
+    function openModal(id) {
+      const s = ALL_ITEMS.find(x => x.id === id);
+      if (!s) return;
+      const idx = ALL_ITEMS.indexOf(s);
+      const sl = scopeLabel(s);
+
+      if (s.isUserSkill) {
+        const promptTpl = `${s.atCall} 請依照此技能規範處理以下內容：\n`;
+        document.getElementById("modalContent").innerHTML = `
+          <div class="modal-head">
+            <div>
+              <div class="modal-title" id="modalTitle">${esc(s.name)}</div>
+              <div class="modal-subtitle">${esc(s.cat)} ・ ${sl.text}${s.warn ? " ・ ⚠️ " + esc(s.warn) : ""}</div>
+            </div>
+            <button class="modal-close" aria-label="關閉" onclick="closeModal()">✕</button>
           </div>
-          <button class="modal-close" aria-label="關閉" onclick="closeModal()">✕</button>
-        </div>
-        <div class="modal-block">
-          <h4>📌 核心說明</h4>
-          <p>${esc(s.desc)}</p>
-        </div>
-        <div class="modal-block">
-          <h4>🎯 適用情境</h4>
-          <ul>${whenHtml}</ul>
-        </div>
-        <div class="modal-block">
-          <h4>🛠️ 操作步驟</h4>
-          <ol>${stepsHtml}</ol>
-        </div>
-        <div class="modal-block">
-          <h4>📋 ${esc(s.codeTitle)}</h4>
-          <pre class="code-block">${esc(s.code)}</pre>
-          <div class="btn-row" style="margin-top:10px;">
-            <button class="action-btn tpl-btn" onclick="copyText(ITEMS[${idx}].code, this, '已複製內容')">📋 一鍵複製上方內容</button>
-            <a class="action-btn primary" href="https://gemini.google.com/customize/skills" target="_blank" rel="noopener">🚀 前往 Gemini Skills</a>
+          <div class="modal-block">
+            <h4>📌 技能說明</h4>
+            <p>${esc(s.desc)}</p>
           </div>
-        </div>
-        ${s.tips ? `<div class="modal-block"><h4>💡 專家提醒</h4><p>${esc(s.tips)}</p></div>` : ""}
-      `;
+          <div class="modal-block">
+            <h4>⚡ Gemini 對話呼叫範例</h4>
+            <pre class="code-block">${esc(promptTpl)}</pre>
+            <div class="btn-row" style="margin-top:10px;">
+              <button class="action-btn tpl-btn" onclick="copyText('${esc(s.atCall)}', this, '已複製 ${esc(s.atCall)}')">📋 複製 ${esc(s.atCall)}</button>
+              <button class="action-btn primary" onclick="copyText(ALL_ITEMS[${idx}].atCall + ' 請依照此技能規範處理以下內容：\\n', this, '已複製呼叫起手式')">✨ 複製呼叫起手式</button>
+              <a class="action-btn" href="https://gemini.google.com/customize/skills" target="_blank" rel="noopener">🚀 去 Gemini 查看</a>
+            </div>
+          </div>
+          ${s.warn ? `<div class="modal-block"><h4>⚠️ 注意事項</h4><p>${esc(s.warn)}。建議在 Gemini「自訂 ＞ 技能」頁面處理後再儲存啟用。</p></div>` : ""}
+        `;
+      } else {
+        const stepsHtml = (s.steps || []).map(st => `<li>${esc(st)}</li>`).join("");
+        document.getElementById("modalContent").innerHTML = `
+          <div class="modal-head">
+            <div>
+              <div class="modal-title" id="modalTitle">${esc(s.title_zh)}</div>
+              <div class="modal-subtitle">${esc(s.cat)} ・ ${sl.text}</div>
+            </div>
+            <button class="modal-close" aria-label="關閉" onclick="closeModal()">✕</button>
+          </div>
+          <div class="modal-block">
+            <h4>📌 核心說明</h4>
+            <p>${esc(s.desc)}</p>
+          </div>
+          <div class="modal-block">
+            <h4>🛠️ 操作步驟</h4>
+            <ol>${stepsHtml}</ol>
+          </div>
+          <div class="modal-block">
+            <h4>📋 ${esc(s.codeTitle)}</h4>
+            <pre class="code-block">${esc(s.code)}</pre>
+            <div class="btn-row" style="margin-top:10px;">
+              <button class="action-btn tpl-btn" onclick="copyText(ALL_ITEMS[${idx}].code, this, '已複製內容')">📋 一鍵複製上方內容</button>
+              <a class="action-btn primary" href="https://gemini.google.com/customize/skills" target="_blank" rel="noopener">🚀 前往 Gemini Skills</a>
+            </div>
+          </div>
+        `;
+      }
       document.getElementById("modalBackdrop").classList.add("open");
       history.replaceState(null, "", "#item=" + encodeURIComponent(id));
     }
@@ -893,17 +943,18 @@
 
     function render() {
       const q = document.getElementById("q").value.trim().toLowerCase();
-      const filtered = ITEMS.filter(s => {
+      const filtered = ALL_ITEMS.filter(s => {
+        if (!matchScope(s)) return false;
         if (activeCat !== "全部" && s.cat !== activeCat) return false;
         if (!q) return true;
         const hay = [
-          s.id, s.title_zh, s.cat, s.desc, s.tips, s.codeTitle, s.code,
-          ...(s.triggers || []), ...(s.steps || []), ...(s.when || [])
+          s.id, s.name, s.title_zh, s.cat, s.desc, s.warn, s.codeTitle, s.code,
+          ...(s.triggers || []), ...(s.steps || [])
         ].join(" ").toLowerCase();
         return hay.includes(q);
       });
 
-      document.getElementById("count").textContent = `顯示 ${filtered.length} / ${ITEMS.length} 項`;
+      document.getElementById("count").textContent = `顯示 ${filtered.length} / ${ALL_ITEMS.length} 項`;
       const grid = document.getElementById("grid");
 
       if (!filtered.length) {
@@ -918,26 +969,31 @@
           <table class="skill-table">
             <thead>
               <tr>
-                <th>項目 / 主題</th>
+                <th>技能名稱 / 項目</th>
+                <th>狀態</th>
                 <th class="col-cat">分類</th>
-                <th>重點說明</th>
+                <th>功能說明</th>
                 <th>操作</th>
               </tr>
             </thead>
             <tbody>
               ${filtered.map(s => {
-                const idx = ITEMS.indexOf(s);
+                const idx = ALL_ITEMS.indexOf(s);
+                const sl = scopeLabel(s);
+                const copyPayload = s.isUserSkill ? s.atCall : s.code;
+                const copyBtnText = s.isUserSkill ? "複製 @" : "複製內容";
                 return `
                   <tr>
                     <td>
-                      <div style="font-weight:700;color:#f8fafc;">${esc(s.title_zh)}</div>
-                      <span class="scope-badge ${esc(s.badgeType)}" style="margin-top:4px;display:inline-block;">${esc(s.badge)}</span>
+                      <div style="font-weight:700;color:#f8fafc;font-family:ui-monospace,Menlo,monospace;">${esc(s.title_zh || s.name)}</div>
+                      ${s.warn ? `<span class="scope-badge warn" style="margin-top:4px;display:inline-block;">⚠️ ${esc(s.warn)}</span>` : ""}
                     </td>
+                    <td style="white-space:nowrap;"><span class="scope-badge ${sl.cls}">${sl.text}</span></td>
                     <td class="col-cat" style="color:#94a3b8;">${esc(s.cat)}</td>
                     <td style="color:#cbd5e1;">${esc(s.desc)}</td>
                     <td style="white-space:nowrap;">
-                      <button class="action-btn primary" onclick="openModal('${esc(s.id)}')">完整教學</button>
-                      <button class="copy" onclick="copyText(ITEMS[${idx}].code, this, '已複製')">複製</button>
+                      <button class="action-btn primary" onclick="openModal('${esc(s.id)}')">詳情</button>
+                      <button class="copy" onclick="copyText(ALL_ITEMS[${idx}].isUserSkill ? ALL_ITEMS[${idx}].atCall : ALL_ITEMS[${idx}].code, this, '已複製')">${copyBtnText}</button>
                     </td>
                   </tr>
                 `;
@@ -950,10 +1006,52 @@
 
       grid.className = "grid";
       grid.innerHTML = filtered.map(s => {
-        const idx = ITEMS.indexOf(s);
-        const trigHtml = (s.triggers || []).map(t => `<span class="trig-chip" onclick="copyText('${esc(t)}', null, '已複製關鍵詞：${esc(t)}')">${esc(t)}</span>`).join("");
-        const stepsHtml = (s.steps || []).map(st => `<li>${esc(st)}</li>`).join("");
+        const idx = ALL_ITEMS.indexOf(s);
+        const sl = scopeLabel(s);
+        const trigHtml = (s.triggers || []).map(t => `<span class="trig-chip" onclick="copyText('${esc(t)}', null, '已複製：${esc(t)}')">${esc(t)}</span>`).join("");
         const openCls = allInlineOpen ? "open" : "";
+
+        if (s.isUserSkill) {
+          return `
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <div>
+                    <div class="title">${esc(s.name)}</div>
+                  </div>
+                  <div class="badges">
+                    ${s.warn ? `<span class="scope-badge warn">⚠️ ${esc(s.warn)}</span>` : ""}
+                    <span class="scope-badge ${sl.cls}">${sl.text}</span>
+                    <span class="badge">${esc(s.cat.split(" ")[0])}</span>
+                  </div>
+                </div>
+                <p class="desc">${esc(s.desc)}</p>
+                <div class="meta">
+                  <div><strong>呼叫：</strong><code>${esc(s.atCall)}</code></div>
+                  <div><strong>觸發詞：</strong>${trigHtml}</div>
+                </div>
+              </div>
+
+              <div id="det-${esc(s.id)}" class="inline-detail ${openCls}">
+                <div class="detail-sec">
+                  <h4>⚡ 使用提示</h4>
+                  <ul>
+                    <li>在任何 Gemini 新對話輸入 <code>${esc(s.atCall)}</code> 即可手動點名呼叫。</li>
+                    <li>${s.scope === "migrated" ? "目前位於「全部」列表，須先於 Gemini 點「檢視」審查儲存後才會啟用。" : "目前已安裝啟用，亦可於對話中直接以自然語氣觸發。"}</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <button class="action-btn primary" onclick="openModal('${esc(s.id)}')">📘 詳情</button>
+                <button class="action-btn" onclick="toggleInline('${esc(s.id)}', this)">${allInlineOpen ? "🔼 收合" : "📖 展開"}</button>
+                <button class="action-btn tpl-btn" onclick="copyText('${esc(s.atCall)}', this, '已複製 ${esc(s.atCall)}')">📋 複製 ${esc(s.atCall)}</button>
+              </div>
+            </article>
+          `;
+        }
+
+        const stepsHtml = (s.steps || []).map(st => `<li>${esc(st)}</li>`).join("");
         return `
           <article class="card">
             <div>
@@ -962,7 +1060,7 @@
                   <div class="title-zh">${esc(s.title_zh)}</div>
                 </div>
                 <div class="badges">
-                  <span class="scope-badge ${esc(s.badgeType)}">${esc(s.badge)}</span>
+                  <span class="scope-badge ${sl.cls}">${sl.text}</span>
                   <span class="badge">${esc(s.cat.split(" ")[0])}</span>
                 </div>
               </div>
@@ -981,13 +1079,12 @@
                 <h4>📋 ${esc(s.codeTitle)}</h4>
                 <pre class="code-block">${esc(s.code)}</pre>
               </div>
-              ${s.tips ? `<div class="detail-sec"><h4>💡 提醒</h4><div>${esc(s.tips)}</div></div>` : ""}
             </div>
 
             <div class="btn-row">
               <button class="action-btn primary" onclick="openModal('${esc(s.id)}')">📘 完整教學</button>
               <button class="action-btn" onclick="toggleInline('${esc(s.id)}', this)">${allInlineOpen ? "🔼 收合詳情" : "📖 展開詳情"}</button>
-              <button class="action-btn tpl-btn" onclick="copyText(ITEMS[${idx}].code, this, '已複製「${esc(s.codeTitle)}」')">📋 複製內容</button>
+              <button class="action-btn tpl-btn" onclick="copyText(ALL_ITEMS[${idx}].code, this, '已複製「${esc(s.codeTitle)}」')">📋 複製內容</button>
             </div>
           </article>
         `;
@@ -1011,7 +1108,7 @@
 
     if (location.hash.startsWith("#item=")) {
       const target = decodeURIComponent(location.hash.slice(6));
-      if (ITEMS.some(s => s.id === target)) openModal(target);
+      if (ALL_ITEMS.some(s => s.id === target)) openModal(target);
     }
   </script>
 
