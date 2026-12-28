@@ -123,7 +123,7 @@ label.field{display:block;margin-top:14px;font-weight:800;font-size:14px}
 <span class="alias-list" id="aliasList"></span>
 </div>
 <label class="field" for="topic">自訂主題／內容（自動取代提示詞中的主題欄位）</label>
-<textarea class="topic-input" id="topic" placeholder="例如：量子糾纏／心臟解剖 3D 結構／下週日主日報告大綱／貼上要分析的文章段落…"></textarea>
+<textarea class="topic-input" id="topic" placeholder="請先從上方點選一個指令，這裡會自動顯示該指令的填寫範例…"></textarea>
 <label class="field" for="preview">完整提示詞詳細內容（可直接編輯微調）</label>
 <textarea class="prompt-preview" id="preview" placeholder="請先從上方點選一個指令，這裡就會顯示完整可複製的提示詞。"></textarea>
 <div class="btn-row">
@@ -141,7 +141,7 @@ label.field{display:block;margin-top:14px;font-weight:800;font-size:14px}
 </div>
 </div>
 </section>
-<div class="source"><strong>說明：</strong>本頁彙整修圖、影片、生產力、基督徒、NotebookLM 與 AI推廣音樂共 905 則實用提示詞（更新時間：2026-12-28 19:34）。點選任一項目並填入主題後，直接點擊「複製並開啟 Gemini / ChatGPT」即可貼上執行。</div>
+<div class="source"><strong>說明：</strong>本頁彙整修圖、影片、生產力、基督徒、NotebookLM 與 AI推廣音樂共 905 則實用提示詞（更新時間：2026-12-28 19:50）。點選任一項目並填入主題後，直接點擊「複製並開啟 Gemini / ChatGPT」即可貼上執行。</div>
 </div></main>
 <div class="toast" id="toast"></div>
 <script>
@@ -262,14 +262,57 @@ function buildPromptText(){
   var topic=$("topic").value.trim()||"（請在此填入你的主題，或貼上你的內容）";
   return d.p.split("{TOPIC}").join(topic);
 }
+function getTopicPlaceholder(d){
+  if(!d)return "請先從上方點選一個指令，這裡會自動顯示該指令的填寫範例…";
+  var s=d.s||"",c=d.c||"",z=d.z||"";
+  if(s==="修圖大師"){
+    if(c==="學習筆記圖解"||c==="視覺學習")return "例如：輸入要畫成「"+z+"」的主題（如：心臟血液循環／光合作用／時間管理四象限），直式 3:4";
+    if(c==="20 款海報設計"||c==="平面設計風格"||c==="電影海報")return "例如：主標題「秋日音樂祭」、副標「10/18 森林公園」，或輸入要套用「"+z+"」的產品／人物描述";
+    if(c==="人像質感"||c==="膚質修整"||c==="經典紳士"||c==="構圖修飾"||c==="家庭趣味"||c==="社群內容"||c==="專業修圖精選")return "例如：保留本人五官特徵，補上「"+z+"」的服裝、姿勢或場景微調（可留空直接配照片送出）";
+    if(c==="背景處理"||c==="畫質修復"||c==="實用修復")return "例如：說明照片中要處理的細節（如：移除背景路人、提亮陰影處臉部、修復老照片摺痕）";
+    if(c==="用途導向")return "例如：輸入商品名稱或用途規格（如：手工掛耳咖啡禮盒電商主圖、直式 4:5、乾淨白底）";
+    return "例如：輸入想套用「"+z+"」的畫面主體、光影色調或比例（如：夕陽海岸步道、直式 9:16）";
+  }
+  if(s==="影片大師"){
+    return "例如：輸入主角與場景（如：穿紅色外套的登山客／冒熱氣的手沖咖啡），套用「"+z+"」運鏡與 9:16／16:9";
+  }
+  if(s==="生產力大師"){
+    if(c.indexOf("聰明購物")>=0)return "例如：貼上蝦皮 2–3 款商品的型號、含運價格與評價截圖，並寫出你的需求（如：耐用、靜音、高 CP 值）";
+    if(c.indexOf("程式與資料")>=0)return "例如：貼上你的程式碼、錯誤訊息（Error Log）、API 規格或資料表需求";
+    if(c.indexOf("職場溝通")>=0)return "例如：貼上履歷草稿、面試職缺說明，或要向主管／客戶匯報的重點";
+    if(c.indexOf("創業經營")>=0)return "例如：輸入你的產品／服務構想（如：社區長輩健康餐盒訂閱），附上已知預算或客群";
+    if(c.indexOf("風格人設")>=0||c.indexOf("輸出格式")>=0)return "例如：輸入要分析的議題（如：是否該導入 AI 客服）或貼上要依「"+z+"」改寫的文字";
+    if(c.indexOf("內容創作")>=0)return "例如：輸入創作主題與受眾（如：寫給新手看的台灣百岳健行裝備清單）";
+    return "例如：輸入想用「"+z+"」處理的主題（如：睡眠週期原理），或直接貼上長篇文章／筆記";
+  }
+  if(s==="基督徒大師"){
+    if(c.indexOf("讀經靈修")>=0)return "例如：輸入經文卷章（如：詩篇 23 篇／約翰福音 3:16）與適用對象（個人靈修／小組查經）";
+    if(c.indexOf("禱告代禱")>=0)return "例如：輸入代禱對象與需要（如：為明天手術的陳姊妹禱告，求主賜下平安與醫治）";
+    if(c.indexOf("詩歌敬拜")>=0)return "例如：輸入詩歌名稱與場合（如：主日獻詩《奇異恩典》／台語新聖詩第 1 首司會介紹）";
+    if(c.indexOf("教會行政")>=0)return "例如：輸入活動資訊（如：下週六 18:00 青年團契聚餐、地點交誼廳、需統計人數）";
+    if(c.indexOf("早安圖文")>=0)return "例如：輸入祝福對象與經文（如：給長輩團契的早安祝福，經文：腓立比書 4:13）";
+    return "例如：輸入福音對象或情境（如：向未信主同事分享禱告的意義／整理 3 分鐘見證稿）";
+  }
+  if(s==="NotebookLM 大師"){
+    return "例如：針對已上傳的 PDF／資料補充需求（如：聚焦第三章核心觀念／給新手看／整理成表格並標註出處）";
+  }
+  if(s==="AI推廣與音樂創意大師"){
+    if(c.indexOf("Flow Music")>=0)return "例如：輸入曲風與用途（如：台語主日禮拜片頭，木吉他＋弦樂，溫暖莊嚴，85 BPM，無歌詞）";
+    if(c.indexOf("24H 世界新聞")>=0)return "例如：輸入想追蹤的新聞關鍵字（如：台積電法說會／AI Agent 最新進展／台灣房市）";
+    return "例如：輸入要代入「"+z+"」的主體或角色（如：可愛小刺蝟／台北 101 旅遊公仔／平安喜樂祝福語）";
+  }
+  return "例如：輸入你想套用到「"+z+"」的主題或內容…";
+}
 function refreshDetail(){
   if(state.sel<0){
     $("detailTitle").textContent="尚未選擇指令";
     if($("aliasList"))$("aliasList").textContent="";
+    $("topic").placeholder=getTopicPlaceholder(null);
     $("preview").value="";
     return;
   }
   var d=DATA[state.sel];
+  $("topic").placeholder=getTopicPlaceholder(d);
   if(PUBLIC_MODE){
     $("detailTitle").textContent=d.z+"（"+d.s+" :: "+d.c+"）";
     if($("aliasList"))$("aliasList").textContent="";
