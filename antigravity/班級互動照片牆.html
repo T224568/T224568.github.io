@@ -1254,6 +1254,35 @@ button:disabled { background: #ccc; cursor: not-allowed; }
   line-height: 1.8;
 }
 
+/* ✏️ 全站指令區可直接編輯樣式 */
+.editable-prompt-box {
+  cursor: text;
+  transition: outline 0.18s ease, box-shadow 0.18s ease;
+}
+.editable-prompt-box:hover {
+  outline: 1.5px dashed rgba(14, 165, 233, 0.75);
+  outline-offset: 2px;
+}
+.editable-prompt-box:focus {
+  outline: 2px solid #0ea5e9 !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.2) !important;
+}
+.editable-prompt-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0284c7;
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+  user-select: none;
+}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -10161,7 +10190,10 @@ python3 /Volumes/512G/Antigravity/BGM_Library/process_bgm.py ~/Downloads/flow_in
     }
 
     function copySkillPrompt(btn, encodedPrompt) {
-        const text = decodeURIComponent(encodedPrompt);
+        const card = btn ? btn.closest('div')?.parentElement?.parentElement : null;
+        const box = card ? card.querySelector('.skill-prompt-box') : null;
+        const boxText = box ? (box.innerText || box.textContent || '').trim() : '';
+        const text = boxText || decodeURIComponent(encodedPrompt || '');
         const done = () => {
             const oldText = btn.innerHTML;
             btn.innerHTML = '已複製 ✓';
@@ -13873,7 +13905,9 @@ ${heroJourneyPlan}
     }
 
     async function copyTravelPrompt() {
-        const text = buildTravelGeminiPrompt();
+        const previewEl = document.getElementById('travel-prompt-preview');
+        const domText = previewEl ? (previewEl.innerText || previewEl.textContent || '').trim() : '';
+        const text = (domText && !domText.startsWith('請先')) ? domText : buildTravelGeminiPrompt();
         const status = document.getElementById('travel-copy-status');
         if (!text) {
             if (status) status.innerText = '請先完成抽籤。';
@@ -14527,7 +14561,9 @@ ${figurineInstruction}
     }
 
     async function copyBlindboxPrompt() {
-        const prompt = buildBlindboxPrompt();
+        const previewEl = document.getElementById('blindbox-prompt-preview');
+        const domText = previewEl ? (previewEl.innerText || previewEl.textContent || '').trim() : '';
+        const prompt = domText || buildBlindboxPrompt();
         const status = document.getElementById('blindbox-copy-status');
         try {
             await navigator.clipboard.writeText(prompt);
@@ -14616,7 +14652,9 @@ ${voiceMap[voiceKey] || voiceMap.tw_classic}
     }
 
     async function copyBlindboxVideoPrompt() {
-        const prompt = buildBlindboxVideoPrompt();
+        const previewEl = document.getElementById('blindbox-video-prompt-preview');
+        const domText = previewEl ? (previewEl.innerText || previewEl.textContent || '').trim() : '';
+        const prompt = domText || buildBlindboxVideoPrompt();
         const status = document.getElementById('blindbox-video-copy-status');
         try {
             await navigator.clipboard.writeText(prompt);
@@ -14773,7 +14811,9 @@ ${voiceMap[voiceKey] || voiceMap.tw_classic}
     }
 
     async function copyFigurinePrompt() {
-        const text = buildFigurinePrompt();
+        const previewEl = document.getElementById('figurine-prompt-preview');
+        const domText = previewEl ? (previewEl.innerText || previewEl.textContent || '').trim() : '';
+        const text = (domText && !domText.startsWith('請先')) ? domText : buildFigurinePrompt();
         const status = document.getElementById('figurine-copy-status');
         if (!text) {
             if (status) status.innerText = '請先完成故事抽籤。';
@@ -15118,7 +15158,9 @@ ${stickerVideoState.mood.full}
     }
 
     async function copyStickerVideoPrompt() {
-        const prompt = buildStickerVideoPrompt();
+        const previewEl = document.getElementById('sticker-video-prompt-preview');
+        const domText = previewEl ? (previewEl.innerText || previewEl.textContent || '').trim() : '';
+        const prompt = (domText && !domText.startsWith('請先')) ? domText : buildStickerVideoPrompt();
         const status = document.getElementById('sticker-video-copy-status');
 
         if (!prompt) {
@@ -16949,7 +16991,7 @@ window.addEventListener('pageshow', (event) => {
         container.innerHTML = extraCmds.map(c => `
             <div class="news-card" style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:14px; text-align:left; box-shadow:0 2px 8px rgba(0,0,0,0.03);">
                 <div style="font-size:12px; font-weight:800; color:#0284c7; margin-bottom:6px;">${c.type}</div>
-                <div style="font-family:Menlo,monospace; font-size:12.5px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px; margin-bottom:8px; word-break:break-word; color:#1e293b;">${c.cmd}</div>
+                <div class="news-card-prompt" style="font-family:Menlo,monospace; font-size:12.5px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px; margin-bottom:8px; word-break:break-word; color:#1e293b;">${c.cmd}</div>
                 <div style="font-size:11.5px; color:#64748b; margin-bottom:10px;">${c.desc}</div>
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
                     <button type="button" class="copy-btn" onclick="copyNewsGenericPrompt(this, \`${c.cmd.replace(/`/g, '\`')}\`)" style="flex:1; padding:8px 10px; font-size:12px; font-weight:700; border-radius:6px; border:none; background:#0f172a; color:#fff; cursor:pointer;">📋 複製</button>
@@ -16960,7 +17002,9 @@ window.addEventListener('pageshow', (event) => {
     }
 
     async function copyNewsSlotMain(btn) {
-        const text = buildCurrentNewsMainPrompt();
+        const box = document.getElementById('news-main-prompt-box');
+        const domText = box ? (box.innerText || box.textContent || '').trim() : '';
+        const text = domText || buildCurrentNewsMainPrompt();
         const status = document.getElementById('news-main-copy-status');
         try {
             await navigator.clipboard.writeText(text);
@@ -17000,7 +17044,11 @@ window.addEventListener('pageshow', (event) => {
         window.open(`https://www.google.com/search?q=${encodeURIComponent(cmd)}`, '_blank');
     }
 
-    async function copyNewsGenericPrompt(btn, text) {
+    async function copyNewsGenericPrompt(btn, fallbackText) {
+        const card = btn ? btn.closest('.news-card') : null;
+        const promptEl = card ? card.querySelector('.news-card-prompt') : null;
+        const domText = promptEl ? (promptEl.innerText || promptEl.textContent || '').trim() : '';
+        const text = domText || fallbackText;
         try {
             await navigator.clipboard.writeText(text);
         } catch (_) {
@@ -18499,6 +18547,73 @@ window.addEventListener('pageshow', (event) => {
         });
     }
 
+    function initEditablePrompts() {
+        const selector = [
+            '.prompt-text',
+            '.skill-prompt-box',
+            '.travel-prompt-preview',
+            '.book-generated-prompt',
+            '.news-card-prompt',
+            '#news-main-prompt-box',
+            '#flow-prompt-zh',
+            '#flow-prompt-en',
+            '#storyboard-prompt-step1',
+            '#storyboard-prompt-step2',
+            '#fm-lyrics-template',
+            '[id^="fm-prod-cmd-"]',
+            '#sticker-video-prompt-preview'
+        ].join(', ');
+
+        const applyEditable = (root) => {
+            if (!root || !root.querySelectorAll) return;
+            const targets = [];
+            if (root.matches && root.matches(selector)) targets.push(root);
+            root.querySelectorAll(selector).forEach(el => targets.push(el));
+
+            targets.forEach(el => {
+                if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') return;
+                if (el.dataset.editableInit === '1') return;
+                el.dataset.editableInit = '1';
+                el.setAttribute('contenteditable', 'true');
+                el.setAttribute('spellcheck', 'false');
+                el.classList.add('editable-prompt-box');
+                el.title = '點擊即可直接編輯修改指令';
+
+                el.addEventListener('paste', (e) => {
+                    e.preventDefault();
+                    const plain = (e.clipboardData || window.clipboardData).getData('text/plain');
+                    if (document.queryCommandSupported && document.queryCommandSupported('insertText')) {
+                        document.execCommand('insertText', false, plain);
+                    } else {
+                        const sel = window.getSelection();
+                        if (sel && sel.rangeCount) {
+                            sel.deleteContents();
+                            sel.getRangeAt(0).insertNode(document.createTextNode(plain));
+                        }
+                    }
+                });
+
+                // 僅針對非隱藏的元素加上「✏️ 可點擊直接編輯」小提示
+                if (el.style.display !== 'none' && (!el.previousElementSibling || !el.previousElementSibling.classList.contains('editable-prompt-hint'))) {
+                    const hint = document.createElement('div');
+                    hint.className = 'editable-prompt-hint';
+                    hint.textContent = '✏️ 點擊下方指令即可直接編輯修改';
+                    el.parentNode.insertBefore(hint, el);
+                }
+            });
+        };
+
+        applyEditable(document);
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach(m => {
+                m.addedNodes.forEach(node => {
+                    if (node.nodeType === 1) applyEditable(node);
+                });
+            });
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         sync9101GreetingForFestival(false);
         update9101Prompt();
@@ -18506,6 +18621,7 @@ window.addEventListener('pageshow', (event) => {
         update9205Prompt();
         update9206Prompt();
         initSmartLifeView();
+        initEditablePrompts();
     });
 
 </script>
