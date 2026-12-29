@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>離職前 Windows 與 Outlook 資料備份及清空完整 SOP</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0284c7;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --bg: #f8fafc;
+      --card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      font-size: 14.5px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card);
+      padding: 40px 48px;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      margin: 0 0 8px 0;
+      font-size: 24px;
+      color: var(--primary);
+      letter-spacing: -0.3px;
+    }
+
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .phase-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .phase-badge.clean {
+      background: #0f766e;
+    }
+
+    h2 {
+      font-size: 19px;
+      color: var(--primary);
+      margin: 28px 0 12px 0;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    h3 {
+      font-size: 15.5px;
+      color: #0f172a;
+      margin: 18px 0 8px 0;
+    }
+
+    p {
+      margin: 8px 0;
+    }
+
+    ul, ol {
+      margin: 8px 0 12px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+      word-break: break-all;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 12px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      margin: 10px 0;
+    }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 14px 0;
+      border-left: 4px solid;
+      font-size: 13.8px;
+      break-inside: avoid;
+    }
+
+    .alert.danger {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .alert.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn);
+      color: #78350f;
+    }
+
+    .alert.info {
+      background: var(--primary-light);
+      border-color: var(--accent);
+      color: #0c4a6e;
+    }
+
+    .alert strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 13.5px;
+      break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .checklist {
+      list-style: none;
+      padding-left: 4px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      break-inside: avoid;
+    }
+
+    .checklist li {
+      margin: 7px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .box {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border: 1.8px solid #475569;
+      border-radius: 3px;
+      margin-top: 4px;
+      flex-shrink: 0;
+      background: #fff;
+    }
+
+    .section-block {
+      break-inside: avoid;
+      margin-bottom: 16px;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm 14mm;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+        font-size: 13px;
+      }
+      .container {
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+        border-radius: 0;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>離職前 Windows 與 Outlook 資料備份及清空完整 SOP</h1>
+      <div class="meta">
+        <span>適用環境：Windows 10 / 11 + Outlook（傳統版 / New Outlook）</span>
+        <span>原則：先備份驗證 → 再清空憑證與快取 → 最後覆寫剩餘空間</span>
+      </div>
+    </header>
+
+    <div class="alert danger">
+      <strong>⚠️ 動手前必看：兩大紅線</strong>
+      1. <b>合規紅線</b>：只備份「純個人資料」（薪資單、扣繳憑單、個人筆記、私人照片）。嚴禁帶走公司機密、客戶名單、程式碼或受 NDA 保護檔案（多數企業電腦設有 DLP 監控 USB、外寄信件與雲端上傳）。<br />
+      2. <b>IT 納管紅線</b>：先確認公司是否允許「整台重設 Windows」。若電腦有綁 AD 網域 / Intune / MDM 資產管理，私自重灌會導致 IT 無法回收納管，應改採「保留系統、徹底清光個人資料與憑證」。
+    </div>
+
+    <!-- 第一階段：備份 -->
+    <div style="margin-top: 24px;">
+      <span class="phase-badge">PHASE 1 · 事前準備</span>
+      <h2 style="margin-top: 4px;">第一階段：個人資料安全備份</h2>
+    </div>
+
+    <div class="section-block">
+      <h3>1. 備份 Outlook 信件、聯絡人與簽名檔</h3>
+      <ul>
+        <li><b>傳統版 Outlook (Classic) — 整包匯出 <code>.pst</code>（最完整）</b>
+          <ol>
+            <li>點左上角 <code>檔案</code> &gt; <code>開啟與匯出</code> &gt; <code>匯入/匯出</code>。</li>
+            <li>選擇 <code>匯出至檔案</code> → <code>Outlook 資料檔 (.pst)</code>。</li>
+            <li>選取要備份的信箱最上層，<b>務必勾選「包含子資料夾」</b>（收件匣、寄件備份、行事曆、聯絡人一次全包）。</li>
+            <li>存至暫存位置（可設定密碼），匯出完成後日後可用任一 Outlook 離線開啟；若只需聯絡人，改選 <code>逗點分隔值 (.csv)</code>。</li>
+          </ol>
+        </li>
+        <li><b>新版 Outlook (New Outlook) / 網頁版 (OWA)</b>
+          <ul>
+            <li>若右上角有「切換回傳統版 Outlook」開關，建議切回後依上述步驟匯出 <code>.pst</code>。</li>
+            <li>若無切換鈕，針對重要信件（人事通知、薪資單）點右上角 <code>...</code> → <b>下載 (<code>.eml</code>)</b> 或列印成 <b>PDF</b>。</li>
+            <li>聯絡人：切至左側「人員」分頁 → 右上角 <code>管理聯絡人</code> &gt; <code>匯出聯絡人 (.csv)</code>。</li>
+          </ul>
+        </li>
+        <li><b>Outlook 簽名檔備份</b>：按 <code>Win + R</code> 輸入 <code>%appdata%\Microsoft\Signatures\</code>，複製整個資料夾。</li>
+      </ul>
+    </div>
+
+    <div class="section-block">
+      <h3>2. 備份瀏覽器（書籤 &amp; 已儲存密碼）</h3>
+      <p>若公司沒鎖同步，登入個人帳號同步最快；若不想登入個人帳號，採本機匯出：</p>
+      <ul>
+        <li><b>匯出書籤</b>：Chrome / Edge 按 <code>Ctrl + Shift + O</code> → 右上角 <code>⋮</code> → <code>匯出書籤</code>（存成 <code>.html</code>）。</li>
+        <li><b>匯出密碼</b>：<code>設定</code> &gt; <code>密碼管理員</code> &gt; <code>設定</code> → <code>匯出密碼</code>（存成 <code>.csv</code>）。<br />
+        <small style="color: var(--danger);">* 密碼 CSV 為明文，匯入私人電腦後務必徹底刪除該 CSV 檔。</small></li>
+      </ul>
+    </div>
+
+    <div class="section-block">
+      <h3>3. 備份本機個人檔案與小工具</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 28%;">項目</th>
+            <th>位置 / 操作路徑</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>預設四大資料夾</b></td>
+            <td><code>桌面 (Desktop)</code>、<code>文件 (Documents)</code>、<code>下載 (Downloads)</code>、<code>圖片 (Pictures)</code></td>
+          </tr>
+          <tr>
+            <td><b>自黏便箋 (Sticky Notes)</b></td>
+            <td><code>%localappdata%\Packages\Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe\LocalState\plum.sqlite</code>（或於便箋內登入個人 MS 帳號同步）</td>
+          </tr>
+          <tr>
+            <td><b>微軟注音個人詞庫</b></td>
+            <td><code>設定</code> &gt; <code>時間與語言</code> &gt; <code>語言與區域</code> &gt; <code>微軟注音</code> &gt; <code>詞典</code> → <b>匯出使用者造詞</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-block">
+      <h3>4. 打包帶走與驗證（完成後才能進入第二階段）</h3>
+      <ol>
+        <li>將所有備份檔集中放入資料夾，使用 7-Zip / WinRAR 壓縮為<b>加密壓縮檔</b>（設強密碼）。</li>
+        <li>透過個人隨身碟或個人雲端硬碟移出電腦。</li>
+        <li><b>務必用私人電腦或手機實測「檔案打得開、沒損毀」</b>，再開始執行清空作業。</li>
+      </ol>
+    </div>
+
+    <!-- 第二階段：清空 -->
+    <div class="page-break">
+      <span class="phase-badge clean">PHASE 2 · 收尾清空</span>
+      <h2 style="margin-top: 4px;">第二階段：徹底清空資料與防救援</h2>
+    </div>
+
+    <div class="section-block">
+      <h3>1. 徹底清掉 Outlook（移除帳號 + 刪除實體快取）</h3>
+      <p>僅在 Outlook 內按移除帳號不夠，<b>離線快取 <code>.ost</code>（內含所有歷史信件）仍會留在硬碟中</b>。</p>
+      <ul>
+        <li><b>傳統版 Outlook (Classic)</b>：
+          <ol>
+            <li><code>Win + R</code> 輸入 <code>control mlcfg32.cpl</code>（或控制台搜尋 <code>Mail</code>）→「顯示設定檔」→ <b>全部移除</b>。</li>
+            <li><code>Win + R</code> 依序開啟以下路徑，用 <code>Shift + Delete</code> 刪除全部檔案：
+              <ul>
+                <li><code>%localappdata%\Microsoft\Outlook\</code>（所有 <code>.ost</code> 離線信件檔、<code>.obi</code>）</li>
+                <li><code>%localappdata%\Microsoft\Outlook\RoamCache\</code>（收件人自動完成快取）</li>
+                <li><code>%userprofile%\Documents\Outlook 檔案\</code>（檢查並刪除自建的 <code>.pst</code> 檔）</li>
+              </ul>
+            </li>
+          </ol>
+        </li>
+        <li><b>新版 Outlook (New Outlook)</b>：
+          <code>設定</code> &gt; <code>應用程式</code> &gt; <code>已安裝的應用程式</code> → 找 <b>Outlook (new)</b> → <code>進階選項</code> → 點 <b>「重設 (Reset)」</b>。
+        </li>
+      </ul>
+    </div>
+
+    <div class="section-block">
+      <h3>2. 清除 Windows 認證與 M365 連動（防止免密碼自動登入）</h3>
+      <ol>
+        <li><b>認證管理員</b>：搜尋開啟 <b>「認證管理員 (Credential Manager)」</b> → 點 <b>「Windows 認證」</b> → 刪光所有包含 <code>MicrosoftOffice16_Data</code>、<code>Outlook</code>、<code>Teams</code>、公司 VPN 與網頁憑證。</li>
+        <li><b>Office 授權登出</b>：開啟 Word 或 Excel → <code>檔案</code> &gt; <code>帳戶</code> → 登出所有帳戶。</li>
+        <li><b>Windows 帳戶</b>：<code>設定</code> &gt; <code>帳戶</code> &gt; <code>電子郵件與帳戶</code> / <code>存取公司或學校</code> → 移除所有個人綁定之 Microsoft 帳號。</li>
+        <li><b>OneDrive / Teams</b>：
+          <ul>
+            <li>OneDrive：右下角雲朵圖示 &gt; <code>設定</code> &gt; <code>帳戶</code> &gt; <b>取消連結此電腦</b>，並刪除 <code>C:\Users\&lt;使用者名稱&gt;\OneDrive - 公司名</code>。</li>
+            <li>Teams：登出後刪除 <code>%appdata%\Microsoft\Teams</code>（新版為 <code>%localappdata%\Packages\MSTeams_8wekyb3d8bbwe\</code>）。</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="section-block">
+      <h3>3. 瀏覽器與通訊軟體（小心「同步反殺」）</h3>
+      <div class="alert warn">
+        <strong>⚠️ 切勿在開啟同步的狀態下直接刪書籤或密碼！</strong>
+        否則你私人電腦上同步的書籤與密碼會被一起刪光。請務必「先登出並關閉同步」→ 再直接刪除整個瀏覽器「使用者設定檔 (Profile)」。
+      </div>
+      <ul>
+        <li><b>Chrome / Edge</b>：點頭像登出並關閉同步 → 進設定刪除整個 <b>Profile</b>（連同 Cookie、歷史紀錄、密碼一次清空）。</li>
+        <li><b>LINE / Slack 等</b>：登出後刪除 <code>%localappdata%\LINE</code> 等對應本地資料夾。</li>
+      </ul>
+    </div>
+
+    <div class="section-block">
+      <h3>4. 防止資料救援（覆寫硬碟剩餘空間）</h3>
+      <p>刪除上述所有資料、清掉桌面/下載/文件暫存檔並<b>清空資源回收筒</b>後，開啟命令提示字元（<code>cmd</code>）執行：</p>
+      <pre>cipher /w:C:\</pre>
+      <p>此 Windows 內建指令會把「已刪除的剩餘可用空間」覆寫 <code>0x00</code>、<code>0xFF</code> 與亂數，<b>不會影響公司現有系統與正常檔案</b>。（若公司 IT 明確允許整機重設，直接至 <code>設定 &gt; 系統 &gt; 復原 &gt; 重設此電腦</code> 選「移除所有項目」並開啟「清除資料」最徹底。）</p>
+    </div>
+
+    <div class="section-block">
+      <h3>交接前最後 30 秒檢查清單</h3>
+      <ul class="checklist">
+        <li><span class="box"></span><span><b>備份驗證</b>：個人備份檔已移出電腦且確認可正常開啟，桌面/下載/暫存的明文 CSV 與 `.pst` 已全數刪除。</span></li>
+        <li><span class="box"></span><span><b>Outlook 淨空</b>：設定檔已移除，<code>%localappdata%\Microsoft\Outlook\</code> 內無任何 <code>.ost</code> 殘留。</span></li>
+        <li><span class="box"></span><span><b>憑證清空</b>：Windows 認證管理員、Office 帳戶、OneDrive 連結、Teams 快取皆已清除。</span></li>
+        <li><span class="box"></span><span><b>痕跡消除</b>：瀏覽器 Profile 已刪除、資源回收筒已清空、<code>Win + V</code> 剪貼簿歷程按「全部清除」。</span></li>
+        <li><span class="box"></span><span><b>覆寫空間</b>：已執行 <code>cipher /w:C:\</code>（或依 IT 規定執行系統重設）。</span></li>
+      </ul>
+    </div>
+  </div>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
