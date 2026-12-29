@@ -64,6 +64,42 @@
       flex-wrap: wrap;
     }
 
+    .icon {
+      width: 18px;
+      height: 18px;
+      vertical-align: -3px;
+      margin-right: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-sm {
+      width: 15px;
+      height: 15px;
+      vertical-align: -2px;
+      margin-right: 5px;
+      flex-shrink: 0;
+    }
+
+    .flow-diagram {
+      margin: 18px 0 22px 0;
+      padding: 14px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      break-inside: avoid;
+    }
+
+    .flow-diagram svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    h2, h3 {
+      display: flex;
+      align-items: center;
+    }
+
     .phase-badge {
       display: inline-block;
       background: var(--primary);
@@ -246,12 +282,63 @@
 <body>
   <div class="container">
     <header>
-      <h1>離職前 Windows 與 Outlook 資料備份及清空完整 SOP</h1>
+      <h1>
+        <svg class="icon" style="width:24px;height:24px;vertical-align:-5px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        離職前 Windows 與 Outlook 資料備份及清空完整 SOP
+      </h1>
       <div class="meta">
         <span>適用環境：Windows 10 / 11 + Outlook（傳統版 / New Outlook）</span>
         <span>原則：先備份驗證 → 再清空憑證與快取 → 最後覆寫剩餘空間</span>
       </div>
     </header>
+
+    <div class="flow-diagram">
+      <svg viewBox="0 0 820 110" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">
+        <!-- Step 1 -->
+        <rect x="6" y="14" width="175" height="82" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+        <circle cx="30" cy="36" r="11" fill="#dc2626"/>
+        <text x="30" y="40" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">1</text>
+        <text x="48" y="40" fill="#991b1b" font-size="13.5" font-weight="700">紅線確認</text>
+        <text x="20" y="62" fill="#7f1d1d" font-size="11.5">僅備份純個人檔案</text>
+        <text x="20" y="79" fill="#7f1d1d" font-size="11.5">確認 IT 是否允許重設</text>
+
+        <!-- Arrow 1->2 -->
+        <path d="M187 55 L209 55" stroke="#64748b" stroke-width="2" fill="none"/>
+        <polygon points="207,50 216,55 207,60" fill="#64748b"/>
+
+        <!-- Step 2 -->
+        <rect x="218" y="14" width="175" height="82" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+        <circle cx="242" cy="36" r="11" fill="#1d4ed8"/>
+        <text x="242" y="40" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">2</text>
+        <text x="260" y="40" fill="#1e3a8a" font-size="13.5" font-weight="700">備份與驗證</text>
+        <text x="232" y="62" fill="#1e40af" font-size="11.5">PST/EML、書籤密碼</text>
+        <text x="232" y="79" fill="#1e40af" font-size="11.5">加密移出並實測開啟</text>
+
+        <!-- Arrow 2->3 -->
+        <path d="M399 55 L421 55" stroke="#64748b" stroke-width="2" fill="none"/>
+        <polygon points="419,50 428,55 419,60" fill="#64748b"/>
+
+        <!-- Step 3 -->
+        <rect x="430" y="14" width="175" height="82" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+        <circle cx="454" cy="36" r="11" fill="#0f766e"/>
+        <text x="454" y="40" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">3</text>
+        <text x="472" y="40" fill="#115e59" font-size="13.5" font-weight="700">徹底清空</text>
+        <text x="444" y="62" fill="#134e4a" font-size="11.5">刪 .ost/.pst 快取</text>
+        <text x="444" y="79" fill="#134e4a" font-size="11.5">清認證管理員與 Profile</text>
+
+        <!-- Arrow 3->4 -->
+        <path d="M611 55 L633 55" stroke="#64748b" stroke-width="2" fill="none"/>
+        <polygon points="631,50 640,55 631,60" fill="#64748b"/>
+
+        <!-- Step 4 -->
+        <rect x="642" y="14" width="172" height="82" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+        <circle cx="666" cy="36" r="11" fill="#d97706"/>
+        <text x="666" y="40" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">4</text>
+        <text x="684" y="40" fill="#92400e" font-size="13.5" font-weight="700">覆寫與驗收</text>
+        <text x="656" y="62" fill="#78350f" font-size="11.5">清空資源回收筒</text>
+        <text x="656" y="79" fill="#78350f" font-size="11.5">cipher /w:C:\ 防救援</text>
+      </svg>
+    </div>
 
     <div class="alert danger">
       <strong>⚠️ 動手前必看：兩大紅線</strong>
@@ -262,11 +349,17 @@
     <!-- 第一階段：備份 -->
     <div style="margin-top: 24px;">
       <span class="phase-badge">PHASE 1 · 事前準備</span>
-      <h2 style="margin-top: 4px;">第一階段：個人資料安全備份</h2>
+      <h2 style="margin-top: 4px;">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        第一階段：個人資料安全備份
+      </h2>
     </div>
 
     <div class="section-block">
-      <h3>1. 備份 Outlook 信件、聯絡人與簽名檔</h3>
+      <h3>
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        1. 備份 Outlook 信件、聯絡人與簽名檔
+      </h3>
       <ul>
         <li><b>傳統版 Outlook (Classic) — 整包匯出 <code>.pst</code>（最完整）</b>
           <ol>
@@ -288,7 +381,10 @@
     </div>
 
     <div class="section-block">
-      <h3>2. 備份瀏覽器（書籤 &amp; 已儲存密碼）</h3>
+      <h3>
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        2. 備份瀏覽器（書籤 &amp; 已儲存密碼）
+      </h3>
       <p>若公司沒鎖同步，登入個人帳號同步最快；若不想登入個人帳號，採本機匯出：</p>
       <ul>
         <li><b>匯出書籤</b>：Chrome / Edge 按 <code>Ctrl + Shift + O</code> → 右上角 <code>⋮</code> → <code>匯出書籤</code>（存成 <code>.html</code>）。</li>
@@ -298,7 +394,10 @@
     </div>
 
     <div class="section-block">
-      <h3>3. 備份本機個人檔案與小工具</h3>
+      <h3>
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        3. 備份本機個人檔案與小工具
+      </h3>
       <table>
         <thead>
           <tr>
@@ -324,7 +423,10 @@
     </div>
 
     <div class="section-block">
-      <h3>4. 打包帶走與驗證（完成後才能進入第二階段）</h3>
+      <h3>
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        4. 打包帶走與驗證（完成後才能進入第二階段）
+      </h3>
       <ol>
         <li>將所有備份檔集中放入資料夾，使用 7-Zip / WinRAR 壓縮為<b>加密壓縮檔</b>（設強密碼）。</li>
         <li>透過個人隨身碟或個人雲端硬碟移出電腦。</li>
@@ -335,11 +437,17 @@
     <!-- 第二階段：清空 -->
     <div class="page-break">
       <span class="phase-badge clean">PHASE 2 · 收尾清空</span>
-      <h2 style="margin-top: 4px;">第二階段：徹底清空資料與防救援</h2>
+      <h2 style="margin-top: 4px;">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+        第二階段：徹底清空資料與防救援
+      </h2>
     </div>
 
     <div class="section-block">
-      <h3>1. 徹底清掉 Outlook（移除帳號 + 刪除實體快取）</h3>
+      <h3>
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+        1. 徹底清掉 Outlook（移除帳號 + 刪除實體快取）
+      </h3>
       <p>僅在 Outlook 內按移除帳號不夠，<b>離線快取 <code>.ost</code>（內含所有歷史信件）仍會留在硬碟中</b>。</p>
       <ul>
         <li><b>傳統版 Outlook (Classic)</b>：
@@ -361,7 +469,10 @@
     </div>
 
     <div class="section-block">
-      <h3>2. 清除 Windows 認證與 M365 連動（防止免密碼自動登入）</h3>
+      <h3>
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+        2. 清除 Windows 認證與 M365 連動（防止免密碼自動登入）
+      </h3>
       <ol>
         <li><b>認證管理員</b>：搜尋開啟 <b>「認證管理員 (Credential Manager)」</b> → 點 <b>「Windows 認證」</b> → 刪光所有包含 <code>MicrosoftOffice16_Data</code>、<code>Outlook</code>、<code>Teams</code>、公司 VPN 與網頁憑證。</li>
         <li><b>Office 授權登出</b>：開啟 Word 或 Excel → <code>檔案</code> &gt; <code>帳戶</code> → 登出所有帳戶。</li>
@@ -376,7 +487,10 @@
     </div>
 
     <div class="section-block">
-      <h3>3. 瀏覽器與通訊軟體（小心「同步反殺」）</h3>
+      <h3>
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        3. 瀏覽器與通訊軟體（小心「同步反殺」）
+      </h3>
       <div class="alert warn">
         <strong>⚠️ 切勿在開啟同步的狀態下直接刪書籤或密碼！</strong>
         否則你私人電腦上同步的書籤與密碼會被一起刪光。請務必「先登出並關閉同步」→ 再直接刪除整個瀏覽器「使用者設定檔 (Profile)」。
@@ -388,14 +502,20 @@
     </div>
 
     <div class="section-block">
-      <h3>4. 防止資料救援（覆寫硬碟剩餘空間）</h3>
+      <h3>
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        4. 防止資料救援（覆寫硬碟剩餘空間）
+      </h3>
       <p>刪除上述所有資料、清掉桌面/下載/文件暫存檔並<b>清空資源回收筒</b>後，開啟命令提示字元（<code>cmd</code>）執行：</p>
       <pre>cipher /w:C:\</pre>
       <p>此 Windows 內建指令會把「已刪除的剩餘可用空間」覆寫 <code>0x00</code>、<code>0xFF</code> 與亂數，<b>不會影響公司現有系統與正常檔案</b>。（若公司 IT 明確允許整機重設，直接至 <code>設定 &gt; 系統 &gt; 復原 &gt; 重設此電腦</code> 選「移除所有項目」並開啟「清除資料」最徹底。）</p>
     </div>
 
     <div class="section-block">
-      <h3>交接前最後 30 秒檢查清單</h3>
+      <h3>
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        交接前最後 30 秒檢查清單
+      </h3>
       <ul class="checklist">
         <li><span class="box"></span><span><b>備份驗證</b>：個人備份檔已移出電腦且確認可正常開啟，桌面/下載/暫存的明文 CSV 與 `.pst` 已全數刪除。</span></li>
         <li><span class="box"></span><span><b>Outlook 淨空</b>：設定檔已移除，<code>%localappdata%\Microsoft\Outlook\</code> 內無任何 <code>.ost</code> 殘留。</span></li>
