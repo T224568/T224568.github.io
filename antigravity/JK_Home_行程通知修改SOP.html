@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JK-Home / 行程通知 修改維護 SOP</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #1db446;
+      --accent-dark: #15803d;
+      --accent-soft: #f0fdf4;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #15803d, #1db446);
+      color: #fff;
+      padding: 28px 18px 24px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    header p { margin: 0; font-size: 0.92rem; opacity: 0.92; }
+    .container { max-width: 920px; margin: 0 auto; padding: 20px 16px 48px; }
+    .nav {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+    }
+    .nav a {
+      text-decoration: none; font-size: 0.85rem; padding: 6px 12px;
+      border-radius: 999px; background: var(--card); border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .nav a:hover { border-color: var(--accent); color: var(--accent-dark); }
+    section {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; margin-bottom: 18px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      margin: 0 0 12px; font-size: 1.15rem; color: var(--accent-dark);
+      border-bottom: 2px solid var(--accent-soft); padding-bottom: 8px;
+    }
+    h3 { margin: 16px 0 8px; font-size: 1rem; color: #0f172a; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 0.84rem; }
+    tr:last-child td { border-bottom: none; }
+    code {
+      background: #f1f5f9; color: #0f172a; padding: 2px 6px; border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem;
+    }
+    pre {
+      background: var(--code-bg); color: var(--code-text); padding: 14px;
+      border-radius: 10px; overflow-x: auto; font-size: 0.84rem; line-height: 1.5;
+      position: relative;
+    }
+    .copy-btn {
+      position: absolute; top: 8px; right: 8px;
+      background: #334155; color: #fff; border: none; border-radius: 6px;
+      padding: 4px 10px; font-size: 0.78rem; cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--accent); }
+    .note {
+      background: var(--accent-soft); border-left: 4px solid var(--accent);
+      padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 0.88rem; margin: 10px 0;
+    }
+    .warn {
+      background: var(--warn-soft); border-left: 4px solid #d97706;
+      padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 0.88rem; margin: 10px 0;
+    }
+    ol, ul { padding-left: 20px; margin: 8px 0; }
+    li { margin-bottom: 6px; }
+    footer { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📋 LINE JK-Home / 行程通知 修改維護 SOP</h1>
+    <p>區分「每日定時推播」與「即時互動選單」・避免改錯專案與 LINE 400 錯誤</p>
+  </header>
+
+  <div class="container">
+    <div class="nav">
+      <a href="#arch">1. 架構對照（別改錯檔）</a>
+      <a href="#steps">2. 修改每日行程通知 SOP</a>
+      <a href="#snippets">3. 常見修改部位速查</a>
+      <a href="#deploy">4. 測試與上線檢查</a>
+      <a href="#troubleshoot">5. 常見錯誤排解</a>
+    </div>
+
+    <section id="arch">
+      <h2>1. 架構對照：先確認你要改哪一個</h2>
+      <table>
+        <thead>
+          <tr><th>功能</th><th>執行位置</th><th>主控函式 / 檔案</th><th>生效方式</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>每日早上推播到「行程通知 (3)」</strong><br />（綠色 Flex 卡片）</td>
+            <td>試算表綁定之 <strong>Google Apps Script</strong></td>
+            <td><code>main_生日_messageApi()</code><br /><code>buildDailyAgendaFlex()</code></td>
+            <td><code>Cmd+S</code> 存檔即生效（由時間觸發條件執行）</td>
+          </tr>
+          <tr>
+            <td><strong>私訊 JK-Home 輸入 <code>1/2/4/5/A/H</code></strong></td>
+            <td>GAS 專案 <code>JK_Home_Line</code></td>
+            <td><code>doPost(e)</code></td>
+            <td>存檔後<strong>必須「管理部署作業 → 建立新版本」</strong></td>
+          </tr>
+          <tr>
+            <td><strong>對照：n8n_SVN 傳 <code>/agenda</code></strong></td>
+            <td>Mac 本機 Python 服務</td>
+            <td><code>schedule_notify_reader.py</code> + <code>server.py</code></td>
+            <td>同步至 <code>~/.local/bin/jk_line_remote/</code> 並重啟 LaunchAgent</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="note">
+        <strong>快速辨識：</strong>要改每天自動送到「行程通知 (3)」群組的卡片，請打開有「會友 / 每日行程」分頁的 Google 試算表 → <strong>擴充功能 → Apps Script</strong>。
+      </div>
+    </section>
+
+    <section id="steps">
+      <h2>2. 修改「每日行程通知」標準步驟</h2>
+      <ol>
+        <li><strong>切換測試群組（建議）</strong>：若要做大幅改版，先把頂端的 <code>userId</code> 暫時換成草稿群組（<code>C9df176010a0c140a218f8985c953af8e</code>），測試 OK 再換回行程通知群組（<code>C16324b68765cf5dd5567353ee3c469b9</code>）。</li>
+        <li><strong>編輯對應區塊</strong>：依下方「第 3 節 常見修改部位速查」調整按鈕、日曆天數或氣象設定。</li>
+        <li><strong>存檔（<code>Cmd+S</code>）</strong>：每日排程函式不需要重新部署 Web App，存檔即生效。</li>
+        <li><strong>手動執行實測</strong>：上方函式下拉選單選 <code>main_生日_messageApi</code> → 點「<strong>執行</strong>」→ 查看執行記錄出現 <code>Flex Push status=200</code>，並到 LINE 確認卡片排版無截斷。</li>
+        <li><strong>確認排程存在</strong>：點左側 <strong>⏰ 觸發條件</strong>，確認有「時間驅動 → 每日早上 → <code>main_生日_messageApi</code>」。</li>
+      </ol>
+    </section>
+
+    <section id="snippets">
+      <h2>3. 常見修改部位速查</h2>
+
+      <h3>A. 修改底部按鈕（文字、圖示、網址、顏色）</h3>
+      <div class="warn">
+        <strong>LINE Flex 鐵律：</strong><code>style: 'link'</code> 會強制顯示系統藍色（忽略 <code>color</code>）；要自訂不同按鈕顏色必須用 <code>style: 'primary'</code>。雙欄按鈕每顆建議 <strong>4～6 個中文字</strong>，避免手機端被截斷成 <code>...</code>。
+      </div>
+      <pre><button class="copy-btn" onclick="copyCode(this)">複製</button><code>const mkBtn = (label, uri, color) => ({
+  type: 'button', style: 'primary', height: 'sm', flex: 1, color,
+  action: { type: 'uri', label, uri }
+});
+
+// 在 buildDailyAgendaFlex() 的 footer.contents 內增減：
+{ type: 'box', layout: 'horizontal', spacing: 'sm', contents: [
+  mkBtn('📈 財經速報', 'https://is.gd/qlihjY', '#DC2626'),
+  mkBtn('🏢 品陽社區', 'https://is.gd/BdVm8Q', '#0284C7')
+]}</code></pre>
+
+      <h3>B. 修改 Google 日曆來源與查詢天數</h3>
+      <p>位於 <code>getCalendarEventsForFlex()</code>：修改 <code>CalendarIds</code> 陣列或 <code>todayEnd</code> 的天數（預設 <code>+ 2</code> 即今天＋明天）。</p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">複製</button><code>const CalendarIds = [
+  'i0op7ib72o6ucprpt6u30a02pc@group.calendar.google.com', // 我們的日曆
+  'jktai123@gmail.com'
+];
+const todayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2);</code></pre>
+
+      <h3>C. 修改試算表「每日行程」天數與卡片上限</h3>
+      <ul>
+        <li><code>getSheetEventsForFlex()</code> 中的 <code>t2.setDate(t2.getDate() + 6)</code> 控制抓取未來幾天。</li>
+        <li><code>buildDailyAgendaFlex()</code> 中的 <code>events.slice(0, 8)</code> 與 <code>birthdays.slice(0, 6)</code> 控制卡片最多顯示幾筆，避免 Flex Bubble 過長。</li>
+      </ul>
+
+      <h3>D. 若要修改私訊回覆選單（<code>JK_Home_Line</code>）</h3>
+      <ol>
+        <li>打開 <code>JK_Home_Line</code> 專案修改 <code>doPost(e)</code> 或 <code>getFlexMessage()</code> / <code>getChurchFlexMessage()</code>。</li>
+        <li><code>Cmd+S</code> 存檔後，點右上角 <strong>部署 → 管理部署作業 → 編輯（鉛筆）→ 版本選「建立新版本」→ 部署</strong>。</li>
+      </ol>
+    </section>
+
+    <section id="deploy">
+      <h2>4. 測試與上線前檢查清單</h2>
+      <ul>
+        <li>所有網址必須為完整 <code>https://</code>（不可有空白或未編碼中文字元，必要時用 <code>encodeURI()</code>）。</li>
+        <li>所有 <code>text</code> 欄位不可為空字串 <code>""</code>（空白可用 <code>desc</code> 判斷 <code>if (ev.desc)</code> 再加入）。</li>
+        <li>修改完測試群組後，記得將 <code>userId</code> 改回 <code>C16324b68765cf5dd5567353ee3c469b9</code>（行程通知 3）。</li>
+      </ul>
+    </section>
+
+    <section id="troubleshoot">
+      <h2>5. 常見錯誤排解</h2>
+      <table>
+        <thead><tr><th style="width:28%">現象</th><th>原因與解法</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>執行記錄出現 <code>400 Bad Request</code></td>
+            <td>常見原因：① <code>text</code> 為空字串；② 按鈕 <code>uri</code> 非合法 <code>https://</code>；③ <code>label</code> 超過 20 字元。</td>
+          </tr>
+          <tr>
+            <td>執行成功但群組沒收到</td>
+            <td>檢查頂端 <code>userId</code> 是否停留在草稿群組或個人 ID，或當月 LINE Push 免費 200 則額度已滿（<code>429</code>）。</td>
+          </tr>
+          <tr>
+            <td>改了 <code>JK_Home_Line</code> 卻沒反應</td>
+            <td>Webhook 專案未執行「管理部署作業 → 建立新版本」，LINE 仍在打舊版 URL 快取。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>JK-Home / 行程通知 維護 SOP ｜ 2026-12-29 建立</footer>
+  </div>
+
+  <script>
+    function copyCode(btn) {
+      const code = btn.nextElementSibling.innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const old = btn.textContent;
+        btn.textContent = '✓ 已複製';
+        setTimeout(() => btn.textContent = old, 1400);
+      });
+    }
+  </script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
