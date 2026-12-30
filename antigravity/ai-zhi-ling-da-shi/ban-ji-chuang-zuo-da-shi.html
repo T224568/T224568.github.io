@@ -219,6 +219,13 @@ function buildPrompt(){
   if(it.cat==="news"||it.cat==="story"||it.cat==="festival"){
     text += "\n\n【LINE 純文字輸出要求】產生的文字請另外提供一個「可一鍵複製的 LINE 純文字區塊」（放在純文字程式碼區塊內，不要使用星號、井字號或 Markdown 符號，段落之間空一行）。";
   }
+  if(it.cat==="music"){
+    text += "\n【輸出格式與限制】分點條列 Style Prompt（英文風格標籤：BPM、樂器、情緒、人聲／純音樂設定）與中文創作說明；不捏造版權歌手或真實曲名。";
+  }else if(it.cat==="news"){
+    text += "\n【來源查證約束】嚴禁憑空捏造新聞日期、數據、股價或引文；無法即時查證時請明說「尚未查證」。";
+  }else{
+    text += "\n【防翻車與一致性約束】若畫面含原照片人物或寵物，嚴格鎖定五官神韻、毛色／服裝與產品外觀不變形；未指定之文字、品牌或數據絕不捏造，圖中繁體中文筆畫清晰無錯字。";
+  }
   return text;
 }
 function renderPrompt(){
