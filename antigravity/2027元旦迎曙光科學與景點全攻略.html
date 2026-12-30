@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>2027 元旦迎曙光科學與景點全攻略</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
-
   :root {
     --navy-deep: #0B132B;
     --navy-mid: #1C2541;
@@ -35,7 +33,7 @@
     height: 100%;
     overflow: hidden;
     background-color: #050814;
-    font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: 'PingFang TC', 'Hiragino Sans CNS', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     user-select: none;
   }
 
@@ -53,6 +51,8 @@
   #stage {
     width: 1920px;
     height: 1080px;
+    flex-shrink: 0;
+    flex-grow: 0;
     position: relative;
     transform-origin: center center;
     overflow: hidden;
@@ -521,6 +521,202 @@
     font-weight: 900;
     font-variant-numeric: tabular-nums;
     color: var(--dawn-orange);
+  }
+
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* 手機直向專屬響應式模式 (避免 1920x1080 縮放導致字級過小不可讀) */
+  @media (max-width: 768px) and (orientation: portrait) {
+    #stage-wrapper {
+      width: 100vw;
+      height: 100dvh;
+      display: block;
+    }
+    #stage {
+      width: 100vw;
+      height: 100dvh;
+      border-radius: 0;
+      box-shadow: none;
+      transform: none !important;
+    }
+    .slide {
+      width: 100%;
+      height: 100dvh;
+      padding: 24px 20px 96px 20px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: none;
+      justify-content: flex-start;
+      gap: 16px;
+    }
+    .slide.active {
+      display: flex;
+    }
+    .slide-header {
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .kicker {
+      font-size: 13px;
+      padding: 6px 14px;
+    }
+    h1.hero-title {
+      font-size: 34px;
+      margin-bottom: 14px;
+    }
+    h2.slide-title {
+      font-size: 26px;
+      margin-top: 4px;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 16px;
+      margin-bottom: 20px !important;
+    }
+    .slide-body {
+      justify-content: flex-start;
+      gap: 16px;
+      height: auto;
+    }
+    .grid-2, .grid-3, .grid-4 {
+      grid-template-columns: 1fr !important;
+      gap: 16px;
+      height: auto;
+    }
+    .grid-2 > div[style*="grid-template-columns"] {
+      grid-template-columns: 1fr !important;
+      gap: 14px !important;
+    }
+    .card {
+      padding: 20px;
+      border-radius: 18px;
+    }
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      font-size: 26px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      font-size: 20px !important;
+      margin-bottom: 8px;
+    }
+    .card p, .card li {
+      font-size: 16px !important;
+      line-height: 1.55;
+    }
+    .highlight-box {
+      font-size: 15px;
+      padding: 16px 18px;
+      border-left-width: 5px;
+    }
+    .btn-pill {
+      font-size: 15px;
+      padding: 12px 20px;
+      min-height: 44px;
+    }
+    .time-chip {
+      font-size: 32px;
+    }
+    .spot-badge {
+      font-size: 14px;
+      padding: 4px 12px;
+    }
+    .twilight-row {
+      padding: 14px 16px;
+      border-radius: 14px;
+    }
+    .twilight-row > div:first-child {
+      width: 68px !important;
+      font-size: 22px !important;
+      flex-shrink: 0;
+    }
+    .twilight-row > div:last-child > div:first-child {
+      font-size: 17px !important;
+    }
+    .twilight-row > div:last-child > div:last-child {
+      font-size: 14px !important;
+    }
+    .check-item {
+      padding: 16px;
+      gap: 14px;
+      border-radius: 16px;
+    }
+    .check-item > div:last-child {
+      font-size: 16px !important;
+    }
+    .check-box {
+      width: 32px;
+      height: 32px;
+      font-size: 20px;
+      border-radius: 10px;
+    }
+    #hud-bar {
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      height: 52px;
+    }
+    .hud-group {
+      gap: 8px;
+    }
+    .hud-btn {
+      font-size: 14px;
+      padding: 10px 14px;
+      min-height: 44px;
+      white-space: nowrap;
+    }
+    .page-indicator {
+      font-size: 14px;
+      padding: 10px 14px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    #speaker-notes-drawer {
+      left: 12px;
+      right: 12px;
+      bottom: 72px;
+      padding: 16px;
+      border-radius: 16px;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 45dvh;
+      overflow-y: auto;
+    }
+    .notes-badge {
+      font-size: 14px;
+      padding: 4px 10px;
+    }
+    #notes-text {
+      font-size: 15px;
+    }
+    #toc-modal {
+      padding: 20px;
+      gap: 16px;
+    }
+    #toc-modal h2 {
+      font-size: 20px !important;
+    }
+    .toc-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .toc-item {
+      padding: 14px 16px;
+    }
+    .toc-num {
+      font-size: 13px;
+    }
+    .toc-title {
+      font-size: 16px;
+    }
   }
 </style>
 </head>
@@ -1221,13 +1417,13 @@
     <!-- ==================== 底部控制列 ==================== -->
     <div id="hud-bar">
       <div class="hud-group">
-        <button class="hud-btn" onclick="event.stopPropagation(); toggleToc()">📑 目錄 (20頁)</button>
-        <button class="hud-btn" id="notes-toggle-btn" onclick="event.stopPropagation(); toggleNotes()">🎤 講師對白</button>
+        <button class="hud-btn" onclick="event.stopPropagation(); toggleToc()">📑 目錄</button>
+        <button class="hud-btn" id="notes-toggle-btn" onclick="event.stopPropagation(); toggleNotes()">🎤 講稿</button>
       </div>
       <div class="hud-group">
-        <button class="hud-btn" onclick="event.stopPropagation(); prevSlide()">◀ 上一頁</button>
+        <button class="hud-btn" onclick="event.stopPropagation(); prevSlide()">◀ 上頁</button>
         <div class="page-indicator" id="page-num">01 / 20</div>
-        <button class="hud-btn" onclick="event.stopPropagation(); nextSlide()">下一頁 ▶</button>
+        <button class="hud-btn" onclick="event.stopPropagation(); nextSlide()">下頁 ▶</button>
       </div>
     </div>
 
@@ -1257,8 +1453,13 @@
   const tocModal = document.getElementById('toc-modal');
   const tocGrid = document.getElementById('toc-grid');
 
-  // 1920x1080 等比縮放
+  // 1920x1080 等比縮放（手機直向改由 CSS RWD 接管）
   function resizeStage() {
+    const isMobilePortrait = window.innerWidth <= 768 && window.innerHeight > window.innerWidth;
+    if (isMobilePortrait) {
+      stage.style.transform = 'none';
+      return;
+    }
     const scaleX = window.innerWidth / 1920;
     const scaleY = window.innerHeight / 1080;
     const scale = Math.min(scaleX, scaleY);
