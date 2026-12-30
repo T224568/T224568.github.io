@@ -50,7 +50,7 @@
     <header>
       <div>
         <h1>2026 年度團契收支比較分析報告</h1>
-        <div class="sub">分析範圍：長青樂活（99筆）＋ 手機班（45筆）｜同步時間：2026-12-30 08:44</div>
+        <div class="sub">分析範圍：長青樂活（99筆）＋ 手機班（45筆）｜同步時間：2026-12-30 08:51</div>
       </div>
       <div class="toolbar">
         <a class="btn" href="./團契收支互動儀表板.html">← 返回互動儀表板</a>
@@ -183,12 +183,12 @@
       const pDon = donation - lDon;
       const interest = 400;
 
-      // 講師費：依 2026 實績週數（樂活 34 週、手機班 32 週）× 新標準 3,000 元/週
-      const lLec = 34 * 3000;
-      const pLec = 32 * 3000;
+      // 講師費：依 2027 實際行事曆週數（樂活 35 週、手機班 33 週，已扣 4/6 清明補假、9/28 教師節）× 新標準 3,000 元/週
+      const lLec = 35 * 3000;
+      const pLec = 33 * 3000;
       // 餐飲：依 (各班學期平均人數 + 4 位同工) × 便當均價 × 週數 + 年底外燴 25,000
-      const lMeal = Math.round(((lPax / 2) + 4) * mealUnit * 34 + 25000);
-      const pMeal = Math.round(((pPax / 2) + 4) * mealUnit * 32 + 25000);
+      const lMeal = Math.round(((lPax / 2) + 4) * mealUnit * 35 + 25000);
+      const pMeal = Math.round(((pPax / 2) + 4) * mealUnit * 33 + 25000);
       const lMat = 20000;
       const pMat = 0;
 
@@ -212,7 +212,7 @@
         <tr><td>　├ 活動報名費</td><td>樂活 ${lPax} 人次／手機 ${pPax} 人次 × ${f(fee)}</td><td>NT$ ${f(lReg)}</td><td>NT$ ${f(pReg)}</td><td>NT$ ${f(lReg + pReg)}</td></tr>
         <tr><td>　└ 特別奉獻與利息</td><td>奉獻保守估 ${f(donation)}＋利息 ${f(interest)}</td><td>NT$ ${f(lDon + interest)}</td><td>NT$ ${f(pDon)}</td><td>NT$ ${f(donation + interest)}</td></tr>
         <tr class="hi"><td>預算總支出</td><td>全年套用 3,000/週講師費標準</td><td>NT$ ${f(lExp)}</td><td>NT$ ${f(pExp)}</td><td>NT$ ${f(aExp)}</td></tr>
-        <tr><td>　├ 講師費</td><td>樂活 34 週 / 手機班 32 週 × 3,000</td><td>NT$ ${f(lLec)}</td><td>NT$ ${f(pLec)}</td><td>NT$ ${f(lLec + pLec)}</td></tr>
+        <tr><td>　├ 講師費</td><td>樂活 35 週 / 手機班 33 週（已扣假日）× 3,000</td><td>NT$ ${f(lLec)}</td><td>NT$ ${f(pLec)}</td><td>NT$ ${f(lLec + pLec)}</td></tr>
         <tr><td>　├ 餐飲與年終外燴</td><td>含同工約 4 人 × ${mealUnit} 元＋外燴 25,000×2</td><td>NT$ ${f(lMeal)}</td><td>NT$ ${f(pMeal)}</td><td>NT$ ${f(lMeal + pMeal)}</td></tr>
         <tr><td>　└ 文具、教材與慶生</td><td>比照 2026 實績（18,403）酌增</td><td>NT$ ${f(lMat)}</td><td>NT$ 0</td><td>NT$ ${f(lMat)}</td></tr>
         <tr class="hi"><td>2027 預估年度結餘</td><td>預估總收入 − 預估總支出</td><td class="${lNet>=0?'pos':'neg'}">${lNet>=0?'+':''}${f(lNet)}</td><td class="${pNet>=0?'pos':'neg'}">${pNet>=0?'+':''}${f(pNet)}</td><td class="${aNet>=0?'pos':'neg'}">${aNet>=0?'+':''}${f(aNet)}</td></tr>
