@@ -236,6 +236,75 @@
       font-size: 0.78rem;
       color: var(--muted);
     }
+    .vod-item-wrap {
+      position: relative;
+    }
+    .fav-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 3px 7px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+      background: rgba(11, 13, 18, 0.8);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .fav-btn.saved {
+      color: #fbbf24;
+      border-color: rgba(251, 191, 36, 0.5);
+      background: rgba(251, 191, 36, 0.12);
+    }
+    .watch-later-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 8px;
+    }
+    .wl-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .wl-card:hover { border-color: var(--accent); }
+    .wl-card img {
+      width: 36px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 4px;
+      flex-shrink: 0;
+      background: #0f131b;
+    }
+    .wl-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .wl-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wl-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wl-del {
+      padding: 2px 6px;
+      font-size: 0.72rem;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+    }
+    .wl-del:hover { color: #f87171; }
     .status-bar {
       font-size: 0.82rem;
       color: var(--muted);
@@ -373,6 +442,7 @@
           <div id="nowSub" class="now-sub">請從右側搜尋結果點擊影片，支援空白鍵暫停、左右鍵快轉 10 秒</div>
         </div>
         <div class="controls-row">
+          <button id="saveVodBtn" class="ghost" onclick="toggleWatchLater(currentVod)" disabled>⭐ 稍後觀看</button>
           <button class="ghost" onclick="playOffset(-1)">⏮ 上一集</button>
           <button class="ghost" onclick="playOffset(1)">下一集 ⏭</button>
         </div>
@@ -385,6 +455,14 @@
         </div>
         <div id="playFromTabs" class="source-tabs"></div>
         <div id="epGrid" class="ep-grid"></div>
+      </div>
+
+      <div class="section" id="watchLaterSection">
+        <div class="section-title">
+          <span>⭐ 稍後觀看清單 <span id="wlCount"></span></span>
+          <button class="ghost" style="padding:2px 8px;font-size:0.75rem;" onclick="clearWatchLater()">清空</button>
+        </div>
+        <div id="watchLaterList" class="watch-later-grid"></div>
       </div>
 
       <div class="section" id="historySection">
@@ -550,16 +628,25 @@
       listEl.innerHTML = "";
       items.forEach(item => {
         const div = document.createElement("div");
-        div.className = "vod-item";
+        div.className = "vod-item vod-item-wrap";
         const pic = item.vod_pic || "";
+        const saved = isSaved(item);
         div.innerHTML = `
           <img src="${pic}" alt="" loading="lazy" onerror="this.style.visibility='hidden'" />
-          <div>
+          <div style="padding-right:34px;">
             <div class="vod-name">${escapeHtml(item.vod_name || "未命名")}</div>
             <div class="vod-info">${escapeHtml(item.vod_remarks || "")}</div>
             <div class="vod-info">${escapeHtml([item.type_name, item.vod_year, item.vod_area].filter(Boolean).join(" · "))}</div>
           </div>
+          <button class="fav-btn ${saved ? "saved" : ""}" title="${saved ? "從稍後觀看移除" : "加入稍後觀看"}">${saved ? "★" : "☆"}</button>
         `;
+        div.querySelector(".fav-btn").onclick = e => {
+          e.stopPropagation();
+          toggleWatchLater(item);
+          const nowSaved = isSaved(item);
+          e.currentTarget.classList.toggle("saved", nowSaved);
+          e.currentTarget.textContent = nowSaved ? "★" : "☆";
+        };
         div.onclick = () => selectVod(item, div);
         listEl.appendChild(div);
       });
@@ -583,6 +670,7 @@
       if (cardEl) cardEl.classList.add("active");
 
       currentVod = item;
+      updateSaveBtn();
       currentGroups = parsePlayGroups(item);
       if (!currentGroups.length) {
         alert("此影片沒有可用的播放連結");
@@ -671,12 +759,95 @@
       if (e.code === "ArrowLeft") video.currentTime -= 10;
     });
 
+    function getVodKey(item) {
+      return `${item.vod_id || ""}_${item.vod_name || ""}`;
+    }
+
+    function getWatchLater() {
+      return JSON.parse(localStorage.getItem("vod_watch_later") || "[]");
+    }
+
+    function isSaved(item) {
+      if (!item) return false;
+      const k = getVodKey(item);
+      return getWatchLater().some(x => getVodKey(x) === k);
+    }
+
+    function updateSaveBtn() {
+      const btn = document.getElementById("saveVodBtn");
+      if (!currentVod || !currentVod.vod_play_url) {
+        btn.disabled = true;
+        btn.textContent = "⭐ 稍後觀看";
+        return;
+      }
+      btn.disabled = false;
+      btn.textContent = isSaved(currentVod) ? "✅ 已存稍後觀看" : "⭐ 稍後觀看";
+    }
+
+    function toggleWatchLater(item) {
+      if (!item) return;
+      const k = getVodKey(item);
+      let list = getWatchLater();
+      if (list.some(x => getVodKey(x) === k)) {
+        list = list.filter(x => getVodKey(x) !== k);
+      } else {
+        list.unshift({
+          vod_id: item.vod_id || "",
+          vod_name: item.vod_name || "未命名",
+          vod_pic: item.vod_pic || "",
+          vod_remarks: item.vod_remarks || "",
+          vod_play_from: item.vod_play_from || "",
+          vod_play_url: item.vod_play_url || "",
+          savedAt: new Date().toLocaleDateString("zh-TW")
+        });
+      }
+      localStorage.setItem("vod_watch_later", JSON.stringify(list.slice(0, 50)));
+      updateSaveBtn();
+      renderWatchLater();
+    }
+
+    function clearWatchLater() {
+      localStorage.removeItem("vod_watch_later");
+      updateSaveBtn();
+      renderWatchLater();
+    }
+
+    function renderWatchLater() {
+      const box = document.getElementById("watchLaterList");
+      const list = getWatchLater();
+      document.getElementById("wlCount").textContent = list.length ? `(${list.length})` : "";
+      if (!list.length) {
+        box.innerHTML = `<span style="color:var(--muted);font-size:0.82rem;">點右側列表「☆」或播放器「⭐ 稍後觀看」即可收藏</span>`;
+        return;
+      }
+      box.innerHTML = "";
+      list.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "wl-card";
+        card.innerHTML = `
+          <img src="${item.vod_pic || ""}" alt="" loading="lazy" onerror="this.style.visibility='hidden'" />
+          <div class="wl-meta">
+            <div class="wl-title">${escapeHtml(item.vod_name)}</div>
+            <div class="wl-sub">${escapeHtml(item.vod_remarks || item.savedAt || "")}</div>
+          </div>
+          <button class="wl-del" title="移除">✕</button>
+        `;
+        card.querySelector(".wl-del").onclick = e => {
+          e.stopPropagation();
+          toggleWatchLater(item);
+        };
+        card.onclick = () => selectVod(item, null);
+        box.appendChild(card);
+      });
+    }
+
     function saveHistory(entry) {
       const list = JSON.parse(localStorage.getItem("vod_history") || "[]")
         .filter(x => x.url !== entry.url);
       list.unshift(entry);
       localStorage.setItem("vod_history", JSON.stringify(list.slice(0, 10)));
-      renderHistory();
+      renderWatchLater();
+    renderHistory();
     }
 
     function renderHistory() {
@@ -703,7 +874,8 @@
 
     function clearHistory() {
       localStorage.removeItem("vod_history");
-      renderHistory();
+      renderWatchLater();
+    renderHistory();
     }
 
     function openSettings() {
@@ -732,6 +904,7 @@
       searchVod(1);
     });
 
+    renderWatchLater();
     renderHistory();
     checkProxy().then(ok => {
       if (ok) {
