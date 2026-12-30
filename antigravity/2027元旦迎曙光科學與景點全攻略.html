@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>2027 元旦迎曙光科學與景點全攻略</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+
+  :root {
+    --navy-deep: #0B132B;
+    --navy-mid: #1C2541;
+    --navy-light: #3A506B;
+    --dawn-orange: #FF7B3B;
+    --dawn-gold: #FFB703;
+    --dawn-yellow: #FFD166;
+    --dawn-pink: #F77F88;
+    --bg-warm: #FAF8F5;
+    --bg-card: #FFFFFF;
+    --text-dark: #1E293B;
+    --text-muted: #64748B;
+    --teal-accent: #0D9488;
+    --border-soft: rgba(15, 23, 42, 0.1);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #050814;
+    font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    user-select: none;
+  }
+
+  /* 1920x1080 等比縮放舞台 */
+  #stage-wrapper {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #stage {
+    width: 1920px;
+    height: 1080px;
+    position: relative;
+    transform-origin: center center;
+    overflow: hidden;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+    border-radius: 12px;
+  }
+
+  /* 投影片通用樣式 */
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    padding: 76px 96px 110px 96px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(40px);
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+    z-index: 2;
+  }
+
+  .slide.prev {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+
+  /* 亮暗主題 (Sandwich) */
+  .slide.dark {
+    background: radial-gradient(circle at 80% 25%, #1E2D4D 0%, #0B132B 60%, #060A17 100%);
+    color: #F8FAFC;
+  }
+
+  .slide.dawn-hero {
+    background: linear-gradient(180deg, #0B132B 0%, #1C2541 35%, #5C2C4D 68%, #D96B43 90%, #FFB703 100%);
+    color: #FFFFFF;
+  }
+
+  .slide.light {
+    background: var(--bg-warm);
+    color: var(--text-dark);
+  }
+
+  /* 頂部標籤與標題區 */
+  .slide-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 8px 22px;
+    border-radius: 999px;
+  }
+
+  .dark .kicker, .dawn-hero .kicker {
+    background: rgba(255, 183, 3, 0.16);
+    color: var(--dawn-yellow);
+    border: 1.5px solid rgba(255, 183, 3, 0.4);
+  }
+
+  .light .kicker {
+    background: rgba(255, 123, 59, 0.12);
+    color: #C2410C;
+    border: 1.5px solid rgba(255, 123, 59, 0.3);
+  }
+
+  h1.hero-title {
+    font-size: 86px;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+
+  h2.slide-title {
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+    margin-top: 12px;
+  }
+
+  .dark h2.slide-title { color: #FFFFFF; }
+  .light h2.slide-title { color: #0F172A; }
+
+  .subtitle {
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.5;
+    opacity: 0.9;
+  }
+
+  /* 內容佈局 */
+  .slide-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+    position: relative;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+    align-items: center;
+    height: 100%;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+    align-items: stretch;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  /* 卡片元件 */
+  .card {
+    border-radius: 28px;
+    padding: 40px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .light .card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-soft);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+  }
+
+  .dark .card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+  }
+
+  .card-icon {
+    width: 84px;
+    height: 84px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 44px;
+    margin-bottom: 24px;
+  }
+
+  .card h3 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .card p, .card li {
+    font-size: 27px;
+    line-height: 1.6;
+    color: inherit;
+    opacity: 0.88;
+  }
+
+  /* 互動按鈕 */
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 30px;
+    border-radius: 999px;
+    font-size: 25px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+    font-family: inherit;
+  }
+
+  .btn-pill.primary {
+    background: var(--dawn-orange);
+    color: #FFFFFF;
+    box-shadow: 0 8px 20px rgba(255, 123, 59, 0.35);
+  }
+
+  .btn-pill.primary:hover { background: #E86526; transform: translateY(-2px); }
+
+  .btn-pill.outline-light {
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+
+  .btn-pill.outline-light.active, .btn-pill.outline-light:hover {
+    background: var(--dawn-gold);
+    color: #0B132B;
+    border-color: var(--dawn-gold);
+  }
+
+  .btn-pill.outline-dark {
+    background: #FFFFFF;
+    color: var(--text-dark);
+    border-color: rgba(15, 23, 42, 0.18);
+  }
+
+  .btn-pill.outline-dark.active, .btn-pill.outline-dark:hover {
+    background: var(--navy-mid);
+    color: #FFFFFF;
+    border-color: var(--navy-mid);
+  }
+
+  /* 重點強調框 */
+  .highlight-box {
+    border-left: 8px solid var(--dawn-orange);
+    padding: 24px 32px;
+    border-radius: 0 20px 20px 0;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .light .highlight-box { background: #FFF3EB; color: #9A3412; }
+  .dark .highlight-box { background: rgba(255, 123, 59, 0.14); color: #FED7AA; }
+
+  /* 底部控制列與講師對白抽屜 */
+  #hud-bar {
+    position: absolute;
+    bottom: 24px;
+    left: 48px;
+    right: 48px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 50;
+    pointer-events: none;
+  }
+
+  .hud-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    pointer-events: auto;
+  }
+
+  .hud-btn {
+    background: rgba(15, 23, 42, 0.78);
+    color: #F8FAFC;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(12px);
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+    transition: all 0.2s ease;
+  }
+
+  .hud-btn:hover { background: rgba(30, 41, 59, 0.95); border-color: var(--dawn-gold); }
+  .hud-btn.active { background: var(--dawn-gold); color: #0B132B; border-color: var(--dawn-gold); }
+
+  .page-indicator {
+    background: rgba(15, 23, 42, 0.78);
+    color: #F8FAFC;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(12px);
+    padding: 12px 26px;
+    border-radius: 999px;
+    font-size: 24px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 講師對白浮動面板 */
+  #speaker-notes-drawer {
+    position: absolute;
+    bottom: 102px;
+    left: 96px;
+    right: 96px;
+    background: rgba(11, 19, 43, 0.94);
+    color: #F8FAFC;
+    border: 2px solid rgba(255, 183, 3, 0.5);
+    border-radius: 24px;
+    padding: 28px 36px;
+    z-index: 45;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    display: none;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  #speaker-notes-drawer.open { display: flex; }
+
+  .notes-badge {
+    background: var(--dawn-gold);
+    color: #0B132B;
+    padding: 8px 18px;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  #notes-text {
+    font-size: 28px;
+    line-height: 1.55;
+    color: #F1F5F9;
+    font-weight: 500;
+  }
+
+  /* 目錄彈窗 */
+  #toc-modal {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 8, 20, 0.88);
+    backdrop-filter: blur(14px);
+    z-index: 60;
+    display: none;
+    padding: 64px 96px;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  #toc-modal.open { display: flex; }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    overflow-y: auto;
+    padding-right: 8px;
+  }
+
+  .toc-item {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    padding: 20px 22px;
+    color: #F8FAFC;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: all 0.2s ease;
+  }
+
+  .toc-item:hover, .toc-item.current {
+    background: rgba(255, 183, 3, 0.2);
+    border-color: var(--dawn-gold);
+  }
+
+  .toc-num {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--dawn-gold);
+    margin-bottom: 6px;
+  }
+
+  .toc-title {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  /* 進度條 */
+  #progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--dawn-orange), var(--dawn-gold));
+    z-index: 55;
+    transition: width 0.35s ease;
+  }
+
+  /* 特定頁面互動樣式 */
+  .twilight-row {
+    display: flex;
+    align-items: center;
+    padding: 24px 32px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: 2px solid transparent;
+  }
+
+  .twilight-row.selected {
+    border-color: var(--dawn-gold);
+    transform: scale(1.02);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 26px 34px;
+    background: #FFFFFF;
+    border: 2.5px solid rgba(15, 23, 42, 0.12);
+    border-radius: 22px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .check-item.checked {
+    background: #ECFDF5;
+    border-color: #10B981;
+  }
+
+  .check-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    border: 3px solid #94A3B8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 900;
+    color: #FFFFFF;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+  }
+
+  .check-item.checked .check-box {
+    background: #10B981;
+    border-color: #10B981;
+  }
+
+  .spot-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 10px;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+
+  .time-chip {
+    font-size: 48px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    color: var(--dawn-orange);
+  }
+</style>
+</head>
+<body>
+
+<div id="stage-wrapper">
+  <div id="stage">
+    <div id="progress-bar" style="width: 5%;"></div>
+
+    <!-- ==================== PAGE 1 ==================== -->
+    <section class="slide dawn-hero active" data-page="1" data-title="開場破題｜為什麼每年元旦都要追第一道曙光？" data-note="大家好！跨完年迎接新年第一道金光，是台灣人最具儀式感的開年活動。今天我們結合臺北天文館最新數據，帶大家科學追光不撲空！">
+      <div class="slide-header">
+        <span class="kicker">🌅 2027 NEW YEAR SUNRISE GUIDE</span>
+        <span style="font-size: 24px; font-weight: 700; opacity: 0.85;">臺北天文館最新數據 × 全台追光指南</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div>
+            <h1 class="hero-title">2027 元旦迎曙光<br><span style="color: var(--dawn-yellow);">科學與景點全攻略</span></h1>
+            <p class="subtitle" style="margin-bottom: 40px; max-width: 780px;">
+              跨完年迎接新年第一道金光，是台灣最具儀式感的開年活動。<br>
+              掌握天文方位、卡位時機與極東秘境，帶你科學追光不撲空！
+            </p>
+            <div style="display: flex; gap: 20px; align-items: center;">
+              <button class="btn-pill primary" onclick="event.stopPropagation(); goToSlide(2)">開始追光旅程 →</button>
+              <button class="btn-pill outline-light" onclick="event.stopPropagation(); toggleNotes()">🎤 顯示講師對白</button>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: center; align-items: center;">
+            <!-- 海岸線日出 SVG 插畫 -->
+            <svg viewBox="0 0 600 500" width="620" height="520">
+              <defs>
+                <radialGradient id="sunGlow1" cx="50%" cy="62%" r="48%">
+                  <stop offset="0%" stop-color="#FFF3B0" stop-opacity="1"/>
+                  <stop offset="45%" stop-color="#FFB703" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#FF7B3B" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="seaGrad1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1C2541"/>
+                  <stop offset="100%" stop-color="#0B132B"/>
+                </linearGradient>
+              </defs>
+              <circle cx="300" cy="300" r="220" fill="url(#sunGlow1)"/>
+              <circle cx="300" cy="300" r="78" fill="#FFD166"/>
+              <!-- 射線 -->
+              <g stroke="#FFF3B0" stroke-width="3" stroke-linecap="round" opacity="0.7">
+                <line x1="300" y1="185" x2="300" y2="145"/>
+                <line x1="210" y1="215" x2="180" y2="185"/>
+                <line x1="390" y1="215" x2="420" y2="185"/>
+                <line x1="170" y1="295" x2="130" y2="295"/>
+                <line x1="430" y1="295" x2="470" y2="295"/>
+              </g>
+              <!-- 遠山 -->
+              <path d="M0,310 Q120,250 230,310 L0,310 Z" fill="#1E293B" opacity="0.8"/>
+              <path d="M360,310 Q480,260 600,310 L360,310 Z" fill="#1E293B" opacity="0.8"/>
+              <!-- 海面 -->
+              <rect x="0" y="310" width="600" height="190" fill="url(#seaGrad1)"/>
+              <!-- 海面反光 -->
+              <rect x="235" y="325" width="130" height="8" rx="4" fill="#FFD166" opacity="0.9"/>
+              <rect x="255" y="346" width="90" height="7" rx="3.5" fill="#FFB703" opacity="0.75"/>
+              <rect x="270" y="368" width="60" height="6" rx="3" fill="#FF7B3B" opacity="0.6"/>
+              <rect x="282" y="390" width="36" height="5" rx="2.5" fill="#FF7B3B" opacity="0.45"/>
+              <!-- 海岸前景剪影 -->
+              <path d="M0,435 Q160,395 280,455 L0,500 Z" fill="#060A17"/>
+              <text x="300" y="472" text-anchor="middle" fill="#FFF3B0" font-size="24" font-weight="800" letter-spacing="4">2027.01.01</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2 ==================== -->
+    <section class="slide light" data-page="2" data-title="追光常見三大痛點與踩雷經驗" data-note="很多人衝去海邊迎曙光卻大失所望，常見原因有三個：算錯時間錯過黃金十分鐘、選錯方向被山擋住，或是冷到受不了提早撤退。這點非常重要，事前查對資料就能輕鬆避開。">
+      <div class="slide-header">
+        <span class="kicker">⚠️ PAIN POINTS｜為什麼總是大失所望？</span>
+      </div>
+      <h2 class="slide-title">追光常見三大痛點與踩雷經驗</h2>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card" style="border-top: 10px solid #EF4444;">
+            <div class="card-icon" style="background: #FEE2E2;">⏰</div>
+            <h3>1. 算錯時間</h3>
+            <p>以為日出時間才要到場，或沒算入「曙光」提早時段，到現場太陽早已升起，錯過最夢幻的黃金十分鐘。</p>
+          </div>
+          <div class="card" style="border-top: 10px solid #F59E0B;">
+            <div class="card-icon" style="background: #FEF3C7;">⛰️</div>
+            <h3>2. 選錯方向被遮擋</h3>
+            <p>不知道元旦太陽在「東南東方」，只顧著找東方海景，結果視線被旁邊的山巒或樹林完全擋住。</p>
+          </div>
+          <div class="card" style="border-top: 10px solid #3B82F6;">
+            <div class="card-icon" style="background: #DBEAFE;">🥶</div>
+            <h3>3. 低溫寒風撤退</h3>
+            <p>低估元旦清晨海風與高山接近零度的低溫，穿著不夠防風保暖，苦等半小時就冷到受不了提早撤退。</p>
+          </div>
+        </div>
+        <div class="highlight-box">
+          💡 <strong>這點非常重要：</strong>這三大雷區完全不需要靠運氣！只要事前查對天文數據與裝備，就能輕鬆避開、穩穩收穫新年第一道金光。
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3 ==================== -->
+    <section class="slide dark" data-page="3" data-title="底層天文原理｜為什麼元旦太陽從東南東方升起？" data-note="很多人以為太陽永遠從正東方升起，其實冬天太陽直射南半球，2027 年元旦日出方位角大約在 115 度，也就是「東南東方」。">
+      <div class="slide-header">
+        <span class="kicker">🧭 ASTRONOMY 01｜方位角秘密</span>
+      </div>
+      <h2 class="slide-title">為什麼元旦太陽從「東南東方」升起？</h2>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div style="display: flex; flex-direction: column; gap: 28px;">
+            <div class="card">
+              <h3>🌞 太陽並非永遠從正東升起</h3>
+              <p>由於地球自轉軸傾斜，冬天太陽直射南半球。每年元旦台灣看到的日出位置會大幅向南偏移。</p>
+            </div>
+            <div class="card" style="border-color: var(--dawn-gold);">
+              <h3 style="color: var(--dawn-yellow);">📐 2027 元旦日出方位角：約 115°</h3>
+              <p>正東方是 <strong>90°</strong>，而 2027 年元旦的日出方位角落在 <strong>115°（東南東方 ESE）</strong>，整整往南偏了 25 度！</p>
+            </div>
+            <div style="display: flex; gap: 16px;">
+              <button id="btn-east" class="btn-pill outline-light" onclick="event.stopPropagation(); setCompassMode('east')">標示正東 90°</button>
+              <button id="btn-ese" class="btn-pill outline-light active" onclick="event.stopPropagation(); setCompassMode('ese')">標示元旦日出 115°</button>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: center; align-items: center;">
+            <!-- 羅盤互動 SVG -->
+            <svg viewBox="0 0 520 520" width="520" height="520">
+              <circle cx="260" cy="260" r="210" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.2)" stroke-width="3"/>
+              <circle cx="260" cy="260" r="160" fill="none" stroke="rgba(255,255,255,0.12)" stroke-dasharray="6 8" stroke-width="2"/>
+              <!-- 十字軸 -->
+              <line x1="260" y1="35" x2="260" y2="485" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+              <line x1="35" y1="260" x2="485" y2="260" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+              <text x="260" y="28" text-anchor="middle" fill="#94A3B8" font-size="24" font-weight="800">N (0°)</text>
+              <text x="260" y="512" text-anchor="middle" fill="#94A3B8" font-size="24" font-weight="800">S (180°)</text>
+              <text x="16" y="268" text-anchor="start" fill="#94A3B8" font-size="24" font-weight="800">W</text>
+              <text x="498" y="268" text-anchor="end" fill="#60A5FA" font-size="24" font-weight="800">E (90°)</text>
+
+              <!-- 25度夾角扇形 -->
+              <path id="compass-arc" d="M 260 260 L 450 260 A 190 190 0 0 1 432 340 Z" fill="rgba(255, 183, 3, 0.22)"/>
+
+              <!-- 正東 90度線 -->
+              <line x1="260" y1="260" x2="460" y2="260" stroke="#60A5FA" stroke-width="5" stroke-dasharray="8 6"/>
+              <circle cx="460" cy="260" r="10" fill="#60A5FA"/>
+
+              <!-- 115度日出線 (cos(25°)=0.906, sin(25°)=0.422 -> x=260+200*0.906=441, y=260+200*0.422=344) -->
+              <g id="sun-115-group">
+                <line x1="260" y1="260" x2="441" y2="344" stroke="#FFB703" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="441" cy="344" r="24" fill="#FF7B3B"/>
+                <circle cx="441" cy="344" r="14" fill="#FFD166"/>
+                <text x="441" y="395" text-anchor="middle" fill="#FFD166" font-size="24" font-weight="900">115° 東南東方</text>
+              </g>
+              <text id="compass-label" x="345" y="298" fill="#FFF3B0" font-size="22" font-weight="800">偏南 25°</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4 ==================== -->
+    <section class="slide light" data-page="4" data-title="地理黃金法則｜越東、越南、越高越早見光" data-note="正因為日出在東南東方，加上地球是圓的、站得越高看得越遠，所以台灣元旦最早日出一定落在「越東邊、越南部、海拔越高」的地方。">
+      <div class="slide-header">
+        <span class="kicker">🌏 GEOGRAPHY LAW｜黃金法則</span>
+      </div>
+      <h2 class="slide-title">台灣元旦最早日出：越東、越南、越高！</h2>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card" style="background: linear-gradient(145deg, #FFFFFF, #FFF7ED); border-color: #FDBA74;">
+            <div class="card-icon" style="background: #FFEDD5;">➡️</div>
+            <h3>1. 越東邊</h3>
+            <p>地球由西向東自轉，台灣東岸（花蓮、台東、蘭嶼）最先轉入陽光照射範圍。</p>
+          </div>
+          <div class="card" style="background: linear-gradient(145deg, #FFFFFF, #FEF2F2); border-color: #FCA5A5;">
+            <div class="card-icon" style="background: #FEE2E2;">↘️</div>
+            <h3>2. 越南部</h3>
+            <p>因為元旦日出從 <strong>115° 東南東方</strong>斜射而來，太陽的晨昏線傾斜，南部比北部更早迎光！</p>
+          </div>
+          <div class="card" style="background: linear-gradient(145deg, #FFFFFF, #ECFDF5); border-color: #6EE7B7;">
+            <div class="card-icon" style="background: #D1FAE5;">🏔️</div>
+            <h3>3. 海拔越高</h3>
+            <p>地球是圓的，站得越高、地平線越低，能搶在平地之前提早數分鐘看見太陽上緣。</p>
+          </div>
+        </div>
+        <div class="highlight-box">
+          📐 <strong>黃金公式：</strong>元旦搶頭香 = <strong>東經度大（東）＋ 緯度低（南）＋ 海拔高（山）</strong>，三者交集就是全台最早見光點！
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5 ==================== -->
+    <section class="slide dark" data-page="5" data-title="曙光與日出的科學分層｜三種曙暮光解析" data-note="天文學把天亮過程分成三階段：太陽在地平下 18 度叫天文曙光、12 度叫航海曙光、6 度叫民用曙光，等到太陽上緣正式露臉才叫日出。">
+      <div class="slide-header">
+        <span class="kicker">🌌 TWILIGHT SCIENCE｜三種曙暮光解析（點擊切換）</span>
+      </div>
+      <h2 class="slide-title">天亮不是一瞬間：曙光與日出的科學分層</h2>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div style="display: flex; flex-direction: column; gap: 18px;" id="twilight-list">
+            <div class="twilight-row selected" style="background: #131B3A;" onclick="event.stopPropagation(); selectTwilight(0, this)">
+              <div style="width: 130px; font-size: 36px; font-weight: 900; color: #93C5FD;">-18°</div>
+              <div>
+                <div style="font-size: 28px; font-weight: 800; color: #FFFFFF;">1. 天文曙光 (Astronomical)</div>
+                <div style="font-size: 22px; color: #CBD5E1;">天空仍深黑，星斗漸褪，約在日出前 1 小時出現</div>
+              </div>
+            </div>
+            <div class="twilight-row" style="background: #23315C;" onclick="event.stopPropagation(); selectTwilight(1, this)">
+              <div style="width: 130px; font-size: 36px; font-weight: 900; color: #F9A8D4;">-12°</div>
+              <div>
+                <div style="font-size: 28px; font-weight: 800; color: #FFFFFF;">2. 航海曙光 (Nautical)</div>
+                <div style="font-size: 22px; color: #CBD5E1;">海天交界線開始清晰可見，水手可辨認地平線</div>
+              </div>
+            </div>
+            <div class="twilight-row" style="background: #5E3558;" onclick="event.stopPropagation(); selectTwilight(2, this)">
+              <div style="width: 130px; font-size: 36px; font-weight: 900; color: #FDBA74;">-6°</div>
+              <div>
+                <div style="font-size: 28px; font-weight: 800; color: #FFFFFF;">3. 民用曙光 (Civil)</div>
+                <div style="font-size: 22px; color: #FDE68A;">彩霞滿天、無須照明即可看清景物（日出前 25~30 分）</div>
+              </div>
+            </div>
+            <div class="twilight-row" style="background: linear-gradient(90deg, #D96B43, #FFB703);" onclick="event.stopPropagation(); selectTwilight(3, this)">
+              <div style="width: 130px; font-size: 36px; font-weight: 900; color: #0B132B;">0°</div>
+              <div>
+                <div style="font-size: 28px; font-weight: 900; color: #0B132B;">4. 正式日出 (Sunrise)</div>
+                <div style="font-size: 22px; color: #1E293B; font-weight: 700;">太陽上緣正式露臉跳出地平線的瞬間！</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;" id="twilight-preview">
+            <div id="tw-sky" style="width: 100%; height: 320px; border-radius: 20px; background: linear-gradient(180deg, #090D1E 0%, #1E293B 100%); position: relative; overflow: hidden; margin-bottom: 28px; border: 2px solid rgba(255,255,255,0.2);">
+              <div id="tw-sun" style="width: 80px; height: 80px; border-radius: 50%; background: #FFD166; position: absolute; left: 50%; transform: translateX(-50%); bottom: -110px; transition: all 0.5s ease; box-shadow: 0 0 50px #FFB703;"></div>
+              <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 70px; background: #050814; border-top: 2px dashed rgba(255,255,255,0.4); display: flex; align-items: center; justify-content: center; font-size: 20px; color: #94A3B8; font-weight: 700;">地平線 (0°)</div>
+            </div>
+            <h3 id="tw-title" style="color: var(--dawn-yellow);">太陽位於地平線下 18°</h3>
+            <p id="tw-desc">此時是「天文曙光」，肉眼看天空仍接近全黑，是拍滿天星斗與銀河微光交替的起點。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6 ==================== -->
+    <section class="slide light" data-page="6" data-title="2027 元旦全台最早日出時刻表" data-note="根據臺北天文館公布，2027 元旦全國最早日出在花蓮馬西山 06:28，離島蘭嶼 06:29，本島平地屏東龍磐公園 06:33，臺北市則大約在 06:39。">
+      <div class="slide-header">
+        <span class="kicker">📊 TAIPEI ASTRONOMICAL MUSEUM｜2027 官方時刻</span>
+      </div>
+      <h2 class="slide-title">2027 元旦全台最早日出四大指標時刻</h2>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="card" style="border-top: 10px solid #FF7B3B; text-align: center;">
+            <span class="spot-badge" style="background: #FFEDD5; color: #C2410C;">全國最早（高山）</span>
+            <h3>花蓮馬西山</h3>
+            <div class="time-chip">06:28</div>
+            <p style="margin-top: 14px;">兼具東部經度與高山海拔優勢，奪得全台第一道曙光。</p>
+          </div>
+          <div class="card" style="border-top: 10px solid #F59E0B; text-align: center;">
+            <span class="spot-badge" style="background: #FEF3C7; color: #B45309;">離島最早</span>
+            <h3>台東蘭嶼</h3>
+            <div class="time-chip">06:29</div>
+            <p style="margin-top: 14px;">位處東南外海無遮蔽太平洋，離島最早迎光。</p>
+          </div>
+          <div class="card" style="border-top: 10px solid #10B981; text-align: center;">
+            <span class="spot-badge" style="background: #D1FAE5; color: #047857;">本島平地最早</span>
+            <h3>屏東龍磐公園</h3>
+            <div class="time-chip">06:33</div>
+            <p style="margin-top: 14px;">靠著「越南部」優勢，擊敗東北部成為本島平地冠軍。</p>
+          </div>
+          <div class="card" style="border-top: 10px solid #3B82F6; text-align: center;">
+            <span class="spot-badge" style="background: #DBEAFE; color: #1D4ED8;">都會參考</span>
+            <h3>臺北市</h3>
+            <div class="time-chip" style="color: #2563EB;">06:39</div>
+            <p style="margin-top: 14px;">相較全台最早相差約 11 分鐘，適合近郊追光族。</p>
+          </div>
+        </div>
+        <div class="highlight-box">
+          📌 數據來源：<strong>臺北天文館公布 2027 元旦曙光資料</strong>。記得比表定時刻提早抵達，才不會錯過曙光彩霞！
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 7 ==================== -->
+    <section class="slide dark" data-page="7" data-title="雲端利器實戰｜臺北天文館「元旦曙光地圖」" data-note="如果你不想去熱門景點人擠人，只要打開臺北天文館線上版「2027 年元旦曙光地圖」，在地圖上點一下你家或祕密基地，系統就會自動算出精準時刻。">
+      <div class="slide-header">
+        <span class="kicker">🗺️ DIGITAL TOOL｜雲端追光神器</span>
+      </div>
+      <h2 class="slide-title">不想人擠人？用「2027 年元旦曙光地圖」精準算！</h2>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div style="display: flex; flex-direction: column; gap: 26px;">
+            <div class="card">
+              <h3>📍 任選台灣任意座標</h3>
+              <p>打開臺北天文館線上版「2027 年元旦曙光地圖」，不限熱門風景區，點選自家陽台、社區公園或私房秘境都能算。</p>
+            </div>
+            <div class="card">
+              <h3>⚡ 自動輸出精準時刻</h3>
+              <p>點一下地圖，系統即自動計算該座標的<strong>天文曙光、航海曙光、民用曙光與日出日落時間</strong>。</p>
+            </div>
+          </div>
+          <!-- 模擬互動介面 -->
+          <div class="card" style="background: #0F172A; border-color: #38BDF8; padding: 36px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 16px;">
+              <span style="font-size: 24px; font-weight: 800; color: #38BDF8;">🖥️ 臺北天文館｜元旦曙光地圖</span>
+              <span style="font-size: 20px; background: rgba(56,189,248,0.2); color: #7DD3FC; padding: 6px 14px; border-radius: 999px;">線上互動版</span>
+            </div>
+            <div style="background: #1E293B; border-radius: 18px; padding: 32px; position: relative; height: 340px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+              <div style="font-size: 64px; margin-bottom: 12px;">📌</div>
+              <div style="background: #FFFFFF; color: #0F172A; padding: 22px 28px; border-radius: 16px; width: 90%; box-shadow: 0 12px 30px rgba(0,0,0,0.4);">
+                <div style="font-size: 22px; font-weight: 800; color: #0284C7; margin-bottom: 8px;">已選定座標：你的祕密基地</div>
+                <div style="display: flex; justify-content: space-between; font-size: 24px; font-weight: 700;">
+                  <span>🌅 民用曙光：自動計算</span>
+                  <span style="color: #EA580C;">☀️ 正式日出：精準時刻</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 8 ==================== -->
+    <section class="slide light" data-page="8" data-title="實戰卡位時間術｜到底幾點抵達現場最剛好？" data-note="這點非常重要！一般拍照欣賞彩霞，只要在「民用曙光」前抵達，也就是正式日出前 25 到 30 分鐘；若想看滿天星斗慢慢褪色，則要依「天文曙光」提早約 1 小時卡位。">
+      <div class="slide-header">
+        <span class="kicker">⏱️ TIMING STRATEGY｜黃金卡位時間軸</span>
+      </div>
+      <h2 class="slide-title">實戰卡位時間術：到底幾點抵達現場最剛好？</h2>
+      <div class="slide-body">
+        <div style="background: #FFFFFF; border-radius: 28px; padding: 48px; border: 2px solid var(--border-soft); box-shadow: 0 12px 32px rgba(15,23,42,0.06);">
+          <div style="display: flex; align-items: center; justify-content: space-between; position: relative; margin-bottom: 40px;">
+            <div style="position: absolute; top: 44px; left: 10%; right: 10%; height: 8px; background: linear-gradient(90deg, #1E293B, #F97316, #FFB703); z-index: 1; border-radius: 4px;"></div>
+            
+            <div style="z-index: 2; text-align: center; width: 30%;">
+              <div style="width: 88px; height: 88px; border-radius: 50%; background: #1E293B; color: #FFFFFF; font-size: 26px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; border: 6px solid #FFFFFF; box-shadow: 0 6px 16px rgba(0,0,0,0.2);">T-60m</div>
+              <h3 style="font-size: 32px; font-weight: 800; margin-bottom: 10px;">天文曙光前</h3>
+              <p style="font-size: 24px; color: var(--text-muted);">想看滿天星斗慢慢褪色、拍縮時攝影者，提早約 <strong>1 小時</strong>卡位</p>
+            </div>
+
+            <div style="z-index: 2; text-align: center; width: 30%;">
+              <div style="width: 88px; height: 88px; border-radius: 50%; background: #EA580C; color: #FFFFFF; font-size: 26px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; border: 6px solid #FFFFFF; box-shadow: 0 6px 16px rgba(234,88,12,0.35);">T-25m</div>
+              <h3 style="font-size: 32px; font-weight: 800; margin-bottom: 10px; color: #EA580C;">民用曙光前</h3>
+              <p style="font-size: 24px; color: var(--text-dark); font-weight: 600;">一般拍照欣賞彩霞，在日出前 <strong>25～30 分鐘</strong>抵達最剛好！</p>
+            </div>
+
+            <div style="z-index: 2; text-align: center; width: 30%;">
+              <div style="width: 88px; height: 88px; border-radius: 50%; background: #FFB703; color: #0B132B; font-size: 26px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; border: 6px solid #FFFFFF; box-shadow: 0 6px 16px rgba(255,183,3,0.45);">T-0m</div>
+              <h3 style="font-size: 32px; font-weight: 800; margin-bottom: 10px;">正式日出</h3>
+              <p style="font-size: 24px; color: var(--text-muted);">太陽上緣跳出海面／山頭，按下快門迎接第一道金光</p>
+            </div>
+          </div>
+        </div>
+        <div class="highlight-box">
+          🔥 <strong>這點非常重要：</strong>多數人只看「日出時間」才出發，結果停好車走上觀景台時太陽已經出來了，務必以 <strong>T-25～30 分鐘</strong> 為抵達基準！
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 9 ==================== -->
+    <section class="slide light" data-page="9" data-title="景點分類實戰一｜基隆北海岸經典海景線" data-note="北台灣想看海平面日出，基隆與東北角是首選！包含潮境公園、基隆忘憂谷、和平島公園與外木山情人湖，搭台灣好行 T99 濱海奇基線就能輕鬆串聯。">
+      <div class="slide-header">
+        <span class="kicker">🌊 NORTH COAST｜北部追光經典線</span>
+      </div>
+      <h2 class="slide-title">景點實戰一：基隆北海岸經典海景線</h2>
+      <div class="slide-body">
+        <div class="grid-2" style="grid-template-columns: 1.3fr 0.7fr;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+            <div class="card">
+              <h3>🐠 潮境公園</h3>
+              <p>開闊海景草地與飛天掃帚地標，視野直面東北角海域。</p>
+            </div>
+            <div class="card">
+              <h3>🌿 基隆忘憂谷</h3>
+              <p>V 型山谷步道直通海天一線，日出映照海灣極具層次。</p>
+            </div>
+            <div class="card">
+              <h3>🪨 和平島公園</h3>
+              <p>奇岩海蝕地形搭配海平面朝陽，清晨拍攝張力十足。</p>
+            </div>
+            <div class="card">
+              <h3>🏖️ 外木山情人湖</h3>
+              <p>基隆最長天然海岸線，平坦濱海步道適合全家輕鬆同行。</p>
+            </div>
+          </div>
+          <div class="card" style="background: #0F172A; color: #FFFFFF; border-color: #38BDF8; display: flex; flex-direction: column; justify-content: center;">
+            <div class="card-icon" style="background: rgba(56,189,248,0.2);">🚌</div>
+            <h3 style="color: #7DD3FC;">免開車串聯秘訣</h3>
+            <p style="font-size: 28px; color: #E2E8F0; margin-bottom: 20px;">搭乘 <strong>台灣好行 T99 濱海奇基線</strong>，即可輕鬆串聯基隆各大海景追光點！</p>
+            <div style="background: rgba(255,255,255,0.1); padding: 16px 20px; border-radius: 14px; font-size: 22px; color: #FDE68A;">
+              💡 建議先查元旦首班車或配合接駁時段
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 10 ==================== -->
+    <section class="slide light" data-page="10" data-title="景點分類實戰二｜極東燈塔與山海步道" data-note="想拍異國風情可以到本島極東點三貂角燈塔，搭基隆客運 856 即可抵達；喜歡健行則推薦瑞芳鼻頭角步道，以及大台北近郊的坪林南山寺與陽明山風擎步道。">
+      <div class="slide-header">
+        <span class="kicker">🗼 LIGHTHOUSE & TRAILS｜極東燈塔與山海步道</span>
+      </div>
+      <h2 class="slide-title">景點實戰二：極東燈塔與山海步道</h2>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card" style="border-top: 10px solid #0284C7;">
+            <span class="spot-badge" style="background: #E0F2FE; color: #0369A1;">本島極東點</span>
+            <h3>🗼 三貂角燈塔</h3>
+            <p>純白地中海建築風格與太平洋日出同框，異國風情滿點。<br><br>🚌 交通：可搭 <strong>基隆客運 856</strong> 抵達。</p>
+          </div>
+          <div class="card" style="border-top: 10px solid #0D9488;">
+            <span class="spot-badge" style="background: #CCFBF1; color: #0F766E;">台版萬里長城</span>
+            <h3>🥾 瑞芳鼻頭角步道</h3>
+            <p>沿著山海稜線漫步，360 度飽覽東北角海灣與第一道曙光灑落海面的壯闊感。</p>
+          </div>
+          <div class="card" style="border-top: 10px solid #7C3AED;">
+            <span class="spot-badge" style="background: #EDE9FE; color: #6D28D9;">大台北近郊</span>
+            <h3>☁️ 坪林南山寺 & 陽明山風擎步道</h3>
+            <p>不想跑太遠的都會首選！坪林南山寺可賞茶園雲海，風擎步道則擁有開闊草原視野。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 11 ==================== -->
+    <section class="slide dark" data-page="11" data-title="景點分類實戰三｜高山雲海與花東無敵海景" data-note="中南部與東部追光首推兩大聖地：阿里山小笠原山擁有 360 度觀景台，可同時賞日出與雲海；台東長濱金剛大道則能看見陽光直接灑落太平洋的筆直天際線。">
+      <div class="slide-header">
+        <span class="kicker">⛰️ HIGHLAND & PACIFIC｜中南部與花東聖地</span>
+      </div>
+      <h2 class="slide-title">景點實戰三：高山雲海與花東無敵海景</h2>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card" style="border-color: var(--dawn-yellow); padding: 48px;">
+            <span class="spot-badge" style="background: rgba(255,183,3,0.2); color: var(--dawn-yellow);">高山雲海首選</span>
+            <h3 style="font-size: 42px; color: #FFFFFF;">🌲 阿里山小笠原山</h3>
+            <p style="font-size: 28px; margin-top: 16px;">擁有 <strong>360 度無死角觀景台</strong>，海拔高視野絕佳，能同時捕捉玉山群峰日出與翻騰雲海，是中南部最具代表性的追光聖地。</p>
+          </div>
+          <div class="card" style="border-color: #38BDF8; padding: 48px;">
+            <span class="spot-badge" style="background: rgba(56,189,248,0.2); color: #7DD3FC;">太平洋天際線</span>
+            <h3 style="font-size: 42px; color: #FFFFFF;">🌾 台東長濱金剛大道</h3>
+            <p style="font-size: 28px; margin-top: 16px;">筆直無電線桿的田間道路直通海岸，清晨能看見新年金光直接灑落太平洋海面，壯麗程度媲美伯朗大道。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 12 ==================== -->
+    <section class="slide light" data-page="12" data-title="特別辨析｜這幾處其實是「送夕陽」絕佳景點！" data-note="文章收錄的 16 個景點中，像淡水漁人碼頭、本島極西點台南國聖燈塔、高雄西子灣以及極北點富貴角燈塔，其實更適合在 12 月 31 日下午送走 2026 最後一道夕陽！">
+      <div class="slide-header">
+        <span class="kicker">🌇 SUNRISE vs SUNSET｜方向千萬別跑錯！</span>
+      </div>
+      <h2 class="slide-title">特別辨析：這幾處其實是「送夕陽」絕佳景點！</h2>
+      <div class="slide-body">
+        <div style="display: flex; gap: 16px; margin-bottom: 12px;">
+          <button id="btn-sunset" class="btn-pill outline-dark active" onclick="event.stopPropagation(); toggleDirection('sunset')">🌇 12/31 送夕陽（西岸／極西）</button>
+          <button id="btn-sunrise" class="btn-pill outline-dark" onclick="event.stopPropagation(); toggleDirection('sunrise')">🌅 01/01 迎日出（東岸／高山）</button>
+        </div>
+        <div id="dir-panel" class="grid-2">
+          <div class="card" style="background: linear-gradient(145deg, #FFF7ED, #FFEDD5); border-color: #FB923C;">
+            <h3 style="color: #9A3412;">🌇 適合 12/31 下午送走 2026 最後夕陽</h3>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 16px; font-weight: 600;">
+              <li>📍 <strong>新北淡水漁人碼頭</strong>（經典河口落日）</li>
+              <li>📍 <strong>新北富貴角燈塔</strong>（台灣本島極北點）</li>
+              <li>📍 <strong>台南國聖燈塔</strong>（台灣本島極西點）</li>
+              <li>📍 <strong>高雄西子灣</strong>（南台灣經典夕陽海灣）</li>
+            </ul>
+          </div>
+          <div class="card" style="display: flex; flex-direction: column; justify-content: center;">
+            <h3>🧭 為什麼要特別提醒？</h3>
+            <p>這幾個景點多位於台灣西半部或面西海岸，清晨太陽從背後的陸地與山脈升起，看不到海平面日出；但若在 <strong>12/31 下午</strong>造訪，就能完美送走 2026 年最後一道夕陽！</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 13 ==================== -->
+    <section class="slide light" data-page="13" data-title="敬老卡與大眾運輸規劃框架" data-note="帶長輩或不想塞車找車位，善用大眾運輸最聰明！像是基隆和平島可搭台灣好行 T99、三貂角搭客運 856、淡水與西子灣搭捷運就能接駁，省力又安全。">
+      <div class="slide-header">
+        <span class="kicker">🚇 PUBLIC TRANSIT｜省力不塞車方案</span>
+      </div>
+      <h2 class="slide-title">帶長輩或怕塞車？大眾運輸接駁規劃框架</h2>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card" style="border-left: 10px solid #0EA5E9;">
+            <h3>🚌 台灣好行 T99</h3>
+            <p><strong>濱海奇基線</strong><br>串聯和平島公園、潮境公園、外木山等基隆北海岸經典點，免除清晨找停車位之苦。</p>
+          </div>
+          <div class="card" style="border-left: 10px solid #10B981;">
+            <h3>🚌 基隆客運 856</h3>
+            <p><strong>黃金福隆線</strong><br>直達本島極東點「三貂角燈塔」與東北角沿線，輕鬆接駁山海景點。</p>
+          </div>
+          <div class="card" style="border-left: 10px solid #F59E0B;">
+            <h3>🚇 雙北 / 高雄捷運</h3>
+            <p><strong>淡水站 & 西子灣站</strong><br>送夕陽超輕鬆！搭配敬老卡或悠遊卡搭捷運轉乘，長輩同行安全又省力。</p>
+          </div>
+        </div>
+        <div class="highlight-box">
+          💳 <strong>貼心建議：</strong>帶長輩出遊可善用敬老卡與捷運／公車轉乘，把體力留給欣賞美景與拍照，不疲勞駕駛更安全。
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 14 ==================== -->
+    <section class="slide dark" data-page="14" data-title="氣候奇景加碼｜雲海、霞光與大氣折射" data-note="如果元旦清晨水氣適中、天氣晴朗，在太陽露臉前後除了第一道金光，還有機會捕捉到壯麗雲海、火燒雲霞光，甚至短暫的大氣折射美景。">
+      <div class="slide-header">
+        <span class="kicker">✨ BONUS PHENOMENA｜天時地利限定美景</span>
+      </div>
+      <h2 class="slide-title">除了第一道金光，還有三大氣候奇景加碼！</h2>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon" style="background: rgba(255,255,255,0.12);">☁️</div>
+            <h3 style="color: #E2E8F0;">1. 壯麗雲海</h3>
+            <p>高山清晨低溫搭配適中水氣，雲霧聚積在山谷間，日出瞬間金光鋪滿雲海如夢似幻。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="background: rgba(244,63,94,0.2);">🔥</div>
+            <h3 style="color: #FDA4AF;">2. 火燒雲霞光</h3>
+            <p>民用曙光期間（日出前 25 分鐘），低角度陽光散射高空雲層，染出紫紅與金橘漸層。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="background: rgba(255,183,3,0.2);">🔮</div>
+            <h3 style="color: var(--dawn-yellow);">3. 大氣折射</h3>
+            <p>光線穿過海面與厚重底層大氣時發生折射，讓太陽還沒真正越過地平線前就搶先露臉。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 15 ==================== -->
+    <section class="slide light" data-page="15" data-title="現場視野評估｜如何用手機確認東南東方無遮蔽？" data-note="抵達觀景台後別急著架腳架，先打開手機指南針轉向 115 度東南東方，確認視線前方沒有高大樹林或山頭擋住地平線，才不會白等一場。">
+      <div class="slide-header">
+        <span class="kicker">📱 ON-SITE CHECK｜現場 10 秒確認法</span>
+      </div>
+      <h2 class="slide-title">抵達現場別急著架腳架：手機指南針實戰！</h2>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            <div class="card">
+              <h3>Step 1. 打開手機內建「指南針」</h3>
+              <p>天黑還看不見太陽時，先打開 iPhone 或 Android 手機的指南針 App。</p>
+            </div>
+            <div class="card" style="border-color: var(--dawn-orange);">
+              <h3>Step 2. 轉向「115° 東南東方」</h3>
+              <p>將手機正對 <strong>115°（ESE）</strong>，抬頭目視前方地平線，確認沒有高大樹林、建築物或山頭遮擋。</p>
+            </div>
+          </div>
+          <div class="card" style="background: #0F172A; color: #FFFFFF; text-align: center; padding: 48px;">
+            <div style="font-size: 26px; color: #94A3B8; margin-bottom: 12px;">手機指南針模擬畫面</div>
+            <div style="font-size: 92px; font-weight: 900; color: var(--dawn-yellow); font-variant-numeric: tabular-nums;">115°</div>
+            <div style="font-size: 32px; font-weight: 800; color: #38BDF8; margin-bottom: 24px;">東南東 ESE</div>
+            <div style="background: rgba(16,185,129,0.2); border: 2px solid #10B981; color: #6EE7B7; padding: 16px 24px; border-radius: 16px; font-size: 24px; font-weight: 700;">
+              ✅ 前方海平線無遮蔽 ➔ 可以安心架腳架！
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 16 ==================== -->
+    <section class="slide light" data-page="16" data-title="銀髮與親子共遊節奏控管" data-note="元旦清晨摸黑出門容易精神不濟，建議前一晚提早休息，選擇步道平緩、設有洗手間與觀景平台的景點，並預留充足的步行緩衝時間。">
+      <div class="slide-header">
+        <span class="kicker">👨‍👩‍👧‍👦 FAMILY & SENIORS｜友善節奏控管</span>
+      </div>
+      <h2 class="slide-title">銀髮與親子共遊：安全舒適的追光節奏</h2>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon" style="background: #FEF3C7;">😴</div>
+            <h3>前一晚提早休息</h3>
+            <p>跨年熬夜接追光最容易精神不濟，建議睡足再出門，避免疲勞趕路。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="background: #D1FAE5;">🚻</div>
+            <h3>選平坦且有廁所的點</h3>
+            <p>優先挑選步道平緩、設有洗手間與觀景平台的景點（如外木山、和平島、漁人碼頭）。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="background: #DBEAFE;">⏳</div>
+            <h3>預留步行緩衝時間</h3>
+            <p>天黑行走步調較慢，務必比原定卡位時間再多預留 15～20 分鐘停車與步行時間。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 17 ==================== -->
+    <section class="slide dark" data-page="17" data-title="風險控管一｜高山與海邊極端低溫防護" data-note="這點非常重要！元旦清晨海邊風勢強、高山氣溫更常接近零度，務必採用洋蔥式穿法，戴上毛帽、圍巾與防風外套，暖暖包也別忘了帶。">
+      <div class="slide-header">
+        <span class="kicker">🧥 RISK CONTROL 01｜低溫防護</span>
+      </div>
+      <h2 class="slide-title">風險控管一：海邊強風與高山接近零度防護</h2>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="card" style="text-align: center;">
+            <div style="font-size: 58px; margin-bottom: 16px;">🧥</div>
+            <h3>外層防風防水</h3>
+            <p>阻擋海邊強風與高山冷空氣，避免體溫快速流失。</p>
+          </div>
+          <div class="card" style="text-align: center;">
+            <div style="font-size: 58px; margin-bottom: 16px;">🧶</div>
+            <h3>中層保暖發熱</h3>
+            <p>採用洋蔥式穿法，羽絨或刷毛中層搭配吸濕排汗內層。</p>
+          </div>
+          <div class="card" style="text-align: center;">
+            <div style="font-size: 58px; margin-bottom: 16px;">🧣</div>
+            <h3>頭頸手部保暖</h3>
+            <p>戴上毛帽、圍巾與手套，保護最容易失溫的末梢。</p>
+          </div>
+          <div class="card" style="text-align: center;">
+            <div style="font-size: 58px; margin-bottom: 16px;">🔥</div>
+            <h3>暖暖包隨身帶</h3>
+            <p>手握與貼式暖暖包必備，等待日出的 30 分鐘超有感。</p>
+          </div>
+        </div>
+        <div class="highlight-box">
+          ⚠️ <strong>這點非常重要：</strong>站在海邊與高山靜止不動等待日出，體感溫度會比預報更低，寧可多帶一件外套備用！
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 18 ==================== -->
+    <section class="slide dark" data-page="18" data-title="風險控管二｜摸黑行車與步道照明安全" data-note="因為要在天亮前抵達，山區道路常有濃霧或視線不良，開車務必減速慢行、開啟霧燈；步行進入步道時請攜帶手電筒或頭燈，注意腳下濕滑階梯。">
+      <div class="slide-header">
+        <span class="kicker">🔦 RISK CONTROL 02｜夜間行車與步道安全</span>
+      </div>
+      <h2 class="slide-title">風險控管二：摸黑行車與步道照明安全</h2>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card" style="border-color: #F59E0B; padding: 48px;">
+            <div class="card-icon" style="background: rgba(245,158,11,0.2);">🚗</div>
+            <h3 style="font-size: 38px; color: #FDE68A;">山區行車防霧安全</h3>
+            <p style="font-size: 28px; margin-top: 16px;">天亮前山區道路常有濃霧或視線不良，開車務必<strong>減速慢行、開啟霧燈</strong>，並保持安全車距。</p>
+          </div>
+          <div class="card" style="border-color: #38BDF8; padding: 48px;">
+            <div class="card-icon" style="background: rgba(56,189,248,0.2);">🔦</div>
+            <h3 style="font-size: 38px; color: #7DD3FC;">步道照明防滑注意</h3>
+            <p style="font-size: 28px; margin-top: 16px;">步行進入無路燈的步道或海邊礁岩時，請務必攜帶<strong>手電筒或頭燈</strong>，留意腳下濕滑階梯。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 19 ==================== -->
+    <section class="slide light" data-page="19" data-title="出發前 30 秒追光裝備檢核表" data-note="出門前快速核對五樣法寶：天文館日出時刻截圖、防風保暖衣物、保溫瓶熱飲、照明手電筒，以及充飽電的手機與行動電源。">
+      <div class="slide-header">
+        <span class="kicker">✅ INTERACTIVE CHECKLIST｜出發前 30 秒核對（可點擊打勾）</span>
+        <span id="checklist-status" style="font-size: 26px; font-weight: 800; color: var(--dawn-orange);">已完成 0 / 5 項</span>
+      </div>
+      <h2 class="slide-title">出發前 30 秒：五大追光法寶檢核表</h2>
+      <div class="slide-body" style="gap: 18px;">
+        <div class="check-item" onclick="event.stopPropagation(); toggleCheck(this)">
+          <div class="check-box">✓</div>
+          <div style="font-size: 30px; font-weight: 700;">1. 📱 <strong>天文館日出時刻截圖</strong>（免山區無訊號查不到）</div>
+        </div>
+        <div class="check-item" onclick="event.stopPropagation(); toggleCheck(this)">
+          <div class="check-box">✓</div>
+          <div style="font-size: 30px; font-weight: 700;">2. 🧥 <strong>防風保暖衣物</strong>（洋蔥式穿法＋毛帽手套暖暖包）</div>
+        </div>
+        <div class="check-item" onclick="event.stopPropagation(); toggleCheck(this)">
+          <div class="check-box">✓</div>
+          <div style="font-size: 30px; font-weight: 700;">3. 🫖 <strong>保溫瓶熱飲</strong>（熱開水或熱茶暖胃提神）</div>
+        </div>
+        <div class="check-item" onclick="event.stopPropagation(); toggleCheck(this)">
+          <div class="check-box">✓</div>
+          <div style="font-size: 30px; font-weight: 700;">4. 🔦 <strong>照明手電筒 / 頭燈</strong>（摸黑走步道保平安）</div>
+        </div>
+        <div class="check-item" onclick="event.stopPropagation(); toggleCheck(this)">
+          <div class="check-box">✓</div>
+          <div style="font-size: 30px; font-weight: 700;">5. 🔋 <strong>充飽電的手機與行動電源</strong>（低溫耗電快＋指南針＋拍照）</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 20 ==================== -->
+    <section class="slide dawn-hero" data-page="20" data-title="總結金句與開年行動建議" data-note="掌握「查對 115 度方位、提早半小時卡位、做好防風保暖」三大關鍵，人人都能輕鬆迎接 2027 第一道曙光。祝福大家新年平安順心、光芒萬丈！">
+      <div class="slide-header">
+        <span class="kicker">🎉 HAPPY NEW YEAR 2027｜開年行動總結</span>
+      </div>
+      <div class="slide-body" style="align-items: center; text-align: center;">
+        <div style="font-size: 100px; margin-bottom: 16px;">🌅</div>
+        <h1 class="hero-title" style="font-size: 72px;">瞄準 115°、提早半小時、保暖迎金光</h1>
+        <p class="subtitle" style="max-width: 1100px; margin-bottom: 48px;">
+          掌握「查對 115 度東南東方、民用曙光前 25~30 分鐘卡位、做好防風保暖」三大關鍵，<br>
+          人人都能輕鬆迎接 2027 第一道曙光。<br>
+          <strong style="color: var(--dawn-yellow); font-size: 38px; display: inline-block; margin-top: 20px;">祝福大家 2027 新年平安順心、光芒萬丈！</strong>
+        </p>
+        <div style="display: flex; gap: 24px;">
+          <button class="btn-pill primary" onclick="event.stopPropagation(); goToSlide(1)">↺ 回到第一頁</button>
+          <button class="btn-pill outline-light" onclick="event.stopPropagation(); toggleToc()">📑 檢視 20 頁總覽</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 講師對白抽屜 ==================== -->
+    <div id="speaker-notes-drawer" onclick="event.stopPropagation()">
+      <span class="notes-badge">🎤 講師對白</span>
+      <div id="notes-text"></div>
+    </div>
+
+    <!-- ==================== 底部控制列 ==================== -->
+    <div id="hud-bar">
+      <div class="hud-group">
+        <button class="hud-btn" onclick="event.stopPropagation(); toggleToc()">📑 目錄 (20頁)</button>
+        <button class="hud-btn" id="notes-toggle-btn" onclick="event.stopPropagation(); toggleNotes()">🎤 講師對白</button>
+      </div>
+      <div class="hud-group">
+        <button class="hud-btn" onclick="event.stopPropagation(); prevSlide()">◀ 上一頁</button>
+        <div class="page-indicator" id="page-num">01 / 20</div>
+        <button class="hud-btn" onclick="event.stopPropagation(); nextSlide()">下一頁 ▶</button>
+      </div>
+    </div>
+
+    <!-- ==================== 目錄 Modal ==================== -->
+    <div id="toc-modal" onclick="event.stopPropagation()">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2 style="font-size: 42px; color: #FFFFFF; font-weight: 900;">📑 2027 元旦迎曙光全攻略｜20 頁總覽</h2>
+        <button class="btn-pill primary" onclick="toggleToc()">✕ 關閉</button>
+      </div>
+      <div class="toc-grid" id="toc-grid"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const totalSlides = slides.length;
+  let currentIndex = 0;
+
+  const stage = document.getElementById('stage');
+  const pageNumEl = document.getElementById('page-num');
+  const progressBar = document.getElementById('progress-bar');
+  const notesDrawer = document.getElementById('speaker-notes-drawer');
+  const notesText = document.getElementById('notes-text');
+  const notesBtn = document.getElementById('notes-toggle-btn');
+  const tocModal = document.getElementById('toc-modal');
+  const tocGrid = document.getElementById('toc-grid');
+
+  // 1920x1080 等比縮放
+  function resizeStage() {
+    const scaleX = window.innerWidth / 1920;
+    const scaleY = window.innerHeight / 1080;
+    const scale = Math.min(scaleX, scaleY);
+    stage.style.transform = `scale(${scale})`;
+  }
+  window.addEventListener('resize', resizeStage);
+  resizeStage();
+
+  // 建立目錄
+  slides.forEach((slide, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'toc-item';
+    btn.innerHTML = `<div class="toc-num">PAGE ${String(idx + 1).padStart(2, '0')}</div><div class="toc-title">${slide.dataset.title}</div>`;
+    btn.onclick = () => { goToSlide(idx + 1); toggleToc(); };
+    tocGrid.appendChild(btn);
+  });
+
+  function updateUI() {
+    slides.forEach((s, i) => {
+      s.classList.remove('active', 'prev');
+      if (i === currentIndex) s.classList.add('active');
+      else if (i < currentIndex) s.classList.add('prev');
+    });
+    pageNumEl.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${totalSlides}`;
+    progressBar.style.width = `${((currentIndex + 1) / totalSlides) * 100}%`;
+    notesText.textContent = slides[currentIndex].dataset.note || '';
+
+    document.querySelectorAll('.toc-item').forEach((item, i) => {
+      item.classList.toggle('current', i === currentIndex);
+    });
+  }
+
+  function nextSlide() {
+    if (currentIndex < totalSlides - 1) {
+      currentIndex++;
+      updateUI();
+    }
+  }
+
+  function prevSlide() {
+    if (currentIndex > 0) {
+      currentIndex--;
+      updateUI();
+    }
+  }
+
+  function goToSlide(num) {
+    if (num >= 1 && num <= totalSlides) {
+      currentIndex = num - 1;
+      updateUI();
+    }
+  }
+
+  function toggleNotes() {
+    notesDrawer.classList.toggle('open');
+    notesBtn.classList.toggle('active');
+  }
+
+  function toggleToc() {
+    tocModal.classList.toggle('open');
+  }
+
+  // 點擊空白背景翻頁
+  stage.addEventListener('click', (e) => {
+    if (tocModal.classList.contains('open')) return;
+    const rect = stage.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    if (clickX < rect.width * 0.25) prevSlide();
+    else nextSlide();
+  });
+
+  // 鍵盤操作
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      nextSlide();
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      prevSlide();
+    } else if (e.key === 's' || e.key === 'S') {
+      toggleNotes();
+    } else if (e.key === 'Escape' && tocModal.classList.contains('open')) {
+      toggleToc();
+    }
+  });
+
+  // 觸控滑動翻頁
+  let touchStartX = 0;
+  stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(diff) > 50) {
+      if (diff < 0) nextSlide();
+      else prevSlide();
+    }
+  }, { passive: true });
+
+  // Page 3 羅盤互動
+  function setCompassMode(mode) {
+    document.getElementById('btn-east').classList.toggle('active', mode === 'east');
+    document.getElementById('btn-ese').classList.toggle('active', mode === 'ese');
+    const sunGroup = document.getElementById('sun-115-group');
+    const arc = document.getElementById('compass-arc');
+    const label = document.getElementById('compass-label');
+    if (mode === 'east') {
+      sunGroup.style.opacity = '0.28';
+      arc.style.opacity = '0.2';
+      label.textContent = '正東 90°（非元旦日出）';
+    } else {
+      sunGroup.style.opacity = '1';
+      arc.style.opacity = '1';
+      label.textContent = '偏南 25°';
+    }
+  }
+
+  // Page 5 曙暮光互動
+  const twilightData = [
+    { sky: 'linear-gradient(180deg, #090D1E 0%, #1E293B 100%)', bottom: '-110px', title: '太陽位於地平線下 18°', desc: '此時是「天文曙光」，天空仍深黑，是滿天星斗慢慢褪色的起點。' },
+    { sky: 'linear-gradient(180deg, #172554 0%, #4C1D95 100%)', bottom: '-75px', title: '太陽位於地平線下 12°', desc: '此時是「航海曙光」，天邊泛起微弱藍紫光，海天交界線開始清晰可見。' },
+    { sky: 'linear-gradient(180deg, #312E81 0%, #BE185D 55%, #F97316 100%)', bottom: '-35px', title: '太陽位於地平線下 6°', desc: '此時是「民用曙光」，彩霞滿天、無須照明即可看清景物，約在日出前 25~30 分鐘！' },
+    { sky: 'linear-gradient(180deg, #0284C7 0%, #F97316 65%, #FDE047 100%)', bottom: '32px', title: '太陽位於地平線 0°（正式日出）', desc: '太陽上緣正式露臉跳出地平線！迎接 2027 第一道金色陽光。' }
+  ];
+
+  function selectTwilight(idx, el) {
+    document.querySelectorAll('.twilight-row').forEach(r => r.classList.remove('selected'));
+    el.classList.add('selected');
+    const d = twilightData[idx];
+    document.getElementById('tw-sky').style.background = d.sky;
+    document.getElementById('tw-sun').style.bottom = d.bottom;
+    document.getElementById('tw-title').textContent = d.title;
+    document.getElementById('tw-desc').textContent = d.desc;
+  }
+
+  // Page 12 送夕陽 vs 迎日出切換
+  function toggleDirection(mode) {
+    document.getElementById('btn-sunset').classList.toggle('active', mode === 'sunset');
+    document.getElementById('btn-sunrise').classList.toggle('active', mode === 'sunrise');
+    const panel = document.getElementById('dir-panel');
+    if (mode === 'sunset') {
+      panel.innerHTML = `
+        <div class="card" style="background: linear-gradient(145deg, #FFF7ED, #FFEDD5); border-color: #FB923C;">
+          <h3 style="color: #9A3412;">🌇 適合 12/31 下午送走 2026 最後夕陽</h3>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 16px; font-weight: 600;">
+            <li>📍 <strong>新北淡水漁人碼頭</strong>（經典河口落日）</li>
+            <li>📍 <strong>新北富貴角燈塔</strong>（台灣本島極北點）</li>
+            <li>📍 <strong>台南國聖燈塔</strong>（台灣本島極西點）</li>
+            <li>📍 <strong>高雄西子灣</strong>（南台灣經典夕陽海灣）</li>
+          </ul>
+        </div>
+        <div class="card" style="display: flex; flex-direction: column; justify-content: center;">
+          <h3>🧭 為什麼要特別提醒？</h3>
+          <p>這幾個景點多位於台灣西半部或面西海岸，清晨太陽從背後的陸地與山脈升起，看不到海平面日出；但若在 <strong>12/31 下午</strong>造訪，就能完美送走 2026 年最後一道夕陽！</p>
+        </div>`;
+    } else {
+      panel.innerHTML = `
+        <div class="card" style="background: linear-gradient(145deg, #ECFDF5, #D1FAE5); border-color: #10B981;">
+          <h3 style="color: #065F46;">🌅 適合 01/01 清晨迎接 2027 第一道日出</h3>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 16px; font-weight: 600;">
+            <li>📍 <strong>基隆北海岸</strong>（潮境、忘憂谷、和平島、外木山）</li>
+            <li>📍 <strong>極東與山海步道</strong>（三貂角燈塔、鼻頭角、坪林南山寺）</li>
+            <li>📍 <strong>高山與東部</strong>（阿里山小笠原山、台東金剛大道、花蓮馬西山）</li>
+            <li>📍 <strong>離島與極南平地</strong>（蘭嶼 06:29、屏東龍磐公園 06:33）</li>
+          </ul>
+        </div>
+        <div class="card" style="display: flex; flex-direction: column; justify-content: center;">
+          <h3>☀️ 迎曙光方位法則</h3>
+          <p>元旦早晨面向 <strong>115° 東南東方</strong>，上述東岸、高海拔與離島景點皆擁有開闊無遮蔽視線，能第一時間看見太陽躍出天際！</p>
+        </div>`;
+    }
+  }
+
+  // Page 19 裝備檢核表
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    const count = document.querySelectorAll('.check-item.checked').length;
+    document.getElementById('checklist-status').textContent = `已完成 ${count} / 5 項` + (count === 5 ? ' 🎉 準備就緒！' : '');
+  }
+
+  updateUI();
+</script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
