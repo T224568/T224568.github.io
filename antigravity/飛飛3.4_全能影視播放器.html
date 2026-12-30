@@ -254,6 +254,48 @@
       margin-right: 6px;
     }
     .dot.ok { background: var(--success); }
+    .cat-bar-wrap {
+      max-width: 1280px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+    }
+    .cat-bar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+      max-height: 34px;
+      overflow: hidden;
+      transition: max-height 0.2s ease;
+    }
+    .cat-chips.expanded {
+      max-height: 320px;
+      overflow-y: auto;
+    }
+    .cat-chip {
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .cat-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -310,6 +352,15 @@
       </form>
     </div>
   </header>
+
+  <div class="cat-bar-wrap">
+    <div class="cat-bar">
+      <div id="catChips" class="cat-chips">
+        <button class="cat-chip active" onclick="selectCategory('')">全部</button>
+      </div>
+      <button id="catToggleBtn" class="ghost" style="padding:4px 10px;font-size:0.78rem;white-space:nowrap;" onclick="toggleCatExpand()">展開分類 ▾</button>
+    </div>
+  </div>
 
   <main>
     <section class="card">
@@ -391,6 +442,7 @@
     let hls = null;
     let currentPage = 1;
     let totalPages = 1;
+    let currentCat = "";
     let currentVod = null;
     let currentGroups = [];
     let activeGroupIdx = 0;
@@ -416,6 +468,49 @@
       }
     }
 
+    async function loadCategories() {
+      const src = document.getElementById("srcSelect").value;
+      const box = document.getElementById("catChips");
+      box.innerHTML = `<button class="cat-chip ${currentCat === "" ? "active" : ""}" onclick="selectCategory('')">全部</button>`;
+      try {
+        const res = await fetch(`${getApiBase()}/api/categories?src=${encodeURIComponent(src)}`);
+        const data = await res.json();
+        (data.categories || []).forEach(c => {
+          const btn = document.createElement("button");
+          btn.className = `cat-chip ${currentCat === String(c.id) ? "active" : ""}`;
+          btn.dataset.id = String(c.id);
+          btn.textContent = c.name;
+          btn.onclick = () => selectCategory(String(c.id));
+          box.appendChild(btn);
+        });
+      } catch {}
+    }
+
+    function selectCategory(catId) {
+      currentCat = catId;
+      document.querySelectorAll("#catChips .cat-chip").forEach(btn => {
+        const isAll = catId === "" && btn.textContent === "全部";
+        btn.classList.toggle("active", isAll || btn.dataset.id === catId);
+      });
+      loadCategoriesHighlight();
+      searchVod(1);
+    }
+
+    function loadCategoriesHighlight() {
+      // 由 onclick 綁定時直接依 currentCat 更新 active 狀態
+      const box = document.getElementById("catChips");
+      Array.from(box.children).forEach((btn, idx) => {
+        if (idx === 0) btn.classList.toggle("active", currentCat === "");
+      });
+    }
+
+    function toggleCatExpand() {
+      const box = document.getElementById("catChips");
+      const btn = document.getElementById("catToggleBtn");
+      const expanded = box.classList.toggle("expanded");
+      btn.textContent = expanded ? "收合分類 ▴" : "展開分類 ▾";
+    }
+
     async function searchVod(page = 1) {
       const src = document.getElementById("srcSelect").value;
       const wd = document.getElementById("kwInput").value.trim();
@@ -424,7 +519,8 @@
       currentPage = page;
 
       try {
-        const url = `${getApiBase()}/api/search?src=${encodeURIComponent(src)}&wd=${encodeURIComponent(wd)}&pg=${page}`;
+        let url = `${getApiBase()}/api/search?src=${encodeURIComponent(src)}&wd=${encodeURIComponent(wd)}&pg=${page}`;
+        if (currentCat) url += `&t=${encodeURIComponent(currentCat)}`;
         const res = await fetch(url);
         const data = await res.json();
         if (data.code === 0) throw new Error(data.msg || "查詢失敗");
@@ -630,8 +726,19 @@
       }[c]));
     }
 
+    document.getElementById("srcSelect").addEventListener("change", () => {
+      currentCat = "";
+      loadCategories();
+      searchVod(1);
+    });
+
     renderHistory();
-    checkProxy().then(ok => { if (ok) searchVod(1); });
+    checkProxy().then(ok => {
+      if (ok) {
+        loadCategories();
+        searchVod(1);
+      }
+    });
   </script>
 
 <script id="inapp-browser-guard">
