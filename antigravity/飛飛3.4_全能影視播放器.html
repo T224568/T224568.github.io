@@ -497,9 +497,9 @@
       <p style="font-size:0.86rem;color:var(--muted);">
         瀏覽器無法直接跨網域讀取資源站 API，需透過本機 Python 代理或 Cloudflare Worker 轉發。
       </p>
-      <label style="display:block;font-size:0.84rem;margin-bottom:6px;">代理基底網址（預設為本機 <code>http://127.0.0.1:18787</code>）</label>
+      <label style="display:block;font-size:0.84rem;margin-bottom:6px;">代理基底網址（已預設 Cloudflare Worker <code>https://vod-proxy.jktai123.workers.dev</code>）</label>
       <div style="display:flex;gap:8px;margin-bottom:14px;">
-        <input id="proxyInput" type="text" placeholder="http://127.0.0.1:18787" />
+        <input id="proxyInput" type="text" placeholder="https://vod-proxy.jktai123.workers.dev" />
         <button class="primary" onclick="saveProxy()">儲存並測試</button>
       </div>
       <div style="font-size:0.82rem;color:var(--muted);margin-bottom:6px;">方式一｜本機啟動指令（Mac / Linux）：</div>
@@ -515,7 +515,7 @@
     const video = document.getElementById("video");
     video.volume = 0.15; // 全域規範：預設音量 15%
 
-    const DEFAULT_PROXY = location.port === "18787" ? "" : "http://127.0.0.1:18787";
+    const DEFAULT_PROXY = location.port === "18787" ? "" : "https://vod-proxy.jktai123.workers.dev";
     let proxyBase = localStorage.getItem("vod_proxy_base") ?? DEFAULT_PROXY;
     let hls = null;
     let currentPage = 1;
