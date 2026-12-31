@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>品陽大苑「幸福住宅」議題｜完整因應策略與正式建議書</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --paper: #ffffff;
+      --ink: #1e242b;
+      --muted: #5a6470;
+      --line: #e4dfd4;
+      --accent: #1d4ed8;
+      --accent-soft: #eff4ff;
+      --warn: #b45309;
+      --warn-soft: #fef6e7;
+      --ok: #047857;
+      --ok-soft: #ecfdf5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 16px;
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #1e40af; color: #fff; }
+    .btn-ok {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+    }
+    .btn-ok:hover { background: #065f46; color: #fff; }
+    .container {
+      max-width: 960px;
+      margin: 22px auto 60px;
+      padding: 0 16px;
+    }
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 24px;
+      line-height: 1.35;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+      font-size: 13.5px;
+    }
+    .meta-item strong { color: var(--ink); }
+    .meta-item span { color: var(--muted); }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 19px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--line);
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      color: #111827;
+    }
+    .callout {
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 14.5px;
+    }
+    .callout-info { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+    .callout-warn { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .callout-ok { background: var(--ok-soft); border-left: 4px solid var(--ok); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .mini-box {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #fcfbf8;
+    }
+    .mini-box h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--accent);
+    }
+    ul, ol { padding-left: 20px; margin: 8px 0; }
+    li { margin-bottom: 6px; }
+    .letter-paper {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 28px 30px;
+      margin-top: 12px;
+    }
+    .letter-header {
+      border-bottom: 2px solid #1e242b;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      font-size: 14.5px;
+    }
+    .letter-header p { margin: 4px 0; }
+    .letter-title {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 14px;
+      letter-spacing: 1px;
+    }
+    .appeal-item {
+      margin-bottom: 16px;
+    }
+    .appeal-item h4 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      color: #0f172a;
+    }
+    .new-tag {
+      display: inline-block;
+      background: #dc2626;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 14.5px;
+    }
+    .line-box {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 13.5px;
+      white-space: pre-wrap;
+      line-height: 1.65;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; }
+    @media print {
+      body { background: #fff; font-size: 11.5pt; line-height: 1.55; }
+      .topbar, .no-print { display: none !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .card { border: none; padding: 0; margin: 0; }
+      .letter-paper { border: none; padding: 0; margin: 0; }
+      .new-tag { display: none; }
+      @page { size: A4; margin: 16mm 18mm; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">🏢 品陽大苑｜幸福住宅因應策略與建議書</div>
+      <div class="actions">
+        <button class="btn btn-ok" onclick="copyText('lineTemplate', '已複製 LINE 群組宣導版')">📋 複製 LINE 宣導版</button>
+        <button class="btn" onclick="copyLetter()">📄 複製建議書全文</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ 列印 A4 正式建議書（雙份用）</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero no-print">
+      <span class="badge">府都企字第1153095385號 ｜ 116/01/12 說明會專題</span>
+      <h1>品陽大苑「幸福住宅」議題｜完整因應策略與正式建議書（專家加強版）</h1>
+      <p style="margin:0;color:var(--muted);font-size:14.5px;">
+        依據 115/12/29 臺北市政府函文與本社區近期管委會／住戶追蹤議題（隔音共振 <code>DEF-108</code>、梯廳公設保護 <code>DEF-099/100</code>、車道感應 <code>DEF-106</code>、華城 EMS 充電及 1/5 國霖複驗），整理對內策略與對外正式書面訴求。
+      </p>
+      <div class="meta-grid">
+        <div class="meta-item"><strong>開會時間：</strong><span>116 年 1 月 12 日（二）19:00</span></div>
+        <div class="meta-item"><strong>開會地點：</strong><span>北市都發局南門辦公室 10 樓（羅斯福路一段 8 號）</span></div>
+        <div class="meta-item"><strong>主持／承辦：</strong><span>楊少瑜 專門委員 ／ 邱筠芸 02-2777-2156 #2504</span></div>
+        <div class="meta-item"><strong>撥用標的：</strong><span>國產署分回 14 筆國有房地（含 14 席停車位）</span></div>
+      </div>
+    </section>
+
+    <section class="card no-print">
+      <h2>第一部分：住戶因應策略與房價保值實戰指南</h2>
+
+      <div class="callout callout-info">
+        <strong>先看清「幸福住宅」3 個關鍵事實：</strong>
+        <ul style="margin-bottom:0;">
+          <li><strong>客群高度同質化</strong>：僅限「新婚 2 年內」或「育有 0–6 歲子女」家庭，須通過北市所得 50% 分位點以下及基北北桃無自有住宅審查，比民間自由出租更單純。</li>
+          <li><strong>最長可住 12 年（非短租流動）</strong>：基本租期 3 年、上限 6 年；若子女就讀北市學區公立國小可延長至最高 <strong>12 年</strong>，屬於長期自住型態。</li>
+          <li><strong>無償撥用法源強制力高</strong>：依公文備註一（《各級政府機關互相撥用公有不動產之有償與無償劃分原則》及立院決議），單純連署要求比照「千荷田」出售翻盤機率低，<strong>「雙軌策略」最務實</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-warn">
+        <strong>建議採「雙軌並行策略」：</strong><br />
+        <strong>軌道 A（1/12 前查證）：</strong>請管委會先向都發局承辦人確認 14 戶實際樓層、坪數與車位編號，並調閱當年都更審議紀錄。<br />
+        <strong>軌道 B（1/12 說明會核心籌碼）：</strong>把主力鎖定在要求臺北市政府與受託營運的<strong>「臺北市住宅及都市更新中心（行政法人）」</strong>白紙黑字簽下 <strong>8 大管理承諾</strong>。
+      </div>
+
+      <h3>避免房價受影響的 4 大具體做法</h3>
+      <div class="grid-2">
+        <div class="mini-box">
+          <h4>1. 1/12 說明會爭取白紙黑字承諾</h4>
+          <p style="margin:0;font-size:14px;">要求管理費與車位清潔費不論空屋或出租皆<strong>全額準時繳納</strong>；要求住都中心納入<strong>退租扣點機制</strong>；指派<strong>單一專責管理員</strong>直接對接總幹事（02-2333-1859）。</p>
+        </div>
+        <div class="mini-box">
+          <h4>2. 趁第二屆交接完善社區規約</h4>
+          <p style="margin:0;font-size:14px;">不論屋主是私人或市府均須遵守《公寓大廈管理條例》與社區規約。明確納入陽台外觀統一、搬家／裝修雙層保護與保證金、22:00–08:00 夜間安寧與裁罰授權。</p>
+        </div>
+        <div class="mini-box">
+          <h4>3. 對內強硬監督、對外低調正面</h4>
+          <p style="margin:0;font-size:14px;">切忌在公開論壇、媒體或房仲群組渲染「社宅抗爭／房價要跌」，避免自貼標籤；對外定調為「北市府精選新婚育兒幸福住宅進駐，門禁與規約一致」。</p>
+        </div>
+        <div class="mini-box">
+          <h4>4. 守住物業質感與 1/5 公設點交</h4>
+          <p style="margin:0;font-size:14px;">買方看重的是大廳、梯廳整潔（DEF-098/099/100）與物業專業度。把握 1/5 國霖複驗說明會與點交關鍵期，守住社區整體資產質感。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="officialLetterSection">
+      <h2 class="no-print">第二部分：給臺北市政府都市發展局之正式書面建議書（8 大訴求版）</h2>
+      <div class="letter-paper" id="officialLetter">
+        <div class="letter-title">品陽大苑社區「幸福住宅」管理配套與權益建議書</div>
+        <div class="letter-header">
+          <p><strong>受文者：</strong>臺北市政府都市發展局（住宅企劃科）</p>
+          <p><strong>副本抄送：</strong>臺北市住宅及都市更新中心（行政法人）</p>
+          <p><strong>發文單位：</strong>品陽大苑社區管理委員會暨全體區分所有權人</p>
+          <p><strong>日期：</strong>中華民國 116 年 1 月 12 日</p>
+          <p><strong>主旨：</strong>有關財政部國有財產署無償撥用本社區分回戶（永昌段四小段 3810 建號等 14 筆房地及 14 席停車位）作「臺北市政府社會住宅（幸福住宅）」使用，為維護社區居住品質、公共安全及全體住戶權益，謹提具社區共識與管理配套建議書，敬請 貴局納入說明會正式會議紀錄並賜予具體書面承諾。</p>
+        </div>
+
+        <h3>【壹、背景說明與住戶核心關切】</h3>
+        <p>一、本社區「品陽大苑」係由原住戶與實施者（品陽建設）共同歷經多年都市更新程序興建完成。回顧都市更新審議期間，國有財產署係以一般地主身分參與分配，並未向原住戶或社區明確告知分回戶未來將無償撥用作為社會住宅（幸福住宅）使用。</p>
+        <p>二、本社區屬新落成之高品質住宅大樓，住戶對門禁安全、外觀一致性、隔音安寧、公設維護品質及財務健全度均有高度標準。為避免未來 14 戶公有房地進駐後，因管理標準不一或權責不清衍生社區紛爭，全體住戶期盼 貴局與受託營運單位（臺北市住宅及都市更新中心）秉持「<strong>同等權利、同等義務、高標準管理</strong>」原則，於正式招租前建立以下八大具體配套機制。</p>
+
+        <h3>【貳、八大具體建議與訴求事項】</h3>
+        <div class="appeal-item">
+          <h4>一、確立「單一專責窗口」與招租前工作對接機制</h4>
+          <p>請 貴局及受託營運單位（臺北市住都中心）指派固定之「專責管理人員」，與本社區管理委員會及總幹事建立直接聯繫窗口，避免行政流程層層轉呈、延誤突發狀況處理；並於正式招租前與管委會召開工作會議，確認承租人入住手冊、規約宣導內容及緊急聯絡機制。</p>
+        </div>
+        <div class="appeal-item">
+          <h4>二、管理費、車位清潔費及公共基金「全額按時繳納」保障</h4>
+          <p>依據《公寓大廈管理條例》規定，無論專有部分處於空屋待租狀態或已出租使用，其應分攤之管理費、汽機車位清潔費及公共基金，均應由房屋所有權人或受託營運機關依本社區區分所有權人會議決議標準，按月足額、準時繳納，不得因招租空窗期或機關預算核銷程序而延遲；並請於說明會紀錄明確載明撥付負責機關與起算時點。</p>
+        </div>
+        <div class="appeal-item">
+          <h4>三、落實「品陽大苑住戶規約」並建立嚴格退場扣點機制</h4>
+          <p>幸福住宅承租戶之權利義務應與一般私宅住戶完全一致，均須嚴格遵守《品陽大苑住戶規約》（含安寧時段、垃圾分類清運、公共區域禁堆雜物、寵物管理及室內裝修規範等）。請受託單位於租賃契約中明確納入「違規記點與強制退租條款」，凡經管委會舉證違反規約者，除依規約裁罰外，受託單位應立即啟動扣點程序，累計達標即依約終止租約並限期遷離。</p>
+        </div>
+        <div class="appeal-item">
+          <h4>四、維持「社區外觀統一」與陽台管理規範</h4>
+          <p>為維護建築物整體美觀與資產價值，幸福住宅所有戶別之陽台、露台及外牆，一律禁止私自加裝傳統鐵窗、防盜網、外推採光罩，亦不得於陽台堆置雜物或懸掛影響觀瞻之衣物。若有安全防護或晾衣需求，請由 貴局或受託單位於點交房屋時統一安裝符合本社區規約樣式之隱形鐵窗或標準配備。</p>
+        </div>
+        <div class="appeal-item">
+          <h4>五、門禁卡權限控管與智慧管理系統（窩福 APP）對接</h4>
+          <p>本社區已導入智慧化社區管理系統（窩福 APP 及分層門禁管制），幸福住宅承租戶之門禁磁扣發放數量、電梯樓層權限及訪客登記流程，須全數比照本社區一般住戶標準辦理。承租戶退租或換約時，受託單位有義務於退租當日立即向管委會通報並註銷原門禁卡、Etag 與 APP 權限。</p>
+        </div>
+        <div class="appeal-item">
+          <h4>六、明確釐清公設使用權限與漏水／損害連帶賠償責任</h4>
+          <p>幸福住宅承租戶得依社區規定正常使用公共設施；惟若因承租戶個人行為或室內設備漏水、管線阻塞等問題，造成樓下住戶或公共區域損害時，房屋所有權人（國產署／北市府）及受託管理單位應負起連帶督導與先行修繕賠償責任，不得推諉由鄰戶自行向房客求償。</p>
+        </div>
+        <div class="appeal-item">
+          <h4>七、因應樓板隔音與育兒家庭特性之「降噪前置配套」<span class="new-tag">社區實務強化</span></h4>
+          <p>本社區近期已有住戶反映樓板、分戶隔牆及門窗縫隙隔音偏弱（夜間聲響與家具拖拉易產生共振傳導）；考量幸福住宅承租對象多為「育有 0 至 6 歲幼童」之家庭，且學區就讀最長可居住 12 年，建議 貴局或住都中心於房屋點交入住前，優先協助配置門窗隔音氣密條、家具防震靜音腳墊，並於租約與入住宣導中強制規範兒童活動區鋪設隔音地墊及嚴守 22:00–08:00 夜間安寧，從源頭消弭鄰里噪音摩擦。</p>
+        </div>
+        <div class="appeal-item">
+          <h4>八、14 戶集中搬家防護、車位管制（含 EMS）與公設點交配合<span class="new-tag">社區實務強化</span></h4>
+          <p>（一）<strong>集中搬家與公設保護：</strong>14 戶陸續入住對貨梯、電梯門框及梯廳石材影響甚鉅，請受託單位要求搬家與裝修廠商比照本社區辦法事前申請、排定分流時段，強制施作電梯與梯廳雙層保護並繳納保護保證金，如有刮傷損壞由受託單位負責復原賠償。<br />
+          （二）<strong>14 席停車位管理與充電規範：</strong>14 席國有停車位應優先供本社區幸福住宅承租戶使用，嚴禁轉租社區外人士；若有電動車充電需求，須完全遵守本社區區權會決議通過之 EMS 電能管理系統（華城）設置及管理辦法。<br />
+          （三）<strong>公設點交配合：</strong>本社區正值公設點交複驗（116/01/05 說明會）與第二屆管委會交接關鍵期，懇請 貴局及國產署於區分所有權人權利範圍內支持社區向建商要求缺失徹底修繕，並與第二屆管委會無縫對接。</p>
+        </div>
+
+        <h3>【參、結語】</h3>
+        <p>本社區住戶並非反對政府推動友善新婚與育兒之「幸福住宅」政策，而是期盼在政策落實的同時，能兼顧既有住戶對居住品質、結構安寧與社區秩序的合理期待。懇請 貴局於 116 年 1 月 12 日說明會現場針對上述八大訴求逐一回應，並將具體承諾載入正式會議紀錄，作為後續雙方合作與社區治理之共同依據。</p>
+        <p style="margin-top:20px;">謹致<br />臺北市政府都市發展局</p>
+        <p style="margin-top:16px;font-weight:700;">品陽大苑社區管理委員會 敬上<br />
+        <span style="font-weight:400;font-size:13.5px;color:var(--muted);">聯絡窗口：總幹事 隋志宏 ／ 管理中心專線：02-2333-1859</span></p>
+      </div>
+    </section>
+
+    <section class="card no-print">
+      <h2>第三部分：1/12 說明會行前檢核表 & LINE 群組宣導版</h2>
+      <div class="checklist">
+        <label><input type="checkbox" /> <span><strong>確認出席代表：</strong>推派第一屆主委＋新任第二屆委員代表出席（可多帶 1–2 位具建築或法律背景熱心住戶陪同發言）。</span></label>
+        <label><input type="checkbox" /> <span><strong>盤點 14 戶明細：</strong>請總幹事會前先向都發局承辦人邱小姐（02-2777-2156 #2504）詢問 14 筆房地之門牌樓層與車位編號。</span></label>
+        <label><input type="checkbox" /> <span><strong>列印雙份建議書：</strong>點上方「列印 A4 正式建議書」印出兩份，一份當場遞交主持人楊少瑜專門委員簽收留存，一份管委會自存，並逐條要求列入會議紀錄。</span></label>
+      </div>
+
+      <h3>LINE 群組可直接複製轉貼版本</h3>
+      <div class="line-box" id="lineTemplate">各位鄰居好，關於今日收到北市府 1/12(二) 19:00「幸福住宅說明會」公文，幫大家整理最務實的因應方向，供管委會與住戶參考：
+
+1️⃣ 先釐清事實：幸福住宅只限「新婚 2 年內」或「育有 0–6 歲子女」家庭（且需過所得與無房產審查），跟一般自由出租相比反而更單純；加上國產署無償撥用有法規依據，單純抗爭阻擋機率低，公開抗爭也容易讓社區被貼標籤影響行情。
+
+2️⃣ 1/12 說明會我們要全力爭取「白紙黑字 8 大承諾」：
+① 住都中心指派「單一專責管理員」直接對接總幹事（02-2333-1859）。
+② 管理費、車位清潔費不論空屋或出租，全額準時繳交。
+③ 租約納入「違規扣點強制退租條款」，完全遵守社區規約。
+④ 陽台外觀統一（禁鐵窗、外推、雜物）。
+⑤ 窩福 APP 與門禁卡退租當日立即註銷；14 席車位禁轉租外人並遵守社區 EMS 充電規範。
+⑥ 承租戶造成漏水或損害，由市府/住都中心負連帶督導賠償責任。
+⑦ 【隔音降噪配套】因應社區隔音特性與 0–6 歲育兒家庭，入住前請加裝氣密條/靜音腳墊並宣導鋪設隔音地墊、嚴守夜間安寧。
+⑧ 【搬家公設防護】14 戶入住須比照規約排程、繳交保證金並做電梯梯廳雙層保護。
+
+建議 1/12 由現任與新任委員代表出席，把正式書面建議書現場遞交都發局並要求列入會議紀錄！對外則低調正面維護社區質感，對內強硬把關管理品質，才能真正守住大家的房價與居住安寧。</div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">已複製</div>
+
+  <script>
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2000);
+    }
+    function copyText(id, msg) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => showToast(msg));
+    }
+    function copyLetter() {
+      const text = document.getElementById('officialLetter').innerText;
+      navigator.clipboard.writeText(text).then(() => showToast('已複製正式書面建議書全文'));
+    }
+  </script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
