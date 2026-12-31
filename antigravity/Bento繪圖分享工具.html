@@ -296,10 +296,18 @@ function fallbackCopy(text, okMsg){
   document.body.removeChild(ta);
 }
 
+var PALETTE_EN = {
+  "溫暖米白紙張底色（#FAF8F5）搭配粉彩點綴與極簡圖示": "warm off-white paper background (#FAF8F5) with soft pastel card accents",
+  "清爽湖水綠與奶油白（現代蘋果簡報風）": "fresh teal and creamy white clean Apple keynote palette",
+  "溫暖木質大地色與柔橘高光（溫馨家族故事風）": "warm wooden earth tones with soft amber-orange highlights",
+  "深藍夜間科技質感（高對比簡報風）": "deep navy dark-mode tech background with crisp high-contrast glowing accents"
+};
+
 function buildBentoPrompt(){
   var topic = $("topicInput").value.trim() || "（請在此填入你的主題或貼上網址／文章）";
   var ratio = $("ratioSelect").value;
   var palette = $("paletteSelect").value;
+  var paletteEn = PALETTE_EN[palette] || "warm off-white paper background (#FAF8F5) with soft pastel card accents";
   return [
     "你是一位專精視覺筆記與資訊圖表設計的 AI 知識視覺化專家。",
     "",
@@ -307,15 +315,16 @@ function buildBentoPrompt(){
     topic,
     "",
     "【任務與生圖要求】",
-    "請先理解並提煉上述主題（若為 YouTube 或文章連結，請讀取其重點內容），製作一張「日式便當網格卡片圖（Bento Grid）」視覺學習資訊圖卡：",
+    "請先完整解析上述來源（若為 YouTube 影片，請務必完整聆聽音訊與觀察畫面內容，切勿僅依賴殘缺的自動字幕），全面提煉所有核心故事脈絡、關鍵人物經歷、經文或數據金句，整理出 5 個核心重點模組後，製作一張「日式便當網格卡片圖（Bento Grid）」視覺學習資訊圖卡：",
     "・版面比例：" + ratio,
-    "・配色與風格：" + palette + "，採用現代 UI 圓角卡片網格（Bento Grid），模組化獨立區塊、高低錯落有致、充足留白與精緻微陰影，搭配極簡圖示。",
-    "・英文生圖核心參考：A modern aesthetic Bento Grid modular infographic of " + topic + ", clean rounded UI cards arranged in an asymmetric harmonious bento box layout, pastel color accents, minimalist icons, high readability bullet facts, subtle drop shadows, contemporary product design presentation style, crisp elegant typography.",
+    "・配色與風格：" + palette + "。",
+    "・版面架構：採用模組化圓角 UI 卡片網格，包含（1）頂部主視覺標題與副標橫幅、（2）中上左右雙欄故事卡片、（3）中央橫跨全寬的焦點卡片（內含 3 個並列子卡片呈現核心三部曲／三門功課）、（4）底部不對稱左右雙欄總結卡片；各卡片高低錯落、留白充足、微陰影與極簡線條圖示。",
+    "・英文生圖核心參考：A high-craft modern aesthetic Bento Grid modular infographic about " + topic + ", featuring a 5-section asymmetric rounded UI card layout: a top hero title banner, two mid-upper split cards, a full-width central focal card divided into 3 sub-cards, and two asymmetric bottom summary cards. " + paletteEn + ", minimalist vector icons, crisp Traditional Chinese typography, clear visual hierarchy, subtle drop shadows, editorial infographic presentation style.",
     "・若環境支援直接生圖，請立即生成並顯示圖片；若不支援，請輸出可直接貼入生圖工具的完整提示詞與結構化圖解文字。",
     "",
     "【文字與真實性規範】",
-    "・全程使用清晰易讀的繁體中文（zh-TW），字數精簡以防文字變形或亂碼；嚴禁捏造原文未提及的數據、時間、引文或經歷，不確定處標明「尚未查證」。",
-    "・【一鍵複製剪貼簿區塊】產生的主要文字摘要請另外包在一個「純文字程式碼區塊（text）」內，去除多餘星號與井字號，段落間空一行，方便直接複製貼到 LINE。"
+    "・圖卡內文字規範：圖卡內每張卡片僅放精煉標題與 2～3 點短句（每點不超過 15 字）以確保繁體中文清晰無亂碼；嚴禁捏造未提及之事實、時間、數據或引文，不確定處標明「尚未查證」。",
+    "・【一鍵複製剪貼簿區塊】請在回覆最後提供「純文字程式碼區塊（text）」，包含完整詳細的 5 大卡片重點摘要（把無法全塞進圖片的完整故事細節寫在這裡），去除多餘星號與井字號，大標題用【】標示，段落間空一行，方便直接貼到 LINE。"
   ].join("\n");
 }
 
