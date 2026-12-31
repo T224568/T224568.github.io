@@ -232,9 +232,9 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);margin-top:24px}
 
     <div class="btn-row">
       <button type="button" class="btn btn-primary" id="copyBtn">📋 一鍵複製完整指令</button>
-      <a class="btn btn-gemini" href="https://gemini.google.com/" target="_blank" rel="noopener">✨ 開啟 Gemini ↗</a>
-      <a class="btn btn-chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">🤖 開啟 ChatGPT ↗</a>
-      <a class="btn btn-sub" href="https://muse.ai/" target="_blank" rel="noopener">🎬 開啟 Muse AI ↗</a>
+      <a class="btn btn-gemini ai-launch" data-name="Gemini" href="https://gemini.google.com/" target="_blank" rel="noopener">✨ 複製並開啟 Gemini ↗</a>
+      <a class="btn btn-chatgpt ai-launch" data-name="ChatGPT" href="https://chatgpt.com/" target="_blank" rel="noopener">🤖 複製並開啟 ChatGPT ↗</a>
+      <a class="btn btn-sub ai-launch" data-name="Muse AI" href="https://muse.ai/" target="_blank" rel="noopener">🎬 複製並開啟 Muse AI ↗</a>
       <button type="button" class="btn btn-sub" id="copyShareBtn">🔗 複製本頁網址分享</button>
       <button type="button" class="btn btn-sub" id="resetBtn">↺ 重設預設</button>
     </div>
@@ -358,6 +358,12 @@ $("paletteSelect").onchange = refresh;
 $("copyBtn").onclick = function(){
   copyText($("promptPreview").value, "已複製 Bento 繪圖指令！可直接貼到 Gemini");
 };
+Array.prototype.forEach.call(document.querySelectorAll(".ai-launch"), function(a){
+  a.onclick = function(){
+    var name = a.getAttribute("data-name") || "AI";
+    copyText($("promptPreview").value, "已自動複製指令！正在前往 " + name);
+  };
+});
 $("copyShareBtn").onclick = function(){
   copyText(window.location.href, "已複製本頁分享網址！");
 };
