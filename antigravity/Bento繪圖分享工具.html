@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>🍱 Bento 日式便當格資訊圖｜一鍵生成分享工具</title>
+<style>
+:root{
+  --bg:#faf8f5;
+  --card:#ffffff;
+  --ink:#1e293b;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --accent:#0f766e;
+  --accent-soft:#ccfbf1;
+  --warm:#d97706;
+  --warm-soft:#fef3c7;
+  --shadow:0 8px 24px rgba(15,23,42,.06);
+  --radius:20px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+header.hero{
+  background:linear-gradient(135deg,#0f766e 0%,#115e59 55%,#134e4a 100%);
+  color:#fff;
+  border-radius:24px;
+  padding:28px 24px;
+  box-shadow:0 14px 32px rgba(15,118,110,.18);
+  margin-bottom:20px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.28);
+  padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;
+  margin-bottom:10px;
+}
+.hero h1{margin:0 0 8px;font-size:clamp(22px,4vw,30px);line-height:1.3}
+.hero p{margin:0;font-size:15px;opacity:.92;max-width:680px}
+
+.bento-steps{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-bottom:20px;
+}
+@media(max-width:720px){.bento-steps{grid-template-columns:1fr}}
+.step-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px 18px;
+  box-shadow:var(--shadow);
+}
+.step-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:10px;
+  background:var(--accent-soft);color:var(--accent);
+  font-weight:800;font-size:14px;margin-bottom:8px;
+}
+.step-card h3{margin:0 0 4px;font-size:16px}
+.step-card p{margin:0;font-size:13.5px;color:var(--muted)}
+
+.panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:22px;
+  box-shadow:var(--shadow);
+  margin-bottom:20px;
+}
+.panel h2{margin:0 0 14px;font-size:18px;display:flex;align-items:center;gap:8px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{
+  border:1.5px solid var(--line);
+  background:#f8fafc;
+  color:var(--ink);
+  border-radius:999px;
+  padding:6px 13px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent);background:#f0fdfa}
+
+.opts-row{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-bottom:14px;
+}
+@media(max-width:600px){.opts-row{grid-template-columns:1fr}}
+label.field{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px;color:#334155}
+select,textarea{
+  width:100%;
+  border:1.5px solid #cbd5e1;
+  border-radius:14px;
+  padding:11px 14px;
+  font-size:14.5px;
+  font-family:inherit;
+  color:var(--ink);
+  background:#fff;
+  transition:border-color .15s ease;
+}
+select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+textarea.topic-box{min-height:88px;resize:vertical;margin-bottom:14px}
+textarea.prompt-box{min-height:250px;resize:vertical;background:#f8fafc;line-height:1.55;font-size:13.8px}
+
+.btn-row{
+  display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:none;border-radius:14px;padding:12px 18px;
+  font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;
+  transition:transform .12s ease,opacity .15s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;box-shadow:0 6px 16px rgba(13,148,136,.24)}
+.btn-gemini{background:#2563eb;color:#fff}
+.btn-chatgpt{background:#10a37f;color:#fff}
+.btn-sub{background:#f1f5f9;color:var(--ink);border:1px solid #cbd5e1}
+
+.info-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:14px;
+}
+@media(max-width:720px){.info-grid{grid-template-columns:1fr}}
+.info-box{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:18px 20px;
+  box-shadow:var(--shadow);
+}
+.info-box.warm{background:linear-gradient(180deg,#fffbeb,#fff)}
+.info-box h3{margin:0 0 8px;font-size:16px}
+.info-box p,.info-box li{font-size:13.8px;color:#475569;margin:0 0 6px}
+.info-box ul{margin:6px 0 0;padding-left:18px}
+.link-btn{
+  display:inline-block;margin-top:8px;
+  color:var(--accent);font-weight:700;font-size:14px;text-decoration:none;
+}
+.link-btn:hover{text-decoration:underline}
+
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);
+  background:#0f172a;color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:700;opacity:0;pointer-events:none;
+  transition:all .2s ease;z-index:99;box-shadow:0 10px 24px rgba(0,0,0,.2);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{text-align:center;font-size:12.5px;color:var(--muted);margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-badge">🍱 AI 視覺筆記・Bento Grid 便當格圖卡</div>
+    <h1>Bento 日式便當格繪圖分享工具</h1>
+    <p>把任何影片連結、文章重點、家族故事或讀書筆記，一鍵變成「模組化圓角卡片、重點分明、適合手機與 LINE 閱讀」的日式便當盒資訊圖卡。</p>
+  </header>
+
+  <section class="bento-steps" aria-label="三步驟說明">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h3>填入主題或貼上網址</h3>
+      <p>可貼 YouTube 影片連結（如教會見證／教學片）、文章重點，或直接點下方範例一鍵帶入。</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h3>選擇比例與配色</h3>
+      <p>手機 LINE 傳閱推薦 <b>9:16 直式</b>；簡報推薦 <b>16:9 橫式</b>，下方完整指令會即時更新。</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h3>複製貼進 Gemini 出圖</h3>
+      <p>點「一鍵複製指令」後開啟 Gemini（或 ChatGPT）直接貼上送出，即得圖卡與純文字摘要。</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>✍️ 製作你的 Bento 繪圖指令</h2>
+
+    <label class="field">快速範例（點一下直接帶入測試，也可自行修改）</label>
+    <div class="chips" id="presetChips">
+      <button type="button" class="chip" data-val="https://youtu.be/zUcCwLjIWL4">🎬 戴家見證影片範例 (YouTube)</button>
+      <button type="button" class="chip" data-val="長輩每天走路運動 30 分鐘、補水與伸展的五大健康好處">🚶 健走養生五大好處</button>
+      <button type="button" class="chip" data-val="主日講道重點整理：如何在忙碌生活中保持平靜與感恩">⛪ 主日／靈修重點筆記</button>
+      <button type="button" class="chip" data-val="南投一日輕旅行：中興新村散步、在地小吃與伴手禮路線">🗺️ 南投一日輕旅行</button>
+    </div>
+
+    <label class="field" for="topicInput">你想畫成 Bento 圖卡的主題／YouTube 網址／筆記內容</label>
+    <textarea id="topicInput" class="topic-box" placeholder="請貼上 YouTube 網址、文章重點，或輸入想學習／整理的主題…">https://youtu.be/zUcCwLjIWL4</textarea>
+
+    <div class="opts-row">
+      <div>
+        <label class="field" for="ratioSelect">畫面比例</label>
+        <select id="ratioSelect">
+          <option value="9:16 直式手機版（最適合 LINE 傳閱）" selected>9:16 直式手機版（最適合 LINE）</option>
+          <option value="3:4 直式學習筆記比例">3:4 直式學習筆記比例</option>
+          <option value="16:9 橫式簡報／電腦螢幕比例">16:9 橫式簡報比例</option>
+          <option value="1:1 方形社群貼文比例">1:1 方形貼文比例</option>
+        </select>
+      </div>
+      <div>
+        <label class="field" for="paletteSelect">視覺配色風格</label>
+        <select id="paletteSelect">
+          <option value="溫暖米白紙張底色（#FAF8F5）搭配粉彩點綴與極簡圖示" selected>暖米白紙質＋粉彩點綴（推薦）</option>
+          <option value="清爽湖水綠與奶油白（現代蘋果簡報風）">清爽湖水綠＋奶油白</option>
+          <option value="溫暖木質大地色與柔橘高光（溫馨家族故事風）">溫暖大地橘（家族／見證風）</option>
+          <option value="深藍夜間科技質感（高對比簡報風）">深藍夜間質感</option>
+        </select>
+      </div>
+    </div>
+
+    <label class="field" for="promptPreview">完整指令預覽（可直接微調後複製）</label>
+    <textarea id="promptPreview" class="prompt-box"></textarea>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" id="copyBtn">📋 一鍵複製完整指令</button>
+      <a class="btn btn-gemini" href="https://gemini.google.com/" target="_blank" rel="noopener">✨ 開啟 Gemini ↗</a>
+      <a class="btn btn-chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">🤖 開啟 ChatGPT ↗</a>
+      <button type="button" class="btn btn-sub" id="copyShareBtn">🔗 複製本頁網址分享</button>
+      <button type="button" class="btn btn-sub" id="resetBtn">↺ 重設預設</button>
+    </div>
+  </section>
+
+  <section class="info-grid">
+    <div class="info-box">
+      <h3>🛠️ 這套工作流怎麼做的？</h3>
+      <ul>
+        <li><b>剪輯與專案整理</b>：使用 <b>Google Antigravity</b> 協助處理影片與自動化腳本。</li>
+        <li><b>摘要與 Bento 繪圖</b>：搭配本頁的 <b>/bento 日式便當網格指令</b>，請 <b>Gemini</b> 一次抓取影片重點並畫成模組化資訊圖卡。</li>
+        <li><b>防錯小提醒</b>：AI 生圖時若圖內繁體中文字偶有微瑕，可請 Gemini 順便輸出純文字摘要或調整單一卡片文字再重繪。</li>
+      </ul>
+    </div>
+    <div class="info-box warm">
+      <h3>📚 想看更多 AI 指令？</h3>
+      <p>這個 Bento 繪圖指令來自「AI 指令大師六件套」（收錄修圖、影片、生產力、基督徒靈修、NotebookLM、創意音樂共 913 則常用指令）。</p>
+      <a class="link-btn" href="https://fun.jktai123.com/antigravity/ai-zhi-ling-da-shi/ai-prompt-master-public.html" target="_blank" rel="noopener">前往 AI 指令大師公開版 (913 則) →</a>
+    </div>
+  </section>
+
+  <footer>Bento 日式便當格資訊圖分享頁 · 歡迎自由分享給親友與教會同工使用</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var $ = function(id){ return document.getElementById(id); };
+var DEFAULT_TOPIC = "https://youtu.be/zUcCwLjIWL4";
+
+function toast(msg){
+  var t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(function(){ t.classList.remove("show"); }, 2200);
+}
+
+function copyText(text, okMsg){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }).catch(function(){ fallbackCopy(text, okMsg); });
+  } else {
+    fallbackCopy(text, okMsg);
+  }
+}
+
+function fallbackCopy(text, okMsg){
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); toast(okMsg); } catch(e) { toast("請手動全選複製"); }
+  document.body.removeChild(ta);
+}
+
+function buildBentoPrompt(){
+  var topic = $("topicInput").value.trim() || "（請在此填入你的主題或貼上網址／文章）";
+  var ratio = $("ratioSelect").value;
+  var palette = $("paletteSelect").value;
+  return [
+    "你是一位專精視覺筆記與資訊圖表設計的 AI 知識視覺化專家。",
+    "",
+    "【主題／來源】",
+    topic,
+    "",
+    "【任務與生圖要求】",
+    "請先理解並提煉上述主題（若為 YouTube 或文章連結，請讀取其重點內容），製作一張「日式便當網格卡片圖（Bento Grid）」視覺學習資訊圖卡：",
+    "・版面比例：" + ratio,
+    "・配色與風格：" + palette + "，採用現代 UI 圓角卡片網格（Bento Grid），模組化獨立區塊、高低錯落有致、充足留白與精緻微陰影，搭配極簡圖示。",
+    "・英文生圖核心參考：A modern aesthetic Bento Grid modular infographic of " + topic + ", clean rounded UI cards arranged in an asymmetric harmonious bento box layout, pastel color accents, minimalist icons, high readability bullet facts, subtle drop shadows, contemporary product design presentation style, crisp elegant typography.",
+    "・若環境支援直接生圖，請立即生成並顯示圖片；若不支援，請輸出可直接貼入生圖工具的完整提示詞與結構化圖解文字。",
+    "",
+    "【文字與真實性規範】",
+    "・全程使用清晰易讀的繁體中文（zh-TW），字數精簡以防文字變形或亂碼；嚴禁捏造原文未提及的數據、時間、引文或經歷，不確定處標明「尚未查證」。",
+    "・【一鍵複製剪貼簿區塊】產生的主要文字摘要請另外包在一個「純文字程式碼區塊（text）」內，去除多餘星號與井字號，段落間空一行，方便直接複製貼到 LINE。"
+  ].join("\n");
+}
+
+function refresh(){
+  $("promptPreview").value = buildBentoPrompt();
+}
+
+Array.prototype.forEach.call($("presetChips").querySelectorAll(".chip"), function(btn){
+  btn.onclick = function(){
+    $("topicInput").value = btn.getAttribute("data-val");
+    refresh();
+    toast("已帶入範例主題");
+  };
+});
+
+$("topicInput").oninput = refresh;
+$("ratioSelect").onchange = refresh;
+$("paletteSelect").onchange = refresh;
+
+$("copyBtn").onclick = function(){
+  copyText($("promptPreview").value, "已複製 Bento 繪圖指令！可直接貼到 Gemini");
+};
+$("copyShareBtn").onclick = function(){
+  copyText(window.location.href, "已複製本頁分享網址！");
+};
+$("resetBtn").onclick = function(){
+  $("topicInput").value = DEFAULT_TOPIC;
+  $("ratioSelect").selectedIndex = 0;
+  $("paletteSelect").selectedIndex = 0;
+  refresh();
+  toast("已重設為預設內容");
+};
+
+refresh();
+</script>
+
+<script id="inapp-browser-guard">
+(function(){
+  try {
+    var ua = navigator.userAgent || "";
+    var isLine = /Line\//i.test(ua);
+    var isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (!isInApp) return;
+
+    if (isLine && !/[?&]openExternalBrowser=1(&|$)/i.test(location.search)) {
+      var tried = false;
+      try { tried = sessionStorage.getItem("_ext_browser_tried") === "1"; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem("_ext_browser_tried", "1"); } catch (e) {}
+        var sep = location.search ? "&" : "?";
+        location.replace(location.pathname + location.search + sep + "openExternalBrowser=1" + location.hash);
+        return;
+      }
+    }
+
+    function showBanner() {
+      if (document.getElementById("inapp-browser-banner") || !document.body) return;
+      var bar = document.createElement("div");
+      bar.id = "inapp-browser-banner";
+      bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#1e293b;color:#f8fafc;border-bottom:2px solid #f59e0b;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.3);");
+
+      var msg = document.createElement("span");
+      msg.style.flex = "1";
+      msg.textContent = "⚠️ 目前為 App 內建瀏覽器，部分互動功能可能受限，請點右下角「⋯ / 分享」→「以預設瀏覽器開啟」";
+
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "📋 複製網址";
+      btnCopy.setAttribute("style", "background:#f59e0b;color:#0f172a;border:none;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;");
+      btnCopy.onclick = function() {
+        var u = location.href;
+        var done = function() {
+          btnCopy.textContent = "✓ 已複製";
+          setTimeout(function(){ btnCopy.textContent = "📋 複製網址"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function(){ fallbackCopy(u, done); });
+        } else {
+          fallbackCopy(u, done);
+        }
+      };
+
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var prevPad = document.body.style.paddingTop;
+      var btnClose = document.createElement("button");
+      btnClose.type = "button";
+      btnClose.textContent = "✕";
+      btnClose.setAttribute("aria-label", "關閉提醒");
+      btnClose.setAttribute("style", "background:transparent;color:#94a3b8;border:none;font-size:16px;padding:4px 6px;cursor:pointer;line-height:1;");
+      btnClose.onclick = function() {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingTop = prevPad;
+      };
+
+      bar.appendChild(msg);
+      bar.appendChild(btnCopy);
+      bar.appendChild(btnClose);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var h = bar.offsetHeight || 48;
+      var curPad = parseInt(getComputedStyle(document.body).paddingTop, 10) || 0;
+      document.body.style.paddingTop = (curPad + h) + "px";
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showBanner);
+    } else {
+      showBanner();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
